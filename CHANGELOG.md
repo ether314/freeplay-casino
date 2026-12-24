@@ -8,9 +8,25 @@
   drums, and a vault door standing open on stacked gold bars. Their Boosts wear the same pictures.
 - The small winged crest in the corner of the Gem Rush tiles is gone, and about 1.2 MB of pictures nothing draws any more were removed.
 
+## Art lane: a walnut board and glass pawn for Ropes and Slides (2026-12-24)
+
+- The squares are inlaid walnut, and a red glass pawn stands on the square you reach.
+
+## Art lane: real dice on the face buttons (2026-12-24)
+
+- Double Pick and Triple Pick show six rendered dice, face on, to choose from.
+
+## Art lane: the Chest button reads clearly again (2026-12-24)
+
+- The little chest picture no longer covers the word "Open" on the lobby's Chest button.
+
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.
+
+## Art lane: rendered lobby cards for Coin Flip, Video Poker and Respin Wheel (2026-12-24)
+
+- Their cards in the lobby (and the Boost ones) are now renders: a tossed gold coin, a held royal flush and the twelve-sector wheel.
 
 ## Features lane: from your history back to the game (2026-12-24)
 

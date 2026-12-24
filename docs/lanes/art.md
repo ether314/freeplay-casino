@@ -17837,4 +17837,16 @@ DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin
 TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
 RESULT 2026-12-24 (galileo): the two Gem Rush checks FOUND open are green (gem-rush-machine 356, gem-rush-tile-crest 2). 16 of the 18 were superseded designs (light Paytable, slot win worlds, a fixed-height win strip, three links per game); their assertions now say what the pages do today. Two were real: an older css/scene.css transform on `.bw.gem-tier .bw-inner::after` added to css/slotwin.css's ornament and laid it over the title, and its reduced-motion rule lost on specificity. Both fixed in tools/assets/slot-themes.py; the check fails on the old sheet.
 TAKEN galileo (2026-12-24): rendered lobby covers for the three flagship slots, Gem Rush, Gem Rush 3D and Vault Rush, with their Boosts (tools/assets/flagship-covers.py).
+
+DONE session 1: covers for Coin Flip, Video Poker and Respin Wheel (game-covers.py s_coinflip/s_videopoker/s_respinwheel; art-checks --quick passes). The only lobby card left without a render is Pretty Girls (drawn keepers, left alone).
+FIXED session 1 (2026-12-24): bold-lovelace, the lobby Chest button's picture covered "Open" (.pg-strip .pg-chip outranked the sheet); css/chestskin.css now pads .pg-chip.pg-strip-chest. Check: stage-skin --only felt.
+
+TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
+TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
+DONE session 1: face-on dice (tools/assets/face-dice.py, css/facepickskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Ropes and Slides' board squares (inlaid walnut) and a pawn for the current square.
+DONE session 1: Ropes and Slides' squares and pawn (tools/assets/rsl-board.py, css/ropeslidesskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Color Runs' three cut gems (round ruby, trillion sapphire, square emerald).
 RESULT 2026-12-24 (galileo): the flagship covers shipped (tools/assets/flagship-covers.py, js/lobby.js flagCover; 8 to 38 KB each). Decision: the tile crest is retired, as the cover carries the crown (rejected: keeping it over the render, where it read as a small fan). With it went the dead winged big-win crest rules (slotwin.css replaced that card on 2026-12-14), the crest and old tile images, their generators and the three scripts that only measured them; gem-rush-machine now checks the covers.
