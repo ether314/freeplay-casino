@@ -58,7 +58,7 @@ Now in place:
 - **Mini-games and arcade:** a round start chip, score pops and penalty buzzes, a new-best fanfare, a memory match chime and glow, a stack
   drop thud, a stacked block's glow, a reaction chime and buzz, a catch-lives buzz, a lottery miss sound, a marble loss, a gem swap's match glow.
 - **Mute:** the Sound toggle silences every cue, the new ones included; the sound log still records each call (items 18, 101).
-- **Navigation:** hover ticks and click sounds on tiles, filters, progress controls and achievement rows; a chime and sparkles on
+- **Navigation:** click sounds on tiles, filters, progress controls and achievement rows; a chime and sparkles on
   achievement unlocks and level-ups; a coin on daily token and XP claims.
 - **Reduced motion:** every visual is off, the result pulse's animation included (item 97); the sounds still play.
 - **Vault bonus:** the entry keeps the game's fanfare, and the end plays one payout rattle; the bonus music plays while BONUS shows (item 107).
@@ -103,11 +103,13 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `bonusend.cjs` | `node tools/playtest/bonusend.cjs` | on `vaultrush` and `vaultboost`: the Hold & Win payout rattle plays once when the bonus ends, not on entry or repeat, and the bonus music plays | about 10 s |
 | `pulsesound.cjs` | `node tools/playtest/pulsesound.cjs` | with the sound off, a win and a loss still light the game view (the pulse is visual) | about 10 s |
 | `matchpulse.cjs` | `node tools/playtest/matchpulse.cjs` | a memory match glows both cards for about 900 ms, and none stays lit | about 10 s |
-| `climbtick.cjs` | `node tools/playtest/climbtick.cjs` | the crash climb's ticks are rate-limited (at most about 13 in five seconds) | about 15 s |
+| `climbtick.cjs` | `node tools/playtest/climbtick.cjs` | the crash flight ticks once at each milestone passed (2x, 5x, 10x ...), never as a loop | about 15 s |
 | `spinsound.cjs` | `node tools/playtest/spinsound.cjs` | one spin sound per press on the six slot machines | about 20 s |
-| `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | the lobby's hover tick plays once per tile the mouse enters, not on each move | about 10 s |
+| `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | hovering over tiles and focusing the search box play nothing; pressing a tile clicks | about 10 s |
 | `stopcount.cjs` | `node tools/playtest/stopcount.cjs` | one stop sound per reel after each spin, on the six slot machines | about 40 s |
-| `searchtick.cjs` | `node tools/playtest/searchtick.cjs` | the lobby search box ticks once on focus, not for each letter | about 10 s |
+| `one-song-check.cjs` | `node tools/playtest/one-song-check.cjs` | one song at a time (in one tab and across two), one effect at a time by priority, the song dipped under it, the packs installed | about 20 s |
+| `sfx-length.cjs` | `node tools/playtest/sfx-length.cjs` | every effect is audible and silent by 2 s on its own, whatever its argument | about a minute |
+| `roulette-sfx.cjs` | `node tools/playtest/roulette-sfx.cjs` | a roulette spin is a short launch effect and a short drop as the ball lands, 3D and flat | about 30 s |
 | `stackdrop.cjs` | `node tools/playtest/stackdrop.cjs` | each Space press on the stack route drops one block with one sound; a held key adds none | about 10 s |
 | `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |
 | `plinkocoins.cjs` | `node tools/playtest/plinkocoins.cjs` | on the plinko route a five-times round plays one coin cue and a four-times round none | about 10 s |

@@ -44,6 +44,7 @@ server.listen(0, '127.0.0.1', async () => {
       // played twice more and the lowest of the three stands, so only an effect that is loud every time is flagged
       const measure = async (name) => {
         await wait(600); // silence between effects
+        A.stopSfx(); // one effect at a time: the last one's tail must not have a lower priority effect dropped
         // a long effect leaves a tail (its reverb) that the next effect's window would measure as its own: wait for quiet, up to two seconds
         for (let q = 0; q < 40 && A.getLevel() > 0.012; q++) await wait(50);
         A.sfx(name);

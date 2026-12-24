@@ -1,3 +1,9 @@
+## Sound: one song and one effect at a time (2026-12-24)
+
+- Only one song ever plays, in one tab and across tabs, and the lounge tune that played under every screen is now a song of its own.
+- One effect at a time, two seconds at most, with the song dipped under it. The long fanfares are shorter.
+- A roulette spin is a launch sound and a ball drop; a crash flight ticks only at 2x, 5x, 10x and up; hovering makes no sound.
+
 ## Features lane: Stack Tower ignores a right click (2026-12-24)
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.

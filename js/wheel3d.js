@@ -307,6 +307,11 @@ export async function createWheel3D(container, { order, reds }) {
 
     if (tween) {
       const p = Math.min(1, (now - tween.start) / tween.dur);
+      // the ball's drop is its own short effect, as the wheel comes to rest
+      if (!tween.dropped && now - tween.start >= tween.dur - 350) {
+        tween.dropped = true;
+        sfx('wheeldrop');
+      }
       wheel.rotation.y = tween.a0 + (tween.a1 - tween.a0) * easeOutCubic(p);
       ballAngle = tween.b0 + (tween.b1 - tween.b0) * (1 - Math.pow(1 - p, 2.2));
       const q = Math.max(0, Math.min(1, (p - 0.55) / 0.45));
@@ -357,7 +362,7 @@ export async function createWheel3D(container, { order, reds }) {
         const b0 = ballAngle;
         const b1 = b0 - (Math.PI * 2 * 7 + mod(b0 - P, Math.PI * 2));
         tween = { start: performance.now(), dur, a0, a1, b0, b1, resolve };
-        sfx('wheel', dur);
+        if (!reducedMotion()) sfx('wheel');
       });
     },
     dispose() {

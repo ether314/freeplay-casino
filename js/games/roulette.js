@@ -189,7 +189,9 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
       return;
     }
     const dur = reducedMotion() ? 250 : SPIN_MS;
-    sfx('wheel', dur);
+    if (!reducedMotion()) sfx('wheel');
+    // the ball's drop is its own short effect, as the wheel comes to rest (not if the player has left the screen)
+    setTimeout(() => ball.isConnected && sfx('wheeldrop'), Math.max(0, dur - 350));
     // reset the ball to the outer track without animating
     ball.style.transition = 'none';
     ball.style.top = '0.8%';

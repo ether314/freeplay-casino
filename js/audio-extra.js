@@ -291,7 +291,7 @@ function secondTune(name, def) {
   });
 }
 
-function build(o) {
+export function build(o) {
   const chords = o.prog.map((p) => (Array.isArray(p[0]) ? p.map((c) => ch(c[0], c[1], o.bassOct ?? 2, o.voiceBase ?? 60)) : ch(p[0], p[1], o.bassOct ?? 2, o.voiceBase ?? 60)));
   const gen = (seed) => genMelody({ seed, scale: o.scale, key: o.key, center: o.center ?? 72, density: o.density ?? 'mid', range: o.range ?? 5, chords, phrases: o.phrases });
   const silent = chords.map(() => new Array(16).fill(null));
@@ -510,35 +510,36 @@ const SFX_EXTRA = {
   // ----- modes and big moments
   jackpot(t, tier = 0) {
     const b = fxb();
+    const bell = (at, m, v) => A.ding(at, m, v);
     if (tier >= 2) {
-      // grand: a rising siren and a timpani roll, then the whole band, a gong and a cascade of bells
-      tone(t, 1.6, b, { type: 'sawtooth', f: 300, slide: 1500, gain: 0.06, a: 0.1, d: 1.2, s: 0.5, r: 0.2, lp: 2400, rev: 0.3 });
-      for (let i = 0; i < 22; i++) tone(t + i * 0.07, 0.1, b, { f: 110, slide: 80, gain: 0.1 + i * 0.012, d: 0.08, s: 0.001, r: 0.05 });
-      const at = t + 1.6;
-      [60, 64, 67, 72, 76].forEach((m) => inst('brass', at, m, 1.7, 1));
-      for (let i = 0; i < 16; i++) inst('bell', at + i * 0.06, PENT[i % 8] + 12 + (i > 7 ? 12 : 0), 0.3, 0.6);
-      hit('crash', at, 0.9);
-      hit('gong', at, 0.7);
+      // grand: a rising siren and a timpani roll, then the whole band, a low boom and a cascade of bells
+      tone(t, 0.55, b, { type: 'sawtooth', f: 300, slide: 1500, gain: 0.06, a: 0.05, d: 0.4, s: 0.5, r: 0.1, lp: 2400, rev: 0.3 });
+      for (let i = 0; i < 9; i++) tone(t + i * 0.055, 0.1, b, { f: 110, slide: 80, gain: 0.1 + i * 0.028, d: 0.08, s: 0.001, r: 0.05 });
+      const at = t + 0.5;
+      [60, 64, 67, 72, 76].forEach((m) => inst('brass', at, m, 1.0, 1));
+      for (let i = 0; i < 14; i++) bell(at + i * 0.045, PENT[i % 8] + 12 + (i > 7 ? 12 : 0), 0.6);
+      tone(at, 0.1, b, { f: 80, slide: 40, gain: 0.4, a: 0.002, d: 0.8, s: 0.001, r: 0.1 });
+      A.splash(at, 0.9);
     } else if (tier === 1) {
       // major: a timpani roll into a brass run and a held chord
-      for (let i = 0; i < 12; i++) tone(t + i * 0.06, 0.1, b, { f: 110, slide: 80, gain: 0.1 + i * 0.012, d: 0.08, s: 0.001, r: 0.05 });
-      run('brass', t + 0.75, [60, 64, 67, 72, 76, 79], 0.09, 0.2, 0.9);
-      [60, 64, 67, 72].forEach((m) => inst('brass', t + 1.4, m + 12, 1.2, 1));
-      inst('bell', t + 1.4, 100, 1.1, 0.8);
-      hit('crash', t + 1.4, 0.7);
+      for (let i = 0; i < 6; i++) tone(t + i * 0.05, 0.1, b, { f: 110, slide: 80, gain: 0.1 + i * 0.024, d: 0.08, s: 0.001, r: 0.05 });
+      run('brass', t + 0.3, [60, 64, 67, 72, 76, 79], 0.07, 0.15, 0.9);
+      [60, 64, 67, 72].forEach((m) => inst('brass', t + 0.75, m + 12, 0.85, 1));
+      bell(t + 0.75, 100, 0.8);
+      A.splash(t + 0.75, 0.7);
     } else {
       // mini: an ascending bell arpeggio and a shimmer of coins
-      run('bell', t, [72, 76, 79, 84, 88, 91], 0.075, 0.3, 0.8);
+      [72, 76, 79, 84, 88, 91].forEach((m, i) => bell(t + i * 0.075, m, 0.8));
       for (let i = 0; i < 7; i++) tone(t + 0.45 + i * 0.05, 0.1, b, { f: 1760 + (i % 3) * 330, gain: 0.07, d: 0.08, s: 0.001, r: 0.12, rev: 0.3 });
     }
   },
   megawin(t) {
     const b = fxb();
-    noise(t, 0.9, b, { type: 'bandpass', freq: 300, sweep: 6000, q: 1.1, gain: 0.18, a: 0.6, rev: 0.3 });
-    [55, 62, 67, 71, 74].forEach((m) => inst('brass', t + 0.85, m, 1.3, 1));
-    run('bell', t + 0.85, [91, 95, 98, 103], 0.09, 0.4, 0.7);
-    hit('crash', t + 0.85, 0.75);
-    hit('timp', t + 0.85, 0.8);
+    noise(t, 0.6, b, { type: 'bandpass', freq: 300, sweep: 6000, q: 1.1, gain: 0.18, a: 0.4, rev: 0.3 });
+    [55, 62, 67, 71, 74].forEach((m) => inst('brass', t + 0.55, m, 0.95, 1));
+    [91, 95, 98, 103].forEach((m, i) => A.ding(t + 0.55 + i * 0.09, m, 0.7));
+    A.splash(t + 0.55, 0.75);
+    hit('timp', t + 0.55, 0.8);
   },
   streakup(t) {
     noise(t, 0.5, fxb(), { type: 'bandpass', freq: 500, sweep: 4500, q: 1.2, gain: 0.14, a: 0.3, rev: 0.2 });
@@ -574,13 +575,13 @@ const SFX_EXTRA = {
   },
   drumroll(t, ms = 1200) {
     const b = fxb();
-    const total = Math.max(0.4, Math.min(4, ms / 1000));
+    const total = Math.max(0.4, Math.min(1.5, ms / 1000));
     const n = Math.floor(total * 22);
     for (let i = 0; i < n; i++) noise(t + (i / n) * total, 0.05, b, { type: 'bandpass', freq: 1900, q: 0.8, gain: 0.08 + (i / n) * 0.2, a: 0.001 });
   },
   riser(t, ms = 1500) {
     const b = fxb();
-    const d = Math.max(0.4, Math.min(4, ms / 1000));
+    const d = Math.max(0.4, Math.min(1.4, ms / 1000));
     noise(t, d, b, { type: 'bandpass', freq: 300, sweep: 7000, q: 1, gain: 0.2, a: d * 0.7, rev: 0.25 });
     tone(t, d, b, { type: 'sawtooth', f: 150, slide: 900, gain: 0.05, a: d * 0.6, d: d * 0.3, s: 0.5, r: 0.05, lp: 2000 });
   },
@@ -604,7 +605,7 @@ const SFX_EXTRA = {
   },
   siren(t, ms = 1200) {
     const b = fxb();
-    const n = Math.max(2, Math.min(8, Math.round(ms / 400)));
+    const n = Math.max(2, Math.min(4, Math.round(ms / 400)));
     for (let i = 0; i < n; i++) tone(t + i * 0.4, 0.4, b, { type: 'square', f: i % 2 ? 900 : 600, slide: i % 2 ? 600 : 900, gain: 0.05, a: 0.02, d: 0.3, s: 0.5, r: 0.05, lp: 2400 });
   },
   countup(t, n = 8) {
@@ -718,7 +719,7 @@ const SFX_EXTRA = {
   },
   rocket(t, ms = 2000) {
     const b = fxb();
-    const d = Math.max(0.5, Math.min(6, ms / 1000));
+    const d = Math.max(0.5, Math.min(1.6, ms / 1000));
     noise(t, d, b, { type: 'lowpass', freq: 300, sweep: 2800, gain: 0.16, a: 0.3 });
     tone(t, d, b, { type: 'sawtooth', f: 90, slide: 700, gain: 0.05, a: 0.3, d: d * 0.6, s: 0.5, r: 0.1, lp: 1800 });
   },

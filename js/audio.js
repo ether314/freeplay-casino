@@ -3,9 +3,18 @@
 // or key starts it (listenForFirstGesture). After that the music follows the screen.
 //   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | 'arcade' | null)   sfx(name, arg)   getLevel()
 //   soundOn() / setSoundOn(on): the one switch the top bar and the M key use
+//
+// The rules (tools/playtest/one-song-check.cjs and sfx-length.cjs hold the engine to them):
+//   - one song at a time, never a bed or a layer under it: the next starts only when the last is silent (no crossfade), and two
+//     open tabs never both play (js/one-tab.js);
+//   - one effect at a time, two seconds at most with its tail: a new one replaces it unless its priority is lower, and the song
+//     dips while it plays.
+// New songs and effects go in the packs under js/songs/ and js/sfx/.
 
-import { installExtra, remapSfx, worldTrack } from './audio-extra.js';
-import { createLoungeBed } from './music-extra.js';
+import { build, installExtra, remapSfx, worldTrack } from './audio-extra.js';
+import { oneTab } from './one-tab.js';
+import { SONG_PACKS } from './songs/index.js';
+import { SFX_PACKS } from './sfx/index.js';
 
 const KEY = 'freeplay.audio';
 const SETTINGS_VERSION = 2; // version 1 stored "off" by default; version 2 is on by default
@@ -34,17 +43,27 @@ let ctx = null;
 let master;
 let analyser;
 let musicBus;
-let fxBus;
-let reverbIn;
-let delay;
-let delayIn;
+let fxOut; // where every effect's own output leads
+let fxBus; // the input of the effect being scheduled
+let songIr;
+let fxIr;
 let noiseBuf;
 let levelData;
 let wanted = null;
 let ducked = false;
-let lounge = null; // the extra lounge bed (js/music-extra.js), under every screen's own loop
-const instances = [];
+let song = null; // the one song that sounds, or is fading out
 let timer = 0;
+let voice = null; // the one effect that sounds
+let until = 0; // when the last source scheduled so far stops
+const channels = new WeakMap(); // a bus -> the channel it feeds, for the reverb and echo sends
+
+const MUSIC_LEVEL = 0.72;
+const FX_LEVEL = 0.9;
+const REV_LEVEL = 0.34;
+const ECHO_LEVEL = 0.32;
+const DIP = 0.3; // the song's level while an effect plays, as a part of MUSIC_LEVEL
+const SONG_FADE = 0.25;
+const FX_MAX = 2; // seconds, tail included
 
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -75,41 +94,24 @@ function ensure() {
   master.connect(comp).connect(analyser).connect(ctx.destination);
 
   musicBus = ctx.createGain();
-  musicBus.gain.value = 0.72;
+  musicBus.gain.value = MUSIC_LEVEL;
   musicBus.connect(master);
-  fxBus = ctx.createGain();
-  fxBus.gain.value = 0.9;
-  fxBus.connect(master);
-  lounge = createLoungeBed(ctx, musicBus);
+  fxOut = ctx.createGain();
+  fxOut.gain.value = FX_LEVEL;
+  fxOut.connect(master);
 
-  // reverb from a synthetic impulse response
-  const len = Math.floor(ctx.sampleRate * 2.4);
-  const ir = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) {
-    const d = ir.getChannelData(c);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
-  }
-  reverbIn = ctx.createGain();
-  const conv = ctx.createConvolver();
-  conv.buffer = ir;
-  const revOut = ctx.createGain();
-  revOut.gain.value = 0.34;
-  reverbIn.connect(conv).connect(revOut).connect(master);
-
-  // feedback delay
-  delayIn = ctx.createGain();
-  delay = ctx.createDelay(1.5);
-  delay.delayTime.value = 0.34;
-  const fb = ctx.createGain();
-  fb.gain.value = 0.36;
-  const fbLp = ctx.createBiquadFilter();
-  fbLp.type = 'lowpass';
-  fbLp.frequency.value = 3000;
-  const dOut = ctx.createGain();
-  dOut.gain.value = 0.32;
-  delayIn.connect(delay);
-  delay.connect(fbLp).connect(fb).connect(delay);
-  delay.connect(dOut).connect(master);
+  // reverbs from synthetic impulse responses: a long room for the songs, a short one so an effect's tail ends in time
+  const impulse = (seconds) => {
+    const len = Math.floor(ctx.sampleRate * seconds);
+    const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = ir.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+    }
+    return ir;
+  };
+  songIr = impulse(2.4);
+  fxIr = impulse(0.8);
 
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const nd = noiseBuf.getChannelData(0);
@@ -117,10 +119,68 @@ function ensure() {
 
   document.addEventListener('visibilitychange', () => {
     if (!ctx) return;
-    if (document.visibilityState === 'hidden') ctx.suspend();
-    else if (state.music || state.fx) ctx.resume();
+    if (document.visibilityState === 'hidden') {
+      stopSfx(); // an effect does not wait for the tab to come back
+      ctx.suspend();
+    } else if (state.music || state.fx) {
+      ctx.resume().then(() => {
+        claimSong();
+        syncSong();
+      }, () => {});
+    }
   });
+  // the tab the player is using is the one that sings
+  for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, claimSong, true);
+  window.addEventListener('focus', claimSong);
   return true;
+}
+
+// one song or one effect: its own output, reverb and echo, so stopping it stops every tail with it
+function makeChannel(dest, level, ir, echoTime = 0) {
+  const out = ctx.createGain();
+  out.connect(dest);
+  const input = ctx.createGain();
+  input.connect(out);
+  const ch = { out, input, level, ir, echoTime, rev: null, del: null, nodes: [out, input] };
+  channels.set(input, ch);
+  return ch;
+}
+function reverbSend(ch) {
+  if (ch.rev) return ch.rev;
+  const send = ctx.createGain();
+  const conv = ctx.createConvolver();
+  conv.buffer = ch.ir;
+  const back = ctx.createGain();
+  back.gain.value = REV_LEVEL / ch.level;
+  send.connect(conv).connect(back).connect(ch.out);
+  ch.nodes.push(send, conv, back);
+  return (ch.rev = send);
+}
+function echoSend(ch) {
+  if (ch.del) return ch.del;
+  const send = ctx.createGain();
+  const delay = ctx.createDelay(1.5);
+  delay.delayTime.value = ch.echoTime;
+  const fb = ctx.createGain();
+  fb.gain.value = 0.36;
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 3000;
+  const back = ctx.createGain();
+  back.gain.value = ECHO_LEVEL / ch.level;
+  send.connect(delay);
+  delay.connect(lp).connect(fb).connect(delay);
+  delay.connect(back).connect(ch.out);
+  ch.nodes.push(send, delay, fb, lp, back);
+  return (ch.del = send);
+}
+const killChannel = (ch) => ch.nodes.forEach((n) => n.disconnect());
+function ramp(gain, to, seconds) {
+  const now = ctx.currentTime;
+  const from = gain.value;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(from, now);
+  gain.linearRampToValueAtTime(to, now + seconds);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -147,17 +207,23 @@ function adsr(param, t, peak, a, d, s, hold, r) {
 
 function route(node, bus, rev = 0, del = 0) {
   node.connect(bus);
+  const ch = channels.get(bus);
+  if (!ch) return;
   if (rev) {
     const g = ctx.createGain();
     g.gain.value = rev;
-    node.connect(g).connect(reverbIn);
+    node.connect(g).connect(reverbSend(ch));
   }
-  if (del) {
+  if (del && ch.echoTime) {
     const g = ctx.createGain();
     g.gain.value = del;
-    node.connect(g).connect(delayIn);
+    node.connect(g).connect(echoSend(ch));
   }
 }
+const stopAt = (source, at) => {
+  source.stop(at);
+  if (at > until) until = at;
+};
 
 function tone(t, dur, bus, o) {
   const { type = 'sine', f, gain = 0.2, a = 0.005, d = 0.1, s = 0.3, r = 0.1, detune = 0, rev = 0, del = 0, lp = 0, lpTo = 0, slide = 0 } = o;
@@ -179,7 +245,7 @@ function tone(t, dur, bus, o) {
   } else osc.connect(g);
   route(g, bus, rev, del);
   osc.start(t);
-  osc.stop(stop + 0.05);
+  stopAt(osc, stop + 0.05);
 }
 
 function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.2, a = 0.001, rev = 0, sweep = 0 } = {}) {
@@ -201,6 +267,7 @@ function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.
   src.connect(fl).connect(g);
   route(g, bus, rev);
   src.start(t, Math.random() * 0.5, dur + 0.05);
+  if (t + dur + 0.05 > until) until = t + dur + 0.05;
 }
 
 const DRUM = {
@@ -264,8 +331,8 @@ const INST = {
     route(g, bus, 0.28, 0.1);
     car.start(t);
     mod.start(t);
-    car.stop(stop + 0.05);
-    mod.stop(stop + 0.05);
+    stopAt(car, stop + 0.05);
+    stopAt(mod, stop + 0.05);
     tone(t, 0.25, bus, { f: f * 4, gain: 0.03 * v, d: 0.12, s: 0.001, r: 0.05 });
   },
   marimba(t, m, dur, v, bus) {
@@ -1570,6 +1637,7 @@ const FAMILIES = [
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
 const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];
 export function trackFor(id, track) {
+  if (screenSongs.has(id)) return screenSongs.get(id);
   const world = worldTrack(id); // the nine small slots each play their own world's loop
   if (world) return world;
   if (id === 'slots') return GEM_RUSH_TUNES[Math.floor(Math.random() * GEM_RUSH_TUNES.length)];
@@ -1646,54 +1714,87 @@ function playStep(inst) {
 }
 
 function tick() {
-  if (!ctx) return;
-  for (const inst of instances) {
-    if (inst.stopping) continue;
-    while (inst.next < ctx.currentTime + 0.16) playStep(inst);
-  }
+  if (!ctx || !song || song.stopping) return;
+  while (song.next < ctx.currentTime + 0.16) playStep(song);
 }
 
-function startTrack(name) {
+// a test can set window.__songLog = [] to record when each song starts and when it is silent
+const songLog = (ev, name) => {
+  if (typeof window !== 'undefined' && Array.isArray(window.__songLog)) window.__songLog.push({ ev, name, t: Date.now() });
+};
+const tab = oneTab({
+  silence: (done) => stopSong(done),
+  granted: () => {
+    syncSong();
+    notify();
+  },
+});
+function claimSong() {
+  if (state.music && ctx && ctx.state === 'running') tab.claim();
+}
+
+// Brings what sounds in line with what is wanted. A different song first stops the one playing; endSong comes back here when
+// that one is silent, and only then does the next start.
+function syncSong() {
+  if (!ctx) return;
+  const name = state.music && TRACKS[wanted] ? wanted : null;
+  if (song) {
+    if (song.name !== name) stopSong();
+    return;
+  }
+  if (!name || ctx.state !== 'running' || !tab.holds()) return;
   const def = TRACKS[name];
-  if (!def || !ensure()) return;
-  if (instances.some((i) => i.name === name && !i.stopping)) return;
-  for (const old of instances) fadeOut(old);
-  const bus = ctx.createGain();
-  bus.gain.setValueAtTime(0.0001, ctx.currentTime);
-  bus.gain.linearRampToValueAtTime(def.gain ?? 1, ctx.currentTime + 0.7); // a track may set its own gain to balance its loudness
-  bus.connect(musicBus);
+  const ch = makeChannel(musicBus, MUSIC_LEVEL, songIr, (60 / def.bpm) * 0.75);
+  ch.input.gain.value = def.gain ?? 1; // a track may set its own gain to balance its loudness
+  ch.out.gain.setValueAtTime(0.0001, ctx.currentTime);
+  ch.out.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.7);
   const pump = ctx.createGain();
-  pump.connect(bus);
-  instances.push({ name, def, bus, pump, step: 0, next: ctx.currentTime + 0.1, stopping: false });
-  delay.delayTime.setTargetAtTime((60 / def.bpm) * 0.75, ctx.currentTime, 0.05);
+  pump.connect(ch.input);
+  channels.set(pump, ch);
+  ch.nodes.push(pump);
+  song = { name, def, ch, bus: ch.input, pump, step: 0, next: ctx.currentTime + 0.1, stopping: false, done: [], fade: 0 };
+  songLog('start', name);
   if (!timer) timer = setInterval(tick, 30);
   notify();
 }
 
-function fadeOut(inst) {
-  if (inst.stopping) return;
-  inst.stopping = true;
-  inst.bus.gain.cancelScheduledValues(ctx.currentTime);
-  inst.bus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.22);
-  setTimeout(() => {
-    inst.bus.disconnect();
-    const i = instances.indexOf(inst);
-    if (i >= 0) instances.splice(i, 1);
-    if (!instances.length && timer) {
-      clearInterval(timer);
-      timer = 0;
-    }
-  }, 1800);
+function stopSong(done) {
+  if (!song) return done?.();
+  if (done) song.done.push(done);
+  const old = song;
+  // nothing to hear in a hidden or suspended tab, and its timers run late: cut at once
+  if (ctx.state !== 'running' || document.visibilityState === 'hidden') return endSong(old);
+  if (old.stopping) return undefined;
+  old.stopping = true;
+  ramp(old.ch.out.gain, 0, SONG_FADE);
+  old.fade = setTimeout(() => endSong(old), SONG_FADE * 1000 + 60);
+  return undefined;
 }
 
-function stopMusic() {
-  for (const i of instances) fadeOut(i);
+function endSong(old) {
+  if (song !== old) return;
+  clearTimeout(old.fade);
+  killChannel(old.ch);
+  song = null;
+  clearInterval(timer);
+  timer = 0;
+  songLog('silent', old.name);
+  old.done.forEach((fn) => fn());
+  syncSong();
 }
 
 // ---------------------------------------------------------------------------------------------
 // sound effects
 // ---------------------------------------------------------------------------------------------
 const PENTA = [72, 74, 76, 79, 81, 84, 86, 88];
+// a bell and a cymbal that have died away sooner than the band's own, for the ends of fanfares
+function ding(t, m, v) {
+  const f = mtof(m);
+  [[1, 0.22], [2.76, 0.09], [5.4, 0.045]].forEach(([k, g]) => tone(t, 0.1, fxBus, { f: f * k, gain: g * v, a: 0.002, d: 0.6, s: 0.001, r: 0.1, rev: 0.4 }));
+}
+function splash(t, v) {
+  noise(t, 0.8, fxBus, { freq: 5500, gain: 0.24 * v, rev: 0.3 });
+}
 const SFX = {
   click(t) {
     tone(t, 0.03, fxBus, { type: 'triangle', f: 900, gain: 0.08, d: 0.025, s: 0.001, r: 0.01 });
@@ -1735,42 +1836,45 @@ const SFX = {
     tone(t + 0.14, 0.35, fxBus, { type: 'triangle', f: 247, slide: 185, gain: 0.1, d: 0.3, s: 0.001, r: 0.1, rev: 0.2 });
   },
   bonus(t) {
-    noise(t, 1.1, fxBus, { type: 'bandpass', freq: 400, sweep: 5000, q: 1.2, gain: 0.2, a: 0.5, rev: 0.3 });
-    [60, 64, 67, 72].forEach((m, i) => INST.brass(t + 1.0 + i * 0.01, m, 0.7, 0.9, fxBus));
-    INST.bell(t + 1.0, 96, 0.5, 0.8, fxBus);
+    noise(t, 0.6, fxBus, { type: 'bandpass', freq: 400, sweep: 5000, q: 1.2, gain: 0.2, a: 0.3, rev: 0.3 });
+    [60, 64, 67, 72].forEach((m, i) => INST.brass(t + 0.55 + i * 0.01, m, 0.6, 0.9, fxBus));
+    ding(t + 0.55, 96, 0.8);
   },
   big(t) {
     // fanfare: timpani roll into a brass arpeggio with bells
-    for (let i = 0; i < 14; i++) tone(t + i * 0.055, 0.1, fxBus, { f: 110, slide: 80, gain: 0.12 + i * 0.012, d: 0.08, s: 0.001, r: 0.05 });
+    for (let i = 0; i < 6; i++) tone(t + i * 0.05, 0.1, fxBus, { f: 110, slide: 80, gain: 0.12 + i * 0.026, d: 0.08, s: 0.001, r: 0.05 });
     const line = [60, 64, 67, 72, 76, 79, 84];
     line.forEach((m, i) => {
-      INST.brass(t + 0.7 + i * 0.1, m, 0.28, 0.9, fxBus);
-      INST.bell(t + 0.7 + i * 0.1, m + 12, 0.3, 0.7, fxBus);
+      INST.brass(t + 0.3 + i * 0.07, m, 0.18, 0.9, fxBus);
+      ding(t + 0.3 + i * 0.07, m + 12, 0.7);
     });
-    [60, 64, 67, 72].forEach((m) => INST.brass(t + 1.5, m + 12, 1.4, 1, fxBus));
-    INST.bell(t + 1.5, 100, 1.2, 0.9, fxBus);
-    DRUM.crash(t + 1.5, 0.7, fxBus);
+    [60, 64, 67, 72].forEach((m) => INST.brass(t + 0.85, m + 12, 0.75, 1, fxBus));
+    ding(t + 0.85, 100, 0.9);
+    splash(t + 0.85, 0.7);
   },
   coins(t, n = 40) {
     const count = Math.min(26, Math.max(6, (n / 4) | 0));
     for (let i = 0; i < count; i++) {
-      const at = t + Math.pow(i / count, 0.8) * 1.6 + Math.random() * 0.05;
+      const at = t + Math.pow(i / count, 0.8) * 1.2 + Math.random() * 0.05;
       const hi = Math.random() < 0.5;
       tone(at, 0.1, fxBus, { f: hi ? 2093 : 1760 + Math.random() * 300, gain: 0.07 + Math.random() * 0.05, d: 0.08, s: 0.001, r: 0.12, rev: 0.3 });
     }
   },
-  wheel(t, ms = 5000) {
-    // decelerating wooden ticks, then the ball dropping into its pocket
-    const total = ms / 1000;
+  // the wheel is launched: a rush and a run of wooden ticks that starts to slow (the ball's landing is 'wheeldrop')
+  wheel(t) {
+    noise(t, 0.6, fxBus, { type: 'bandpass', freq: 500, sweep: 1800, q: 1, gain: 0.12, a: 0.15 });
     let at = 0;
-    let rate = 15;
-    while (at < total - 0.5) {
+    let rate = 18;
+    while (at < 1.6) {
       tone(t + at, 0.03, fxBus, { type: 'square', f: 1500 + Math.random() * 200, gain: 0.05, d: 0.02, s: 0.001, r: 0.01 });
       at += 1 / rate;
-      rate = Math.max(2.2, rate * 0.985);
+      rate = Math.max(5, rate * 0.95);
     }
-    tone(t + total - 0.35, 0.15, fxBus, { f: 260, slide: 110, gain: 0.3, d: 0.1, s: 0.001, r: 0.05 });
-    for (let i = 0; i < 3; i++) tone(t + total - 0.2 + i * 0.07, 0.04, fxBus, { f: 700 - i * 150, gain: 0.12 - i * 0.03, d: 0.03, s: 0.001, r: 0.02 });
+  },
+  // the ball drops into its pocket
+  wheeldrop(t) {
+    tone(t, 0.15, fxBus, { f: 260, slide: 110, gain: 0.3, d: 0.1, s: 0.001, r: 0.05 });
+    for (let i = 0; i < 3; i++) tone(t + 0.15 + i * 0.07, 0.04, fxBus, { f: 700 - i * 150, gain: 0.12 - i * 0.03, d: 0.03, s: 0.001, r: 0.02 });
   },
   // a coin spinning in the air: quickening metallic ticks, then a ring when it lands
   flip(t) {
@@ -1804,7 +1908,7 @@ const SFX = {
   },
   // Gem Rush (art lane, 2026-11-23): the drum ratchets while it turns, its ticks slowing as it comes to rest (ms = how long it turns)
   ratchet(t, ms = 1200) {
-    const total = ms / 1000;
+    const total = Math.min(1.8, ms / 1000);
     let at = 0;
     let rate = 26;
     while (at < total - 0.1) {
@@ -1859,7 +1963,7 @@ const SFX = {
   },
   // anticipation (Gem Rush, art lane 2026-11-23): a riser under the last drum while it turns slowly (ms = how long it runs), then a thump
   tension(t, ms = 1000) {
-    const total = Math.max(0.3, ms / 1000);
+    const total = Math.max(0.3, Math.min(1.4, ms / 1000));
     tone(t, total, fxBus, { type: 'sawtooth', f: 196, slide: 784, gain: 0.06, a: total * 0.7, d: total, s: 0.25, r: 0.1, lp: 1800 });
     for (let i = 0; i < Math.floor(total * 9); i++) tone(t + i / 9, 0.03, fxBus, { type: 'square', f: 1400 + i * 35, gain: 0.025 + i * 0.002, d: 0.02, s: 0.001, r: 0.01 });
     DRUM.kick(t + total, 0.9, fxBus);
@@ -1984,7 +2088,38 @@ const SFX = {
 
 // the second sound bank (js/audio-extra.js, art lane, 2026-12-14): more instruments and drums, the slot worlds' and mode loops, and many more effects;
 // it adds to the tables above and to FAMILIES, and remaps a sound by the screen it plays on (a chip, a die, a reel stop each sound like their game)
-installExtra({ TRACKS, SFX, INST, DRUM, FAMILIES, tone, noise, parseMelody, midi, mtof, PENTA, fxBus: () => fxBus, musicBus: () => musicBus, ctx: () => ctx });
+installExtra({ TRACKS, SFX, INST, DRUM, FAMILIES, tone, noise, parseMelody, midi, mtof, PENTA, ding, splash, fxBus: () => fxBus, musicBus: () => musicBus, ctx: () => ctx });
+
+// What plays over what: 0 small touches, 1 (any name not listed) actions, 2 results, 3 wins, 4 big moments, 5 the jackpot.
+// A new effect replaces the one playing unless its number is lower.
+const PRIORITY = {
+  click: 0, tick: 0, toggle: 0, popup: 0, countup: 0, peg: 0,
+  coin: 2, coins: 2, chime: 2, lose: 2, push: 2, cashout: 2, gemring: 2, shimmer: 2, dicepoint: 2, gemget: 2, streakend: 2, lowkeyin: 2,
+  gflolly: 2, gfwin: 2, gfbomb: 2, gfmult: 2,
+  win: 3, tier: 3, bust: 3, bonus: 3, royal: 3, blackjack: 3, natural: 3, sevenout: 3, mineboom: 3, boom: 3, levelup: 3, streakup: 3, gfscatter: 3, gfstar: 3,
+  big: 4, megawin: 4, freespin: 4, gfbig: 4, gftrigger: 4, gfretrigger: 4, gftotal: 4,
+  jackpot: 5,
+};
+
+// the packs (js/songs/, js/sfx/): more songs, the screens that play them, and more effects
+const screenSongs = new Map();
+const kit = { tone, noise, INST, DRUM, parseMelody, midi, mtof, build, bus: () => fxBus };
+function add(table, entries, what) {
+  for (const [name, value] of Object.entries(entries)) {
+    if (table[name] !== undefined) console.error(`sound pack: ${what} "${name}" already exists`);
+    else table[name] = value;
+  }
+}
+for (const pack of SONG_PACKS) {
+  const { songs = {}, screens = {} } = pack(kit);
+  add(TRACKS, songs, 'song');
+  for (const [id, name] of Object.entries(screens)) screenSongs.set(id, name);
+}
+for (const pack of SFX_PACKS) {
+  const { sfx: effects = {}, priority = {} } = pack(kit);
+  add(SFX, effects, 'effect');
+  Object.assign(PRIORITY, priority);
+}
 
 /** The track definitions, for the checks in tools/ (the melodies must have 16 steps a bar). */
 export const TRACK_DEFS = TRACKS;
@@ -2009,32 +2144,102 @@ export function sfx(name, arg) {
   }
   if (!state.fx || !ctx || ctx.state !== 'running') return;
   try {
-    SFX[remapSfx(name, SFX)]?.(ctx.currentTime + 0.01, arg);
+    playSfx(name, SFX[remapSfx(name, SFX)], arg);
   } catch (e) {
     console.warn('sfx failed', name, e);
   }
 }
 
+function playSfx(name, fn, arg) {
+  const now = ctx.currentTime;
+  const priority = PRIORITY[name] ?? 1;
+  if (!fn || (voice && now < voice.end && priority < voice.priority)) return;
+  cutVoice();
+  const ch = makeChannel(fxOut, FX_LEVEL, fxIr);
+  const at = now + 0.025; // the one before it has faded out by then
+  // whatever a pack writes, nothing is heard past the limit
+  ch.out.gain.setValueAtTime(1, at + FX_MAX - 0.1);
+  ch.out.gain.linearRampToValueAtTime(0, at + FX_MAX);
+  fxBus = ch.input;
+  until = 0;
+  try {
+    fn(at, arg);
+  } finally {
+    const mine = { name, priority, ch, end: Math.min(until || at + FX_MAX, at + FX_MAX) };
+    voice = mine;
+    setTimeout(() => {
+      if (voice === mine) voice = null;
+      killChannel(ch);
+    }, (FX_MAX + 0.3) * 1000);
+    dip();
+  }
+}
+function cutVoice() {
+  if (!voice) return;
+  const { ch } = voice;
+  voice = null;
+  ramp(ch.out.gain, 0, 0.02);
+  setTimeout(() => killChannel(ch), 60);
+}
+/** Stops the effect that is playing (muting, and the checks in tools/ between two effects). */
+export function stopSfx() {
+  if (!voice) return;
+  cutVoice();
+  dip();
+}
+/** The effect playing now, with the seconds left of it, or null. */
+export const effectState = () => (voice && ctx.currentTime < voice.end ? { name: voice.name, priority: voice.priority, left: +(voice.end - ctx.currentTime).toFixed(3) } : null);
+
+/**
+ * Renders one effect on its own, off line and without the engine's two-second cut, for tools/playtest/sfx-length.cjs:
+ * the second it is last heard at, and its peak.
+ */
+export async function renderSfx(name, arg) {
+  if (!ensure()) return null;
+  const live = ctx;
+  const rate = live.sampleRate;
+  const off = new OfflineAudioContext(2, rate * 5, rate);
+  const bus = fxBus;
+  ctx = off;
+  try {
+    const out = off.createGain();
+    out.gain.value = state.vol * 0.9 * FX_LEVEL;
+    out.connect(off.destination);
+    fxBus = makeChannel(out, FX_LEVEL, fxIr).input;
+    SFX[name](0.01, arg);
+  } finally {
+    ctx = live;
+    fxBus = bus;
+  }
+  const buffer = await off.startRendering();
+  let last = 0;
+  let peak = 0;
+  for (let c = 0; c < buffer.numberOfChannels; c++) {
+    const d = buffer.getChannelData(c);
+    for (let i = 0; i < d.length; i++) {
+      const a = Math.abs(d[i]);
+      if (a > peak) peak = a;
+      if (a > 0.001 && i > last) last = i;
+    }
+  }
+  return { seconds: +(last / rate).toFixed(3), peak: +peak.toFixed(4) };
+}
+
 // ---------------------------------------------------------------------------------------------
 // public controls
 // ---------------------------------------------------------------------------------------------
-export const getState = () => ({ ...state, track: instances.find((i) => !i.stopping)?.def.title || null, running: !!ctx && ctx.state === 'running' });
+// while one song fades out for the next, the track is already the next one's name
+const trackTitle = () => (song && state.music ? TRACKS[wanted]?.title || null : null);
+export const getState = () => ({ ...state, track: trackTitle(), running: !!ctx && ctx.state === 'running' });
 export const onChange = (fn) => {
   listeners.add(fn);
   return () => listeners.delete(fn);
 };
 
-// the lounge bed plays only while music is on and the context is running; muting it stops it cleanly
-function syncLounge() {
-  if (!lounge) return;
-  if (state.music && ctx.state === 'running') lounge.start();
-  else lounge.stop();
-}
-
 async function apply() {
+  if (!state.fx) stopSfx();
   if (!(state.music || state.fx)) {
-    stopMusic();
-    syncLounge();
+    syncSong();
     notify();
     return;
   }
@@ -2044,9 +2249,8 @@ async function apply() {
   } catch {
     /* needs a user gesture: the next click retries */
   }
-  if (state.music && wanted) startTrack(wanted);
-  else if (!state.music) stopMusic();
-  syncLounge();
+  claimSong();
+  syncSong();
   notify();
 }
 
@@ -2077,8 +2281,8 @@ export function listenForFirstGesture() {
     for (const ev of ['pointerdown', 'keydown', 'touchend']) document.removeEventListener(ev, unlock, true);
     if (!ensure()) return;
     ctx.resume().then(() => {
-      if (state.music && wanted) startTrack(wanted);
-      syncLounge();
+      claimSong();
+      syncSong();
       notify();
     }, () => {});
   };
@@ -2104,10 +2308,7 @@ export function setTrack(name) {
   baseTrack = name;
   modeNow = null; // a new screen, or a game's own track change, ends any mode
   wanted = name;
-  if (state.music && ctx && ctx.state === 'running') {
-    if (name) startTrack(name);
-    else stopMusic();
-  }
+  syncSong();
 }
 /** A mode (jackpot, hot streak, high stakes ...) plays its own loop over the screen's; setMode(null), setTrack (a new screen) or a game's own setTrack ends it. */
 export function setMode(name) {
@@ -2115,27 +2316,28 @@ export function setMode(name) {
   if (next === modeNow) return;
   modeNow = next;
   wanted = next || baseTrack;
-  if (state.music && ctx && ctx.state === 'running') {
-    if (wanted) startTrack(wanted);
-    else stopMusic();
-  }
+  syncSong();
 }
 export const getMode = () => modeNow;
 /** Lower everything while a dialog (reality check, break, limit) is on screen. */
-// the music (not the sound effects) drops to 30% for a moment, so a big-win fanfare reads over it; then it comes back
-const MUSIC_LEVEL = 0.72;
-let musicDuckTimer = 0;
-export function duckMusicFor(ms) {
+// the music (not the sound effects) drops to 30% while an effect plays, or for as long as duckMusicFor asks; then it comes back
+let holdUntil = 0;
+function dip() {
   if (!ctx || !musicBus) return;
-  musicBus.gain.setTargetAtTime(MUSIC_LEVEL * 0.3, ctx.currentTime, 0.08);
-  clearTimeout(musicDuckTimer);
-  musicDuckTimer = setTimeout(() => {
-    if (ctx && musicBus) musicBus.gain.setTargetAtTime(MUSIC_LEVEL, ctx.currentTime, 0.3);
-  }, ms);
+  const now = ctx.currentTime;
+  const end = Math.max(now, holdUntil, voice?.end ?? 0);
+  musicBus.gain.cancelScheduledValues(now);
+  if (end > now) musicBus.gain.setTargetAtTime(MUSIC_LEVEL * DIP, now, 0.03);
+  musicBus.gain.setTargetAtTime(MUSIC_LEVEL, end, 0.15);
+}
+export function duckMusicFor(ms) {
+  if (!ctx) return;
+  holdUntil = ctx.currentTime + ms / 1000;
+  dip();
 }
 export const musicGain = () => (musicBus ? musicBus.gain.value : null);
-/** The loops still playing, each with its bus gain (for tests of the fades): the new loop, and any loop still fading out. */
-export const trackState = () => instances.map((i) => ({ name: i.name, stopping: i.stopping, gain: +i.bus.gain.value.toFixed(3) }));
+/** The loop that sounds or is fading out, with its gain (for tests of the fades): never more than one. */
+export const trackState = () => (song ? [{ name: song.name, stopping: song.stopping, gain: +(song.bus.gain.value * song.ch.out.gain.value).toFixed(3) }] : []);
 /** Whether the sound is ducked for a dialog (a read-only check for the tests). */
 export const isDucked = () => ducked;
 export function duck(on) {

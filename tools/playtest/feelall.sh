@@ -77,7 +77,9 @@ run climbtick  node tools/playtest/climbtick.cjs
 run spinsound  node tools/playtest/spinsound.cjs
 run stopcount  node tools/playtest/stopcount.cjs
 run hovertick  node tools/playtest/hovertick.cjs
-run searchtick node tools/playtest/searchtick.cjs
+run onesong    node tools/playtest/one-song-check.cjs
+run sfxlength  node tools/playtest/sfx-length.cjs
+run roulettesfx node tools/playtest/roulette-sfx.cjs
 run stackdrop  node tools/playtest/stackdrop.cjs
 run bigwin     node tools/playtest/bigwin.cjs
 run plinkocoins node tools/playtest/plinkocoins.cjs

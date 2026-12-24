@@ -621,6 +621,9 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
   button in the top bar turns both off and on; press **M** from anywhere (except a text field) to do the same. The small
   ⋯ button beside it opens Music, Sound effects and a volume slider. Your choice is remembered, and sound quiets itself
   during reality-check, break and limit dialogs.
+- **One song at a time**, and one short effect at a time: a new song starts only when the last is silent, two open tabs never
+  both play (the one you last used has the song), an effect is over within two seconds, and the song dips under it. New songs
+  and effects go in the packs under `js/songs/` and `js/sfx/`.
 - **A loop for each game family:** *Lobby Groove* (jazzy funk) on the lobby, and its own loop for the dice rolls, the coin
   games, the card games, roulette, baccarat, the vault bonus, the sins and more. The track changes with the screen, and a
   big win briefly steps the music back so its fanfare reads over it.
