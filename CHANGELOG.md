@@ -10,6 +10,10 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: real-looking loose gems (2026-12-24)
+
+- The diamond, gold, ruby and emerald in Gem Catch, Gem Dig, Gem Pairs, Whack-a-Gem and Bracket Pick now sparkle like cut stones.
+
 ## Art lane: cut gems for Color Runs (2026-12-24)
 
 - Color Runs deals real-looking stones: a round ruby, a triangular sapphire and a square emerald in gold.

@@ -17855,3 +17855,6 @@ TAKEN galileo (2026-12-24): rendered lobby covers for European Roulette, Plinko 
 DONE session 1: Color Runs' cut gems (tools/assets/cut-gems.py, css/gemcutskin.css; check: stage-skin --only felt). The foil dish behind each stone is what gives the sparkle: reuse it for new gems.
 
 TAKEN session 1 (2026-12-24): the four gem sprites (gem-diamond/gold/ruby/emerald) re-rendered with real refraction.
+DONE session 1: the four gem sprites are path-traced (tools/assets/gems-refract.py; same names, sizes and boxes). game-pieces.py's brilliant() sprites are superseded: do not re-run p_gem_diamond/p_gem_gold over them.
+
+TAKEN session 1 (2026-12-24): the lobby covers that show loose gems (mines, catch, whack, bracketpick, horses) with refracting stones.
