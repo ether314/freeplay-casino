@@ -3,7 +3,8 @@
 .ringecho .game-head { width: 100%; }
 .rg-stage { position: relative; width: 252px; height: 270px; display: flex; align-items: flex-end; justify-content: center; }
 .rg-pointer { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font-size: 28px; line-height: 1; color: var(--gold2); text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7); z-index: 3; }
-.rg-ring { position: relative; width: 248px; height: 248px; border-radius: 50%; background: conic-gradient(from -15deg, #f4e9c8 0 30deg, #e2c27a 30deg 60deg, #f4e9c8 60deg 90deg, #e2c27a 90deg 120deg, #f4e9c8 120deg 150deg, #e2c27a 150deg 180deg, #f4e9c8 180deg 210deg, #e2c27a 210deg 240deg, #f4e9c8 240deg 270deg, #e2c27a 270deg 300deg, #f4e9c8 300deg 330deg, #e2c27a 330deg 360deg); border: 5px solid #8c5b14; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.5); will-change: transform; }
+.rg-ring { position: relative; width: 248px; height: 248px; border-radius: 50%; background: conic-gradient(from -15deg, #f4e9c8 0 30deg, #e2c27a 30deg 60deg, #f4e9c8 60deg 90deg, #e2c27a 90deg 120deg, #f4e9c8 120deg 150deg, #e2c27a 150deg 180deg, #f4e9c8 180deg 210deg, #e2c27a 210deg 240deg, #f4e9c8 240deg 270deg, #e2c27a 270deg 300deg, #f4e9c8 300deg 330deg, #e2c27a 330deg 360deg); border: 5px solid #8c5b14; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.5); will-change: transform; overflow: clip; }
+/* the segments are squares turned about the middle: clipped to the circle, or their unseen corners make a 320px page scroll sideways */
 .rg-seg { position: absolute; inset: 0; transform: rotate(var(--a)); display: flex; justify-content: center; }
 .rg-seg span { margin-top: 12px; font-family: var(--display); font-weight: 800; font-size: 13px; color: #1b1230; letter-spacing: 0; }
 .rg-seg.hit span { background: #1b1230; color: #ffe9a8; border-radius: 8px; padding: 0 6px; height: 20px; }

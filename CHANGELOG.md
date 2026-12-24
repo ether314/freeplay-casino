@@ -1,3 +1,7 @@
+## Games lane: Ring Echo fits a narrow phone (2026-12-24)
+
+On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.
+
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.
