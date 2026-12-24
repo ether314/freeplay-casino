@@ -66,12 +66,14 @@ async function arcade(page, id) {
 async function gemBreaker(page, id) {
   const read = () => page.locator('.gs-canvas').evaluate((el) => el.toDataURL());
   await page.getByRole('button', { name: 'Launch', exact: true }).first().click({ timeout: 10000 });
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(200); // keep it short: the paddle never moves here, so the ball is soon lost
   const flight = await read();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(150);
   check(`${id}: the ball is in flight`, (await read()) !== flight);
   await due(page);
   await dialogUp(page);
+  const lives = await page.locator('.gs-canvas').getAttribute('data-lives');
+  check(`${id}: the ball is still in play when the check comes up`, lives === '3', `lives ${lives}`);
   const { before, after } = await held(page, read, 500, 2000);
   check(`${id}: the ball stands still behind the check`, before === after);
   await keepPlaying(page);
