@@ -67,7 +67,15 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(`after the dialog closes: beat ${beatA === underB ? 'holds' : 'MOVED EARLY'}, picture ${afterClose !== underB ? 'moves again' : 'STILL'}`);
     if (afterClose === underB) throw new Error('the ball did not move again after the dialog closed');
 
+    // A life lost during the play above parks the ball with Launch enabled: relaunch it, so the hidden-tab case has a ball in flight.
+    const relaunchIfParked = async () => {
+      const btn = page.getByRole('button', { name: 'Launch', exact: true }).first();
+      if (await btn.isEnabled()) await btn.click();
+    };
+
     // The hidden tab: stub document.hidden, the round must stand still, then move again once the tab shows.
+    await relaunchIfParked();
+    await page.waitForTimeout(300);
     const hiddenStart = await hud();
     await page.evaluate(() => Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }));
     await page.waitForTimeout(300);
@@ -83,6 +91,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(300);
     const shownA = await picture();
     if (shownA !== hiddenB) throw new Error('the ball moved during the beat after the tab showed again');
+    await relaunchIfParked();
     await page.waitForTimeout(1000);
     const shownB = await picture();
     console.log(`tab shown again: beat ${shownA === hiddenB ? 'holds' : 'MOVED EARLY'}, picture ${shownB !== hiddenB ? 'moves again' : 'STILL'}`);
