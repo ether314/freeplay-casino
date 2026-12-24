@@ -17777,3 +17777,4 @@ TAKEN session 1 (2026-12-24): a brass ball rail under Lucky Numbers' draw (.lt-d
 DONE session 1: lottery ball rail (tools/assets/lotto-rail.py, css/lotteryskin.css, from 376 px wide; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): a rendered ball blower beside the Keno board (wide screens).
+DONE session 1: Keno blower (tools/assets/keno-blower.py, css/kenoblowerskin.css, from 1100 px; check: stage-skin --only felt). The render masks the shadow catcher with a second objects-only pass: use that for new props.

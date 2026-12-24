@@ -2,6 +2,11 @@
 
 - "Your numbers" has a "Back to the top" button at its foot.
 
+## Art lane: a glass ball blower for Keno (2026-12-24)
+
+- On a wide screen, a rendered ball blower (glass globe, chrome and black lacquer) stands beside the Keno board.
+- Keno's status line no longer paints over the Play button on desktop.
+
 ## Features lane: achievements that lead somewhere (2026-12-24)
 
 - Each locked mini-game achievement has a "Play" link to its game.
