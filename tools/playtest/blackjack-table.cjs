@@ -247,7 +247,7 @@ server.listen(0, '127.0.0.1', async () => {
   }
   // The shoe and the tray in the picture files themselves: each patch is [x0, y0, x1, y1] as shares of the picture.
   const PATCH = {
-    wide: { pack: [0.755, 0.2, 0.775, 0.23], wall: [0.2, 0.19, 0.21, 0.2], floor: [0.19, 0.22, 0.29, 0.34] },
+    wide: { pack: [0.755, 0.2, 0.775, 0.23], wall: [0.21, 0.197, 0.228, 0.208], floor: [0.19, 0.22, 0.29, 0.34] },
     tall: { pack: [0.91, 0.26, 0.94, 0.28], wall: [0.085, 0.238, 0.1, 0.248], floor: [0.0, 0.25, 0.1, 0.38] },
   };
   const FILES = ['wide-base', 'wide-base-1280', 'wide-boost', 'wide-boost-1280', 'tall-base', 'tall-boost'];
