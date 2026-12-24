@@ -6,6 +6,20 @@
 
 - On a wide screen, stacks of clay chips and a walnut rake sit at the end of the roulette stage.
 
+## Art lane: a jeweled crown rendered for the app icon (2026-12-24)
+
+- The browser tab, home-screen and install icons are a 3D render of the crown, with a velvet cap, cut stones and beaded gold, in place of the flat
+  drawing.
+
+## Art lane: a coin pouch on the Add button (2026-12-24)
+
+- The Add button, on the lobby's daily card and in the out-of-tokens dialog, shows a velvet coin pouch spilling gold.
+
+## Art lane: cards face down and a brass HELD plate (2026-12-24)
+
+- Card tables show the red card backs in the places a card has yet to be dealt to, in place of empty outlines.
+- Video Poker marks a held card with a brass nameplate in place of the yellow tag.
+
 ## Features lane: quiet unlocks and weekly links (2026-12-24)
 
 - With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.
@@ -40,6 +54,11 @@
 ## Features lane: a shorter Arcade page on phones (2026-12-24)
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
+
+## Art lane: Sunny the coin is modeled in 3D (2026-12-24)
+
+- The mascot in the lobby banner, the daily-tokens card and the header is now a rendered gold coin with a reeded edge, glossy eyes and white gloves,
+  the same character as before.
 
 ## Art lane: a brass bingo cage (2026-12-24)
 

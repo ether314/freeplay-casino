@@ -17799,7 +17799,16 @@ QUEUE CLOSED 2026-12-24 (bold-lovelace): items 1 and 2 of "Asset queue (bold-lov
 
 TAKEN bold-lovelace (2026-12-24): items 1 and 2 (Video Poker's and the card rows' backs, the HELD plaque).
 
+RESULT 2026-12-24 (bold-lovelace): queue items 1 and 2 shipped: card backs in every `.hl-card.ghost` place and Video Poker's HELD nameplate (tools/assets/held-plaque.py, css/vpheldskin.css). Open (seen, not fixed): in the .hl-row card games at 390 px the cards overlap the felt's rail top and bottom; it needs more padding in css/feltskin.css without pushing Deal below a sideways phone's screen (landscape-check.cjs).
+
 DONE session 1: shoe and tray in the wide card rows (css/shoeskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): croupier chip stacks and rake on the roulette stage (wide screens).
+RESULT 2026-12-24 (galileo): Sunny is rendered (tools/assets/mascot.py; --mark for the header; --finish encodes near-lossless, 42 dB or better). A phone loads 47 KB (330 px copy), a desktop 2x screen 105 KB. The favicon and app icons are still the flat drawing.
+TAKEN galileo (2026-12-24): the app icons (the crown: favicon, home-screen and install icons) as a Blender render.
+
+RESULT 2026-12-24 (bold-lovelace): queue item 3 shipped: a velvet coin pouch (tools/assets/coin-pouch.py) on the Add button, lobby card and out-of-tokens dialog.
+TAKEN bold-lovelace (2026-12-24): item 4, the weekly challenge rosettes.
+RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (render, then --finish). Full color PNG: 256 colors banded the background. favicon.png is 9 KB; icon-512 is 257 KB and only fetched on install.
+
 DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/chipstackskin.css, from 1240 px; check: stage-skin --only felt).
