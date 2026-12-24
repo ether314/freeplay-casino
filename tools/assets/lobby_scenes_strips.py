@@ -265,7 +265,7 @@ def ladder(G):
     for dx, y in ((-0.62, -0.55), (0.62, 0.55)):
         rod(G, (lo[0] + dx, y, lo[1]), (hi[0] + dx, y, hi[1]), 0.15, wood)
         G.sphere(0.2, gold, (hi[0] + dx, y, hi[1]))
-    for i, label in enumerate(("1.2×", "1.5×", "1.9×", "2.3×", "2.9×")):
+    for i, label in enumerate(("1.2×", "1.5×", "1.8×", "2.3×", "2.9×")):
         t = 0.1 + i * 0.2
         x, z = lo[0] + (hi[0] - lo[0]) * t, lo[1] + (hi[1] - lo[1]) * t
         rod(G, (x - 0.62, -0.55, z), (x + 0.62, 0.55, z), 0.13, G.walnut() if i > 1 else gold)
