@@ -5,6 +5,7 @@
 ## Art lane: Twin Wheels get lamps and a brass pointer (2026-12-24)
 
 - The red and blue wheels have lit rims and the brass-and-ruby pointer of the Lucky Wheel, in place of plain yellow triangles.
+- Their lobby card shows the same numbered, lamp-rimmed wheels.
 
 ## Art lane: Lucky Wheel's lobby picture is a rendered wheel (2026-12-24)
 
