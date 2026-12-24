@@ -2,6 +2,11 @@
 
 - Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
 
+## Art lane: Let It Ride is played on a table (2026-12-24)
+
+- Let It Ride and Let It Ride Boost deal onto green felt with a wooden rail, the pay rule printed on the cloth and a box around the two community cards,
+  in place of a plain dark panel.
+
 ## Art lane: Card Pair deals drawn playing cards (2026-12-24)
 
 - Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
