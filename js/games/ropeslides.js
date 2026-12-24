@@ -101,11 +101,11 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const pays = tables();
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
+    sfx('dice'); // one throw, one effect: a cup per die would pile up over itself
     for (let i = 0; i < DICE; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
       show(i, dice[i]);
-      sfx('click');
       const leg = i === 0 ? route(dice).first : route(dice).second;
       setToken(leg.landed);
       if (leg.to !== leg.landed) {
@@ -137,7 +137,7 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const line = HANDS[hand];
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

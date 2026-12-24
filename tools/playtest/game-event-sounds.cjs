@@ -1,0 +1,116 @@
+// Checks that a game event plays its own effect, not the button click: a lost round plays 'lose', a dice throw one 'dice', coins that
+// land 'coin' (one by one, or once when they land in a blur) and the Press Your Win toss 'flip'. First it reads every file in js/games
+// (tightrope.js, another session's, is left out), then it plays sample routes and reads window.__sfxLog.
+// Usage: node tools/playtest/game-event-sounds.cjs      (about a minute; run from anywhere, needs Playwright with Chromium)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..', '..');
+const GAMES = path.join(ROOT, 'js', 'games');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' };
+
+const failures = [];
+const check = (ok, what) => { if (!ok) failures.push(what); };
+
+for (const file of fs.readdirSync(GAMES).filter((f) => f.endsWith('.js') && f !== 'tightrope.js')) {
+  const src = fs.readFileSync(path.join(GAMES, file), 'utf8');
+  const lines = src.split('\n');
+  lines.forEach((line, i) => {
+    if (line.includes("'dice-message lose'")) check(!lines.slice(Math.max(0, i - 2), i + 1).join('\n').includes("sfx('click')"), `${file}:${i + 1} a lost round clicks`);
+  });
+  check(!/show\(i, dice\[i\]\);\s*sfx\('click'\)/.test(src), `${file} clicks for each die or coin it shows`);
+}
+
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+const count = (log, name) => log.filter((n) => n === name).length;
+
+// one round: Deal, make the call a game asks for (the last one offered), wait for the end; returns what was logged
+async function round(page, choice) {
+  await page.evaluate(() => { window.__sfxLog = []; });
+  await page.locator('#main .btn-primary.big').click();
+  for (let i = 0; i < 300; i++) {
+    const state = await page.evaluate((sel) => {
+      const open = sel ? [...document.querySelectorAll(sel)].filter((b) => !b.disabled) : [];
+      if (open.length) { open[open.length - 1].click(); return 'chose'; }
+      return document.querySelector('#main .btn-primary.big').disabled ? 'busy' : 'over';
+    }, choice);
+    if (state === 'over') break;
+    await page.waitForTimeout(50);
+  }
+  return page.evaluate(() => ({
+    log: window.__sfxLog.map((c) => c.name),
+    lost: !!document.querySelector('#main .dice-message.lose'),
+    path: document.querySelector('#main [data-path]')?.dataset.path || '',
+  }));
+}
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  let browser;
+  try {
+    const { chromium } = require('playwright');
+    browser = await chromium.launch();
+    const open = async (route, reducedMotion) => {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion });
+      const page = await context.newPage();
+      page.on('pageerror', (e) => failures.push(`${route}: ${e.message}`));
+      await page.addInitScript(() => { window.__sfxLog = []; });
+      await page.goto(base + '#/' + route, { waitUntil: 'load' });
+      await page.waitForSelector('#main .btn-primary.big');
+      await page.waitForTimeout(400);
+      return { page, context };
+    };
+
+    // a lost round
+    for (const [route, choice] of [['balloonpump', '.blp-target'], ['nextcard', '.nxc-call'], ['diceorder'], ['rundice'], ['headsrow'], ['presswin', '.prw-choice']]) {
+      const { page, context } = await open(route, 'reduce');
+      let r;
+      for (let i = 0; i < 18; i++) {
+        r = await round(page, choice);
+        if (r.lost) break;
+      }
+      check(r.lost, `${route}: no lost round in 18 deals`);
+      check(!r.lost || count(r.log, 'lose') === 1, `${route}: a lost round logged ${r.log.join(',')}`);
+      await context.close();
+    }
+
+    // one dice effect for each throw, however many dice it has
+    for (const route of ['diceorder', 'rundice', 'ropeslides']) {
+      for (const motion of ['no-preference', 'reduce']) {
+        const { page, context } = await open(route, motion);
+        const { log } = await round(page);
+        check(count(log, 'dice') === 1, `${route} (${motion}): a throw logged ${log.join(',')}`);
+        await context.close();
+      }
+    }
+
+    // coins: one sound for each that lands, one for the lot when they arrive at once
+    for (const [route, coins] of [['headsrow', () => 8], ['cointowers', () => 6], ['latticewalk', (r) => r.path.split(',').length - 1]]) {
+      for (const motion of ['no-preference', 'reduce']) {
+        const { page, context } = await open(route, motion);
+        const r = await round(page);
+        const want = motion === 'reduce' ? 1 : coins(r);
+        check(count(r.log, 'coin') === want, `${route} (${motion}): wanted ${want} coin sounds, logged ${r.log.join(',')}`);
+        await context.close();
+      }
+    }
+
+    const { page, context } = await open('presswin', 'no-preference');
+    const { log } = await round(page, '.prw-choice');
+    check(count(log, 'flip') === 1, `presswin: the toss logged ${log.join(',')}`);
+    await context.close();
+  } catch (e) {
+    failures.push('fatal: ' + e.message);
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+    console.log(failures.length ? 'FAIL (' + failures.length + ')\n' + failures.slice(0, 40).join('\n') : 'passed: lose, dice, coin and flip effects play for their events');
+    process.exitCode = failures.length ? 1 : 0;
+  }
+});

@@ -96,7 +96,7 @@ export function mountWalk(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       prev.querySelector('b').textContent = pr === r ? '→' : '↓';
       tiles[r * N + c].classList.add('here');
       if (s > 1) tiles[pr * N + pc].classList.remove('here');
-      sfx('click');
+      if (s === 1 || !(reducedMotion() || store.turboOn())) sfx('coin'); // coins that land in a blur ring once
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
     if (dead) return;
@@ -118,7 +118,7 @@ export function mountWalk(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const line = HANDS[hand];
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

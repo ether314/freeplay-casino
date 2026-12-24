@@ -131,7 +131,7 @@ export function mountDial(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[width]) : 'No prize';
     const line = `The pointer stopped on ${stop + 1}${win ? ', inside your window' : ', outside your window'}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

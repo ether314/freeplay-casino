@@ -152,7 +152,7 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const line = `The marker ends on rail ${end + 1}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

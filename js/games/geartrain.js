@@ -176,7 +176,7 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const pay = tables()[band];
     const line = `${teeth.join(' · ')} teeth: ${turns} turn${turns === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

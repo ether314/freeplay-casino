@@ -110,7 +110,7 @@ export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, 
       message.className = 'dice-message lose';
       message.textContent = `${KIND_TEXT.none}. Not this time.`;
     } else if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${KIND_TEXT[result.kind]}. ${pay === 0 ? 'Pays nothing' : 'Pays ×' + fmtPay(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

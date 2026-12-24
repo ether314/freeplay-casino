@@ -117,7 +117,7 @@ export function mountCompass(root, ctx, { pays: calmPays, wild: wildPays, title,
       message.className = 'dice-message lose';
       message.textContent = `${line}. Not this time.`;
     } else if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pays[d] === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pays[d])}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

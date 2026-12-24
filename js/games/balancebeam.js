@@ -113,7 +113,7 @@ export function mountBeam(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pay = pays[diff];
     const line = `${left.reduce((a, b) => a + b, 0)} against ${right.reduce((a, b) => a + b, 0)}: a difference of ${diff}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

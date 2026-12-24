@@ -102,12 +102,12 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const sizes = new Array(PILES).fill(0);
     draw(sizes);
-    for (const p of drop) {
+    for (const [i, p] of drop.entries()) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 260);
       if (dead) return;
       sizes[p]++;
       draw(sizes);
-      sfx('click');
+      if (i === 0 || !(reducedMotion() || store.turboOn())) sfx('coin'); // coins that land in a blur ring once
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 400);
     if (dead) return;
@@ -136,7 +136,7 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const line = rounds === 0 ? 'Already 3-2-1' : `3-2-1 after ${rounds} round${rounds === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

@@ -110,7 +110,7 @@ export function mountPond(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[i]) : 'No prize';
     const line = `The frog landed on ${lands.join(', ')}${win ? `, your pad ${OFFERED[i]}` : `, not pad ${OFFERED[i]}`}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
