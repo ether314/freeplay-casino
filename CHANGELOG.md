@@ -6,6 +6,11 @@
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
 
+## Art lane: Lucky Numbers draws real balls (2026-12-24)
+
+- Lucky Numbers' six picks and six drawn balls are the rendered lottery balls, ivory when drawn and gold when picked or matched, in place of flat
+  shaded circles.
+
 ## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
 
 - Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
