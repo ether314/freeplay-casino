@@ -940,7 +940,7 @@ server.listen(0, async () => {
     await page.close();
     ok(`lobby: ${n} coin cards (${seen.size} games and their Boosts) show a rendered cover`);
   }
-  // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/table-covers.cjs) ----
+  // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/flagship-covers.py) ----
   {
     const SINS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']; // the seven sin machines have no Boosts
     const page = await open('', 1280, 900);

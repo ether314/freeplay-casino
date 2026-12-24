@@ -52,7 +52,7 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
 
   const NAMES = ['A', 'B', 'C'];
   const SHAPES = ['●', '▲', '■'];
-  const setEnd = (el, c) => { el.className = el.className.replace(/ ?c[0-2]/g, '') + ' c' + c; el.textContent = `${NAMES[c]}${SHAPES[c]}`; el.dataset.c = NAMES[c]; };
+  const setEnd = (el, c) => { el.className = el.className.replace(/ ?c[0-2]/g, '') + ' c' + c; el.replaceChildren(NAMES[c], h('i', { class: 'gs', text: SHAPES[c] })); el.dataset.c = NAMES[c]; };
   const clearBoard = () => {
     dominoes.forEach((d) => { d.className = 'dml-domino empty'; d.querySelectorAll('.dml-end').forEach((e) => { e.className = e.className.replace(/ ?c[0-2]/g, ''); e.textContent = ''; delete e.dataset.c; }); });
     joins.forEach((j) => { j.className = 'dml-join'; j.textContent = ''; delete j.dataset.link; });

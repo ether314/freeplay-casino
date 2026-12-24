@@ -88,14 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- An unknown achievement id is also left out of the Arcade page's and lobby's counts. Check: `ghostach` covering both.
-- A mini-game's result card names the next goal and offers no way to see the rest: "Next" links to Your numbers'
-  achievements. Check: `nextlink`.
-- On Arcade, a card says how many of this game's achievements are earned. Check: `cardachs`.
-- The chip history filter and the daily totals fold are remembered while the page stays open, across a visit to a game.
-  Check: `filterkept`.
-- Your numbers' jump chips (Today, Trophies, Games, History, Settings) show which section is on screen. Check:
-  `jumphere`.
 
 
 ## Decisions
@@ -269,6 +261,15 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Start waits for the skin stylesheet too (2026-12-24).** Under load, `strikeskin.css` was asked for as the round began,
+  so the board could change its look mid-round. `frame.js` now waits for the game's skin (`SKINS`, the same file
+  `js/card-skin.js` loads) and then for the pictures it names. **A new mini-game skin file goes in `SKINS`.** Check:
+  `slowsheet`; `cardsfit` now starts counting requests once Start is open.
+- **Your numbers remembers your choices (2026-12-24).** History filter and reach, the "Your games" sort, the achievement
+  boxes and the "Show all" lists now stay through a visit to a game (a reload starts afresh), now that rows there link to
+  games. Check: `filterkept`. Dropped from the same batch: Arcade and lobby counts already ignore unknown ids; a link on
+  the result card's "Next" line would sit a finger from "Play again"; an achievement count on each Arcade card adds words
+  to cards that are already full; the jump chips are not sticky, so marking the section in view would not be seen.
 - **Only real achievements are counted (2026-12-24).** An id in the save that matches no achievement was counted by
   "unlocked this week" (which could exceed the total) and by the export message. Check: `ghostach`. Whole-lobby smoke
   2026-12-24 08:50 UTC on `58fad5f33`: 500 routes, no errors.

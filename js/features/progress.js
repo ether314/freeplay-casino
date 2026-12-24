@@ -514,20 +514,20 @@ export function rewardStrip() {
   return { el, dispose: off };
 }
 
+// What the player has chosen on the page outlives its re-renders and a visit to a game, until the site is reloaded:
+// the history filter and how far it reaches, the sort of "Your games", the achievement boxes and the "Show all" lists.
+let filter = 'all'; // chip history filter: all | bet | win | claim
+let listed = HISTORY_PAGE; // how far back the list reaches
+let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
+let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
+let allAchievements = false;
+let allHistory = false;
+let allDays = false; // the daily totals show the newest week until asked for the rest
+
 /** The full page. Re-renders itself on every store change while it is open. */
 export function mount(root, ctx) {
   const page = h('section', { class: 'pg-page' });
   root.append(page);
-  // What the player has chosen on this page outlives its re-renders: the history filter, the two achievement boxes and
-  // the two "Show all" lists.
-  let filter = 'all'; // chip history filter: all | bet | win | claim
-  let listed = HISTORY_PAGE; // how far back the list reaches
-  let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
-  let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
-  let allAchievements = false;
-  let allHistory = false;
-  let allDays = false; // the daily totals show the newest week until asked for the rest
-
   /** The Today card: the four things that come back each day. XP only; a missed day costs nothing. */
   function todayCard(st) {
     const day = store.today();

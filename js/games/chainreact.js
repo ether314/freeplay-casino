@@ -52,7 +52,7 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
   function drawRow(cells, lit = new Set()) {
     rowEl.replaceChildren();
     if (!cells.length) { for (let i = 0; i < CELLS; i++) rowEl.append(h('div', { class: 'crx-tile empty', 'aria-hidden': 'true' })); return; }
-    cells.forEach((c, i) => rowEl.append(h('div', { class: 'crx-tile s' + c + (lit.has(i) ? ' lit' : ''), 'data-sym': NAMES[c], 'aria-hidden': 'true', text: `${NAMES[c]}${SHAPES[c]}` })));
+    cells.forEach((c, i) => rowEl.append(h('div', { class: 'crx-tile s' + c + (lit.has(i) ? ' lit' : ''), 'data-sym': NAMES[c], 'aria-hidden': 'true' }, NAMES[c], h('i', { class: 'gs', text: SHAPES[c] })))); // css/shapegemskin.css draws the shape
   }
 
   function pickRisk(id) {

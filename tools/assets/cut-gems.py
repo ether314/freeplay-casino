@@ -4,6 +4,8 @@
 #
 #   blender -b --python tools/assets/cut-gems.py -- [--samples 256] [--out assets/pieces]
 # Writes cut-gems.webp (384 x 128: ruby, sapphire, emerald), transparent. Blender 4.0 (apt), Cycles on the CPU; needs python3-pil.
+# `--set more` writes cut-gems-more.webp instead: a rhombus topaz, a star amethyst and a cross aquamarine, for the boards that have more than three
+# shapes (css/shapegemskin.css: Cluster Pop and Pair Flip).
 import math
 import os
 import random
@@ -66,6 +68,17 @@ def outline(kind):
                 p = a.lerp(b, 0.04 + 0.92 * t) + out * (math.sin(math.pi * t) * 0.14)
                 pts.append((p.x, p.y))
         return pts
+    if kind in ('rhombus', 'star', 'cross'):
+        if kind == 'rhombus':
+            corners = [(0, 1.04), (-0.8, 0), (0, -1.04), (0.8, 0)]
+        elif kind == 'star':
+            corners = [(math.cos(math.radians(90 + 36 * k)) * (1.06 if k % 2 == 0 else 0.56),
+                        math.sin(math.radians(90 + 36 * k)) * (1.06 if k % 2 == 0 else 0.56) - 0.06) for k in range(10)]
+        else:
+            a, w = 0.99, 0.39
+            corners = [(w, a), (-w, a), (-w, w), (-a, w), (-a, -w), (-w, -w), (-w, -a), (w, -a), (w, -w), (a, -w), (a, w), (w, w)]
+        cuts = 1 if kind == 'star' else 2
+        return [(p[0] + (q[0] - p[0]) * t / cuts, p[1] + (q[1] - p[1]) * t / cuts) for p, q in zip(corners, corners[1:] + corners[:1]) for t in range(cuts)]
     s, c = 0.86, 0.26  # a square with cut corners
     return [(s, -s + c), (s, s - c), (s - c, s), (-s + c, s), (-s, s - c), (-s, -s + c), (-s + c, -s), (s - c, -s)]
 
@@ -73,7 +86,7 @@ def outline(kind):
 def stone(x, kind, color, foil):
     rim = outline(kind)
     n = len(rim)
-    step = kind == 'square'
+    step = kind in ('square', 'cross')
     rings = [(1.0, 0.0, 0.0), (0.84, 0.17, 0.0 if step else 0.5), (0.66, 0.3, 0.0), (0.46, 0.34, 0.0 if step else 0.5)] if not step else \
             [(1.0, 0.0, 0.0), (0.86, 0.15, 0.0), (0.7, 0.26, 0.0), (0.52, 0.33, 0.0)]
     under = [(0.74, -0.24, 0.0 if step else 0.5), (0.46, -0.42, 0.0), (0.2, -0.54, 0.0 if step else 0.5)]
@@ -148,9 +161,11 @@ def main():
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGBA'
     sc.view_settings.view_transform = 'Standard'
-    stone(-PITCH, 'round', '#ea0f2e', '#ff3b52')
-    stone(0.0, 'trillion', '#1c4cf0', '#4a7dff')
-    stone(PITCH, 'square', '#07a552', '#2fd884')
+    more = opt('--set', 'first') == 'more'
+    for x, (kind, color, foil) in zip((-PITCH, 0.0, PITCH),
+                                      (('rhombus', '#f5a000', '#ffc940'), ('star', '#9a22d8', '#c055ff'), ('cross', '#35d6e8', '#8ff3ff')) if more else
+                                      (('round', '#ea0f2e', '#ff3b52'), ('trillion', '#1c4cf0', '#4a7dff'), ('square', '#07a552', '#2fd884'))):
+        stone(x, kind, color, foil)
     cam = bpy.data.cameras.new('cam')
     cam.type = 'ORTHO'
     cam.ortho_scale = 3 * PITCH
@@ -178,11 +193,12 @@ def main():
     for x in (-PITCH, 0.0, PITCH):
         lamp((x - 1.4, 1.5, 2.6), 38, 0.5)
         lamp((x + 1.3, -1.0, 2.2), 14, 0.9, (0.85, 0.9, 1.0))
-    png = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'cut-gems.png')
+    name = 'cut-gems-more' if more else 'cut-gems'
+    png = os.path.join(os.environ.get('TMPDIR', '/tmp'), name + '.png')
     sc.render.filepath = png
     bpy.ops.render.render(write_still=True)
     os.makedirs(OUT, exist_ok=True)
-    dst = os.path.join(OUT, 'cut-gems.webp')
+    dst = os.path.join(OUT, name + '.webp')
     finish = ('import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).convert("RGBA").resize((384, 128), Image.LANCZOS)\n'
               'im.save(sys.argv[2], "WEBP", quality=90, alpha_quality=95, method=6)\n')
     subprocess.check_call(['/usr/bin/python3', '-I', '-c', finish, png, dst])
