@@ -163,13 +163,13 @@ def geartrain(G):
 def hailstone(G):
     """The hailstone path: a number leaping up and falling until it lands on one."""
     G.studio(5, 9.2, (0, 0, 2.35))
-    values = (7, 22, 11, 34, 17, 52, 1)
-    at = [((i - 3) * 1.28, 0.0, 0.7 + v / 52 * 3.4) for i, v in enumerate(values)]
+    values = (3, 10, 5, 16, 8, 4, 2, 1)  # the whole path from 3, every step by the game's rule
+    at = [((i - 3.5) * 1.1, 0.0, 0.7 + math.log2(v) / 4 * 3.4) for i, v in enumerate(values)]  # by doublings, so 4, 2, 1 stay apart
     wire = G.mat("#fff2b0", 0.2, metal=0.5, emit=0.9)
     for a, b in zip(at, at[1:]):
         rod(G, a, b, 0.09, wire)
     for p, v in zip(at, values):
-        bead(G, p, 0.62, "#ffc01c" if v == 1 else "#d8f2ff", v, ink="#241406" if v == 1 else "#10305a")
+        bead(G, p, 0.52, "#ffc01c" if v == 1 else "#d8f2ff", v, ink="#241406" if v == 1 else "#10305a")
 
 
 SCENES = {

@@ -23,9 +23,9 @@ def tangle(G):
     G.studio(10, 8.8, (0, 0, 2.0))
     pad(G, 8.4, 2.8, "#142c5a")
     xs = [-3.2, -1.6, 0.0, 1.6, 3.2]
-    for x, n in zip(xs, (3, 4, 5, 1, 2)):
+    for x, n in zip(xs, (2, 4, 1, 3, 5)):
         tile(G, n, (x, 0, 1.2), 1.38, 1.9, "#f3ead2")
-    cords = (((0, 3), 3.2, "#ff5468"), ((1, 4), 3.6, "#34c8ff"), ((2, 3), 2.7, "#ffc83a"), ((2, 4), 4.1, "#48e08a"))
+    cords = (((0, 2), 3.5, "#ff5468"), ((1, 2), 2.8, "#ffc83a"), ((1, 3), 4.1, "#34c8ff"))
     for (a, b), top, color in cords:
         m = G.mat(color, 0.25, coat=0.8, emit=0.35)
         G.tube([(xs[a], 0, 2.15), (xs[a] + 0.35, -0.1, (2.15 + top) / 2 + 0.2), ((xs[a] + xs[b]) / 2, -0.1, top), (xs[b] - 0.35, -0.1, (2.15 + top) / 2 + 0.2),
@@ -119,7 +119,7 @@ def tilespiral(G):
     for (r, c), n in zip(order, values):
         x, y = (c - 1) * 1.68, (1 - r) * 1.68
         slab(G, n, (x, y, 0.55), 1.46, "#7ae0c8" if (r, c) != (1, 1) else "#ffc83a", size=0.88, dy=0.14)
-        spots.append((x, y - 0.5, 0.86))
+        spots.append((x - 0.5, y - 0.5, 0.86))  # the tile's near left corner, clear of its number
     wire = G.mat("#ff7a3a", 0.25, coat=0.8, emit=0.6)
     for a, b in zip(spots, spots[1:]):
         rod(G, a, b, 0.085, wire)
