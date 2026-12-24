@@ -17833,3 +17833,5 @@ TAKEN bold-lovelace (2026-12-24): items 1 to 3.
 
 TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
 DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
