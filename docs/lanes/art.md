@@ -17907,3 +17907,8 @@ RESULT 2026-12-24 (bold-lovelace, round 4): item 1 shipped: the three boards' ed
 DONE session 1: Pick a Rank's tiles and Pick a Color's plaques (tools/assets/rank-tiles.py, css/ranktileskin.css). suit-tiles.py's stage() and slab() make any further tile or plaque.
 
 TAKEN session 1 (2026-12-24): Bracket's eight seed plaques.
+
+## Asset queue (bold-lovelace, round 5, 2026-12-24)
+
+1. TAKEN bold-lovelace: Gem Rush's TOTAL BET stack as struck coins. Check: master-check.py, bet-cell-box.cjs, bet-stack-boxes.py, gem-rush-machine.cjs.
+RESULT: shipped. tools/assets/bet-stack.py rewrites every assets/machine/coin-stack* (names and sizes unchanged); gemrush-stack.py and gemrush-stack-tiers.py are superseded, do not re-run them or the coin-stack-*-lossless.py cuts over it. All four checks exit 0. The files went from 246 KB to 538 KB over 39 copies (the reeding is real detail); a view loads one copy per bet tier.
