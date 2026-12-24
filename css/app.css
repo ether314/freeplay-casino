@@ -1534,6 +1534,7 @@ body .setting > span, body .pg-ach { text-wrap: balance; }
 .game-head .nobr { white-space: nowrap; }
 /* chuck-a-luck: a match pill keeps its text on one line at 320 px (the Boost pill wrapped inside itself) */
 .game.chuck .ck-pay { white-space: nowrap !important; } /* !important: the odds row sets text-wrap: balance, which resets the wrap mode */
+@media (max-width: 360px) { .game.chuck .ck-pay { padding-left: 6px; padding-right: 6px; font-size: 12px; } } /* at 320 px the 2-match pill's text is wider than its cell: a narrower pill fits it on one line */
 
 /* UI-L282-1: the shared odds row sat 4 px under the row above on 98 of 186 routes (set 282 sweep); a 10 px top margin everywhere. The games lane's chuckaluck.css keeps its other margins. */
 body .ck-pays { margin-top: 10px; }
