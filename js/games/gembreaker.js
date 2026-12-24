@@ -1,7 +1,7 @@
 // Gem Breaker: a free-play breakout game. Bounce the ball off the paddle and break the gems. Clear the wall for a new,
 // faster level; you have three lives. Free play: no tokens are staked or paid, and rounds do not count toward the daily
 // limit. Physics: Matter.js, loaded through js/physics.js.
-import { h, onSpace, reducedMotion } from '../ui.js';
+import { h, isModalOpen, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
@@ -19,6 +19,7 @@ const BRICK_H = 18;
 const BRICK_GAP = 4;
 const BRICK_TOP = 96;
 const STEP = 1000 / 60;
+const PAUSE_BEAT = 700; // ms the ball waits after a dialog or a hidden tab lets go of the round
 const LIVES = 3;
 const COLORS = ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b58cff'];
 // the bricks are rendered stones side by side in the order of COLORS, and the paddle a gold rod (art lane, tools/assets/gem-bars.py); the drawn ones stay until the pictures are in
@@ -336,17 +337,30 @@ export function mount(root) {
     g.globalAlpha = 1;
   }
 
+  // A round stands still while the tab is hidden or a dialog (Your numbers, the reality check) is over the page: no step, no
+  // lost life, and the time it stands still is not owed later. It is drawn as it is. When the player is back, the ball waits
+  // a short beat before it moves again.
+  let away = false;
+  let beatUntil = 0;
   function frame(now) {
     if (!alive) return;
     const dt = Math.min(100, now - last);
     last = now;
     if (M && ready) {
-      acc += dt;
-      while (acc >= STEP) {
-        step();
-        acc -= STEP;
+      if (document.hidden || isModalOpen()) {
+        if (!away) keys.left = keys.right = false;
+        away = true;
+        acc = 0;
+      } else {
+        if (away) beatUntil = now + PAUSE_BEAT;
+        away = false;
+        acc = now < beatUntil ? 0 : acc + dt;
+        while (acc >= STEP) {
+          step();
+          acc -= STEP;
+        }
+        updateFx(dt);
       }
-      updateFx(dt);
       draw();
     }
     raf = requestAnimationFrame(frame);

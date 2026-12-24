@@ -16,7 +16,7 @@ backlog or Vision items, they are items about games and screens that already exi
 - Read README.md and REVIEW.md first.
 - Shared files: `index.html`, `js/lobby.js`, `js/main.js`, `README.md`,
   `CHANGELOG.md`, `REVIEW.md`. Fetch and merge `origin/main` right before you edit them,
-  keep changes small, and ship straight after, so the other lanes pick them up early.
+  and ship straight after, so the other lanes pick them up early.
 - Keep your lane's backlog, decisions and blocked items in `docs/lanes/<lane>.md`. Only your
   lane writes that file.
 - Log user-visible changes in `CHANGELOG.md` under a heading for your lane.

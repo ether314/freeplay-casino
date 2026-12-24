@@ -128,7 +128,7 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[mode]) : 'No prize';
     const line = win ? (mode === 2 ? 'Two pairs' : mode === 1 ? 'A matching pair' : 'A match') : 'No match';
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

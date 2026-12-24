@@ -132,7 +132,7 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const line = dist === 0 ? 'The flag ends dead center' : `The flag ends ${dist} toward ${g.end > 0 ? 'Red' : 'Blue'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
