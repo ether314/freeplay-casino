@@ -43,6 +43,9 @@
 //                the next one starts (DEALS; DEAF when it does not; NOCLAIM where no key is promised)
 //   --grow       play 24 rounds and count the page's elements after the 8th and the 24th: a game must not keep adding them (STEADY;
 //                GROWS with more than 40 new ones)
+//   --count      leave a round right after its stake is taken, on a seed whose round pays nothing, once by the lobby and once by reloading
+//                the tab: each must count exactly one round in stats.rounds (COUNTED; UNCOUNTED otherwise). NOLOSS when no losing
+//                round turns up in 40 seeds. Exit 1 on UNCOUNTED or ERROR.
 //   --slow       answer every picture, style sheet and late script 1.5 s late, deal the moment the button is there, and finish the
 //                round: one stake, one round, no page error (SOLID)
 //   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
@@ -643,6 +646,45 @@ async function growCheck(browser, base, id) {
   } finally { await ctx.close(); }
 }
 
+// --count: a round that is left with its stake taken and its show still running must still count as a round, even when it pays nothing.
+async function countCheck(browser, base, id) {
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  const got = { lobby: null, reload: null }; // rounds added by each way of leaving a losing round
+  // the baselines are set on the page (placeStake reads __w0) and kept here, since a reload clears the page's own globals
+  const snap = () => page.evaluate(() => {
+    window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance();
+    return { r: window.__r0, w: window.__w0, b: window.__b0 };
+  });
+  const now = () => page.evaluate(() => ({ r: window.__lc.rounds(), w: window.__lc.wagered(), b: window.__lc.balance() }));
+  try {
+    let tried = 0;
+    for (let seed = 1; seed <= 40 && !(got.lobby !== null && got.reload !== null); seed++) {
+      await page.evaluate(() => document.querySelector('.modal-backdrop button')?.click());
+      const base0 = await snap();
+      if (!(await placeStake(page, id, seed))) break;
+      tried++;
+      const method = got.lobby === null ? 'lobby' : 'reload';
+      if (method === 'lobby') await page.evaluate(() => { location.hash = '#/'; });
+      else { await page.reload({ waitUntil: 'load' }); await page.evaluate(HELPERS); }
+      await sleep(300);
+      const end = await now();
+      // what leaving pays: the balance back, plus the stake taken, less the stake (0 on a losing round)
+      const pay = end.b - base0.b + (end.w - base0.w);
+      if (pay === 0) got[method] = end.r - base0.r;
+      // back to the game for the next seed
+      await page.evaluate((g) => { location.hash = '#/' + g; }, id);
+      await sleep(300);
+      await page.evaluate(HELPERS);
+    }
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    if (!tried) return { id, verdict: 'NOBET' };
+    const bad = Object.entries(got).filter(([, n]) => n !== null && n !== 1);
+    if (bad.length) return { id, verdict: 'UNCOUNTED', note: `${bad.map(([m, n]) => `left by ${m}: ${n} rounds`).join(', ')} for a losing round` };
+    if (got.lobby === null || got.reload === null) return { id, verdict: 'NOLOSS', note: `${tried} rounds, none lost` };
+    return { id, verdict: 'COUNTED', note: 'a losing round counts once, left by the lobby and by a reload' };
+  } finally { await ctx.close(); }
+}
+
 // --slow: on a poor connection a player deals before the screen has finished arriving.
 async function slowCheck(browser, base, id) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -816,6 +858,7 @@ async function check(browser, base, id) {
   if (opt.switch) return switchCheck(browser, base, id);
   if (opt.meddle) return meddleCheck(browser, base, id);
   if (opt.keys) return keysCheck(browser, base, id);
+  if (opt.count) return countCheck(browser, base, id);
   if (opt.narrow) return narrowCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
@@ -902,6 +945,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || tally.CHATTY || tally.DROPPED || tally.DEAF || tally.GROWS || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || tally.CHATTY || tally.DROPPED || tally.DEAF || tally.GROWS || tally.UNCOUNTED || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });
