@@ -17830,3 +17830,5 @@ Found by scanning all 502 routes for large inline drawings and symbol characters
 5. Video Poker: survey the paytable after a win; if the winning hand isn't lit like a machine's glass panel, make it so. Check: videopoker.cjs, a screenshot.
 
 TAKEN bold-lovelace (2026-12-24): items 1 to 3.
+
+TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
