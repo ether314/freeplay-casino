@@ -25,6 +25,8 @@ const server = http.createServer((req, res) => {
 const WIDTHS = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [320, 390, 1280];
 const HEIGHT = 844, DPR = 2;
 const ROUTE = process.env.ROUTE || 'dice';
+// routes where css/slotwin.css draws the plaque instead of the ribbon (the title geometry does not apply there)
+const PLAQUE_ROUTES = ['slots', 'slotsboost'];
 
 // the pixel reader is Python (Pillow, as the asset tools use): the screenshot and the amount's device box go to it as files
 function measure(pngPath, box) {
@@ -73,7 +75,8 @@ function measure(pngPath, box) {
       const picTop = ir.top + parseFloat(cs.top) + ty, picH = parseFloat(cs.height);
       return { trimBottom: picTop + picH * 0.055, titleTop: tr.top, picTop, picH, w: tr.width, shown: cs.display !== 'none' };
     });
-    if (!tb || tb.w < 4) { const msg = `${ROUTE} ${VW}px (no title: .bw-title or .bw-inner is not in the DOM)`; console.log(msg); failed.push(msg); await context.close(); continue; }
+    if ((!tb || tb.w < 4) && PLAQUE_ROUTES.includes(ROUTE)) { console.log(`${ROUTE} ${VW}px: no ribbon title on this route (the slot plaque replaces the ribbon), title geometry not applicable`); }
+    else if (!tb || tb.w < 4) { const msg = `${ROUTE} ${VW}px (no title: .bw-title or .bw-inner is not in the DOM)`; console.log(msg); failed.push(msg); await context.close(); continue; }
     if (!tb.shown) { console.log(`${ROUTE} ${VW}px: the ribbon is not drawn on this route (the slot plaque replaces it), so the title geometry does not apply here`); }
     else {
     const clear = tb.titleTop - tb.trimBottom;
