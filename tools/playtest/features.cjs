@@ -4030,6 +4030,35 @@ const scenarios = {
     t.check('from the lobby it says Lobby', (await page.locator('.mg-back').textContent()) === '← Lobby');
   },
 
+  async emptyfilter(t) {
+    // A filter that leaves nothing says so, for achievements both ways and for the chip history.
+    const page = await t.page({ seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }] } });
+    await open(page, t.base, '#/progress');
+    const said = async () => ((await page.locator('.pg-ach-none').textContent()) || '').trim();
+    t.check('no line without a filter', (await said()) === '' && !(await page.locator('.pg-ach-none').isVisible()));
+    await page.getByLabel('Unlocked only', { exact: true }).check();
+    t.check('"Unlocked only" with nothing unlocked says so', /Nothing unlocked yet/.test(await said()), await said());
+    await page.getByLabel('Locked only', { exact: true }).check();
+    t.check('and the line goes once something is listed', (await said()) === '', await said());
+    await page.locator('[data-k="filter-win"]').click();
+    t.check('a history filter with nothing says so', /No moves of this kind yet/.test((await page.locator('.pg-page').textContent()) || ''));
+  },
+
+  async achplay(t) {
+    // In the full list, a locked achievement that a mini-game earns links to it; an unlocked one does not.
+    const page = await t.page({ seed: { achievements: { 'whack-30': 1000 } }, width: 390 });
+    await open(page, t.base, '#/progress');
+    await page.locator('button', { hasText: /^Show all \d+ achievements/ }).click();
+    const card = (name) => page.locator('.pg-achs .pg-ach', { has: page.locator('strong', { hasText: name }) });
+    const links = await page.evaluate(() => [...document.querySelectorAll('.pg-ach-play')].map((a) => ({ to: a.getAttribute('href'), text: a.textContent, tall: Math.round(a.getBoundingClientRect().height), locked: !a.closest('.pg-ach').classList.contains('on') })));
+    t.check('locked mini-game achievements link to their games, each a finger tall', links.length === 11 && links.every((l) => l.locked && l.tall >= 40 && /^#\/[a-z]+$/.test(l.to) && /^Play /.test(l.text)), `${links.length}: ${JSON.stringify(links.slice(0, 2))}`);
+    const name = await page.evaluate(() => document.querySelector('.pg-ach-play').closest('.pg-ach').querySelector('strong').textContent);
+    const to = links[0].to;
+    await card(name).locator('.pg-ach-play').click();
+    await page.waitForSelector('.mg-overlay');
+    t.check('and the link opens the game', (await page.evaluate(() => location.hash)) === to, to);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

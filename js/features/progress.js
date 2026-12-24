@@ -663,9 +663,12 @@ export function mount(root, ctx) {
         h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
         h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${unlockedOn(when)}\u00a0· +${a.xp} XP` : p ? `Locked\u00a0· ${p.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP` }),
         p ? meter(p.value, p.goal, a.name) : null,
+        // a locked one that a mini-game earns leads to that game
+        !when && PLAYS_AT[a.id] ? h('a', { class: 'pg-ach-play small', href: '#/' + PLAYS_AT[a.id], text: `Play ${GAME_NAMES[PLAYS_AT[a.id]]}` }) : null,
       );
     });
     const achs = h('ul', { class: 'pg-achs', id: 'pg-achs' }, badges);
+    const none = h('p', { class: 'muted small pg-ach-none', role: 'status' }); // what a filter that leaves nothing says
     // With "Locked only" ticked the nearest goals come first; otherwise the list keeps its own order.
     const share = new Map(ACHIEVEMENTS.map((a, i) => { const p = st.achievements[a.id] ? null : achievementProgress(a.id, st); return [badges[i], p ? p.value / p.goal : 0]; }));
     const nearest = [...badges].sort((a, b) => share.get(b) - share.get(a));
@@ -683,6 +686,7 @@ export function mount(root, ctx) {
       badges.forEach((li) => { li.hidden = (only === 'locked' && li.classList.contains('on')) || (only === 'unlocked' && !li.classList.contains('on')); });
       achs.append(...(only === 'locked' ? nearest : badges));
       achs.hidden = !allAchievements;
+      none.textContent = badges.some((li) => !li.hidden) ? '' : only === 'locked' ? 'Every achievement is unlocked.' : 'Nothing unlocked yet. Play a round to get your first.';
       more.setAttribute('aria-expanded', String(allAchievements));
       more.textContent = allAchievements ? 'Show fewer' : `Show all ${ACHIEVEMENTS.length} achievements`;
     }
@@ -719,6 +723,7 @@ export function mount(root, ctx) {
         : null,
       h('div', { class: 'pg-ach-tools' }, lockedBox.label, unlockedBox.label, more),
       achs,
+      none,
     ];
   }
 

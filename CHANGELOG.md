@@ -1,3 +1,8 @@
+## Features lane: achievements that lead somewhere (2026-12-24)
+
+- Each locked mini-game achievement has a "Play" link to its game.
+- "Unlocked only" with nothing unlocked says so.
+
 ## Features lane: back to Arcade (2026-12-24)
 
 - A mini-game you open from Arcade now takes you back to Arcade, not the lobby.
