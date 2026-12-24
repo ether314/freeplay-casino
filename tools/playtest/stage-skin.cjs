@@ -541,6 +541,17 @@ server.listen(0, async () => {
   }
   ok('dicerace, trackpick: the racing lanes');
 
+  // The puzzle games' unlit result boxes are lacquer tabs under the lamp skin (css/lampskin.css)
+  for (const [route, sel] of [['geartrain', '.gt-band'], ['roombooking', '.rb-band']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/lampskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/lampskin.css did not load`));
+    const got = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => !e.classList.contains('on') && !getComputedStyle(e).borderImageSource.includes('choice-iron')).length, sel);
+    if (got) fail(`${route}: ${got} unlit boxes are still flat`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('geartrain, roombooking: the result tabs');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

@@ -18005,6 +18005,8 @@ TAKEN session 1 (2026-12-24): the racing lanes of Dice Race and Track Pick (rim,
 DONE session 1: the racing lanes (tools/assets/race-lanes.py, css/racelaneskin.css).
 10. TAKEN bold-lovelace (2026-12-24): Dice Roll and Boost Dice: a rendered brass rail and a gold pointer that rides to the roll.
 RESULT (item 10): shipped. game-pieces.py `--only dice-rail,dice-pointer`; css/plaqueskin.css; js/games/dice.js sets --roll (cross-lane.md). audit on dice,boostdice exit 0.
+DONE bold-lovelace (2026-12-24): Video Poker and its Boost: the five cards sat on the felt's wooden rim at 700 px and up (app.css caps card rows at 520px; cards need 536). Fixed in css/videopoker.css; a scan of all 54 card rows at 1280 px found only these two.
+
 
 
 - RESULT galileo (2026-12-24): the splash is rendered (`tools/assets/syrup-splash.py`, 19 KB). The gift box item was wrong as written: Pick a Box already drew
@@ -18013,4 +18015,12 @@ RESULT (item 10): shipped. game-pieces.py `--only dice-rail,dice-pointer`; css/p
 
 
 TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and a survey of every route for art still drawn flat.
+
+
+TAKEN session 1 (2026-12-24): the unlit result-band boxes (.cr-band, .gt-band and the rest), as lacquer tabs under the lamp skin.
+DONE session 1: the result-band tabs (css/lampskin.css).
+
+TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
+11. TAKEN bold-lovelace (2026-12-24): frame spill: no card, die or tile lies on a rendered frame at 320, 390, 768 and 1280 px (new scan tools/ui/frame-spill.cjs; video poker was the first case). Check: the scan exits 0.
+
 - RESULT galileo (2026-12-24): the old lobby wheel is gone (five pictures, about 920 KB in the repo, its copies script, the tile render in `roulette-model.py` and the dead `.mini-wheel` rules). ref-check and art gate pass.
