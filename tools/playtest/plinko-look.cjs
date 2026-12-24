@@ -36,6 +36,10 @@ server.listen(0, '127.0.0.1', async () => {
           goColor: go ? getComputedStyle(go).color : '',
         };
       });
+      // one ball on the new board: it must land in a bucket and pay (the path and the payout are the game's own, unchanged)
+      await page.locator('.plk-go').click({ timeout: 1500 }).catch((e) => errors.push('bet: ' + e.message.split('\n')[0]));
+      const landed = await page.waitForFunction(() => { const m = document.querySelector('.dice-message'); return m && /\d×/.test(m.textContent || ''); }, null, { timeout: 15000 }).then(() => true, () => false);
+      if (!landed) failures.push(`${id}: the dropped ball did not land on the board`);
       const pegLoaded = pegStatus.length > 0 && pegStatus.every((st) => st === 200);
       const feltOk = /plk-felt\.webp/.test(look.felt || '');
       const plateOk = /plk-bucket\.webp/.test(look.plate || '');
@@ -47,7 +51,7 @@ server.listen(0, '127.0.0.1', async () => {
       if (!greenOk) failures.push(`${id}: Bet button is not gold (background ${look.goBg})`);
       failures.push(...errors.map((e) => `${id}: page error: ${e}`));
       await page.close();
-      console.log(JSON.stringify({ id, feltOk, plateOk, pegLoaded, goldOk: greenOk, errors: errors.length }));
+      console.log(JSON.stringify({ id, feltOk, plateOk, pegLoaded, goldOk: greenOk, landed, errors: errors.length }));
     }
   } catch (e) {
     failures.push('run: ' + e.message.split('\n')[0]);
