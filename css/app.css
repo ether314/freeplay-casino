@@ -1461,6 +1461,8 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 
 /* UI-W48-1: the result line draws above the coin shower (its fixed layer is z-index 60), so a win reads through the coins (REVIEW: Let It Ride win at 390 px) */
 .dice-message { position: relative; z-index: 61; }
+/* Keno's pinned bet line also paints above the result line on wider screens (the phone rule is with the dock above): at 1100 by 800 the line sat on Play */
+@media (min-width: 561px) { body .game:is(.keno, .kenoboost) .bj-panel > .bet-line { z-index: 62; } }
 
 /* UI-L188-1: a destructive button (Reset progress) reads as one, with a red-brown edge and text; the same size and type as its neighbours. Contrast of #ffb9ad on the page's dark ground is above 7:1. */
 body .btn.btn-danger { border-color: rgba(232, 110, 90, 0.75); color: #ffb9ad; }

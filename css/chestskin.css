@@ -1,0 +1,37 @@
+/* The daily chest and the level rank coins (art lane, 2026-12-24): renders from tools/assets/chest.py on the lobby strip and the progress page.
+   js/card-skin.js loads this once one of them is on screen. */
+
+/* The lobby strip: a small shut chest on the button, and in place of the drawn boxes a chest that shakes, then stands open on its gold. */
+html body .pg-strip-chest { position: relative; }
+html body .pg-strip-chest::before { content: ''; position: absolute; left: 6px; top: 50%; width: 36px; height: 30px; margin-top: -15px; background: url(../assets/chest/chest-closed.webp) center / contain no-repeat; pointer-events: none; }
+html body .pg-strip-chest::after { content: ''; position: absolute; width: 0; height: 0; background-image: url(../assets/chest/chest-open.webp); } /* fetched before the press */
+html body .pg-chest-fx.pg-chest-fx { width: 132px; height: 110px; margin: -68px 0 0 -66px; }
+html body .pg-chest-fx.pg-chest-fx .base, html body .pg-chest-fx.pg-chest-fx .lid { left: 0; right: 0; top: 0; bottom: 0; height: auto; border-radius: 0; box-shadow: none; transform: none; background: url(../assets/chest/chest-closed.webp) center / contain no-repeat; animation: chest-shut 0.01s 0.45s forwards; }
+html body .pg-chest-fx.pg-chest-fx .base::after { content: none; }
+html body .pg-chest-fx.pg-chest-fx .lid { opacity: 0; background-image: url(../assets/chest/chest-open.webp); animation: chest-open 0.3s 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) forwards; }
+html body .pg-chest-fx.pg-chest-fx .glow { left: 14px; right: 14px; bottom: 46px; height: 52px; }
+@keyframes chest-shut { to { opacity: 0; } }
+@keyframes chest-open { from { opacity: 1; scale: 0.88; } to { opacity: 1; scale: 1; } }
+
+/* The progress page: the chest itself over the row, shut while today's is waiting and open once it has been claimed. */
+html body .pg-row.pg-chest::before { content: ''; grid-column: 1 / -1; grid-row: 1; height: 126px; margin-bottom: 4px; background: url(../assets/chest/chest-closed.webp) center / contain no-repeat; }
+html body .pg-row.pg-chest:has(.pg-chest-open:disabled)::before { background-image: url(../assets/chest/chest-open.webp); }
+html body .pg-row.pg-chest > button { grid-row: 2 / span 2; }
+
+/* The level titles: a coin for each rank, dull until it is reached. */
+html body .pg-road li::before { content: ''; display: block; width: 40px; height: 40px; margin: 0 auto 2px; background: center / contain no-repeat; filter: grayscale(0.8) opacity(0.6); }
+html body .pg-road li.reached::before { filter: drop-shadow(0 2px 2px rgba(60, 40, 10, 0.35)); }
+html body .pg-road li[data-rank='1']::before { background-image: url(../assets/chest/rank-1.webp); }
+html body .pg-road li[data-rank='3']::before { background-image: url(../assets/chest/rank-3.webp); }
+html body .pg-road li[data-rank='5']::before { background-image: url(../assets/chest/rank-5.webp); }
+html body .pg-road li[data-rank='8']::before { background-image: url(../assets/chest/rank-8.webp); }
+html body .pg-road li[data-rank='10']::before { background-image: url(../assets/chest/rank-10.webp); }
+html body .pg-road li[data-rank='15']::before { background-image: url(../assets/chest/rank-15.webp); }
+html body .pg-road li[data-rank='20']::before { background-image: url(../assets/chest/rank-20.webp); }
+html body .pg-road li[data-rank='30']::before { background-image: url(../assets/chest/rank-30.webp); }
+html body .pg-road li[data-rank='40']::before { background-image: url(../assets/chest/rank-40.webp); }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .pg-chest-fx.pg-chest-fx .base { animation: none; opacity: 0; }
+  html body .pg-chest-fx.pg-chest-fx .lid { animation: none; opacity: 1; }
+}

@@ -17758,6 +17758,9 @@ DONE session 1: the achievement medals (tools/assets/pg-medals.py, css/medalskin
 TAKEN session 1 (2026-12-24): the card shoe and discard tray on the felt card games (.felt on wide screens).
 DONE session 1: card shoe and discard tray (tools/assets/table-props.py, css/shoeskin.css, wide screens only; check: stage-skin --only felt). Next for session 1: a dealer's chip tray and a dealer button, same places.
 
+RESULT 2026-12-24 (bold-lovelace): playing cards were blank on the hosted and Docker builds (the CSP refused the blob: card pictures); fixed, and smoke.cjs now sends firebase.json's headers. LESSON: the local test server must send the production headers.
+RESULT 2026-12-24 (bold-lovelace): the daily chest and the nine rank coins (tools/assets/chest.py, css/chestskin.css). Checks: progress-check.cjs, features.cjs, 320 and 390 px screenshots.
+
 TAKEN session 1 (2026-12-24): Andar Bahar's stage (.anb-stage) gets the rendered rail and cloth.
 DONE session 1: Andar Bahar on the felt and rail (css/feltskin.css; check: stage-skin --only felt).
 
@@ -17771,4 +17774,32 @@ TAKEN session 1 (2026-12-24): a rendered bingo cage beside the Bingo card (wide 
 RESULT 2026-12-24: draws-check is green again. Mines bomb re-rendered with two rim cards (tools/assets/mines-pieces.py --rim), blast framed inside its tile; Gem Rush WIN meter got a dark window. draws-check scores picture pieces against the pixels beside them (old bombs 1.8 to 2.0:1, new 3.3 to 3.8, a darkened control 1.5 to 1.7). LESSON: read a check's exit code before shipping; `;` let a ship run past a failing one.
 FOUND 2026-12-24, open: tools/playtest/gem-rush-machine.cjs (18 FAIL: tune name "The Wire", big-win crest, Paytable tints) and gem-rush-tile-crest.cjs (3 lobby links match `a[href="#/slots"]`) fail the same on the build before this change. Next: sort which are stale checks and which are lost art, and fix each.
 TAKEN galileo (2026-12-24): the coin mascot Sunny and the header mark (assets/ui) as Blender renders; also note: draws-check, Lucky Numbers balls and the Mines bomb are done.
+DONE session 1: bingo cage (tools/assets/bingo-cage.py, css/bingocageskin.css, from 1100 px; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a brass ball rail under Lucky Numbers' draw (.lt-draw).
+DONE session 1: lottery ball rail (tools/assets/lotto-rail.py, css/lotteryskin.css, from 376 px wide; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a rendered ball blower beside the Keno board (wide screens).
+DONE session 1: Keno blower (tools/assets/keno-blower.py, css/kenoblowerskin.css, from 1100 px; check: stage-skin --only felt). The render masks the shadow catcher with a second objects-only pass: use that for new props.
+
+TAKEN session 1 (2026-12-24): the stickman's stick and dice bowl on the craps felt (wide screens).
+DONE session 1: craps stick and dice bowl (tools/assets/craps-props.py, css/crapspropskin.css, from 1240 px; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): the card shoe and discard tray inside the wide card rows (.hl-row games, wide screens).
+
+QUEUE CLOSED 2026-12-24 (bold-lovelace): items 1 and 2 of "Asset queue (bold-lovelace session)" were already rendered when surveyed; item 3 (the survey) found and shipped Let It Ride's community cards, Gear Train's gears, Hint Shop's cup, Lattice Walk, Tide Pools, the daily chest and the rank coins.
+
+## Asset queue (bold-lovelace, round 2, 2026-12-24)
+
+1. Video Poker: the rendered card backs where the table shows empty outlines, and a struck brass HELD plaque for .vp-held. Check: videopoker.cjs, card-skin.cjs, 390 px screenshots.
+2. Other card tables whose .hl-card.ghost slots are always dealt: the same backs (survey each first). Check: card-skin.cjs, screenshots.
+3. The Add button's refill: a rendered coin pouch. Check: a 390 px screenshot with the balance under 100.00.
+4. Weekly challenge cards: a rendered rosette for each kind. Check: progress-check.cjs, a screenshot.
+5. Video Poker's big wins (royal flush, straight flush, four of a kind): a rendered crown on the win banner. Check: a forced hand's screenshot.
+
+TAKEN bold-lovelace (2026-12-24): items 1 and 2 (Video Poker's and the card rows' backs, the HELD plaque).
+
+DONE session 1: shoe and tray in the wide card rows (css/shoeskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): croupier chip stacks and rake on the roulette stage (wide screens).
 RESULT 2026-12-24 (galileo): Sunny is rendered (tools/assets/mascot.py; --mark for the header; --finish encodes near-lossless, 42 dB or better). A phone loads 47 KB (330 px copy), a desktop 2x screen 105 KB. The favicon and app icons are still the flat drawing.

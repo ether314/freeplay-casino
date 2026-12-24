@@ -1,3 +1,38 @@
+## Features lane: from your history back to the game (2026-12-24)
+
+- In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
+
+## Features lane: quiet unlocks and weekly links (2026-12-24)
+
+- With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.
+- In the weekly challenge, each mini-game still to try is a link to it.
+
+## Art lane: the stickman's stick and dice bowl on the craps table (2026-12-24)
+
+- On a wide screen, a rattan stick and a walnut bowl of spare red dice lie on the craps felt.
+
+## Features lane: back to the top (2026-12-24)
+
+- "Your numbers" has a "Back to the top" button at its foot.
+
+## Art lane: a glass ball blower for Keno (2026-12-24)
+
+- On a wide screen, a rendered ball blower (glass globe, chrome and black lacquer) stands beside the Keno board.
+- Keno's status line no longer paints over the Play button on desktop.
+
+## Features lane: achievements that lead somewhere (2026-12-24)
+
+- Each locked mini-game achievement has a "Play" link to its game.
+- "Unlocked only" with nothing unlocked says so.
+
+## Features lane: back to Arcade (2026-12-24)
+
+- A mini-game you open from Arcade now takes you back to Arcade, not the lobby.
+
+## Art lane: a brass rail for the drawn balls (2026-12-24)
+
+- Lucky Numbers' drawn balls rest between two polished brass rails.
+
 ## Features lane: a shorter Arcade page on phones (2026-12-24)
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
@@ -6,6 +41,10 @@
 
 - The mascot in the lobby banner, the daily-tokens card and the header is now a rendered gold coin with a reeded edge, glossy eyes and white gloves,
   the same character as before.
+
+## Art lane: a brass bingo cage (2026-12-24)
+
+- On a wide screen, a rendered brass ball cage on a walnut base stands beside the Bingo card.
 
 ## Features lane: saving before a reset (2026-12-24)
 
@@ -35,10 +74,17 @@
 ## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
 
 - On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+- The other card games that deal along a wide felt row (Red Dog, Five Card, Ace Hunt and more) have the same shoe and tray.
 
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
+
+## Art lane: a treasure chest and rank coins (2026-12-24)
+
+- The daily chest is a walnut and brass chest: shut while today's is waiting, and open on gold bars, gold and silver coins once claimed, on the
+  progress page and in the lobby's opening animation.
+- Each level title on the progress page has its own struck coin, copper, silver or gold, dull until the rank is reached.
 
 ## Playing cards show again on the hosted site (2026-12-24)
 

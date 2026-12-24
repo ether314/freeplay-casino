@@ -96,6 +96,8 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 
 
+
+
 ## Decisions
 
 - 2026-12-23: a record that starts being kept today is worded "on record" rather than dated or backfilled. Rejected:
@@ -267,6 +269,22 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Game names lead to games (2026-12-24).** The chip history's "Where" and the "Closest to unlocking" goals link to
+  their games, like the other lists on the page. Check: `gamelinks`.
+- **Quiet unlocks, and games still to try (2026-12-24).** With achievement pop-ups quiet, a mini-game's result card
+  names what the round unlocked. The weekly "Still to try" games are links. "Your numbers" opened mid-round already
+  holds the round. Dropped, already there: a line for all four of Today done, per-day chip totals. Dropped: a 320 px
+  check of its own (the audit does it), and reordering the folded table (the button sits above the cards it orders).
+  Checks: `quietunlock`, `weeklylinks`, `numbersmidround`.
+- **Back to the top of Your numbers (2026-12-24).** A button at the foot of the page returns to the section buttons and
+  focuses the first. Rejected: a floating button, which would lie over claim buttons and table rows on a phone. Check:
+  `totop`.
+- **Achievement list (2026-12-24).** A locked achievement that a mini-game earns links to it; "Unlocked only" with nothing
+  unlocked says so instead of leaving a gap. History already said "No moves of this kind yet" and dates older moves
+  (`historydays` needed nothing). Checks: `achplay`, `emptyfilter`.
+- **Back to Arcade (2026-12-24).** A mini-game opened from Arcade says "Arcade" on its top link and result card and goes
+  there; from anywhere else it is still "Lobby". Done in `frame.js`, which renames the games' "Lobby" button. Check:
+  `backtoarcade`.
 - **Arcade is half as long on a phone (2026-12-24).** The table (plays, last five, this week) waits under "Show the full
   table" below 560 px and stays as left for the visit; 4,342 px of page became 2,369. Rejected: dropping the table on
   phones, which would lose the last-five scores and the filter. `tools/ui/arcfilter.cjs` opens it first. Check:
