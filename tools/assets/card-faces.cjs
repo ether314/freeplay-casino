@@ -1,4 +1,4 @@
-// Writes the drawn faces of the cards to PNG files (art lane, 2026-12-15), for tools/assets/card-hands.py: js/card-art.js draws each face on a canvas
+// Writes the drawn faces of the cards to PNG files (art lane, 2026-12-15), for tools/assets/flagship-covers.py: js/card-art.js draws each face on a canvas
 // (cardFaceCanvas, the drawing every card game's cards wear), so a lobby cover can show any hand without playing the game until it deals one.
 //   node tools/assets/card-faces.cjs <out dir>            writes <out dir>/<rank><suit>.png (rank A 2-10 J Q K, suit s h d c) and back.png, 512 by 716 (about 10 seconds)
 const http = require('http');

@@ -1,8 +1,6 @@
-# Lobby covers for seven card games (art lane, 2026-12-14): the cards the game dealt (photographed one by one by tools/assets/card-covers.cjs), fanned on a
-# leather-rimmed felt of their own on a sunburst in the game's color, the way the table covers are. Writes assets/tables/cover-<id>.webp (510 by 312).
-#   node tools/assets/card-covers.cjs <dir> && python3 -I tools/assets/card-covers.py <dir> [--sheet OUT.png]
+# What the drawn lobby covers of tools/assets/card-hands.py share (art lane): the canvas and sunburst of dice-covers.py, the fonts and the leather-rimmed
+# felt panel. The card games' own covers are Blender renders now (tools/assets/flagship-covers.py, CARD_COVERS, 2026-12-24).
 import importlib.util
-import json
 import math
 import os
 import random
@@ -18,37 +16,7 @@ W, H = D.W, D.H
 # --out DIR writes somewhere else (tools/playtest/cover-fresh.py composes the covers to compare them with the committed ones)
 OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(HERE, '..', '..', 'assets', 'tables')
 
-# id: (sunburst inner, sunburst outer, rays, felt light, felt dark, card height on the 680 px canvas, fan angle step in degrees, horizontal pitch as a share of a card's width)
-GAMES = {
-    'reddog': ('#e0457b', '#3a0a1e', 26, '#b0294f', '#4e0c24', 196, 9, 0.80),
-    'fivecard': ('#5bb83a', '#0d2a08', 26, '#1f8a55', '#073120', 184, 8, 0.58),
-    'acehunt': ('#7a55e0', '#140a38', 30, '#3a3470', '#0d0a26', 226, 0, 0.0),
-    'samecolor': ('#4cc2f0', '#06243a', 26, '#2a5fb5', '#0a2250', 212, 8, 0.86),
-    'suithunt': ('#ff7a59', '#3d1208', 26, '#1f8a4d', '#073a1d', 226, 0, 0.0),
-    'letitride': ('#f2a33a', '#3b1c04', 26, '#1d7a46', '#08331c', 196, 8, 0.80),
-    'hilo': ('#2f6fd8', '#06153a', 26, '#1c8a6e', '#06302a', 214, 9, 0.93),
-}
-
-# faint gold marks on the felt beside the cards: the four suits for Suit Hunt, an ace's letter for Ace Hunt, a higher and a lower arrow for High-Low
-MARKS = {'suithunt': ['\u2660', '\u2665', '\u2666', '\u2663'], 'acehunt': ['A', 'A'], 'hilo': ['\u25b2', '\u25bc']}
 FONTS = ['/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
-
-
-def marks(im, key, cx, cy):
-    glyphs = MARKS.get(key)
-    font = None
-    for f in FONTS:
-        if os.path.exists(f):
-            font = ImageFont.truetype(f, 84)
-            break
-    if not glyphs or font is None:
-        return
-    lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    spots = [(cx - 190, cy - 50), (cx - 190, cy + 50), (cx + 190, cy - 50), (cx + 190, cy + 50)] if len(glyphs) == 4 else [(cx - 190, cy), (cx + 190, cy)]
-    for g, (x, y) in zip(glyphs, spots):
-        d.text((x, y), g, font=font, anchor='mm', fill=(255, 214, 120, 84))
-    im.alpha_composite(lay)
 
 
 def hexrgb(c):
@@ -111,70 +79,3 @@ def felt_panel(light, dark, w=540, h=300):
     gl.putalpha(ImageChops.multiply(gl.getchannel('A'), gm))
     im.alpha_composite(gl)
     return im
-
-
-def card_picture(path, radius_css, css_h, height):
-    """One captured card scaled to `height` px with its corners rounded; returns an RGBA picture."""
-    pic = Image.open(path).convert('RGBA')
-    w = round(pic.width * height / pic.height)
-    pic = pic.resize((w, height), Image.LANCZOS)
-    r = max(4, round(radius_css / css_h * height))
-    mask = Image.new('L', (w * 4, height * 4), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 4 - 1, height * 4 - 1), r * 4, fill=255)
-    pic.putalpha(mask.resize((w, height), Image.LANCZOS))
-    return pic
-
-
-def build(key, src):
-    sun_in, sun_out, rays, light, dark, ch, step, pitch = GAMES[key]
-    meta = json.load(open(os.path.join(src, f'{key}.json')))
-    n = len(meta)
-    im = D.backdrop(sun_in, sun_out, rays)
-    pw, ph = 540, 300
-    panel = felt_panel(light, dark, pw, ph)
-    px, py = (W - pw) // 2, (H - ph) // 2 + 6
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle((px - 2, py + 12, px + pw + 2, py + ph + 18), 40, fill=(0, 0, 0, 150))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
-    im.alpha_composite(panel, (px, py))
-    cx, cy = W // 2, py + ph // 2 + 10
-    marks(im, key, cx, cy)
-    mid = (n - 1) / 2
-    for i in range(n):
-        m = meta[i]
-        card = card_picture(os.path.join(src, f'{key}-{i}.png'), m['radius'], m['h'], ch)
-        ang = -(i - mid) * step if n > 1 else -5  # PIL rotates counter-clockwise; a hand leans to the right
-        rot = card.rotate(ang, resample=Image.BICUBIC, expand=True)
-        x = cx + (i - mid) * pitch * card.width
-        y = cy + (abs(i - mid) ** 1.7) * 7 - (n > 1) * 4
-        pos = (round(x - rot.width / 2), round(y - rot.height / 2))
-        shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        a = rot.getchannel('A').point(lambda v: int(v * 0.62))
-        blk = Image.new('RGBA', rot.size, (0, 0, 0, 255))
-        blk.putalpha(a)
-        shadow.alpha_composite(blk, (pos[0] + 3, pos[1] + 11))
-        im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(9)))
-        im.alpha_composite(rot, pos)
-    return im.convert('RGB').resize((510, 312), Image.LANCZOS)
-
-
-if __name__ == '__main__':
-    src = sys.argv[1]
-    sheet = sys.argv[sys.argv.index('--sheet') + 1] if '--sheet' in sys.argv else None
-    os.makedirs(OUT, exist_ok=True)
-    made = []
-    for key in GAMES:
-        if not os.path.exists(os.path.join(src, f'{key}.json')):
-            continue
-        im = build(key, src)
-        dst = os.path.join(OUT, f'cover-{key}.webp')
-        im.save(dst, 'WEBP', quality=86, method=6)
-        print(f'cover-{key}.webp', os.path.getsize(dst), 'bytes')
-        made.append(im)
-    if sheet and made:
-        cols = 3
-        rows = (len(made) + cols - 1) // cols
-        sh = Image.new('RGB', (cols * 520, rows * 322), (255, 255, 255))
-        for i, im in enumerate(made):
-            sh.paste(im, ((i % cols) * 520 + 5, (i // cols) * 322 + 5))
-        sh.save(sheet)
