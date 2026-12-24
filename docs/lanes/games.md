@@ -86,7 +86,9 @@ columns that split one set of outcomes add up to it (10 more are separate bets, 
 (removed, cross-lane note). Both now match the rest.
 (35) DONE, from looking at result screens: Horse Race erased its own finish (every horse back at the start as the winner was named); it now
 stays until the next race. Baccarat's table rail covered the Road beads; fixed in `css/baccarat.css`. Audit clean, fold check 0.
-Next: (36) look at the result screen of every other game family for a picture that disagrees with its result line.
+(36) DONE: result screens of 32 more games looked at (animated ones first): every picture agrees with its result line; Elevator Stops said
+"lift" (fixed).
+Next: (37) the same look at 1280 px wide, where layouts differ.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
