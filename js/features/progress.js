@@ -886,6 +886,12 @@ export function mount(root, ctx) {
         importInput,
         h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
       h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost btn-danger', 'data-k': 'reset', text: 'Reset progress…', onclick: confirmReset }) /* UI-L188-1: the one destructive button on the page is marked (cross-lane, ui lane) */, h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
+      // on a phone the page is many screens long: one press goes back to the section buttons (a floating button would
+      // lie over the claim buttons and the table rows)
+      h('p', { class: 'pg-totop' }, h('button', { class: 'btn btn-ghost', 'data-k': 'to-top', text: 'Back to the top', onclick: () => {
+        window.scrollTo(0, 0);
+        page.querySelector('.pg-jump button')?.focus({ preventScroll: true });
+      } })),
     );
     // A re-render replaced the control that had focus: its new copy takes it. A button that is now spent hands it to its card.
     if (active) {

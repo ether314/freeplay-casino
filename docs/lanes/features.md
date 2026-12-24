@@ -88,7 +88,12 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Far down Your numbers on a phone, one press returns to the section buttons. Check: `totop`.
+- At 320 wide, every button the lane added or moved today keeps 44 px of height and nothing overlaps. Check: `narrowlane`.
+- The Arcade page's "Closest to a star first" order also orders the folded table, or says it only orders the cards. Check: `nearorder`.
+- A mini-game's card names the achievement a round has just unlocked, so it is not lost when pop-ups are quiet. Check: `quietunlock`.
+- The daily "0 of 4 done" block says when all four are done, and what comes back tomorrow. Check: `alldone`.
+- Chip history can be read by day: a heading or a day's total for each date shown. Check: `historytotals`.
+
 
 
 
@@ -269,6 +274,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Back to the top of Your numbers (2026-12-24).** A button at the foot of the page returns to the section buttons and
+  focuses the first. Rejected: a floating button, which would lie over claim buttons and table rows on a phone. Check:
+  `totop`.
 - **Achievement list (2026-12-24).** A locked achievement that a mini-game earns links to it; "Unlocked only" with nothing
   unlocked says so instead of leaving a gap. History already said "No moves of this kind yet" and dates older moves
   (`historydays` needed nothing). Checks: `achplay`, `emptyfilter`.

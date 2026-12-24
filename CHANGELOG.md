@@ -1,3 +1,7 @@
+## Features lane: back to the top (2026-12-24)
+
+- "Your numbers" has a "Back to the top" button at its foot.
+
 ## Features lane: achievements that lead somewhere (2026-12-24)
 
 - Each locked mini-game achievement has a "Play" link to its game.

@@ -1523,6 +1523,8 @@ html body .mg .lp-row .lp-digit {
   min-height: 44px;
   padding: 6px 14px;
 }
+.pg-totop { display: flex; justify-content: center; margin: 18px 0 0; }
+.pg-totop .btn { min-height: 44px; }
 .pg-today > h2 {
   margin: 0;
 }

@@ -4059,6 +4059,18 @@ const scenarios = {
     t.check('and the link opens the game', (await page.evaluate(() => location.hash)) === to, to);
   },
 
+  async totop(t) {
+    // From the foot of Your numbers on a phone, one press is back at the section buttons with focus on the first.
+    const page = await t.page({ seed: {}, width: 390 });
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-totop button').scrollIntoViewIfNeeded();
+    const down = await page.evaluate(() => scrollY);
+    await page.locator('.pg-totop button').click();
+    await page.waitForTimeout(200);
+    const got = await page.evaluate(() => ({ y: scrollY, on: document.activeElement?.closest('.pg-jump') ? document.activeElement.textContent : null, seen: document.querySelector('.pg-jump').getBoundingClientRect().bottom <= innerHeight, hash: location.hash }));
+    t.check('one press returns to the section buttons', down > 1000 && got.y === 0 && got.on === 'Today' && got.seen && got.hash === '#/progress', JSON.stringify({ down, ...got }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
