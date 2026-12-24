@@ -17960,6 +17960,26 @@ TAKEN galileo (2026-12-24): rendered lobby covers for the seven sin slots (flags
 - RESULT galileo (2026-12-24): the seven sin covers are rendered (`flagship-covers.py` `SIN_SCENES`). `table-covers.py` and `.cjs` are gone; `save_cover` lives in `game-covers.py`.
 - OPEN (art): the seven sin machines' backdrops (`assets/bg-sin-*.webp`) are plain gradients with a few lines. Render each as a lit Blender set in its own color
   (the `sin_stage` look of the covers), readable behind the reels at 390 px. Check: the backdrop capture at 390 and 1280 px, art-checks, smoke the seven routes.
+- OPEN (art): the sin reel symbols (`assets/sins/*.svg`) are flat vector next to the rendered covers. Render the same nine as 3D pieces from the cover scenes,
+  with their win glows. Check: symbols tell apart at reel size at 390 px, art-checks, smoke the seven routes (a small change in `js/games/sins.js` for the paths).
+7. TAKEN bold-lovelace (claimed and done in one pass, no other claim on these): jewels on Chain React, Mirror Run, Domino Links; lamps on Bit Flip; the star on Lattice Walk.
+RESULT: shipped. The three games wrap their shape in `<i class="gs">` (cross-lane.md); their five tests and audit.cjs on eight routes exit 0.
+
+
+TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
+
+DONE session 1: the option buttons (rank-tiles.py's nine(), css/choiceskin.css). For any further button: add its class to that sheet and to card-skin's selector.
+
+TAKEN session 1 (2026-12-24): Frog Pond's frog, lily pads and bank.
+8. TAKEN bold-lovelace (2026-12-24): Domino Chain tiles as rendered ivory dominoes and Multiplier Duo panels as rendered plaques.
+RESULT (item 8): shipped. game-pieces.py `--only domino,domino-pip,plaque-*`; css/plaqueskin.css (also both Boosts). dominochain.cjs, multiplierduo.cjs, audit and contrast on the four routes exit 0.
+
+
+DONE session 1: Frog Pond (tools/assets/frog-pond.py, css/frogpondskin.css). The frog's build (joined spheres, voxel remesh) is a quick way to make any animal mascot.
+
+TAKEN session 1 (2026-12-24): the face-down tile backs of Tile Flip and Pair Flip.
+DONE session 1: the flip tiles (tools/assets/flip-tiles.py, css/fliptileskin.css).
+
 
 TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
 

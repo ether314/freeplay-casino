@@ -1404,8 +1404,14 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, games lane -> ui lane: css/app.css loses the UI-O1168-1 rule that gave Cycle Count's title a whole row; the header's return now has its own row everywhere, so the rule only stacked it. Upright (320, 360, 390) and sideways measured.
 - 2026-12-24, art (bold-lovelace): js/features/progress.js history rows carry `data-kind` (bet, win, claim) so css/chestskin.css can put a coin by each move.
 - 2026-12-24, games lane -> ui lane: css/app.css ends with a rule (games item 38) that holds the games' picker islands to the board's width at 700 px and wider (and 500 px tall or more). Phones are unchanged.
+- 2026-12-24, features lane, for the art lane: `css/chestskin.css` lets the chip history's Move cell wrap on a phone. With `nowrap`, "Daily tokens" made the table 29 px wider than a 320 px screen (check `historygaps`, red on main after 594dcaab2). The coin is unchanged.
 - 2026-12-24, art lane (session 1), games lane file `js/games/marbles.js`: the racing marbles draw the rendered cat's eye (`assets/pieces/cats-eye.webp`), turned by the body's angle; the old gradient and swirl stay as the fallback. Race logic untouched.
 - 2026-12-24, art (bold-lovelace): js/games/starpair.js marks a turned tile with `data-face` (star, blank) so css/tileartskin.css can draw the star.
 - 2026-12-24, games lane -> ui lane: css/app.css (end) joins each game's picker row and the row under it into one dark board (games item 40), 500 px tall and up.
 - 2026-12-24, games lane -> ui lane: css/app.css (end) trims picker margins on short sideways screens for pickrank, picksuit, firsttail, repeatroll (games item 41).
+- 2026-12-24, art (bold-lovelace): chainreact.js, mirrorrun.js and dominolinks.js wrap the shape character in `<i class="gs">` so css/shapegemskin.css can draw a cut stone; textContent is unchanged.
+
+- 2026-12-24, features lane: the phone wrap fix in `css/chestskin.css` is withdrawn; the art lane's own (`nowrap` from 601 px only) does the same.
+- 2026-12-24, games lane -> ui lane: css/app.css (end, games item 43) tightens margins and panels on 331-400 px tall sideways screens. Note: rules elsewhere in app.css that target `.chuckaluck` never match (that game's class is `chuck`).
+
 - 2026-12-24, art lane (galileo) in `js/games/slots.js` and `js/games/sins.js` (games lane): a machine may pass `ctx.picture` and `ctx.winSrcset`, which the sins use for their rendered symbols (`assets/sins/3d`); the Paytable names the machine's own wild and scatter.
