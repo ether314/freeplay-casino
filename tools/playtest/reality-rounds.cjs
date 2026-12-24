@@ -1,6 +1,7 @@
 // No timed round runs on behind the reality check. The real check is made due in the middle of each thing that moves on a timer (the
 // timed arcade games, Bingo's Auto call, a slot's auto spins); once its dialog is up, the round must stand still until it is closed.
-// The arcade games then carry on (which also shows they were still running); the auto callers stay stopped.
+// The arcade games then carry on (which also shows they were still running); the auto callers stay stopped. Quick Draw and Gem Echo
+// give one cue and then wait for a tap, so it is "carries on" that catches a round that ran on behind the dialog there.
 // Crash and Crash Boost hold the check back instead: tools/playtest/crash-reality.cjs. A new timed round belongs in one of the two.
 // Usage: node tools/playtest/reality-rounds.cjs [id ...]   (needs Playwright with Chromium). Exit 1 when any check fails.
 const http = require('http'), fs = require('fs'), path = require('path');
