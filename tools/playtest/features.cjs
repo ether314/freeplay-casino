@@ -4588,6 +4588,38 @@ const scenarios = {
     }
   },
 
+  async breakends(t) {
+    // A break that runs out while the page is open lets the mini-games start again, with no reload.
+    const now = new Date('2026-03-04T12:00:00');
+    const page = await t.page({ seed: { day: '2026-03-04', claimedDay: '2026-03-04', breakUntil: now.getTime() + 60000 } });
+    await page.clock.install({ time: now });
+    await page.goto(t.base.replace(/\/$/, '') + '/#/whack', { waitUntil: 'load' });
+    await page.clock.runFor(1000);
+    const shut = page.locator('.modal.lock');
+    if (!(await shut.count())) await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    t.check('closed while the break runs', /on a break/.test(await shut.textContent()) && /Back in/.test(await shut.textContent()), await shut.textContent());
+    await page.clock.runFor(70000);
+    t.check('the dialog says when it is over', /You can play again now/.test(await shut.textContent()), await shut.textContent());
+    await page.locator('.modal button', { hasText: 'Back to lobby' }).click();
+    await page.clock.runFor(1000);
+    await page.evaluate(() => { location.hash = '#/whack'; });
+    await page.clock.runFor(1500);
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await page.clock.runFor(1500);
+    t.check('and the game starts', (await page.locator('.modal').count()) === 0 && (await page.locator('.mg-overlay').isHidden()) && parseFloat(await page.locator('.mg-time').textContent()) > 0, await page.locator('.mg-time').textContent());
+  },
+
+  async quietrecent(t) {
+    // With pop-ups quiet, a table round's unlock is still findable: Your numbers lists it under Recent.
+    const page = await t.page({ seed: { balance: 5000, settings: { quietToasts: true } } });
+    await rollDice(page, t.base);
+    await page.waitForTimeout(1500);
+    t.check('no pop-up names it', (await page.locator('.toast', { hasText: 'Achievement unlocked' }).count()) === 0);
+    await open(page, t.base, '#/progress');
+    const recent = await page.locator('.pg-recent-list li strong').allTextContents();
+    t.check('Recent lists what the round unlocked', recent.length >= 1 && recent.some((x) => /First/i.test(x)), JSON.stringify(recent));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

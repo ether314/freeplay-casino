@@ -94,9 +94,6 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
   Check: `bigfile`.
 - Screen readers hear a result once: the `status` text after a round is not repeated by the card's own label. Check:
   extend `resultvoice` to count announcements per round in all nine.
-- With "Quiet achievement pop-ups" on, a table round's unlock is still findable: Your numbers' "Recent" lists it first.
-  Check: `quietrecent`.
-- A break that ends while the page is open reopens the mini-games without a reload. Check: `breakends`.
 
 
 
@@ -272,6 +269,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Two behaviors proved (2026-12-24).** A break that runs out with the page open lets a mini-game start without a
+  reload (`breakends`); with pop-ups quiet, a table round's unlock is listed under Recent (`quietrecent`). Both already
+  worked.
 - **Your numbers stays quick fully expanded (2026-12-24).** All 200 moves and every achievement listed: a redraw stays
   under 150 ms (about 40 to 50 ms when measured). Guard added to `redraw`.
 - **The features check can run in two halves (2026-12-24).** `FEATURE_PART=1/2` then `2/2`: 342 scenarios, each once,
