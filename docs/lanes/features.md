@@ -88,6 +88,16 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- `frame.js` `SKINS` and the mini-game rows of `js/card-skin.js` `STAGES` must agree. Check: `skinsmap` reads both files
+  and fails on a mini-game sheet named in one and not the other.
+- A mini-game opened on a slow connection shows its skin's art without the board resizing under the start card. Check:
+  extend `slowsheet` to compare the board's box before and after the sheet arrives, all nine.
+- Result cards at 667 by 375 (a small phone held sideways) are whole, as at 844 by 390. Check: add the size to
+  `cardsfitside` if it is not there.
+- The features check takes 443 s of the 600 s allowed. Split it so a run can take half the scenarios, keeping one
+  command for all. Check: `FEATURE_PART=1/2` and `2/2` together run every name once.
+- Your numbers with 200 history entries and every "Show all" open redraws in under 150 ms. Check: extend `redraw`.
+
 
 
 ## Decisions
@@ -263,7 +273,7 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 - **Buttons stay put while art arrives (2026-12-24).** `css/chestskin.css`, loaded on demand, pushed "Open the chest"
   down 130 px on a slow connection, and the claim buttons under it up to 215 px. It now loads with the page (cross-lane,
-  `index.html`). Check: `lateart`.
+  `index.html`). Check: `lateart`. Whole-lobby smoke 2026-12-24 10:44 UTC on `55121d719`: 500 routes, no errors.
 - **Leaving games mid-round leaves nothing behind (2026-12-24).** All nine, three laps: elements, listeners and timers
   stay flat. Guard: `navleak`. (The 60 frames a second seen on Arcade afterwards are the header's sound bars while music
   plays, as designed.)
