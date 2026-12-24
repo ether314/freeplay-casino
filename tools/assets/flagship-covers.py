@@ -986,8 +986,8 @@ def scene_dragontiger():
     felt_table("#8c1218")
     gold = gold_print()
     cream = material("cream", (0.85, 0.78, 0.58), 0.8)
-    lettering("DRAGON", (-1.62, 2.3, 0.005), 0.58, gold)
-    lettering("TIGER", (1.62, 2.3, 0.005), 0.58, cream)
+    lettering("DRAGON", (-1.45, -1.72, 0.005), 0.55, cream)  # in front: the lobby's badge sits over the top left corner
+    lettering("TIGER", (1.45, -1.72, 0.005), 0.55, cream)
     for x in (-1.62, 1.62):
         ring((x, -0.02, 0.004), 1.32, 0.022, gold)
     card("Ks", (-1.62, 0.0, 0.03), 0.07, w=1.5, lift=0.42)
@@ -997,7 +997,7 @@ def scene_dragontiger():
     lettering("VS", (0, -0.15, 0.17), 0.36, material("vsink", (0.12, 0.004, 0.006), 0.5))
     chip_stacks((("black", -3.3, -0.35, 8), ("red", -2.85, -1.2, 4), ("green", 3.3, -0.35, 7), ("violet", 2.85, -1.2, 5), ("blue", 0.0, -1.55, 3)))
     table_light()
-    camera((0, 0.22, 0.45), 7.4, 70, 45, dof=(0, -0.2, 0.6), fstop=0.4)
+    camera((0, -0.27, 0.45), 7.4, 70, 45, dof=(0, -0.2, 0.6), fstop=0.4)
     GLINTS.extend([((0.28, -0.3, 0.2), 0.020, 220), ((-3.3, -0.35, 0.85), 0.012, 180), ((3.3, -0.35, 0.75), 0.012, 180)])
 
 
@@ -1014,7 +1014,7 @@ def scene_threecard():
     chip_stacks((("red", -2.95, -0.35, 8), ("blue", -2.3, -0.6, 5), ("green", 2.55, -0.55, 7), ("black", 3.05, 0.05, 10)))
     table_light()
     camera((0, 0.12, 0.55), 6.9, 70, 43, dof=(0, -0.4, 0.8), fstop=0.4)
-    GLINTS.extend([((1.55, 0.3, 1.45), 0.020, 220), ((-2.95, -0.35, 0.85), 0.012, 180), ((3.05, 0.05, 1.0), 0.012, 180)])
+    GLINTS.extend([((-2.95, -0.35, 0.85), 0.012, 180), ((3.05, 0.05, 1.0), 0.012, 180)])
 
 
 for o in list(bpy.data.objects):
