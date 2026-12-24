@@ -637,7 +637,7 @@ export function mount(root, ctx) {
       h(
         'ol',
         { class: 'pg-road', 'aria-label': 'Level titles' },
-        LEVEL_TITLES.slice(first, first + 5).map(([from, name]) => h('li', { class: lb.level >= from ? 'reached' : '' }, h('b', { text: String(from) }), h('span', { text: name }))),
+        LEVEL_TITLES.slice(first, first + 5).map(([from, name]) => h('li', { class: lb.level >= from ? 'reached' : '', 'data-rank': String(from) }, h('b', { text: String(from) }), h('span', { text: name }))),
       ),
       h('p', { class: 'muted small pg-days', text: daysLine(st.stats.days || 0) }),
     );

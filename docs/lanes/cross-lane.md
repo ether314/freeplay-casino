@@ -1391,3 +1391,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane -> ui lane: removed 34 `.art.art-<game>` image-set lines from css/scene.css (never rendered: js/slot-covers.js covers those games) and their 414 images. Any lane: tile-sweep.cjs and the tile-sweep steps of art-checks.sh are gone with them.
 - 2026-12-24, art lane -> games lane: js/games/hintshop.js sets data-face on the cup at the reveal (and clears it on reset), and preloads that picture. Unblocks the art lane's Hint Shop cup (css/hintskin.css).
 - 2026-12-24, art lane -> games lane: js/games/letitride.js's `.lr-table` also takes `felt lr-felt` (styles in css/feltskin.css). Unblocks the art lane's table stage item.
+- 2026-12-24, art lane -> features lane: js/features/progress.js tags each level-title step with data-rank. Unblocks the art lane's rank coins (css/chestskin.css, which also dresses the daily chest and its opening animation).

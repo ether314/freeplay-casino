@@ -17757,3 +17757,6 @@ DONE session 1: the achievement medals (tools/assets/pg-medals.py, css/medalskin
 
 TAKEN session 1 (2026-12-24): the card shoe and discard tray on the felt card games (.felt on wide screens).
 DONE session 1: card shoe and discard tray (tools/assets/table-props.py, css/shoeskin.css, wide screens only; check: stage-skin --only felt). Next for session 1: a dealer's chip tray and a dealer button, same places.
+
+RESULT 2026-12-24 (bold-lovelace): playing cards were blank on the hosted and Docker builds (the CSP refused the blob: card pictures); fixed, and smoke.cjs now sends firebase.json's headers. LESSON: the local test server must send the production headers.
+RESULT 2026-12-24 (bold-lovelace): the daily chest and the nine rank coins (tools/assets/chest.py, css/chestskin.css). Checks: progress-check.cjs, features.cjs, 320 and 390 px screenshots.
