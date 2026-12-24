@@ -2,7 +2,8 @@
 // every lane has a checkered finish post (its ::after paints in the lane's box); six lanes; no horse runs past its lane's right edge.
 // Opens both routes at 390 and 1280 px and exits 1 on any failure. Usage: node tools/playtest/horse-stage.cjs (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { execFileSync } = require('child_process');
+const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
