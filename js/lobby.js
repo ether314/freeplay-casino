@@ -573,7 +573,7 @@ export function mount(root, ctx) {
     return h('a', { class: 'featured', href: '#/' + f.id, 'aria-label': 'Featured: ' + f.name + '. Today’s feature' /* UI-W409-1: distinct from the tile for this game in a links list */ },h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
   };
 
-  const mascot = (cls) => h('img', { class: cls, src: 'assets/ui/mascot.svg', alt: '', draggable: 'false' });
+  const mascot = (cls) => h('img', { class: cls, src: 'assets/ui/mascot.webp', srcset: 'assets/ui/mascot-330.webp 330w, assets/ui/mascot.webp 550w', sizes: cls === 'claim-mascot' ? '102px' : '(max-width: 640px) 155px, 258px', alt: '', draggable: 'false' });
   // What the claim card offers. It is redrawn only when this changes, so a focused button keeps the focus.
   const claimOffer = () => `${store.canClaimDaily()} ${store.canTopUp()}`;
   let claimDrawn = '';

@@ -1,0 +1,10 @@
+/* The croupier's chip stacks and rake at the right end of the roulette stage (art lane, 2026-12-24; assets/table/chip-stacks.webp,
+   tools/assets/chip-stacks.py). Only where the wood has room beside the result: a wide screen. Loaded on demand by js/card-skin.js. */
+@media (min-width: 1240px) and (min-height: 600px) {
+  html body .game .rl-top { position: relative; }
+  html body .game .rl-top .rl-side { margin-right: 140px; min-width: 0; } /* a long result or a full history wraps before the chips */
+  html body .game .rl-top::after {
+    content: ''; position: absolute; right: 8px; bottom: 8px; width: 156px; height: 104px; pointer-events: none;
+    background: url('../assets/table/chip-stacks.webp') center / contain no-repeat;
+  }
+}
