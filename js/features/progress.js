@@ -303,10 +303,11 @@ export function achievementXpSince(unlocked, start, defs = ACHIEVEMENTS) {
 }
 
 /** How many achievements were unlocked on or after the YYYY-MM-DD `start` (local midnight). Pure. */
-export function achievementsSince(unlocked, start) {
+export function achievementsSince(unlocked, start, defs = ACHIEVEMENTS) {
   const [y, m, d] = start.split('-').map(Number);
   const from = new Date(y, m - 1, d).getTime();
-  return Object.values(unlocked || {}).filter((t) => t >= from).length;
+  // only those that exist: a save may hold an id this version does not know
+  return defs.filter((a) => (unlocked || {})[a.id] >= from).length;
 }
 
 export function achievementXp(unlocked, defs = ACHIEVEMENTS) {
@@ -924,7 +925,7 @@ export function mount(root, ctx) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     // what the file holds, so a player knows it is the save they meant to keep
     const count = (n, one) => `${n.toLocaleString('en-US')} ${n === 1 ? one : one + 's'}`;
-    toast(`Progress saved to a file: ${saved.xp.toLocaleString('en-US')} XP, ${count(Object.keys(saved.achievements).length, 'achievement')}, ${count(Object.keys(saved.arcade.best).length, 'mini-game best')}`);
+    toast(`Progress saved to a file: ${saved.xp.toLocaleString('en-US')} XP, ${count(ACHIEVEMENTS.filter((a) => saved.achievements[a.id]).length, 'achievement')}, ${count(Object.keys(saved.arcade.best).length, 'mini-game best')}`);
   }
 
   async function importProgressFile(e) {
