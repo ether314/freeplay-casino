@@ -24,8 +24,9 @@
 //                appears on the game's screen or in its Paytable, as "N×" or "N to 1". LISTED, OVERSTATED (a shown multiple is more than was paid), UNSTATED (no pay on the screen or in the Paytable
 //                before the first bet), else UNLISTED with the unexplained multiples: read
 //                by hand (two bets or several lines add up to a multiple no table lists). NOBET, NOWIN. Exit 1 on OVERSTATED, UNSTATED or ERROR.
-//   --table      with --listed: each paying round must be a value of PAYS, BOOST_PAYS, WILD_PAYS or BOOST_WILD_PAYS, whichever
-//                this route and mode should pay (ONTABLE, OFFTABLE, NOTABLE where the game has no such table). Exit 1 on OFFTABLE.
+//   --table      with --listed: each paying round must be a value of the table this route and mode should pay: PAYS, BOOST_PAYS,
+//                WILD_PAYS or BOOST_WILD_PAYS, else PAY, MULTIPLES, MULTIPLE, VALUES or PRIZES with the same prefixes (ONTABLE,
+//                OFFTABLE, NOTABLE where the game has no such table, SUMS where a round adds several wins). Exit 1 on OFFTABLE.
 //   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
@@ -40,6 +41,8 @@ for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].
 const JOBS = Math.max(1, Number(opt.jobs || 4));
 const SEEDS = Math.max(1, Number(opt.seeds || 16));
 const START = 100000000; // hundredths: a wallet large enough that no bet is refused, the long search included
+// games whose rounds add several wins (cascades): --table cannot hold one round to one value of their table
+const SUMS = new Set(['clusterpop', 'gumdropfalls']);
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -411,20 +414,32 @@ async function listedCheck(browser, base, id) {
     if (!paid.size) return { id, verdict: 'NOWIN' };
     // --table: every paying round must be a value of the one table this route and mode should use (BOOST_WILD_PAYS for a Boost in Wild)
     if (opt.table) {
-      const key = (id.endsWith('boost') ? 'BOOST_' : '') + (opt.wild ? 'WILD_' : '') + 'PAYS';
-      const values = await page.evaluate(async ({ name, key }) => {
+      // a round of these adds several wins together, so no single value of the table can be asked of it
+      if (SUMS.has(id.replace(/boost$/, ''))) return { id, verdict: 'SUMS' };
+      const prefix = (id.endsWith('boost') ? 'BOOST_' : '') + (opt.wild ? 'WILD_' : '');
+      const found = await page.evaluate(async ({ name, prefix, wild }) => {
         let m;
         try { m = await import(`./js/games/${name}-math.js`); } catch { return null; }
         const out = [];
         const walk = (x) => { if (typeof x === 'number') out.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
+        // Multiplier Duo pays a prize times a multiplier
+        if (name === 'multiplierduo') {
+          const t = wild ? m[prefix.slice(0, -1)] : { prizes: m[`${prefix}PRIZES`], mults: m.MULTS };
+          for (const p of t.prizes) for (const x of t.mults) out.push(p * x);
+          return { key: `${prefix}prizes × mults`, values: [...new Set(out)], toOne: false };
+        }
+        const key = (wild ? ['PAYS', 'VALUES'] : ['PAYS', 'PAY', 'MULTIPLES', 'MULTIPLE', 'VALUES', 'PRIZES']).map((n) => prefix + n).find((k) => m[k] !== undefined);
+        if (!key) return null;
         walk(m[key]);
-        return out.length ? out : null;
-      }, { name: id.replace(/boost$/, ''), key });
-      if (!values) return { id, verdict: 'NOTABLE' };
+        // tables not named PAYS are written either as what comes back or as "N to 1": both readings count
+        return out.length ? { key, values: out, toOne: !key.endsWith('PAYS') } : null;
+      }, { name: id.replace(/boost$/, ''), prefix, wild: opt.wild });
+      if (!found) return { id, verdict: 'NOTABLE' };
+      const values = found.toOne ? found.values.flatMap((v) => [v, v + 1]) : found.values;
       const off = rounds.find((r) => !values.some((v) => Math.abs(r.back - Math.round(r.stake * v)) <= 1));
       return off
-        ? { id, verdict: 'OFFTABLE', note: `seed ${off.seed}: staked ${off.stake}, got ${off.back}; ${key} is ${values.join(' ')}` }
-        : { id, verdict: 'ONTABLE', note: `${rounds.length} paying rounds in ${key}` };
+        ? { id, verdict: 'OFFTABLE', note: `seed ${off.seed}: staked ${off.stake}, got ${off.back}; ${found.key} is ${found.values.join(' ')}` }
+        : { id, verdict: 'ONTABLE', note: `${rounds.length} paying rounds in ${found.key}` };
     }
     // the number on screen must not be more than what was paid (a multiple rounded up)
     const near = (x) => [...seen].filter((n) => Math.abs(n - x) < 0.0051);
