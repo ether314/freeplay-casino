@@ -88,6 +88,13 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- With reduce-motion set, nothing on Progress, Arcade or a mini-game card keeps animating. Check: `stillness`.
+- Tab order on Progress and Arcade follows the order on screen at 1280. Check: `taborder`.
+- Turning the phone mid-round keeps the board whole and the round running. Check: `rotate`.
+- With Sound off, no mini-game or progress action plays a sound. Check: `muted`.
+- After hundreds of rounds the save stays small and the history capped. Check: `savesize`.
+
+
 
 
 ## Decisions
@@ -261,6 +268,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Probes with nothing to fix (2026-12-24).** Pop-ups over the result card (one at a time, clear of the buttons), wider
+  spacing with everything shown, Gem Pairs card names, the reset dialog's focus, and a round ending while hidden. Checks:
+  `mgtoast`, `textspacingopen`, `cardnames`, `resetfocus`, `hiddenfinish`.
 - **"Last week" after the clocks change (2026-12-24).** It subtracted 7 × 24 hours, so for an hour after midnight on the
   Monday following spring forward the summary read "Your last week here". Now calendar days. Check: `lastweekclock`
   (the other week and day helpers were already calendar based).
