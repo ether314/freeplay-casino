@@ -1,0 +1,80 @@
+// Checks the level-up reveal: a new level shows one coin card and one chime; a new title says so; quiet toasts show nothing and
+// play nothing; reduced motion keeps the card without the confetti; the close button and the timeout both remove it.
+// Serves the repo on a free port for the run only. Usage: node tools/playtest/levelup-check.cjs   (about 20 seconds)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const report = { cases: {}, errors: [] };
+  const open = async (reduce) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => report.errors.push(e.message));
+    await page.addInitScript(() => { window.__sfxLog = []; });
+    await page.goto(base + '#/lobby', { waitUntil: 'load' });
+    await page.waitForTimeout(900);
+    return { context, page };
+  };
+  // XP 25 is level 2 (same title); XP 100 is level 3, "Regular", a new title
+  const grant = (page, id, xp) => page.evaluate(async ([id, xp]) => {
+    const S = await import('/js/store.js');
+    window.__sfxLog = [];
+    S.unlockAchievement(id, xp);
+    await new Promise((r) => setTimeout(r, 900));
+    return {
+      reveals: document.querySelectorAll('.lvl-reveal').length,
+      chimes: window.__sfxLog.filter((c) => c.name === 'chime').length,
+      title: document.querySelector('.lvl-title')?.textContent || null,
+      coin: document.querySelector('.lvl-coin')?.getAttribute('src') || null,
+      confetti: document.querySelectorAll('.fx-canvas').length,
+      calm: !!document.querySelector('.lvl-reveal.calm'),
+    };
+  }, [id, xp]);
+  try {
+    let { context, page } = await open(false);
+    report.cases.levelTwo = await grant(page, 'levelup-check-a', 25);
+    report.cases.newTitle = await grant(page, 'levelup-check-b', 75);
+    // a new title stays 4.2 s, then fades out for 0.4 s: wait for the card to go rather than sleep a fixed time
+    await page.waitForFunction(() => !document.querySelector('.lvl-reveal'), null, { timeout: 8000 });
+    report.cases.afterTimeout = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
+    await page.evaluate(async () => { (await import('/js/store.js')).setSetting('quietToasts', true); });
+    report.cases.quiet = await grant(page, 'levelup-check-c', 150);
+    await context.close();
+
+    ({ context, page } = await open(true));
+    report.cases.reduced = await grant(page, 'levelup-check-d', 25);
+    await page.click('.lvl-close', { timeout: 5000 });
+    await page.waitForFunction(() => !document.querySelector('.lvl-reveal'), null, { timeout: 8000 });
+    report.cases.afterClose = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
+    await context.close();
+
+    const c = report.cases;
+    report.ok = report.errors.length === 0
+      && c.levelTwo.reveals === 1 && c.levelTwo.chimes === 1 && /rank-1\.webp/.test(c.levelTwo.coin || '') && !c.levelTwo.title
+      && c.newTitle.reveals === 1 && c.newTitle.title === 'Regular' && c.newTitle.chimes === 1
+      && c.afterTimeout === 0
+      && c.quiet.reveals === 0 && c.quiet.chimes === 0
+      && c.reduced.reveals === 1 && c.reduced.calm && c.reduced.confetti === 0
+      && c.afterClose === 0;
+    console.log(JSON.stringify(report, null, 1));
+    if (!report.ok) process.exitCode = 1;
+  } catch (e) {
+    console.error(e.message.split('\n')[0]);
+    console.log(JSON.stringify(report, null, 1));
+    process.exitCode = 1;
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
