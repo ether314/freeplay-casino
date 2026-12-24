@@ -4226,6 +4226,27 @@ const scenarios = {
     t.check('a picture that cannot be had does not hold Start', true);
   },
 
+  async wide(t) {
+    // At 1920 wide, no paragraph on Arcade or Your numbers runs to a line too long to read.
+    const page = await t.page({ seed: {} });
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    for (const [route, sel] of [['arcade', '.arcade-page'], ['progress', '.pg-page']]) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForSelector(sel);
+      const got = await page.evaluate((s) => {
+        let longest = 0; let what = '';
+        for (const e of document.querySelectorAll(`${s} p`)) {
+          const range = document.createRange(); range.selectNodeContents(e);
+          const width = Math.max(0, ...[...range.getClientRects()].map((r) => r.width));
+          const chars = width / (parseFloat(getComputedStyle(e).fontSize) * 0.5); // half an em is about one letter
+          if (chars > longest) { longest = chars; what = e.textContent.slice(0, 40); }
+        }
+        return { longest: Math.round(longest), what, over: document.documentElement.scrollWidth - innerWidth };
+      }, sel);
+      t.check(`${route}: no line of over 90 characters, no sideways scroll`, got.longest > 20 && got.longest <= 90 && got.over <= 0, JSON.stringify(got));
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

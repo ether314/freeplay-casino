@@ -88,7 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- At 1920 wide, Arcade and Your numbers use the width without lines too long to read. Check: `wide`.
 
 
 
@@ -271,6 +270,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Wide screens (2026-12-24).** At 1920 the two pages keep the site's 880 px column; two gray paragraphs ran to 90 to
+  106 characters a line and now stop at 75. Check: `wide`.
 - **Features check time, measured and left alone (2026-12-24).** 405 s at six workers, under the 600 s a run is allowed.
   Nine workers: 340 s; eight: one click timed out in `toastclear`, so six stays (a flaky check costs more than a minute).
   Playing the card-fit games side by side took those two from 100 s to 33 s each and the whole run not at all (405 s):

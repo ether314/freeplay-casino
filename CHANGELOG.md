@@ -1,3 +1,7 @@
+## Features lane: easier reading on wide screens (2026-12-24)
+
+- Long notes on Arcade and Your numbers wrap sooner on a wide screen.
+
 ## Features lane: no blank boards on a slow connection (2026-12-24)
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
