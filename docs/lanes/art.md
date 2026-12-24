@@ -18044,3 +18044,4 @@ TAKEN galileo (2026-12-24): Ring Echo's wheel face (brass dividers, pins, the re
 DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyskin.css).
 
 TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
+DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/sectorskin.css).
