@@ -17835,3 +17835,4 @@ TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivor
 DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
+DONE session 1: covers for Coin Flip, Video Poker and Respin Wheel (game-covers.py s_coinflip/s_videopoker/s_respinwheel; art-checks --quick passes). The only lobby card left without a render is Pretty Girls (drawn keepers, left alone).

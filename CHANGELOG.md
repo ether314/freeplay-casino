@@ -2,6 +2,10 @@
 
 - Coming back to Arcade from a game, you land on that game's card.
 
+## Art lane: rendered lobby cards for Coin Flip, Video Poker and Respin Wheel (2026-12-24)
+
+- Their cards in the lobby (and the Boost ones) are now renders: a tossed gold coin, a held royal flush and the twelve-sector wheel.
+
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
