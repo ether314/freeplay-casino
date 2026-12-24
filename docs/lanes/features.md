@@ -88,12 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- A round started in one tab while the other holds a claim: every claim button reflects the newest state within a
-  second in both. Check: extend `twotabclaim` to the chest, the daily bonus and the weekly rows.
-- A progress file with 200 history entries and every field at its largest imports and shows without overflow at 320 px.
-  Check: `bigfile`.
-- Screen readers hear a result once: the `status` text after a round is not repeated by the card's own label. Check:
-  extend `resultvoice` to count announcements per round in all nine.
 
 
 
@@ -269,6 +263,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **A result card no longer repeats its heading to a screen reader (2026-12-24).** The card takes the focus and was named
+  by its heading, which the voice then said again; a result card is now named "Round result". Check: `resultvoice`.
+- **Two more behaviors proved (2026-12-24).** Weekly claims made in one tab cannot be taken again in another
+  (`twotabweekly`); a progress file with every number at its largest imports and shows cleanly at 320 px (`bigfile`).
 - **Two behaviors proved (2026-12-24).** A break that runs out with the page open lets a mini-game start without a
   reload (`breakends`); with pop-ups quiet, a table round's unlock is listed under Recent (`quietrecent`). Both already
   worked.

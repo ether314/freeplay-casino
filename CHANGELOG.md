@@ -1,3 +1,7 @@
+## Features lane: a result is said once (2026-12-24)
+
+- Screen readers no longer hear a mini-game result's heading twice.
+
 ## Features lane: buttons stay put on a slow connection (2026-12-24)
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.

@@ -2557,6 +2557,11 @@ const scenarios = {
     await page.keyboard.up('ArrowLeft');
     const said = await voice();
     t.check('the result is said: the heading and the words', /^(First score|Out of lives|New best, \+\d+)\. You caught \d+ points and earned \d+ XP\./.test(said), said);
+    const card = await page.locator('.mg-overlay').getAttribute('aria-label');
+    t.check('and the card, which takes the focus, does not say the heading again', card === 'Round result' && !said.includes(card), card);
+    // one announcement, from one place: no other live region on the page holds the same sentence
+    const others = await page.evaluate((x) => [...document.querySelectorAll('[aria-live], [role="status"], [role="alert"]')].filter((e) => !e.classList.contains('mg-voice') && e.textContent.trim() && x.includes(e.textContent.trim())).map((e) => e.className + ': ' + e.textContent), said);
+    t.check('and no other live region repeats it', others.length === 0, JSON.stringify(others));
     await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
     t.check('a new round starts with silence', (await voice()) === '');
   },
@@ -4618,6 +4623,64 @@ const scenarios = {
     await open(page, t.base, '#/progress');
     const recent = await page.locator('.pg-recent-list li strong').allTextContents();
     t.check('Recent lists what the round unlocked', recent.length >= 1 && recent.some((x) => /First/i.test(x)), JSON.stringify(recent));
+  },
+
+  async bigfile(t) {
+    // The fullest file there could be, numbers at their largest, loads on a small phone and nothing runs off the screen.
+    const huge = 9e15;
+    const ids = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const now = Date.now();
+    const file = {
+      format: 'freeplay-progress', version: 1, xp: huge,
+      arcade: { best: each(huge), plays: huge, counts: each(huge), recent: each([huge, huge, huge, huge, huge]), xp: huge },
+      games: Object.fromEntries(['dice', 'slots', 'blackjack', 'roulette', 'crash', 'hilo'].map((g) => [g, { rounds: huge, wagered: huge, won: 0, biggest: huge }])),
+      history: Array.from({ length: 200 }, (_, i) => ({ t: now - (200 - i) * 3600000, k: i % 3 ? 'bet' : 'win', g: 'blackjack', a: huge, b: huge })),
+      stats: Object.fromEntries(['rounds', 'wagered', 'won', 'wins', 'days', 'seconds', 'biggestWin', 'chests', 'chestXp', 'picks', 'dailyClaims', 'slabs', 'memoryGames', 'pairs', 'reactionGames', 'taps', 'catchGames', 'crowns', 'echoRounds', 'lockpickGames', 'guesses', 'cracks', 'gems', 'perfects'].map((k) => [k, huge])),
+    };
+    const page = await t.page({ seed: {}, width: 320 });
+    await open(page, t.base, '#/progress');
+    const marker = await page.evaluate(async () => (await import('/js/store.js')).exportProgress().format);
+    file.format = marker;
+    await page.locator('input[type=file]').setInputFiles({ name: 'big.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+    await page.waitForTimeout(1200);
+    for (const route of ['progress', 'arcade']) {
+      await open(page, t.base, '#/' + route);
+      for (const key of ['all-achievements', 'all-history', 'all-days']) {
+        const b = page.locator(`[data-k="${key}"]`);
+        if (await b.count()) await b.click();
+      }
+      if (route === 'arcade') await page.locator('.arcade-fold').click();
+      await page.waitForTimeout(500);
+      const got = await page.evaluate(() => ({
+        loaded: JSON.parse(localStorage.getItem('freeplay.v1')).history.length,
+        over: document.documentElement.scrollWidth - innerWidth,
+        odd: (document.querySelector('.view').innerText.match(/NaN|undefined|Infinity|\d+e\+\d+/g) || []).slice(0, 5),
+      }));
+      t.check(`${route}: loaded, no sideways scroll, no NaN or exponent on screen`, got.loaded === 200 && got.over <= 0 && got.odd.length === 0, JSON.stringify(got));
+    }
+  },
+
+  async twotabweekly(t) {
+    // The same for the weekly claims: claimed in one tab, an already open second tab cannot take them again.
+    const W = await weekly();
+    const huge = { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], claimed: [] };
+    const page = await t.page({ seed: { week: huge } });
+    await open(page, t.base, '#/progress');
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    const keys = await page.locator('.pg-weekly-claim:enabled').evaluateAll((els) => els.map((e) => e.dataset.k));
+    for (const k of keys) await page.locator(`[data-k="${k}"]`).click();
+    const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')));
+    const xp = (await read()).xp;
+    await other.bringToFront();
+    await other.waitForTimeout(400);
+    const shown = await other.locator('.pg-weekly-claim').evaluateAll((els) => els.map((e) => ({ off: e.disabled, text: e.textContent })));
+    for (const k of keys) await other.locator(`[data-k="${k}"]`).click({ force: true, timeout: 2000 }).catch(() => {});
+    await other.waitForTimeout(300);
+    const after = await read();
+    t.check('all three were claimed once', keys.length === 3 && after.week.claimed.length === 3 && after.xp === xp, JSON.stringify({ keys, claimed: after.week.claimed, xp: after.xp, want: xp }));
+    t.check('and the second tab shows them as claimed', shown.length === 3 && shown.every((b) => b.off && b.text === 'Claimed'), JSON.stringify(shown));
   },
 
   async echolead(t) {
