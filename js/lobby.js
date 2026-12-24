@@ -289,7 +289,10 @@ export const artRoulette = () => h('div', { 'aria-hidden': 'true', class: 'art a
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
 const RECENT_KEY = 'freeplay.recent';
 const RECENT_MAX = 4;
+// When storage refuses the write, the list is kept here and read back first, so the row still shows the games opened this visit.
+let recentUnsaved = null;
 export function recentIds() {
+  if (recentUnsaved) return recentUnsaved.slice();
   try {
     const ids = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
     return Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
@@ -301,8 +304,10 @@ export function rememberGame(id) {
   try {
     const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
     localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+    recentUnsaved = null;
   } catch {
-    /* storage blocked: the row just does not appear */
+    /* storage blocked: the list is kept in this page's memory, so the row still shows it for the visit */
+    recentUnsaved = ids;
   }
 }
 

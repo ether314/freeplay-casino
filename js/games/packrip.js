@@ -18,8 +18,22 @@ const SET_KEY = 'freeplay.packrip.set.v1';
 const binderKey = (setId) => (setId === 'glowfen' ? 'freeplay.packrip.binder.v1' : `freeplay.packrip.binder.${setId}.v1`); // the first set keeps its original key, so no one loses a binder
 const TIER_KEY = 'freeplay.packrip.tier.v1';
 const BEST_KEY = 'freeplay.packrip.best.v1';
-const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; } };
-const readBinder = (setId = 'glowfen') => {
+// Storage can refuse a write (a private window, a full quota). The player's answer is then kept in this page's memory and read back first, so the
+// binder and the best pack still show it for the visit. A write that reaches storage clears the binder's memory copy, so another tab's saved binder
+// is read again once storage works. The best pack only goes up, so its memory copy is the highest total seen this visit.
+const unsavedBinders = new Map(); // set id -> the binder a refused write could not save
+let bestThisVisit = 0;
+export const readBest = () => {
+  let stored = 0;
+  try { stored = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { /* storage blocked: this visit's memory below */ }
+  return Math.max(stored, bestThisVisit);
+};
+export function rememberBest(total) {
+  if (total > bestThisVisit) bestThisVisit = total;
+  try { localStorage.setItem(BEST_KEY, String(total)); } catch { /* blocked storage: the best pack is kept for this visit */ }
+}
+export const readBinder = (setId = 'glowfen') => {
+  if (unsavedBinders.has(setId)) return unsavedBinders.get(setId);
   try {
     const v = JSON.parse(localStorage.getItem(binderKey(setId)) || '{}');
     return v && typeof v === 'object' ? v : {};
@@ -27,11 +41,13 @@ const readBinder = (setId = 'glowfen') => {
     return {};
   }
 };
-const writeBinder = (b, setId = 'glowfen') => {
+export const writeBinder = (b, setId = 'glowfen') => {
   try {
     localStorage.setItem(binderKey(setId), JSON.stringify(b));
+    unsavedBinders.delete(setId);
   } catch {
-    /* private window or blocked storage: the binder is for show, the game still plays */
+    /* private window or blocked storage: the binder is kept in this page's memory, so the cards still count for the visit */
+    unsavedBinders.set(setId, b);
   }
 };
 
@@ -491,7 +507,7 @@ export function mount(root, ctx) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     if (dead) return;
-    if (total > readBest()) { try { localStorage.setItem(BEST_KEY, String(total)); } catch { /* blocked storage: not remembered */ } }
+    if (total > readBest()) rememberBest(total);
     visit.packs += 1; visit.byTier[pending.tier.id] = (visit.byTier[pending.tier.id] || 0) + 1; visit.staked += stake; visit.returned += ret;
     recent.unshift(total);
     recent.length = Math.min(recent.length, 5);
