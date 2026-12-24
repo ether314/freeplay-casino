@@ -1,0 +1,191 @@
+// The game families (js/families.js, css/families.css). Serves the repo on a free port under the hosted headers and checks:
+//   - every lobby route has a family, no id is listed twice and no listed id is missing from the lobby;
+//   - every route, played at a 320 px phone: the screen names its family, the game's own dark parts get the family's
+//     tokens, the parts with no background of their own get its backdrop (no game's art is replaced), and the shared
+//     light parts keep the tokens of css/theme.css;
+//   - the family lettering adds no sideways overflow or spilled text (measured with the family on and off);
+//   - the lobby, header, footer and a dialog keep the theme tokens, and the same holds at 390 and 1280 px.
+// Usage: node tools/playtest/families-check.cjs      (needs Playwright with Chromium)
+//   FAMILIES_GAMES=dice,slots   only these routes (default: every lobby route)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
+const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
+const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
+
+const problems = [];
+const fail = (m) => { if (problems.length < 60) problems.push(m); };
+
+// The tokens the light parts must keep, read from the text of css/theme.css, so a rule that leaked onto :root is caught too.
+const rootBlock = read('css/theme.css').match(/\n:root \{([\s\S]*?)\n\}/);
+const THEME = Object.fromEntries([...(rootBlock ? rootBlock[1] : '').matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+// a token that names another (--display: var(--fun)) is compared by the value it resolves to
+for (const k of Object.keys(THEME)) for (let i = 0; i < 4; i++) THEME[k] = THEME[k].replace(/var\((--[a-z0-9-]+)\)/g, (all, n) => THEME[n] || all);
+for (const t of ['--gold', '--gold2', '--line', '--panel', '--display']) if (!THEME[t]) fail(`cannot read ${t} from the :root of css/theme.css`);
+
+if (/(animation|transition|@keyframes)\s*[:\s]/.test(read('css/families.css').replace(/\/\*[\s\S]*?\*\//g, ''))) fail('css/families.css moves something: it must stay colour and lettering only');
+
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { ...HEADERS, 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+// In the page: what one open route looks like. `theme` is the light tokens, `id` the route.
+async function look({ id, theme, tokens }) {
+  const { familyOf } = await import('./js/families.js');
+  const out = [];
+  const view = document.querySelector('main.view');
+  const family = familyOf(id);
+  const flat = (s) => s.replace(/\s+/g, ' ').trim();
+  const token = (el, t) => flat(getComputedStyle(el).getPropertyValue(t));
+  const name = (el) => el.tagName.toLowerCase() + (el.classList.length ? '.' + [...el.classList].join('.') : '');
+  if ((view.dataset.family || null) !== family) out.push(`main.view says family ${view.dataset.family || 'none'}, the registry says ${family}`);
+  const light = [document.body, ...document.querySelectorAll('.topbar, .footer, main.view, main.view .game-head, main.view .bet-line, main.view .chip, main.view .btn-primary, .modal, .modal .btn')]
+    .filter((el) => !el.closest('[data-isle]'));
+  for (const el of light) {
+    const off = tokens.filter((t) => theme[t] && token(el, t) !== flat(theme[t]));
+    if (off.length) { out.push(`light part ${name(el)} lost the theme.css token ${off[0]}: ${token(el, off[0])}`); break; }
+  }
+  const isles = [...view.querySelectorAll('[data-isle]:not([data-band])')].filter((el) => !el.parentElement.closest('[data-isle]'));
+  if (family && isles.length) {
+    const accent = token(view, '--fam-accent');
+    const bg = token(view, '--fam-bg');
+    if (!accent || !bg) out.push(`family ${family} has no --fam-accent or --fam-bg`);
+    for (const el of isles) {
+      if (token(el, '--gold') !== accent || token(el, '--isle-bg') !== bg) { out.push(`game part ${name(el)} did not get the ${family} tokens`); break; }
+    }
+  }
+  // the cloth goes only where a game names no background: every picture and gradient a game drew is still there
+  let cloth = 0;
+  if (family) {
+    const parts = [...view.querySelectorAll('[data-isle], [data-isle] *')];
+    const images = () => parts.map((el) => getComputedStyle(el).backgroundImage);
+    const on = images();
+    delete view.dataset.family;
+    const off = images();
+    view.dataset.family = family;
+    const art = (v) => (v.match(/url\([^)]*\)/g) || []).join();
+    parts.forEach((el, i) => {
+      const ours = on[i].includes('/assets/family/');
+      if (ours) cloth++;
+      if (ours ? off[i] !== 'none' || !on[i].includes(`bg-${family}.webp`) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
+    });
+  }
+  return { out: out.slice(0, 3), isles: isles.length, cloth };
+}
+
+// In the page: the sideways overflow of the page and the game parts whose content spills out of them.
+async function spill() {
+  await document.fonts.ready;
+  const els = [...document.querySelectorAll('main.view [data-isle], main.view [data-isle] *')];
+  return {
+    page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    spilled: els.flatMap((el, i) => (!(el instanceof SVGElement) && el.clientWidth > 0 && getComputedStyle(el).overflowX === 'visible' && el.scrollWidth > el.clientWidth + 2
+      ? [`${i}:${el.tagName.toLowerCase()}.${[...el.classList].join('.')} ${el.scrollWidth}/${el.clientWidth}`] : [])),
+  };
+}
+
+async function open(page, id) {
+  await page.evaluate((id) => { location.hash = '#/' + id; }, id);
+  await page.waitForFunction((id) => location.hash === '#/' + id && document.querySelector('main.view > section'), id, { timeout: 15000 });
+}
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' });
+    let errors = [];
+    page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+    await page.goto(base + '#/', { waitUntil: 'load' });
+    await page.waitForSelector('a.tile', { timeout: 15000 });
+    const tiles = await page.$$eval('a.tile', (els) => els.map((e) => (e.getAttribute('href') || '').replace(/^#\//, '')));
+    const sins = [...(read('js/games/sins.js').match(/export const SINS = \[([\s\S]*?)\n\];/) || ['', ''])[1].matchAll(/id: '([a-z0-9]+)'/g)].map((m) => m[1]);
+    const listed = [...read('js/main.js').matchAll(/\{ id: '([a-z0-9]+)', name:/g)].map((m) => m[1]);
+    const routes = [...new Set([...tiles, ...listed, ...sins])].filter(Boolean);
+
+    const registry = await page.evaluate(async () => (await import('./js/families.js')).FAMILIES);
+    if (Object.keys(registry).join() !== FAMILY_NAMES.join()) fail(`the families are ${Object.keys(registry).join()}, expected ${FAMILY_NAMES.join()}`);
+    const ids = Object.values(registry).flat();
+    for (const id of new Set(ids.filter((v, i) => ids.indexOf(v) !== i))) fail(`'${id}' is listed twice in js/families.js`);
+    const known = new Set(routes);
+    for (const id of ids) if (!known.has(id) && !known.has(id + 'boost')) fail(`js/families.js lists '${id}', which is not a route`);
+    const unmapped = await page.evaluate(async (routes) => { const { familyOf } = await import('./js/families.js'); return routes.filter((id) => !familyOf(id)); }, routes);
+    if (unmapped.length) fail(`routes with no family: ${unmapped.join(' ')}`);
+    for (const f of FAMILY_NAMES) {
+      const r = await page.request.get(`${base}assets/family/bg-${f}.webp`);
+      if (!r.ok()) fail(`assets/family/bg-${f}.webp is missing`);
+    }
+
+    const check = async (id, at) => {
+      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS });
+      for (const m of r.out) fail(`${id || 'lobby'} at ${at}px: ${m}`);
+      return r;
+    };
+    await check('', 320);
+    const only = (process.env.FAMILIES_GAMES || '').split(',').filter(Boolean);
+    const play = only.length ? only : routes;
+    let themed = 0;
+    const clothed = new Map();
+    const samples = new Map();
+    for (const id of play) {
+      try {
+        await open(page, id);
+        const r = await check(id, 320);
+        if (r.isles) themed++;
+        const family = await page.evaluate(() => document.querySelector('main.view').dataset.family);
+        if (r.cloth) clothed.set(family, (clothed.get(family) || 0) + 1);
+        if (r.isles && (samples.get(family) || []).length < 3) samples.set(family, [...(samples.get(family) || []), id]);
+        // on, off, on again: a picture or a 3D table still arriving must not be read as the lettering's doing
+        const setFamily = (f) => page.evaluate((f) => { const v = document.querySelector('main.view'); if (f) v.dataset.family = f; else delete v.dataset.family; }, f);
+        const on = await page.evaluate(spill);
+        await setFamily('');
+        const off = await page.evaluate(spill);
+        await setFamily(family);
+        const again = await page.evaluate(spill);
+        const wider = Math.min(on.page, again.page) - off.page;
+        if (wider > 1) fail(`${id} at 320px: the family makes the page ${wider}px wider`);
+        const bare = (x) => x.replace(/ .*/, '');
+        const added = again.spilled.filter((x) => on.spilled.some((y) => bare(y) === bare(x)) && !off.spilled.some((y) => bare(y) === bare(x)));
+        if (added.length) fail(`${id} at 320px: the family lettering spills out of its box: ${added.slice(0, 2).join(', ')}`);
+      } catch (e) { fail(`${id}: ${String(e.message || e).split('\n')[0]}`); }
+      for (const m of errors.slice(0, 2)) fail(`${id}: ${m}`);
+      errors = [];
+    }
+
+    if (!only.length) for (const f of FAMILY_NAMES) if (!clothed.get(f)) fail(`no ${f} route shows the family's backdrop`);
+
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await open(page, 'progress').catch(() => {});
+      await check('progress', width);
+      for (const id of [...samples.values()].flat()) {
+        await open(page, id);
+        await check(id, width);
+      }
+    }
+    await open(page, play[0]);
+    await page.locator('button.numbers-btn').click();
+    await page.waitForSelector('.modal', { timeout: 5000 });
+    await check(play[0], 1280);
+    for (const m of errors.slice(0, 2)) fail(m);
+
+    console.log(`families: ${play.length} routes played, ${themed} with marked game parts, ${FAMILY_NAMES.map((f) => `${f} ${registry[f] ? registry[f].length : 0}`).join(', ')}`);
+    console.log(`routes with the backdrop on a part: ${FAMILY_NAMES.map((f) => `${f} ${clothed.get(f) || 0}`).join(', ')}`);
+  } catch (e) {
+    fail(String(e.stack || e).split('\n').slice(0, 3).join(' '));
+  }
+  await browser.close();
+  server.close();
+  for (const p of problems) console.log('FAIL  ' + p);
+  console.log(problems.length ? `families check: ${problems.length} problem(s)` : 'families check passed');
+  process.exit(problems.length ? 1 : 0);
+});
