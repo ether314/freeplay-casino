@@ -111,6 +111,10 @@ out=$(python3 tools/assets/board-panels.py --check 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "board-panels" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -vE '^    |^#' | head -6; }
 fi
+# the rendered lobby covers are still the recorded renders (tools/assets/lobby_covers.py; about a second)
+out=$(node tools/check-covers.mjs 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "check-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -6; }
 if [ "${1:-}" != "--covers" ]; then  # --covers (queue 229 (2)): only the cover blocks below run
 # the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)
 out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?

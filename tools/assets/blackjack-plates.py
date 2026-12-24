@@ -2,7 +2,7 @@
 """The Blackjack table's pictures, from nothing: assets/blackjack/table-<wide|tall>-<base|boost>.webp, and the wide seat's
 smaller copy for 1x screens, table-wide-<base|boost>-1280.webp.
 
-    python3 tools/assets/blackjack-plates.py <work dir> [--samples 320] [--noise 0.012] [--scale 100] [--from-renders]
+    python3 tools/assets/blackjack-plates.py <work dir> [--samples 320] [--noise 0.012] [--scale 100] [--threads 2] [--from-renders]
 
 1. tools/assets/blackjack-felt.py prints the cloth's lettering for each table (Pillow).
 2. tools/assets/blackjack-table.py renders the table from the wide seat and from the phone's (Blender, Cycles).
@@ -12,7 +12,7 @@ smaller copy for 1x screens, table-wide-<base|boost>-1280.webp.
 
 --from-renders skips steps 1 and 2 and reads the renders already in the work directory (table-<view>-<variant>.png), to save the WebP files again.
 
-About 20 minutes on four cores at the default settings. js/bj3d.js draws the cards and chips over these pictures with the same camera.
+About 20 minutes on four cores; two threads by default (run it under `flock /tmp/hive-blender.lock`), about twice that. js/bj3d.js draws the cards and chips over these pictures with the same camera.
 """
 import os
 import subprocess
@@ -26,6 +26,7 @@ argv = sys.argv[1:]
 WORK = os.path.abspath(argv[0])
 opt = lambda name, default: argv[argv.index(name) + 1] if name in argv else default
 SAMPLES, NOISE, SCALE = opt('--samples', '320'), opt('--noise', '0.012'), opt('--scale', '100')
+THREADS = opt('--threads', '2')
 # the part of each picture that holds the lettering (shares of the picture, from its top left)
 LETTERING = {'wide': (0.22, 0.28, 0.78, 0.50), 'tall': (0.04, 0.31, 0.96, 0.55)}
 FROM_RENDERS = '--from-renders' in argv
@@ -42,7 +43,7 @@ def run(*cmd):
 def render(view, variant, border=None):
     if FROM_RENDERS:
         return Image.open(os.path.join(WORK, f'table-{view}-{variant}.png')).convert('RGB')
-    cmd = ['blender', '-b', '--python', os.path.join(HERE, 'blackjack-table.py'), '--', WORK, '--view', view, '--variant', variant,
+    cmd = ['blender', '-b', '-t', THREADS, '--python', os.path.join(HERE, 'blackjack-table.py'), '--', WORK, '--view', view, '--variant', variant,
            '--samples', SAMPLES, '--noise', NOISE, '--scale', SCALE]
     if border:
         cmd += ['--border', ','.join(str(v) for v in border)]

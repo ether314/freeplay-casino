@@ -1,6 +1,6 @@
-// Plinko, as online casinos stage it: a dark board with a pyramid of white pegs (8 to 16 rows, three pegs in the first), red balls that bounce
-// down it, and a row of buckets under the last row coloured from yellow in the middle to red at the edges. A panel beside the board (under it on
-// a phone) holds the bet amount with its ½ and 2× keys, the risk, the rows and a green Bet button. Each press of Bet drops one more ball, so
+// Plinko, as online casinos stage it: a dark felt board with a rim and a pyramid of brass pegs (8 to 16 rows, three pegs in the first), red balls
+// that bounce down it, and a row of buckets under the last row coloured from yellow in the middle to red at the edges. A panel beside the board (under it on
+// a phone) holds the bet amount with its ½ and 2× keys, the risk, the rows and a gold Bet button. Each press of Bet drops one more ball, so
 // several can be falling at once; the last four results stack up at the board's right side.
 //
 // Each ball's result is drawn when it is dropped: `rows` random bits, one per peg (1 is right), and the bucket is the number of set bits, so
@@ -15,9 +15,10 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { ROW_CHOICES, RISKS, multsFor, bucketFor, pathOf, multText } from './plinko-math.js';
 import { owedRound } from './owed.js';
 
-// the rendered peg and ball (art lane, from tools/assets/game-pieces.py); the board draws plain dots until they load
+// the rendered peg and ball (art lane: the brass stud from tools/assets/plinko_board.py, the ball from tools/assets/game-pieces.py); the board draws
+// plain dots until they load
 const piece = (name) => Object.assign(new Image(), { src: `assets/pieces/${name}.webp` });
-const PEG = piece('plk-peg');
+const PEG = piece('plk-peg-brass');
 const BALL = piece('plk-ball');
 const ready = (img) => img.complete && img.naturalWidth > 0;
 
@@ -207,7 +208,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     dots(pr * 0.55, pr * 0.9, pr * 1.15, 'rgba(0, 0, 0, 0.45)');
     const stud = pr * 1.25;
     if (ready(PEG)) for (const [x, y] of pegs) g2.drawImage(PEG, x - stud, y - stud, stud * 2, stud * 2);
-    else dots(0, 0, pr, '#fff');
+    else dots(0, 0, pr, '#d9a441');
     for (const b of balls) {
       const [x, y] = place(b, now);
       g2.fillStyle = 'rgba(0, 0, 0, 0.4)';

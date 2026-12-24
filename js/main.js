@@ -43,7 +43,8 @@ const lazy = (url) => ({
           h('button', { class: 'btn btn-primary big', type: 'button', text: 'Try again', onclick: () => location.reload() }),
           h('a', { class: 'btn btn-ghost', href: '#/', text: 'Back to the lobby' }))));
     });
-    return { unmount() { gone = true; inst?.unmount?.(); } };
+    // live(): the game has a timed round in the air (see realityCheck)
+    return { unmount() { gone = true; inst?.unmount?.(); }, live: () => !!inst?.live?.() };
   },
 });
 
@@ -1120,7 +1121,7 @@ function openNumbers() {
     { class: 'numbers' },
     h('div', { class: 'setting wrap' }, pageLink('#/progress', 'Progress'), pageLink('#/arcade', 'Arcade')),
     h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}\u00a0· ${se.rounds}\u00a0rounds\u00a0· ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
-    h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favored games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
+    h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average: the usual return is about 96% (roulette 97.3%, blackjack about 99% with the suggested chart). Short runs can look very different. Long runs do not. The Player-favored games, marked in the lobby, pay back about 102% on average as a group, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
     h('div', { class: 'setting' }, h('label', {}, 'Reality check every ', realitySel), h('button', { class: 'btn btn-ghost', text: 'Save', 'aria-label': 'Save reality check interval', onclick: () => {
       store.setRealityMinutes(Number(realitySel.value));
@@ -1169,6 +1170,12 @@ async function reality() {
     showLock(store.lockReason());
   }
   realityOpen = false;
+}
+
+// A timed round cannot wait, and the dialog would cover its Cash out: the check is held while the game on screen says a round is live
+// (Crash, Crash Boost), and the game calls ctx.roundSettled() as soon as that round ends.
+function realityCheck() {
+  if (store.realityDue() && !realityOpen && !current?.live?.()) reality();
 }
 
 // ---- sound: one big switch (music and effects together), a small options panel, and the M key ---------------------------
@@ -1268,7 +1275,7 @@ startTheme(); // light theme: marks each game's own dark parts (js/theme.js)
 startCardSkin(); // every card game's cards wear Blackjack's faces and back (js/card-skin.js, art lane)
 startSoundModes(); // the music follows the play: jackpot, big win, hot streak, high stakes ... (js/sound-modes.js, art lane)
 
-const ctx = { store, games: GAMES, ensurePlayable };
+const ctx = { store, games: GAMES, ensurePlayable, roundSettled: realityCheck };
 let current = null;
 let leftGame = null; // the game the last route showed, so the lobby can put focus back on its tile (UI-V13-4)
 function route(moveFocus = false) {
@@ -1316,7 +1323,7 @@ startAmbient();
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
   store.tickSecond();
-  if (store.realityDue() && !realityOpen) reality();
+  realityCheck();
 }, 1000);
 
 // If a break or limit is already active when the page loads, say so right away.

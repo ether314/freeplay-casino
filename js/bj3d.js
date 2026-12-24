@@ -39,10 +39,11 @@ const PLATE = (view, variant, stage) => `assets/blackjack/table-${view}-${varian
 const LAMP = [-0.14, 0.06, 1.08];
 const SHOE = { at: [0.292, 0.118], turn: (204 * Math.PI) / 180, len: 0.205, wid: 0.112 };
 const DISCARD = [-0.3, 0.125];
-// the holder (tools/assets/blackjack-table.py): turned 18 degrees, a 4 mm base, walls at its back and its left; a card lies in the middle of the 90 by 124 mm between them
+// the holder (tools/assets/blackjack-table.py): turned 18 degrees, a 4 mm base with the five cards burnt from the new shoe on it (they are in the
+// table's picture), walls at its back and its left; the pile lies on those five, in the middle of the holder
 const PILE_YAW = -Math.PI / 10;
 const PILE = [DISCARD[0] + 0.0013, DISCARD[1] - 0.0025];
-const PILE_Z = 0.0042;
+const PILE_Z = 0.0078; // the top of the five burnt cards
 const PILE_PITCH = 0.0008;
 const BESIDE = 0.108; // a stack beside a stack: a double beside the bet, a payout beside what it pays
 const TURNED_DX = 0.026; // a double's crosswise card lies this much further right, so the index of the card under it still shows
