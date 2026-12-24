@@ -34,18 +34,22 @@ if "--web" in sys.argv:
     for name in names:
         dst = os.path.join(out, name + ".webp")
         png = os.path.join(src, name + ".png")
-        if name.startswith("chest-"):  # the floor's faint shadow reaches the edges and reads as a grey box on a dark page: cut and feather it
+        if name.startswith("chest-"):  # the floor's shadow runs to the frame and shows as a box: fade it to an oval pool under the chest
             import numpy as np
             from PIL import Image
 
             px = np.array(Image.open(png).convert("RGBA")).astype(np.float32)
             h, w = px.shape[:2]
             a = px[..., 3]
-            x, y = np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)
-            ramp = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
-            window = (ramp(y / (0.04 * h)) * ramp((h - 1 - y) / (0.1 * h)))[:, None] * (ramp(x / (0.1 * w)) * ramp((w - 1 - x) / (0.1 * w)))[None, :]
-            faint = a < 235
-            a[faint] = (np.clip(a - 14, 0, None) * 255 / 241 * window)[faint]
+            ys, xs = np.nonzero(a >= 235)
+            cx, cy = (xs.min() + xs.max()) / 2.0, ys.max() - 0.17 * (ys.max() - ys.min())
+            rx, ry = 0.66 * (xs.max() - xs.min()), 0.36 * (ys.max() - ys.min())
+            yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+            t = np.clip((1.0 - np.hypot((xx - cx) / rx, (yy - cy) / ry)) / 0.45, 0, 1)
+            low = np.clip((h - 1 - yy) / (0.07 * h), 0, 1)  # and to nothing before the bottom edge
+            pool = t * t * (3 - 2 * t) * low * low * (3 - 2 * low)
+            shade = (a < 235) & (px[..., :3].max(axis=2) < 40)  # black and see-through: the shadow, not the chest's own soft edges
+            a[shade] = (np.clip(a - 14, 0, None) * 255 / 241 * pool)[shade]
             png = os.path.join(src, name + "-faded.png")
             Image.fromarray(np.clip(px + 0.5, 0, 255).astype(np.uint8), "RGBA").save(png)
         subprocess.run(["cwebp", "-q", "88", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", png, "-o", dst], check=True)
@@ -267,7 +271,7 @@ def shoot(name, w, h):
 for name in names:
     if name.startswith("chest-"):
         # one view for both, so the chest stays put when it opens
-        G.studio(27, 4.65, (0, -0.05, 1.04))
+        G.studio(27, 4.95, (0, -0.05, 1.11))
         holder = G.link(bpy.data.objects.new("turn", None))
         before = set(bpy.context.scene.collection.objects)
         chest(name == "chest-open")

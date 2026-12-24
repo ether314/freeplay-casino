@@ -17881,7 +17881,19 @@ RESULT 2026-12-24 (bold-lovelace, round 3): item 5 shipped: the winning `.vp-pay
 DONE session 1: the gem covers (mines, catch, whack, bracketpick; horses shows no gems). glass() in game-covers.py is the stone for any cover: a mirror-metal cut read flat, plain glass read pale, a glow read plastic; its own reflected-ray studio is what works.
 
 TAKEN session 1 (2026-12-24): Bucket Pick's five buckets as rendered enamel pails.
+
+RESULT 2026-12-24 (bold-lovelace): the chest renders' shadow fades to an oval pool and the open lid fits the frame (tools/assets/chest.py, view 4.95).
+Open for any art session, seen in round 3's screenshots, not claimed: (a) the lines between the new coins on Tree Height, Heap Swaps and Pairing Up are flat strokes: draw them as silver wire, gold when lit (check: those three tests and screenshots); (b) see whether other pay tables' winning rows are flat blocks as Video Poker's was (check: screenshots at 390 px).
+
 DONE session 1: Bucket Pick's pails (tools/assets/pails.py, css/pailskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): Pick a Suit's four suit buttons as rendered porcelain tiles.
+
+## Asset queue (bold-lovelace, round 4, 2026-12-24)
+
+1. The lines between the coins on Tree Height, Heap Swaps and Pairing Up are flat strokes: drawn as silver wire, gold when lit. Check: those three tests and screenshots.
+2. Winning rows on the other pay tables: find the flat-block ones and light them as Video Poker's is. Check: screenshots at 390 px, the games' tests.
+
+TAKEN bold-lovelace (2026-12-24): round 4 items 1 and 2.
+
 DONE session 1: Pick a Suit's tiles (tools/assets/suit-tiles.py, css/suittileskin.css; check: stage-skin --only felt). suit-tiles.py's pip() builds any suit as a solid for later pieces.
