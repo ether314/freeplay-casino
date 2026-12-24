@@ -17809,8 +17809,14 @@ TAKEN galileo (2026-12-24): the app icons (the crown: favicon, home-screen and i
 
 RESULT 2026-12-24 (bold-lovelace): queue item 3 shipped: a velvet coin pouch (tools/assets/coin-pouch.py) on the Add button, lobby card and out-of-tokens dialog.
 TAKEN bold-lovelace (2026-12-24): item 4, the weekly challenge rosettes.
+
+RESULT 2026-12-24 (bold-lovelace): queue item 4 shipped: four prize rosettes (tools/assets/rosette.py) on the weekly challenge rows, by `data-id` in css/chestskin.css (no change to js/features/).
+TAKEN bold-lovelace (2026-12-24): item 5, the crown on Video Poker's big wins.
+
 RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (render, then --finish). Full color PNG: 256 colors banded the background. favicon.png is 9 KB; icon-512 is 257 KB and only fetched on install.
 
 DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/chipstackskin.css, from 1240 px; check: stage-skin --only felt).
+
+RESULT 2026-12-24 (bold-lovelace): queue item 5 shipped: the app icon's crown (tools/assets/crown-banner.py on crown-icon.py's render) above Video Poker's big-win banner (css/vpheldskin.css). Round 2's queue is done.
 
 TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
