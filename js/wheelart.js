@@ -1,5 +1,6 @@
 // The Lucky Wheel's face, drawn from the same SEGMENTS table the game spins on, so the picture cannot drift from the odds.
-// Layers, back to front: the slices (a shade from the hub to the edge, gold dividers), rendered brass spokes on their edges, the labels (outlined, so they read on
+// Layers, back to front: the slices (a shade from the hub to the edge, gold dividers; a rendered lacquer face, assets/wheel/face.webp, takes their
+// place once it has loaded), rendered brass spokes on their edges, the labels (outlined, so they read on
 // any slice, and set along the radius on thin slices so they stay inside them), and over them a rendered brass rim with lamps
 // and a hub cap (a drawn rim and hub stand in until it loads). It turns with the wheel, so it carries no highlight that
 // would have to stay put.
@@ -50,19 +51,38 @@ export function buildWheelArt(segments) {
   // the drawn rim, lamps and hub: the render below replaces them once it has loaded
   const drawn = [...svg.querySelectorAll(':scope > circle'), glows, bulbs];
 
-  // slices
+  // slices (the drawn fallback for the lacquer face below)
   let start = 0;
   const spans = [];
+  const drawnSlices = [];
   segments.forEach((seg, i) => {
     const span = (seg.chance / 100) * 360;
     const end = start + span;
     const [x0, y0] = point(SLICE_R, start);
     const [x1, y1] = point(SLICE_R, end);
-    defs.append(el('radialGradient', { id: 'wa-s' + i, gradientUnits: 'userSpaceOnUse', cx: 100, cy: 100, r: SLICE_R }, [stop(0, shade(seg.color, -0.5)), stop(0.6, seg.color), stop(1, shade(seg.color, 0.18))]));
-    svg.append(el('path', { d: `M100 100 L${num(x0)} ${num(y0)} A${SLICE_R} ${SLICE_R} 0 ${span > 180 ? 1 : 0} 1 ${num(x1)} ${num(y1)} Z`, fill: `url(#wa-s${i})`, stroke: '#f1d37e', 'stroke-width': 0.7, 'stroke-linejoin': 'round' }));
+    const grad = el('radialGradient', { id: 'wa-s' + i, gradientUnits: 'userSpaceOnUse', cx: 100, cy: 100, r: SLICE_R }, [stop(0, shade(seg.color, -0.5)), stop(0.6, seg.color), stop(1, shade(seg.color, 0.18))]);
+    defs.append(grad);
+    const path = el('path', { d: `M100 100 L${num(x0)} ${num(y0)} A${SLICE_R} ${SLICE_R} 0 ${span > 180 ? 1 : 0} 1 ${num(x1)} ${num(y1)} Z`, fill: `url(#wa-s${i})`, stroke: '#f1d37e', 'stroke-width': 0.7, 'stroke-linejoin': 'round' });
+    svg.append(path);
+    drawnSlices.push(grad, path);
     spans.push({ seg, mid: start + span / 2, span });
     start = end;
   });
+  // the lacquer face (tools/assets/wheel-face.py): slices at the same odds, painted with a coat of lacquer. It lies over the drawn slices, which come
+  // away once it has loaded; if it fails, the drawn slices stay. The gold lines on the edges stay either way, so the dividers never depend on the picture.
+  const face = el('image', { href: 'assets/wheel/face.webp', x: 0, y: 0, width: 200, height: 200 });
+  face.addEventListener('load', () => {
+    for (const n of drawnSlices) n.remove();
+  }, { once: true });
+  svg.append(face);
+  const seams = el('g', { fill: 'none', stroke: '#f1d37e', 'stroke-width': 0.7, 'stroke-linecap': 'round' });
+  let seam = 0;
+  for (const { span } of spans) {
+    const [sx, sy] = point(SLICE_R, seam);
+    seams.append(el('line', { x1: 100, y1: 100, x2: num(sx), y2: num(sy) }));
+    seam += span;
+  }
+  svg.append(seams);
   // the lip where the slices meet the groove
   svg.append(el('circle', { cx: 100, cy: 100, r: SLICE_R, fill: 'none', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 }), el('circle', { cx: 100, cy: 100, r: 86.5, fill: 'none', stroke: '#5a3a0c', 'stroke-width': 1.2 }));
 
