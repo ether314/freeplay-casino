@@ -1419,5 +1419,9 @@ Format: `date | lane | files | item unblocked | commit`
 
 - 2026-12-24, art lane (galileo) in `js/games/slots.js` and `js/games/sins.js` (games lane): a machine may pass `ctx.picture` and `ctx.winSrcset`, which the sins use for their rendered symbols (`assets/sins/3d`); the Paytable names the machine's own wild and scatter.
 - 2026-12-24, art (bold-lovelace): js/games/dice.js also sets --roll on the track wrapper, so css/plaqueskin.css can ride a rendered pointer to the result.
+- 2026-12-24, art (bold-lovelace): css/videopoker.css lets the hand be 620px wide from 700px up, so the five cards sit inside the felt's rim (app.css capped it at 520px).
+
 
 - 2026-12-24, art lane (galileo): `css/gumdropfalls.css` (splash picture) and `css/scratch.css` (Pick a Box fallback picture) point at rendered files; one url each.
+- 2026-12-24, art: seen while skinning the toggles, for the ui or games lane: at 390x844 Mines' mine-count row is half under the sticky bet bar at first load, and mines.js marks the starting count with aria-pressed only (no .on).
+- 2026-12-24, art lane (galileo) in `js/lobby.js` and `css/app.css` (ui lane): removed the never-drawn `.mini-wheel` element and its rules; the roulette tile is the rendered cover.
