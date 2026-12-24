@@ -100,8 +100,8 @@ def ball(G, loc, r, color, label=None, ink="#141418"):
     x, y, z = loc
     G.sphere(r, G.lacquer(color, 0.06), loc)
     if label is not None:
-        G.cyl(r * 0.64, r * 0.14, G.lacquer("#fffaf0", 0.2), (x, y - r * 0.91, z), (90, 0, 0), round_=r * 0.03)
-        G.text(str(label), r * (0.95 if len(str(label)) < 2 else 0.78), G.lacquer(ink, 0.3), (x, y - r * 0.99, z), (90, 0, 0), depth=0.02)
+        G.cyl(r * 0.64, r * 0.14, G.lacquer("#fffaf0", 0.2), (x, y - r * 0.95, z), (90, 0, 0), round_=r * 0.03)
+        G.text(str(label), r * (0.95 if len(str(label)) < 2 else 0.78), G.lacquer(ink, 0.3), (x, y - r * 1.04, z), (90, 0, 0), depth=0.02)
 
 
 def pawn(G, color, loc, k=1.0, tilt=0.0, label=None):

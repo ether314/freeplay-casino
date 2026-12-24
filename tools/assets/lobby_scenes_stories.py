@@ -2,7 +2,7 @@
 # tools/assets/game-covers.py): each story acted out by a few large props, in place of a snapshot of its panel with its rows of text.
 import math
 
-from lobby_common import arrow, ball, block, mark, outline, pad, pawn, rod, rope, tile
+from lobby_common import arrow, block, mark, pad, pawn, rod, rope, tile
 
 
 def roombooking(G):
