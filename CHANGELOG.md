@@ -1,3 +1,7 @@
+## Games lane: Cycle Count's header on a phone (2026-12-24)
+
+Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on separate lines on a phone, pushing the board down. They now share one row, like every other game.
+
 ## Games lane: American spelling (2026-12-24)
 
 Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
