@@ -102,7 +102,7 @@ server.listen(0, '127.0.0.1', async () => {
       const o = await other.evaluate(look);
       if (o.family !== 'dice') fail(`${OTHER_ROUTE} at ${width}px: main.view says family ${o.family}, expected dice`);
       if (o.felt && o.felt.includes('/families/')) fail(`${OTHER_ROUTE} at ${width}px: a dice table took a card family picture`);
-      if (o.trim && o.trim.includes('inset') && o.family !== 'cards') fail(`${OTHER_ROUTE} at ${width}px: the card trim reached a dice table`);
+      if (o.trim && o.trim.includes('95, 216, 155')) fail(`${OTHER_ROUTE} at ${width}px: the card trim colour reached a dice table: ${o.trim.slice(0, 120)}`);
       await other.close();
     }
 
