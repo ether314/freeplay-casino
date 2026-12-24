@@ -17798,3 +17798,5 @@ QUEUE CLOSED 2026-12-24 (bold-lovelace): items 1 and 2 of "Asset queue (bold-lov
 5. Video Poker's big wins (royal flush, straight flush, four of a kind): a rendered crown on the win banner. Check: a forced hand's screenshot.
 
 TAKEN bold-lovelace (2026-12-24): items 1 and 2 (Video Poker's and the card rows' backs, the HELD plaque).
+
+RESULT 2026-12-24 (bold-lovelace): queue items 1 and 2 shipped: card backs in every `.hl-card.ghost` place and Video Poker's HELD nameplate (tools/assets/held-plaque.py, css/vpheldskin.css). Open (seen, not fixed): in the .hl-row card games at 390 px the cards overlap the felt's rail top and bottom; it needs more padding in css/feltskin.css without pushing Deal below a sideways phone's screen (landscape-check.cjs).

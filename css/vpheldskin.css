@@ -1,0 +1,3 @@
+/* Video Poker's HELD mark (art lane, 2026-12-24): a struck brass nameplate (tools/assets/held-plaque.py) in place of the flat yellow tag. The word stays in
+   the page for tests; js/card-skin.js loads this once the game is on screen. */
+html body .videopoker .vp-card .vp-held { width: min(54px, var(--vp-w)); aspect-ratio: 174 / 66; padding: 0; border-radius: 0; font-size: 0; background: url(../assets/table/vp-held.webp) center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)); }
