@@ -2,6 +2,10 @@
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
 
+## Art lane: a brass rail for Dice Roll (2026-12-24)
+
+- Dice Roll and Boost Dice show their 1 to 100 track as a brass rail, and a gold pointer with a ruby rides to the roll.
+
 ## Art lane: racing lanes for Dice Race and Track Pick (2026-12-24)
 
 - The lanes are walnut with a brass rim and step marks; Dice Race's progress runs as gold and violet lacquer rods.
