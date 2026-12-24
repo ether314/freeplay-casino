@@ -17882,3 +17882,5 @@ DONE session 1: the gem covers (mines, catch, whack, bracketpick; horses shows n
 
 TAKEN session 1 (2026-12-24): Bucket Pick's five buckets as rendered enamel pails.
 DONE session 1: Bucket Pick's pails (tools/assets/pails.py, css/pailskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Pick a Suit's four suit buttons as rendered porcelain tiles.
