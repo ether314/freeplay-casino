@@ -1,5 +1,5 @@
-# The Whack-a-Gem pit, rendered (art lane, 2026-12-15, queue item 27): a rocky pit seen from above and in front (a violet-grey stone rim round a dark floor) in two layers,
-# so an item can rise from inside it -- `hole-back` (rim and floor) is the hole's background and `hole-rim` (the front half of the rim alone) is drawn over the item, which then
+# The Whack-a-Gem pit, rendered (art lane, 2026-12-15, queue item 27; 2026-12-24 a carnival well: a moulded, riveted brass rim round a velvet-lined
+# pit, in place of the grey stone ring), seen from above and in front, in two layers, so an item can rise from inside it -- `hole-back` (rim and floor) is the hole's background and `hole-rim` (the front half of the rim alone) is drawn over the item, which then
 # comes up from behind the lip. The bomb is the Mines one (tools/assets/mines-pieces.py), since 2026-12-23.
 #
 #   blender -b -P tools/assets/whack-pieces.py -- --out DIR --kind hole [--scale 2] [--samples 192] [--ss 2]
@@ -12,6 +12,7 @@ import sys
 
 import bmesh
 import bpy
+from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
@@ -161,66 +162,54 @@ def render(path):
     print("wrote", path)
 
 
-def stone():
-    """Violet-grey rock: two tones mixed by noise, a strong rough bump."""
-    m = new_mat("stone")
-    nt = m.node_tree
-    b = principled(m)
-    b.inputs["Roughness"].default_value = 0.72
-    b.inputs["Specular IOR Level"].default_value = 0.35
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (7.0, 7.0, 7.0)
-    nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Detail"].default_value = 8.0
-    nz.inputs["Roughness"].default_value = 0.62
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.065, 0.047, 0.105, 1)
-    ramp.color_ramp.elements[1].color = (0.26, 0.22, 0.33, 1)
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.65
-    bump.inputs["Distance"].default_value = 0.03
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
-    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
-    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
-    return m
+def revolve(name, profile, m, steps=144):
+    """A solid of revolution about z from a list of (radius, height) points."""
+    verts = [(r * math.cos(math.tau * i / steps), r * math.sin(math.tau * i / steps), z) for i in range(steps) for r, z in profile]
+    n = len(profile)
+    faces = [(i * n + j, ((i + 1) % steps) * n + j, ((i + 1) % steps) * n + j + 1, i * n + j + 1) for i in range(steps) for j in range(n - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    for f in me.polygons:
+        f.use_smooth = True
+    me.materials.append(m)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    return o
 
 
 def hole(layer):
-    """The pit: a rocky dome with a round pit cut clean through it, and (for the back layer) a dark floor inside."""
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.46, segments=96, ring_count=48, location=(0, 0, 0))
-    dome = bpy.context.object
-    dome.name = "dome"
-    dome.scale = (1.0, 1.0, 0.3)
-    bpy.ops.object.transform_apply(scale=True)
-    dome.data.materials.append(stone())
-    bpy.ops.object.shade_smooth()
-    tex = bpy.data.textures.new("rock", "CLOUDS")
-    tex.noise_scale = 0.16
-    tex.noise_depth = 4
-    dm = dome.modifiers.new("rough", "DISPLACE")
-    dm.texture = tex
-    dm.strength = 0.045
-    dm.mid_level = 0.5
-    bpy.context.view_layer.objects.active = dome
-    bpy.ops.object.modifier_apply(modifier="rough")
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.3, depth=2.0, vertices=96, location=(0, 0, 0))
-    cut = bpy.context.object
-    cut.name = "cut"
-    bo = dome.modifiers.new("pit", "BOOLEAN")
-    bo.operation = "DIFFERENCE"
-    bo.object = cut
-    bo.solver = "EXACT"
-    bpy.context.view_layer.objects.active = dome
-    bpy.ops.object.modifier_apply(modifier="pit")
-    bpy.data.objects.remove(cut, do_unlink=True)
-    bpy.ops.mesh.primitive_circle_add(radius=0.305, fill_type="NGON", vertices=96, location=(0, 0, -0.02))
+    """The well: a moulded, riveted brass ring round a velvet-lined pit, and (for the back layer) a dark floor inside."""
+    brass = new_mat("well-brass")  # polished, not the brushed gold(): a fairground rim catches the lamps
+    bb = principled(brass)
+    bb.inputs["Base Color"].default_value = (0.83, 0.5, 0.14, 1)
+    bb.inputs["Metallic"].default_value = 1.0
+    bb.inputs["Roughness"].default_value = 0.2
+    for loc, energy, size in (((0.2, -2.4, 0.9), 14, 1.6), ((-2.4, 0.8, 1.2), 22, 0.5), ((1.6, 2.2, 1.0), 26, 0.4)):  # something for the metal to mirror
+        d = bpy.data.lights.new("strip", "AREA")
+        d.energy, d.size = energy, size
+        o = bpy.data.objects.new("strip", d)
+        bpy.context.collection.objects.link(o)
+        o.location = loc
+        o.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    revolve("ring", [(0.300, 0.104), (0.306, 0.130), (0.326, 0.142), (0.345, 0.130), (0.352, 0.110), (0.364, 0.110), (0.375, 0.134),
+                     (0.405, 0.148), (0.438, 0.130), (0.450, 0.100), (0.452, 0.070), (0.466, 0.050), (0.468, 0.008), (0.458, -0.01)], brass)
+    velvet = new_mat("velvet")
+    b = principled(velvet)
+    b.inputs["Base Color"].default_value = (0.11, 0.006, 0.035, 1)
+    b.inputs["Roughness"].default_value = 0.85
+    b.inputs["Sheen Weight"].default_value = 0.6
+    b.inputs["Sheen Tint"].default_value = (0.8, 0.25, 0.4, 1)
+    noise_bump(velvet, 90.0, 0.25)
+    revolve("lining", [(0.292, -0.03), (0.3, 0.02), (0.3, 0.104)], velvet)
+    for k in range(10):
+        a = math.tau * (k + 0.5) / 10
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022, location=(0.406 * math.cos(a), 0.406 * math.sin(a), 0.146))
+        bpy.context.object.data.materials.append(brass)
+        bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_circle_add(radius=0.305, fill_type="NGON", vertices=96, location=(0, 0, -0.025))
     floor = bpy.context.object
     floor.name = "floor"
-    floor.data.materials.append(glossy("pit-floor", (0.003, 0.002, 0.008), 0.8, (0.05, 0.02, 0.15), 0.18))
+    floor.data.materials.append(glossy("pit-floor", (0.004, 0.001, 0.006), 0.8, (0.08, 0.01, 0.05), 0.14))
     floor.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.0
     if layer == "rim":
         floor.hide_render = True

@@ -527,6 +527,20 @@ server.listen(0, async () => {
   }
   ok('topdie: the pick plaques');
 
+  // Dice Race's and Track Pick's lanes are renders (css/racelaneskin.css): walnut, a brass rim, and lacquer rods
+  for (const [route, sel] of [['dicerace', '.dr-track'], ['trackpick', '.trk-track']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/racelaneskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/racelaneskin.css did not load`));
+    const got = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes('pieces/lane-wood.webp')).length, sel);
+    if (got) fail(`${route}: ${got} lanes are not walnut`);
+    if (route === 'dicerace' && !(await page.evaluate(() => [...document.querySelectorAll('.dr-fill')].every((e) => getComputedStyle(e).borderImageSource.includes('lane-rod') && getComputedStyle(e).backgroundImage === 'none')))) fail('dicerace: a rod still shows the old fill');
+    await page.waitForTimeout(300);
+    for (const n of ['lane-wood', 'lane-rim']) if (page.hits[`/assets/pieces/${n}.webp`] !== 200) fail(`${route}: ${n}.webp came back ${page.hits[`/assets/pieces/${n}.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('dicerace, trackpick: the racing lanes');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
