@@ -3,6 +3,10 @@
 - On the narrowest phones, the daily rows on Your numbers are easier to read.
 - With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
 
+## Art lane: medals on achievement pop-ups (2026-12-24)
+
+- The "Achievement unlocked" pop-up now shows that achievement's struck medal (bronze, silver or gold), the same one the progress page gives it.
+
 ## Features lane: Arcade records at large text (2026-12-24)
 
 - With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.

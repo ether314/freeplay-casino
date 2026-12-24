@@ -18045,3 +18045,4 @@ DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyski
 
 TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
 12. TAKEN bold-lovelace (2026-12-24): a struck gold laurel medal on the "Achievement unlocked" pop-ups.
+RESULT (item 12): shipped, with one change of plan: the pop-up reuses the progress page medals (pg-medals.webp, cut to 88 px and inlined by tools/assets/toast-medals.py), so each achievement shows the same bronze, silver or gold in both places. Checks: features toastclear 20/20, no request during a round.
