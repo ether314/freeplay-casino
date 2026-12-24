@@ -1,39 +1,44 @@
-/* Plinko, staged as online casinos stage it: a dark board of white pegs with red balls, a row of buckets from yellow (middle) to red (edges),
-   and a panel with the bet amount, the risk, the rows and a green Bet button: beside the board on a desktop, under it on a phone.
+/* Plinko, staged as online casinos stage it: a dark felt board with a brass rim and brass pegs, red balls, a row of buckets from yellow (middle) to red (edges),
+   and a panel with the bet amount, the risk, the rows and a gold Bet button (the theme's brass, as on the other tables): beside the board on a desktop, under it on a phone.
    js/games/plinko.js writes --plk-g (the peg pitch, px) and --plk-n (the number of buckets) on the board. Loaded after scratch.css. */
-.plk-stage { --plk-bg: #0f212e; --plk-panel: #213743; --plk-line: #2f4553; --plk-dim: #b1bad3; --plk-green: #00e701;
+.plk-stage { --plk-bg: #0f212e; --plk-panel: #213743; --plk-line: #2f4553; --plk-dim: #b1bad3; --plk-gold: #ffd54a;
   display: grid; grid-template-columns: 300px minmax(0, 1fr); width: min(100%, 1000px); margin: 0 auto; border-radius: 14px; overflow: hidden;
   background: var(--plk-bg); color: #fff; box-shadow: 0 0 0 1px rgba(15, 33, 46, 0.9), 0 18px 40px rgba(30, 12, 60, 0.28); font-family: var(--body, system-ui, sans-serif); }
 .plk-panel { background: var(--plk-panel); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .plk-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .plk-label { font-size: 13px; font-weight: 700; color: var(--plk-dim); letter-spacing: 0.01em; }
 .plk-pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
-.plk-amount { display: flex; align-items: stretch; height: 48px; /* 44 px keys inside the 2 px frame */ border-radius: 6px; background: var(--plk-line); padding: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
-.plk-amount .plk-cur { display: grid; place-items: center; width: 30px; border-radius: 4px 0 0 4px; background: var(--plk-bg); color: #ffc533; font-weight: 800; font-size: 15px; }
-.plk-stage .plk-amount-input { flex: 1; min-width: 0; height: auto; border: 0; border-radius: 0 4px 4px 0; margin: 0; padding: 0 8px 0 2px; background: var(--plk-bg); color: #fff; font: 700 15px/1 var(--body, system-ui, sans-serif); font-variant-numeric: tabular-nums; box-shadow: none; }
-.plk-stage .plk-key { width: 46px; min-width: 44px; border: 0; border-radius: 0; margin: 0; padding: 0; background: transparent; color: #fff; font: 700 14px/1 var(--body, system-ui, sans-serif); cursor: pointer; }
-.plk-stage .plk-key + .plk-key { box-shadow: -2px 0 0 -0.5px var(--plk-bg); }
-.plk-stage .plk-key:hover:not(:disabled) { background: #557086; }
+.plk-amount { display: flex; align-items: stretch; height: 48px; /* 44 px keys inside the 2 px frame */ border-radius: 6px; background: linear-gradient(180deg, #ffe680 0%, #d99000 100%); padding: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+.plk-amount .plk-cur { display: grid; place-items: center; width: 30px; border-radius: 4px 0 0 4px; background: var(--plk-bg); color: var(--plk-gold); font-weight: 800; font-size: 15px; }
+.plk-stage .plk-amount-input { flex: 1; min-width: 0; height: auto; border: 0; border-radius: 0; margin: 0; padding: 0 8px 0 2px; background: var(--plk-bg); color: #fff; font: 700 15px/1 var(--body, system-ui, sans-serif); font-variant-numeric: tabular-nums; box-shadow: none; }
+.plk-stage .plk-key { width: 46px; min-width: 44px; border: 0; border-radius: 0; margin: 0; padding: 0; background: var(--plk-bg); color: var(--plk-gold); /* dark under the gold text: on the gold frame itself it read 1.1:1 */ font: 700 14px/1 var(--body, system-ui, sans-serif); cursor: pointer; }
+.plk-stage .plk-key + .plk-key { box-shadow: inset 2px 0 0 var(--plk-line); }
+.plk-stage .plk-key:last-child { border-radius: 0 4px 4px 0; }
+.plk-stage .plk-key:hover:not(:disabled) { background: var(--plk-line); }
 .plk-stage .plk-key:disabled { opacity: 0.45; cursor: default; }
-.plk-stage .plk-select { height: 44px; width: 100%; border: 2px solid var(--plk-line); border-radius: 6px; margin: 0; padding: 0 34px 0 10px; background: var(--plk-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.4 1.2 6 5.8l4.6-4.6' fill='none' stroke='%23b1bad3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px; color: #fff; font: 700 15px/1 var(--body, system-ui, sans-serif); -webkit-appearance: none; appearance: none; cursor: pointer; }
-.plk-stage .plk-select:hover:not(:disabled) { border-color: #557086; }
+.plk-stage .plk-select { height: 44px; width: 100%; border: 2px solid #b8862b; border-radius: 6px; margin: 0; padding: 0 34px 0 10px; background: var(--plk-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.4 1.2 6 5.8l4.6-4.6' fill='none' stroke='%23b1bad3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px; color: #fff; font: 700 15px/1 var(--body, system-ui, sans-serif); -webkit-appearance: none; appearance: none; cursor: pointer; }
+.plk-stage .plk-select:hover:not(:disabled) { border-color: var(--plk-gold); }
 .plk-stage .plk-select:disabled { opacity: 0.55; cursor: default; }
 .plk-stage .plk-select option { background: #fff; color: #0f212e; }
-.game.plinko .plk-stage .btn.plk-go { width: 100%; height: 52px; min-height: 52px; margin: 2px 0 0; padding: 0 16px; border: 0; border-radius: 6px; background: var(--plk-green); color: #05080a; font: 800 16px/1 var(--body, system-ui, sans-serif); letter-spacing: 0; text-transform: none; text-shadow: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25); transform: none; cursor: pointer; }
-.game.plinko .plk-stage .btn.plk-go:hover:not(:disabled) { background: #1fff20; }
-.game.plinko .plk-stage .btn.plk-go:active:not(:disabled) { transform: scale(0.985); }
+.game.plinko .plk-stage .btn.plk-go { width: 100%; height: 52px; min-height: 52px; margin: 2px 0 0; padding: 0 16px; border: 1.5px solid #d99000; border-radius: 99px; background: linear-gradient(180deg, #ffe680 0%, #ffcf3a 46%, #ffb400 54%, #ffca3e 100%); color: #3a2000; font: 400 18px/1 var(--fun, var(--body, system-ui, sans-serif)); letter-spacing: 0.04em; text-transform: none; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); box-shadow: 0 3px 0 #d99000, 0 10px 22px rgba(245, 154, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.75); transform: none; cursor: pointer; }
+.game.plinko .plk-stage .btn.plk-go:hover:not(:disabled) { filter: brightness(1.06); }
+.game.plinko .plk-stage .btn.plk-go:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #d99000, 0 4px 10px rgba(245, 154, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.75); }
 .game.plinko .plk-stage .btn.plk-go:disabled { opacity: 0.5; cursor: default; }
 .plk-stage :is(.plk-amount-input, .plk-key, .plk-select, .plk-go):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .game.plinko .plk-stage .dice-message.plk-msg { margin: 0; min-height: 20px; padding: 0; background: none; border: 0; text-align: left; font: 700 14px/1.4 var(--body, system-ui, sans-serif); letter-spacing: 0; color: var(--plk-dim); text-shadow: none; -webkit-text-fill-color: currentColor; filter: none; }
-.game.plinko .plk-stage .dice-message.plk-msg.win { color: #4dff5c; }
+.game.plinko .plk-stage .dice-message.plk-msg.win { color: var(--plk-gold); }
 .game.plinko .plk-stage .dice-message.plk-msg.lose { color: var(--plk-dim); }
 
 .plk-board { position: relative; min-width: 0; padding: 14px 64px 20px 20px; display: flex; flex-direction: column; align-items: center; }
-.plk-pegs { width: min(100%, 620px, max(300px, calc(100vh - 330px))); }
+/* The felt picture is stretched to the box (the box is not square on a short phone), so the brass rim is a CSS ring of fixed width on top of it:
+   it stays round and even on any box. The ring is drawn under the pegs (isolation keeps it inside the board). */
+.plk-pegs { position: relative; isolation: isolate; border-radius: 48px; width: min(100%, 620px, max(300px, calc(100vh - 330px))); background: url('../assets/pieces/plk-felt.webp') center / 100% 100% no-repeat, #16323f; }
+.plk-pegs::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 7px #b8842c, inset 0 0 0 8px #ffdb78, inset 0 0 0 9px #8a5e1f; }
 .plk-canvas { display: block; width: 100%; }
 .plk-buckets { display: flex; width: calc(var(--plk-g, 20px) * var(--plk-n, 17)); margin-top: 2px; }
 .plk-bucket { flex: 1 1 0; min-width: 0; height: min(calc(var(--plk-g, 20px) * 0.86), 36px); margin: 0 max(1px, calc(var(--plk-g, 20px) * 0.05)); border-radius: max(2px, calc(var(--plk-g, 20px) * 0.14)); display: grid; place-items: center;
-  background: var(--plk-c, #ffc000); box-shadow: 0 max(2px, calc(var(--plk-g, 20px) * 0.12)) 0 var(--plk-d, #9e7700); color: #000; font-weight: 800; font-size: clamp(7px, calc(var(--plk-g, 20px) * 0.34), 13px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  background: url('../assets/pieces/plk-bucket.webp') center / 100% 100% no-repeat, var(--plk-c, #ffc000); background-blend-mode: multiply; box-shadow: 0 max(2px, calc(var(--plk-g, 20px) * 0.12)) 0 var(--plk-d, #9e7700); color: #000; font-weight: 800; font-size: clamp(7px, calc(var(--plk-g, 20px) * 0.34), 13px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .plk-buckets.tight .plk-bucket { letter-spacing: -0.05em; }
 .plk-bucket.hit { animation: plk-dip 0.32s ease-out; }
 @keyframes plk-dip { 0% { transform: translateY(0); } 38% { transform: translateY(34%); filter: brightness(1.25); } 100% { transform: translateY(0); } }
