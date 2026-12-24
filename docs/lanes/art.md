@@ -17739,9 +17739,11 @@ DONE 2026-12-24 (next line but one): remove the dead tile rules and the 414 imag
 RESULT 2026-12-24: removed the 34 unrendered tile rules, 414 images (5.3 MB), 25 ladder families, the density report, tile-sweep.cjs and tile-box-copies.py. ref-check, art-checks --quick and the lobby DOM scan clean. The *-backdrop-webp.py wrappers for breaker, catch, draw, gemstack, marbles, mines, pegs, pusher, stack, swap and whack name families that did not exist before this either. The dice tray and Whack booth may now use brighter brass if wanted.
 RESULT 2026-12-24: bg-catch is a modeled cave with soft focus on the far wall (tools/assets/catch-backdrop.py; `preview` renders a quick look). The stage loads 28 KB at 1x, 47 KB at 2x. LESSON: fine rock detail tripled the 2x copy; depth of field fixed size and readability together. Next open: Quick Draw's stage backdrop (mostly behind the pad), then survey the remaining stage backdrops at 390 px for flat shapes.
 
-RESULT 2026-12-24 (session 1): Let It Ride's cards on the felt (css/feltskin.css); Lucky Numbers uses Keno's rendered balls (css/lotteryskin.css). TAKEN by session 1: lottery, the table games and dealer props; please leave them out of the other queue's survey. Next: the lottery's draw tray as a rendered brass chute.
+RESULT 2026-12-24 (session 1): Let It Ride's cards on the felt (css/feltskin.css); Lucky Numbers uses Keno's rendered balls (css/lotteryskin.css). 
 
 RESULT 2026-12-24: Let It Ride uses the shared felt. audit, contrast, landscape-check and its two game checks clean. LESSON: a taller table pushed Deal below a sideways phone's screen; run tools/ui/landscape-check.cjs when a stage grows. Survey of 12 table games found the other classic tables already on felt.
 RESULT 2026-12-24: Lucky Numbers' picks and draw use the lotto ball renders (css/ballskin.css). Viewed blackjack, roulette, hilo, chuckaluck, fivecard, shutbox, yacht, dice, scratch, twinwheels, doubles, acehunt at 390 px: already rendered.
 
 RESULT 2026-12-24 (session 1): both art sessions had put Let It Ride on felt; the .lr-felt version (the other session's) stays and session 1's .lr-table rules are removed.
+
+RESULT 2026-12-24 (session 1): Lucky Numbers' grid is balls too (css/lotteryskin.css; picks and draw stay css/ballskin.css). The art sessions have twice built the same piece at once: before starting one, write `TAKEN <session> <route>` here and ship that line first.

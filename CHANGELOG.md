@@ -1,6 +1,6 @@
-## Art lane: Lucky Numbers plays with rendered balls (2026-12-24)
+## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
-- Lucky Numbers' grid, draw and picks are glossy lottery balls: violet for your picks, green for matches, red for drawn numbers you did not pick.
+- The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
 
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 

@@ -175,9 +175,9 @@ server.listen(0, async () => {
   // Lucky Numbers plays with the rendered balls (css/lotteryskin.css)
   {
     const page = await open('lottery');
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('.lt-num'), '::before').backgroundImage.includes('keno/balls.webp'), null, { timeout: 5000 }).catch(() => fail('lottery: the numbers are not rendered balls'));
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.lt-num'), '::before').backgroundImage.includes('pieces/lotto-white.webp'), null, { timeout: 5000 }).catch(() => fail('lottery: the numbers are not rendered balls'));
     await page.waitForTimeout(300);
-    if (page.hits['/assets/keno/balls.webp'] !== 200) fail(`lottery: assets/keno/balls.webp came back ${page.hits['/assets/keno/balls.webp']}`);
+    if (page.hits['/assets/pieces/lotto-white.webp'] !== 200) fail(`lottery: assets/pieces/lotto-white.webp came back ${page.hits['/assets/pieces/lotto-white.webp']}`);
     if (page.errs.length) fail(`lottery: page error ${page.errs[0]}`);
     await page.close();
   }

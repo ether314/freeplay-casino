@@ -1,24 +1,16 @@
-/* Lucky Numbers plays with Keno's rendered lottery balls (art lane, 2026-12-24; assets/keno/balls.webp, tools/assets/keno-balls.py: four balls in a
-   1024 by 256 sheet). The same four states: ivory (plain), violet (your pick), emerald (a match) and crimson (drawn, not yours). The number stays real
-   text over the ball's white disc, so screen readers and the playtests read it as before. Loaded on demand by js/card-skin.js. Sizes are unchanged:
-   the ball is drawn as tall as its cell and centered in it. */
-html body .lottery .lt-num,
-html body .lottery .lt-num:hover:not(:disabled) { --lt-ball: 0%; position: relative; isolation: isolate; background: transparent; border-color: transparent; border-radius: 50%; color: #2a1840; font-weight: 800; text-shadow: none; box-shadow: none; }
-html body .lottery .lt-num::before {
+/* Lucky Numbers' number grid is lottery balls too (art lane, 2026-12-24): the same renders css/ballskin.css puts on the picks and the draw
+   (assets/pieces/lotto-*.webp). Ivory until picked, gold when picked, red when drawn but not yours; a match stays gold with a green glow. The number
+   stays real text over the ball. Loaded on demand by js/card-skin.js. Sizes are unchanged: the ball is drawn as tall as its cell and centered in it. */
+html body .game.lottery .lt-num,
+html body .game.lottery .lt-num:hover:not(:disabled) { position: relative; isolation: isolate; background: transparent; border-color: transparent; border-radius: 50%; color: #1b1230; font-weight: 800; text-shadow: none; box-shadow: none; }
+html body .game.lottery .lt-num::before {
   content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; height: calc(100% + 4px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
-  background: url('../assets/keno/balls.webp') var(--lt-ball) 0 / 400% 100% no-repeat; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5); pointer-events: none;
+  background: url('../assets/pieces/lotto-white.webp') center / contain no-repeat; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45); pointer-events: none;
 }
-html body .lottery .lt-num::after { content: none; }
-html body .lottery .lt-num:hover:not(:disabled) { filter: brightness(1.08); }
-html body .lottery .lt-num:disabled { opacity: 0.6; }  /* dimmed, still a ball */
-html body .lottery .lt-num.on, html body .lottery .lt-num.on:hover:not(:disabled) { --lt-ball: 33.3333%; color: #2c0f70; }
-html body .lottery .lt-num.on::before { box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(154, 99, 255, 0.8); }
-html body .lottery .lt-num.drawn, html body .lottery .lt-num.drawn:hover:not(:disabled) { --lt-ball: 100%; color: #5a0a18; }
-html body .lottery .lt-num.on.drawn, html body .lottery .lt-num.on.drawn:hover:not(:disabled) { --lt-ball: 66.6667%; color: #063a1c; }
-html body .lottery .lt-num.on.drawn::before { box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5), 0 0 14px rgba(47, 224, 160, 0.85); }
-
-/* the draw and your picks */
-html body .lottery .lt-ball { background: url('../assets/keno/balls.webp') 0 0 / 400% 100% no-repeat; color: #2a1840; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }
-html body .lottery .lt-ball.hit { background-position: 66.6667% 0; color: #063a1c; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45), 0 0 16px rgba(47, 224, 160, 0.8); }
-html body .lottery .lt-ball::after { content: none; }
-html body .lottery .lt-pick.set { border: 0; background: url('../assets/keno/balls.webp') 33.3333% 0 / 400% 100% no-repeat; color: #2c0f70; font-weight: 800; }
+html body .game.lottery .lt-num::after { content: none; }
+html body .game.lottery .lt-num:hover:not(:disabled) { filter: brightness(1.08); }
+html body .game.lottery .lt-num:disabled { opacity: 0.6; }  /* dimmed, still a ball */
+html body .game.lottery .lt-num.drawn:disabled { opacity: 1; }
+html body .game.lottery .lt-num.drawn::before { background-image: url('../assets/pieces/lotto-red.webp'); }
+html body .game.lottery .lt-num.on::before { background-image: url('../assets/pieces/lotto-gold.webp'); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 196, 50, 0.9); }
+html body .game.lottery .lt-num.on.drawn::before { box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45), 0 0 0 3px #2fe0a0, 0 0 16px rgba(47, 224, 160, 0.9); }

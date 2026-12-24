@@ -50,7 +50,7 @@ const STAGES = [
   ['.felt, .hl-row', 'css/feltskin.css'],
   ['.rl-top', 'css/roulettestage.css'],
   ['.kn-board', 'css/kenoballs.css'],
-  ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers plays with Keno's rendered balls (css/lotteryskin.css)
+  ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
   ['.coin3d, .cp-coin, .ft-coin, .lr-coin, .hrw-die, .rf-coin, .prw-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
