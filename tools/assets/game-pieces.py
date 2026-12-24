@@ -329,6 +329,10 @@ def wheel(name, n, shades):
     zc = 5.0
     G.cyl(4.96, 0.5, G.walnut(), (0, 0.35, zc), (90, 0, 0), round_=0.14)
     G.ring(4.72, 0.22, G.gold(0.2), (0, 0.05, zc), (90, 0, 0))
+    on, dim = G.mat("#fff2c0", 0.3, emit=2.6), G.mat("#ffc454", 0.3, emit=0.8)  # the rim lamps of the other wheels (Lucky, Money, Respin)
+    for k in range(24):
+        a = math.radians(k * 15 + 7.5)
+        G.sphere(0.17, on if k % 2 == 0 else dim, (4.72 * math.sin(a), -0.17, zc + 4.72 * math.cos(a)))
     for k in range(n):
         mid = k * 360 / n
         pts = [(4.5 * math.cos(math.radians(mid - 90 - 180 / n + j * 360 / n / 24)), -4.5 * math.sin(math.radians(mid - 90 - 180 / n + j * 360 / n / 24))) for j in range(25)]
