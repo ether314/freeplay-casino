@@ -1,3 +1,7 @@
+## Features lane: a shorter Arcade page on phones (2026-12-24)
+
+- On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
+
 ## Features lane: saving before a reset (2026-12-24)
 
 - "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.

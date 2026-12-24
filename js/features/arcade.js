@@ -12,6 +12,9 @@ import { nextStarAt, starsFor } from './medals.js';
 import { weekStart } from './weekly.js';
 
 /** The top score for the games where it is known, taken from the games' own PERFECT constants. */
+// On a phone the table is folded under a button; it stays as the player left it for the visit.
+let tableOpen = false;
+
 export const PERFECT_SCORE = { strike: STRIKE_PERFECT, echo: ECHO_PERFECT, dig: DIG_PERFECT };
 
 export const ARCADE_GAMES = [
@@ -300,6 +303,19 @@ export function mount(root) {
     renderSort();
   }
 
+  const foldText = () => (tableOpen ? 'Hide the full table' : 'Show the full table');
+  const fold = h('button', {
+    class: 'btn btn-ghost arcade-fold',
+    'aria-controls': 'arcade-full',
+    'aria-expanded': String(tableOpen),
+    text: foldText(),
+    onclick: () => {
+      tableOpen = !tableOpen;
+      document.getElementById('arcade-full').classList.toggle('open', tableOpen);
+      fold.setAttribute('aria-expanded', String(tableOpen));
+      fold.textContent = foldText();
+    },
+  });
   const day = store.today();
   const top = topBests(st.arcade.best);
   root.append(h('section', { class: 'pg-page arcade-page' },
@@ -331,6 +347,8 @@ export function mount(root) {
       h('p', { class: 'arcade-chest muted small', text: `Daily chests pay ${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP.` })),
     top.length ? h('h3', { class: 'pg-h4', text: 'Your highest bests' }) : null,
     h('ol', { class: 'arcade-top' }, top.map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
+    fold,
+    h('div', { class: 'arcade-full' + (tableOpen ? ' open' : ''), id: 'arcade-full' },
     h('div', { class: 'arcade-tools' },
       h('label', { class: 'arcade-filter' },
         h('input', {
@@ -345,7 +363,7 @@ export function mount(root) {
       inOrder,
       clear),
     rowCount,
-    h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
+    h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody)))));
   renderSort();
   return { unmount: store.subscribe(paintPick) };
 }

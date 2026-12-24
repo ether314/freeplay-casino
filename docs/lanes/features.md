@@ -88,7 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- On a phone, Arcade's table is folded behind a button, so the page is much shorter. Check: `arcadefold`.
 
 
 
@@ -268,6 +267,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Arcade is half as long on a phone (2026-12-24).** The table (plays, last five, this week) waits under "Show the full
+  table" below 560 px and stays as left for the visit; 4,342 px of page became 2,369. Rejected: dropping the table on
+  phones, which would lose the last-five scores and the filter. `tools/ui/arcfilter.cjs` opens it first. Check:
+  `arcadefold`.
 - **Export before reset; honest import message (2026-12-24).** The Reset dialog has "Export first", which saves the file
   and asks again. Importing a file with nothing new says so (`store.importProgress` returns `changed`) instead of
   "Progress restored". Check: `resetexport`.

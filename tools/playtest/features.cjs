@@ -3988,6 +3988,27 @@ const scenarios = {
     t.check('the same file again says there was nothing new', /Nothing new in that file/.test(again), again);
   },
 
+  async arcadefold(t) {
+    // On a phone the table waits under a button and the page is much shorter; on a desktop it is simply there.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40 }, plays: 1, counts: { whack: 1 } } }, width: 390 });
+    await open(page, t.base, '#/arcade');
+    const tall = () => page.evaluate(() => document.documentElement.scrollHeight);
+    const rows = () => page.locator('.pg-arcade tbody tr').first().isVisible();
+    const fold = page.locator('.arcade-fold');
+    const short = await tall();
+    t.check('the table is folded and the page is short', !(await rows()) && (await fold.getAttribute('aria-expanded')) === 'false' && short < 3000, `${short} px`);
+    await fold.click();
+    t.check('the button opens it', (await rows()) && (await fold.getAttribute('aria-expanded')) === 'true' && /^Hide/.test(await fold.textContent()), `${short} then ${await tall()} px`);
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-weekly');
+    await page.evaluate(() => { location.hash = '#/arcade'; });
+    await page.waitForSelector('.arcade-fold');
+    t.check('and it is still open on coming back', await rows());
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await fold.evaluate((b) => b.click()); // closed again, out of sight at this width
+    t.check('on a desktop there is no button and the table is there', !(await fold.isVisible()) && (await rows()));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
