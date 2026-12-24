@@ -13,7 +13,7 @@
 .frg-bet { min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
 .frg-name { font-size: 11px; font-weight: 800; line-height: 1.1; }
 .frg-bet b { font-family: var(--display); font-size: 14px; line-height: 1; }
-.frg-bet small { font-size: 9px; font-weight: 700; }
+.frg-bet small { font-size: 11px; font-weight: 700; white-space: nowrap; }
 .frg-bet:disabled { cursor: default; opacity: 1; }
 .frg-bet.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
 .frg-bet.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
