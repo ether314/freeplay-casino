@@ -1,5 +1,5 @@
 // Checks that a game event plays its own effect, not the button click: a lost round plays one 'lose', a dice throw one 'dice', coins that
-// land 'coin' (one by one) and the Press Your Win toss 'flip'. With reduced motion the throw, the coins and the
+// land 'coin' (one by one), the Press Your Win toss 'flip', and each reveal of the card, tile, ball, roll and pull games its own effect. With reduced motion the throw, the coins and the
 // toss are silent, so the result's effect plays alone. First it reads every file in js/games
 // (tightrope.js, another session's, is left out), then it plays sample routes and reads window.__sfxLog.
 // Usage: node tools/playtest/game-event-sounds.cjs      (about a minute; run from anywhere, needs Playwright with Chromium)
@@ -28,6 +28,14 @@ for (const game of [...DICE_GAMES, 'headsrow']) {
   const src = fs.readFileSync(path.join(GAMES, game + '.js'), 'utf8');
   check(!/show\(i, dice\[i\]\);\s*sfx\('click'\)/.test(src), `${game} clicks for each die or coin it shows`);
   check(src.includes(game === 'headsrow' ? "sfx('coin')" : "sfx('dice')"), `${game} has no effect of its own for the throw`);
+}
+
+// the card, tile, ball, roll and pull games give each reveal its own effect, not the button click
+const REVEAL_SOUNDS = { cardpair: 'card', tilematch: 'tick', urndraw: 'chip', rollingdie: 'stop', tugofwar: 'tick' };
+for (const [game, name] of Object.entries(REVEAL_SOUNDS)) {
+  const src = fs.readFileSync(path.join(GAMES, game + '.js'), 'utf8');
+  check(new RegExp(`sfx\\('${name}'\\);\\s*\\}\\s*await sleep`).test(src), `${game} has no '${name}' effect for each reveal`);
+  check(!/sfx\('click'\);\s*\}\s*await sleep/.test(src), `${game} clicks for each reveal`);
 }
 
 const server = http.createServer((req, res) => {
@@ -122,6 +130,14 @@ server.listen(0, '127.0.0.1', async () => {
         check(count(r.log, 'coin') === want, `${route} (${motion}): wanted ${want} coin sounds, logged ${r.log.join(',')}`);
         await context.close();
       }
+    }
+
+    // each reveal of these games plays its own effect (a round logs at least one)
+    for (const [route, name] of Object.entries(REVEAL_SOUNDS)) {
+      const { page, context } = await open(route, 'no-preference');
+      const { log } = await round(page);
+      check(count(log, name) >= 1, `${route}: a round logged ${log.join(',')}, no '${name}' for a reveal`);
+      await context.close();
     }
 
     for (const motion of ['no-preference', 'reduce']) {
