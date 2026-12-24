@@ -768,7 +768,7 @@ export function mount(root, ctx) {
       const time = new Date(e.t);
       return h(
         'tr',
-        { hidden: !allHistory && i >= HISTORY_SHOWN },
+        { hidden: !allHistory && i >= HISTORY_SHOWN, 'data-kind': e.k },
         h('td', { class: 'small muted', text: `${dayName(time)}, ${time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` }),
         h('td', { text: KIND[e.k] || e.k }),
         // a game still on the floor is a link back to it; "Lobby" and anything gone stay words
