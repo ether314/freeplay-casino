@@ -6,6 +6,10 @@
 
 - Bucket Pick's buckets are enamel pails with brass rims: gilt where the ball lands, green for a win.
 
+## Art lane: a lit winning line at Video Poker (2026-12-24)
+
+- The winning hand on the pay table now glows like a lamp behind the glass, with three slow pulses (still with reduced motion).
+
 ## Features lane: a restored export keeps today's progress (2026-12-24)
 
 - A progress file now carries today's table-challenge count and your last mini-game.
