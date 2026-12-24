@@ -317,7 +317,7 @@ server.listen(0, async () => {
     const page = await open(route, 390, 844);
     await page.waitForFunction(() => document.querySelector('link[href="css/facepickskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/facepickskin.css did not load`));
     const got = await page.evaluate(() => [...document.querySelectorAll('.dp-face')].map((e) => { const s = getComputedStyle(e, '::before'); return s.backgroundImage.includes('pieces/face-dice.webp') ? s.backgroundPositionX : 'none'; }).join(' '));
-    if (got !== '0% 20% 40% 60% 80% 100%') fail(`${route}: the face buttons show ${got}`);
+    if (got !== '0px 20% 40% 60% 80% 100%') fail(`${route}: the face buttons show ${got}`);
     await page.waitForTimeout(300);
     if (page.hits['/assets/pieces/face-dice.webp'] !== 200) fail(`${route}: assets/pieces/face-dice.webp came back ${page.hits['/assets/pieces/face-dice.webp']}`);
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
