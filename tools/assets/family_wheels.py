@@ -3,7 +3,7 @@
 # face, rim and pointer of the Lucky Wheel are not redrawn (assets/wheel/*).
 #
 # Deterministic (fixed seed), NumPy and Pillow only. Run from the repo root:  python3 tools/assets/family_wheels.py
-# Output: assets/families/wheels/backdrop.webp (384 x 384, seamless, shown at 192 CSS px) and burst.webp (640 x 640, transparent).
+# Output: assets/families/wheels/backdrop.webp (384 x 384, seamless, shown at 192 CSS px) and burst.webp (1280 x 1280, transparent; drawn at up to 190vmax, so 1280 keeps the upscale to about 2x on a 1280-wide desktop).
 # Each is WebP, quality 82.
 import os
 
@@ -41,7 +41,7 @@ def backdrop():
 
 
 def burst():
-    n = 640
+    n = 1280
     yy, xx = np.mgrid[0:n, 0:n].astype(float)
     x, y = xx - n / 2, yy - n / 2
     r = np.sqrt(x * x + y * y) / (n / 2)

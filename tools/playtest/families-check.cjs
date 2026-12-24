@@ -3,6 +3,8 @@
 //   - every route, played at a 320 px phone: the screen names its family, the game's own dark parts get the family's
 //     tokens, the parts with no background of their own get its backdrop (no game's art is replaced), and the shared
 //     light parts keep the tokens of css/theme.css;
+//   - the one named exception: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth;
+//     every other family's cloth is assets/family/bg-<family>.webp;
 //   - the family lettering adds no sideways overflow or spilled text (measured with the family on and off);
 //   - the lobby, header, footer and a dialog keep the theme tokens, and the same holds at 390 and 1280 px.
 // Usage: node tools/playtest/families-check.cjs      (needs Playwright with Chromium)
@@ -16,6 +18,9 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
 const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
+// The only exception to the cloth rule: the wheels family's own backdrop (css/families/wheels.css), a picture under assets/families/.
+// A family listed here must still have its cloth under the path given; any other family's cloth is assets/family/bg-<family>.webp.
+const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp' };
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
@@ -38,7 +43,7 @@ const server = http.createServer((req, res) => {
 });
 
 // In the page: what one open route looks like. `theme` is the light tokens, `id` the route.
-async function look({ id, theme, tokens }) {
+async function look({ id, theme, tokens, ownBackdrop }) {
   const { familyOf } = await import('./js/families.js');
   const out = [];
   const view = document.querySelector('main.view');
@@ -73,9 +78,10 @@ async function look({ id, theme, tokens }) {
     view.dataset.family = family;
     const art = (v) => (v.match(/url\([^)]*\)/g) || []).join();
     parts.forEach((el, i) => {
-      const ours = on[i].includes('/assets/family/') || on[i].includes('/assets/families/');
+      const own = ownBackdrop[family];
+      const ours = on[i].includes('/assets/family/') || (own !== undefined && on[i].includes(`/assets/${own}`));
       if (ours) cloth++;
-      if (ours ? off[i] !== 'none' || !on[i].includes(family === 'wheels' ? 'families/wheels/backdrop.webp' : `bg-${family}.webp`) /* the wheels family's own backdrop (css/families/wheels.css) */ : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
+      if (ours ? off[i] !== 'none' || !on[i].includes(own !== undefined ? own : `bg-${family}.webp`) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
     });
   }
   return { out: out.slice(0, 3), isles: isles.length, cloth };
@@ -126,7 +132,7 @@ server.listen(0, '127.0.0.1', async () => {
     }
 
     const check = async (id, at) => {
-      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS });
+      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP });
       for (const m of r.out) fail(`${id || 'lobby'} at ${at}px: ${m}`);
       return r;
     };
