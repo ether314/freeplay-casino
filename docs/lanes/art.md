@@ -17923,3 +17923,5 @@ TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-c
 
 
 TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).
+3. TAKEN bold-lovelace: a coin by each move in the chip history. Check: progress-check.cjs, audit.cjs --ids progress, screenshot at 390.
+RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in js/features/progress.js, see cross-lane.md). On phones the coin sits above the word: beside it, "When" and "Where" wrapped.
