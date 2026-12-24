@@ -189,6 +189,15 @@ server.listen(0, async () => {
   }
   ok('card tables: the dealing shoe and discard tray');
 
+  // Andar Bahar lies on the same cloth and rendered rail as the other card tables (css/feltskin.css)
+  for (const route of ['andarbahar']) {
+    const page = await open(route);
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.anb-stage')).borderImageSource.includes('table/rail.webp'), null, { timeout: 5000 }).catch(() => fail(`${route}: the stage has no rendered rail`));
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('andar bahar: rail and cloth');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

@@ -17759,3 +17759,4 @@ TAKEN session 1 (2026-12-24): the card shoe and discard tray on the felt card ga
 DONE session 1: card shoe and discard tray (tools/assets/table-props.py, css/shoeskin.css, wide screens only; check: stage-skin --only felt). Next for session 1: a dealer's chip tray and a dealer button, same places.
 
 TAKEN session 1 (2026-12-24): Andar Bahar's stage (.anb-stage) gets the rendered rail and cloth.
+DONE session 1: Andar Bahar on the felt and rail (css/feltskin.css; check: stage-skin --only felt).
