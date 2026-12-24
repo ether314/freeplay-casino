@@ -20,3 +20,9 @@ html body .game :is(.cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, 
 html body .game .sg2-move:not(.yes) { background: none; border-color: transparent; border-image: url('../assets/pieces/choice-iron.webp') 36 fill / 7px / 0 stretch; color: #cfc8de; }
 html body .game .sg2-move.now:not(.yes) { color: #fffdf6; border-radius: 8px; box-shadow: 0 0 0 2px #ffd24a; }
 html body .game .sg2-move.yes { background: radial-gradient(ellipse 85% 95% at 50% 42%, #fffbe0 0%, #ffe56a 42%, #ffc41f 72%, #e89400 100%); border-color: #fff0a8; color: #2a1400; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(140, 70, 0, 0.45), 0 0 10px 2px rgba(255, 190, 30, 0.7); }
+/* The step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip: dark lacquer while waiting, violet once done, a gold ring on the step
+   being made, and the lamp on Bracket's meeting round. */
+html body .game :is(.br-bar:not(.meet), .elv-rider:not(.set), .wjg-pill:not(.on, .now), .bf-pill:not(.on, .now)) { background: none; border-color: transparent; border-image: url('../assets/pieces/choice-iron.webp') 36 fill / 7px / 0 stretch; color: #cfc8de; }
+html body .game :is(.elv-rider.set, .wjg-pill:is(.on, .now), .bf-pill:is(.on, .now)) { background: none; border-color: transparent; border-image: url('../assets/pieces/choice-violet.webp') 36 fill / 7px / 0 stretch; color: #fffdf6; }
+html body .game :is(.wjg-pill.now, .bf-pill.now) { border-radius: 8px; box-shadow: 0 0 0 2px #ffd24a, 0 0 8px rgba(255, 196, 31, 0.7); }
+html body .game .br-bar.meet { background: radial-gradient(ellipse 85% 95% at 50% 42%, #fffbe0 0%, #ffe56a 42%, #ffc41f 72%, #e89400 100%); border-color: #fff0a8; color: #2a1400; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(140, 70, 0, 0.45), 0 0 10px 2px rgba(255, 190, 30, 0.7); }

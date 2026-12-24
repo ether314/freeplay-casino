@@ -18043,6 +18043,8 @@ DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyski
 
 TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
 12. TAKEN bold-lovelace (2026-12-24): a struck gold laurel medal on the "Achievement unlocked" pop-ups.
+RESULT (item 12): shipped, with one change of plan: the pop-up reuses the progress page medals (pg-medals.webp, cut to 88 px and inlined by tools/assets/toast-medals.py), so each achievement shows the same bronze, silver or gold in both places. Checks: features toastclear 20/20, no request during a round.
+
 
 DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/sectorskin.css).
 
@@ -18062,3 +18064,4 @@ TAKEN session 1 (2026-12-24): Mirror Maze's mirrors (the OPEN item above): silve
 DONE session 1: Mirror Maze's mirrors (tools/assets/maze-mirrors.py, css/mirrorskin.css; the OPEN item above).
 
 TAKEN session 1 (2026-12-24): the step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip as lacquer tabs.
+DONE session 1: the step pills (css/lampskin.css).
