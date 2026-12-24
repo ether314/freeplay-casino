@@ -12,6 +12,8 @@ body :is(.bb-board, .bds-board, .bf-board, .bhd-board, .bkt-board, .blp-board, .
 }
 /* Cluster Pop's board is a slot stage with a modeled frame of its own (css/slotskin.css): no second one under it. */
 html body .game:is(.clusterpop, .clusterpopboost) .cp-board { border-image: none; }
-/* No tray either where a board's own pieces reach the rim: Balance Beam's post stands on the bottom edge (no padding), Frog Pond's frog, Rolling Die's
-   die and Zigzag's turn marks are offset or scaled out to the edge, and Weighing Scale's beam swings past it. These keep their flat panel. */
-html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: none; }
+/* The five boards whose own pieces reach the rim (Balance Beam's post stands on the bottom edge with no padding, Frog Pond's frog, Rolling Die's die
+   and Zigzag's turn marks are offset or scaled out to the edge, Weighing Scale's beam swings past it) get a slimmer tray that sits outside the box:
+   12 px wide with an 8 px outset, so the brass lip (about 6.5 px of the picture's rim) lies from 8 px outside the edge to 1.5 px outside it. No piece
+   of these boards can land on it, and nothing inside moves. */
+html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 12px / 8px round; }
