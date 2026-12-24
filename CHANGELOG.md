@@ -1,3 +1,19 @@
+## Features lane: saving before a reset (2026-12-24)
+
+- "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
+- Importing a file that holds nothing new says so.
+
+## Features lane: a first visit to Arcade and Your numbers (2026-12-24)
+
+- Arcade offers "Clear recent scores" and "Default order" only when there is something to clear or reorder.
+- The list of goals you are nearest to is called "Closest to unlocking", not "Almost there".
+
+## Features lane: break and reality-check screens (2026-12-24)
+
+- The "on a break", "out of tokens" and reality-check boxes are light like the rest of the site, with no dark patch behind the words.
+- The reality check's session line has its missing space, and says "1 round" for one.
+- On the break screen, "Back to lobby" comes after the message.
+
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
@@ -7,6 +23,10 @@
 - Video Poker, and every other game that uses the drawn cards, showed empty outlines where the cards should be on the hosted and Docker builds:
   the security policy refused the card pictures. `firebase.json` and `nginx.conf` now allow them, and the smoke test serves pages under the
   same headers, so a blocked picture fails a ship.
+
+## Art lane: struck medals for achievements (2026-12-24)
+
+- The progress page's achievement medals are rendered bronze, silver and gold with a laurel and a star; locked ones are pewter with a padlock.
 
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 

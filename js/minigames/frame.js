@@ -149,6 +149,7 @@ function beatLine(before, now) {
 export function frame({ title, rules, timeLabel = 'Time' }) {
   const id = location.hash.replace(/^#\//, ''); // the game this frame is for, as its route names it
   store.takePickXp(); // a pick bonus left over from a round whose card never showed belongs to that round, not to this one
+  import('../fx.js').then((fx) => fx.loadWinArt()); // a perfect round or a third star throws coins: have them before it ends
   const score = h('strong', { class: 'mg-score', text: '0' });
   const time = h('strong', { class: 'mg-time', text: '' });
   const best = h('strong', { class: 'mg-best', text: '0' });

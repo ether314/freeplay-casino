@@ -88,13 +88,10 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- A new visitor who opens Arcade or Progress first sees no empty table, dash or zero that reads as a fault. Check: `firstvisit`.
-- A round finished just after a reality-check dialog opens is still recorded and the dialog keeps focus. Check: `realityround`.
-- "Take a break" locks the tables and leaves mini-games and Progress usable, and each says so. Check: `breakarcade`.
-- A second tab's Reset progress while a mini-game round runs here does not bring the old totals back. Check: `resetround`.
-- Every button on Progress has a name that says what it does when read on its own. Check: `buttonnames`.
+- On a phone, Arcade's table is folded behind a button, so the page is much shorter. Check: `arcadefold`.
 
-- Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
+
+
 
 
 
@@ -271,6 +268,27 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Export before reset; honest import message (2026-12-24).** The Reset dialog has "Export first", which saves the file
+  and asks again. Importing a file with nothing new says so (`store.importProgress` returns `changed`) instead of
+  "Progress restored". Check: `resetexport`.
+- **Claims across tabs and files (2026-12-24).** Nothing to fix: a second open tab cannot retake the chest or bonus, a
+  locked-only list drops an achievement unlocked elsewhere, and an older file leaves today's claims open. Checks:
+  `twotabclaim`, `livefilter`, `staleimport`. Rules lines match the constants in all nine games (read, no check).
+  Dropped `dayback`: a clock set back a day does reopen the claims, but they are XP on the player's own machine, and
+  refusing claims until the date passed the last one would shut out someone whose clock had once run ahead.
+- **A first visit (2026-12-24).** "Clear recent scores" and "Default order" showed with nothing to clear or reorder; each
+  shows only when it has something to do. "Almost there" headed goals 10% done; it says "Closest to unlocking". Forty
+  replays in a visit keep nothing behind. Checks: `firstvisit`, `replayleak`.
+  Whole-lobby smoke 2026-12-24 04:45 UTC on `94341b015`: 500 routes, no errors.
+- **Break, out-of-tokens and reality-check dialogs (2026-12-24).** All three had a dark box in the middle of a white
+  dialog (`js/theme.js` took the unclassed body for a game board; the body is now `kit`). The reality check read
+  "₿0.00over 0 rounds". The break screen's one button sat above its own message; it is under it now (cross-lane, `ui.js`
+  and `app.css`). Weekly claim buttons are named after their challenge. Checks: `lightdialogs`, `buttonnames`.
+  A break closes the mini-games too, by the design rule below (`breakarcade`); a reality check mid-round holds it
+  (`realityround`); a reset in another tab does not come back (`resetround`).
+- **Coins are there before a great round (2026-12-24).** A perfect Gem Pairs game, a cracked lock or a third star fetched
+  the silver coin, bar and hoard pictures at the moment of the burst. Every mini-game asks for them as it opens now
+  (`cardsfit` looks for them; it caught this once, on a lucky perfect game).
 - **More probes, nothing to fix (2026-12-24).** German, Arabic, Japanese and Finnish dates at 320, a filter redraw with a
   full save (47 to 96 ms at a quarter speed), and a round with storage full. Checks: `locales`, `redraw`, `fullstore`.
   Whole-lobby smoke 2026-12-24 03:42 UTC on `57070b27f`: 500 routes, no errors.

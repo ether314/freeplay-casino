@@ -196,10 +196,12 @@ function weeklySection() {
   const fmtValue = (c, v) => (c.key === 'wagered' ? fmt(v) : String(v));
   const rows = challengesFor(start).map((c) => {
     const p = store.weeklyProgress(c);
+    const label = p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`;
     const button = h('button', {
       class: 'btn btn-primary pg-weekly-claim',
       'data-k': 'weekly-' + c.id,
-      text: p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`,
+      text: label,
+      'aria-label': `${label}: ${c.text}`, // two challenges can pay the same XP: a list of buttons must still tell them apart
       disabled: !p.done || p.claimed,
       onclick: () => {
         const xp = store.claimWeekly(c);
@@ -711,7 +713,7 @@ export function mount(root, ctx) {
           ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${unlockedOn(when)}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
-      near.length ? h('h3', { class: 'pg-h4', text: 'Almost there' }) : null,
+      near.length ? h('h3', { class: 'pg-h4', text: 'Closest to unlocking' }) : null,
       near.length
         ? h('ul', { class: 'pg-almost' }, near.map(({ a, p }) => h('li', { class: 'pg-near' }, medal(a, false), h('strong', { text: a.name }), h('span', { class: 'muted small', text: p ? p.text : a.text }), p ? meter(p.value, p.goal, a.name) : null)))
         : null,
@@ -929,18 +931,23 @@ export function mount(root, ctx) {
     }
     const r = store.importProgress(raw);
     if (!r.ok) return refused(r.reason);
-    toast(`Progress restored: ${r.xp} XP, ${r.achievements} achievements`);
+    toast(r.changed ? `Progress restored: ${r.xp} XP, ${r.achievements} achievements` : 'Nothing new in that file: this browser already has all of it.');
   }
 
   async function confirmReset() {
-    const choice = await modal({
-      title: 'Reset progress?',
-      body: h('p', { text: 'This clears your XP and level, chip history, arcade bests and the daily bonus day. Achievements stay. Your balance, limits and breaks are not touched.' }),
-      actions: [
-        { label: 'Keep it', value: false, subtle: true },
-        { label: 'Reset progress', value: true, primary: true },
-      ],
-    });
+    let choice;
+    do {
+      choice = await modal({
+        title: 'Reset progress?',
+        body: h('p', { text: 'This clears your XP and level, chip history, arcade bests and the daily bonus day. Achievements stay. Your balance, limits and breaks are not touched. A file saved first can bring it all back.' }),
+        actions: [
+          { label: 'Keep it', value: false, subtle: true },
+          { label: 'Export first', value: 'export' },
+          { label: 'Reset progress', value: true, primary: true },
+        ],
+      });
+      if (choice === 'export') exportProgressFile(); // then ask again: the export is not the answer
+    } while (choice === 'export');
     if (choice) {
       store.resetProgress();
       toast('Progress reset');

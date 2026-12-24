@@ -2814,6 +2814,7 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 .modal:has(> .modal-actions > .btn:only-child) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
 .modal:has(> .modal-actions > .btn:only-child) > .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
 .modal:has(> .modal-actions > .btn:only-child) > .modal-body { flex: 0 0 100%; margin-top: 14px; }
+.modal.lock:has(> .modal-actions > .btn:only-child) > .modal-actions { margin-top: 18px; } /* a break screen's button stays under its message (js/ui.js) */
 .modal:has(.paytable) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
 .modal:has(.paytable) .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
 .modal:has(.paytable) > .modal-body { flex: 0 0 100%; margin-top: 14px; }
