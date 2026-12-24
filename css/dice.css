@@ -36,6 +36,11 @@
 .dice-stat { display: grid; gap: 4px; justify-items: center; padding: 10px 6px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); }
 .dice-stat strong { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--gold2); font-variant-numeric: tabular-nums; }
 .dice-profit { color: var(--green) !important; }
+.dice-payout, .dice-profit { white-space: nowrap; }
+/* a big bet's payout and profit shrink to fit their boxes instead of widening the column (+₿230,000.00 pushed a 320 px screen sideways); --n is the length */
+.dice-stat:has(> .dice-profit, > .dice-payout) { container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
+body .game .dice-stat > strong:is(.dice-payout, .dice-profit) { font-size: min(20px, calc(175cqi / var(--n, 1))); }
+@media (min-width: 561px) { body .game .dice-stat > strong:is(.dice-payout, .dice-profit) { font-size: min(24px, calc(175cqi / var(--n, 1))); } }
 
 .dice-bet-tools { display: flex; gap: 6px; }
 .dice-bet-tools .btn { padding: 8px 12px; }

@@ -1224,11 +1224,16 @@ function soundControl() {
     audio.setSoundOn(!audio.soundOn());
     toast(audio.soundOn() ? 'Sound on' : 'Sound off (press M to turn it back on)');
   });
+  let frames = 0;
+  let unseen = false; // the bars are not on screen (hidden on a phone, or sound off)
   (function animate() {
-    const lv = audio.getLevel();
+    if (frames++ % 30 === 0) unseen = !bars[0].getClientRects().length;
+    const lv = unseen ? 0 : audio.getLevel();
     const t = performance.now();
     bars.forEach((b, i) => b.style.setProperty('--h', (0.2 + lv * (0.55 + 0.45 * Math.sin(t / (170 + i * 60) + i * 2))).toFixed(2)));
-    requestAnimationFrame(animate);
+    // in silence, look again in a tenth of a second rather than at every frame
+    if (lv > 0) requestAnimationFrame(animate);
+    else { frames = 0; setTimeout(animate, unseen ? 400 : 100); }
   })();
   return wrap;
 }
