@@ -502,7 +502,7 @@ def star(skin):
     bright = gold(0.17)
     star_solid((0, 0.14, 0.03), 0.84, 0.36, 0.26, bright)
     star_solid((0, 0.3, 0.03), 0.92, 0.41, 0.02, mat("#8a5a10", 0.35, metal=1.0))
-    for x, z, r in ((-0.62, 0.55, 0.1), (0.64, 0.5, 0.075), (-0.48, -0.66, 0.055), (0.56, -0.56, 0.09)):
+    for x, z, r in ((-0.6, 0.55, 0.16), (0.58, -0.56, 0.12)):   # two glints big enough to read at 64 px, not specks
         star_solid((x, 0.05, z), r, r * 0.22, 0.02, mat("#fff4c4", 0.3, emit=3.0), spin=0.0)
 
 
