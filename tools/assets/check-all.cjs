@@ -73,11 +73,16 @@ const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice', 
 // 579 KB. Since js/style-on-demand.js, Gumdrop Falls' and Blackjack's sheets load with their own games: dice measures 560 KB (css 284, js 206,
 // fonts 63), gem3d 1,128 KB, the lobby 746 KB. About 10% headroom. Later on 2026-12-14, 49 more games' sheets moved on demand (the ones
 // tools/assets/sheet-owners.cjs reads as their own game's alone): dice measures 514 KB (css 238, 108 requests) and the lobby 701 KB, so the
-// dice limit comes down from 620 to 570 to keep the gain. What is left in css is mostly app.css (79 KB) and scene.css (65 KB): see
+// dice limit came down from 620 to 570 to keep the gain (the 570 is superseded by the 2026-12-24 re-baseline below). What is left in css is mostly app.css (79 KB) and scene.css (65 KB): see
 // docs/lanes/art.md and docs/lanes/cross-lane.md.
 // re-baselined 2026-12-24 (the art guards had been red on main since the other lanes' games and sheets grew): measured on main (652b6b274) by this
 // script at 390 px: blackjack 1,581 KB, vaultrush 1,304, gem3d 1,280, dice 901, slots 888, the lobby 1,031 (its limit held). Each limit is about 10%
 // above its measure, so a new 1 MB asset or an eager import still fails here.
+// Why dice grew from 514 KB (2026-12-14) to 901 KB (2026-12-24), from weight.cjs --json on main at 390 px (KiB): dice 922,890 bytes = css 349 KB (was 238),
+// js 287 KB (was 206), fonts 65 KB (was 63), other art 221 KB (was about 7; the dice route's rail.webp alone is 89 KB). The growth is stylesheets, code and
+// art the games and art lanes added since 2026-12-14, not an eager import of a game's code. The 3x lobby measured 1,194 KB on main (1,222,820 bytes:
+// other art 548 KB, css 341, js 283): the 1,849 KB reading of 2026-11-24 is not explained by one change here, so this limit is a measure of main, not a
+// known-good size; the 1,320 limit still fails a return to the old load.
 const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1435,gemhd:1600,gem3d:1410,blackjack:1740,dice:990,slots:980';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
