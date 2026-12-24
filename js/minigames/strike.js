@@ -19,9 +19,8 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'High Striker',
     timeLabel: 'Swing',
-    rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings. With the keyboard, Tab to the gauge and press Enter or Space.',
+    rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings. With the keyboard, Tab to the gauge and press Enter or Space. Switch away and the swing waits for you.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = `1 of ${SWINGS}`;
@@ -45,10 +44,14 @@ export function mount(root, ctx) {
   // The marker moves on a sine wave. Each swing is a little quicker than the one before.
   // The position is a function of the clock, so a stop records the right place even if animation frames arrive late.
   const position = (now) => 50 + 50 * Math.sin((2 * Math.PI * (now - t0)) / period);
-  function tick(now) {
+  function tick() {
     if (!live) return;
-    pos = position(now);
+    const was = pos;
+    // the clock now, not the frame's timestamp: that can be a little older than the swing's start, and stepping back over
+    // the middle and forward again sounded two extra ticks
+    pos = position(performance.now());
     marker.style.bottom = `${pos}%`;
+    if ((was - 50) * (pos - 50) < 0) cue.miss(); // a tick as the marker passes the middle, for the ear (sound on)
     raf = requestAnimationFrame(tick);
   }
 
@@ -107,7 +110,9 @@ export function mount(root, ctx) {
     if (r.newBest && total > 0) cue.best();
     fr.best.textContent = bestLabel(r.best, PERFECT);
     status.textContent = 'All five swings done.';
-    fr.show(r.newBest && total > 0 ? newBestHeading(r, total) : 'Five swings done', `You scored ${total} points and earned ${xp} XP.`, [
+    const off = closest === null ? null : Math.round(closest);
+    const near = off === null ? '' : off === 0 ? ' Closest swing: dead middle.' : ` Closest swing: ${off} from the middle.`;
+    fr.show(r.newBest && total > 0 ? newBestHeading(r, total) : 'Five swings done', `You scored ${total} points and earned ${xp} XP.${near}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);
@@ -127,7 +132,8 @@ export function mount(root, ctx) {
   }
 
   status.textContent = 'Five swings. Tap to stop the marker in the middle for the most points.';
-  fr.show('High Striker', 'The marker rises and falls up the gauge. Tap to stop it as near the middle as you can. Five swings.', [{ label: 'Start', primary: true, onClick: start }]);
+  const toBeat = store.getState().arcade.best[ID];
+  fr.show('High Striker', 'The marker rises and falls up the gauge. Tap to stop it as near the middle as you can. Five swings.' + (toBeat ? ` Your best: ${toBeat} points.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

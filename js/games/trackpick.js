@@ -31,11 +31,11 @@ export function mountTrack(root, ctx, { pays, title, pct }) {
 
   const runners = Array.from({ length: RUNNERS }, (_, k) => h('button', { class: 'trk-runner', 'data-runner': String(k), 'aria-label': `${NAMES[k]}, wheel of ${SIZES[k]}, wins ${COUNTS[k]} of 400, pays ${fmtX(pays[k])}`, disabled: true, onclick: () => pick(k) },
     h('span', { class: 'trk-name', text: NAMES[k] }), h('b', { text: fmtX(pays[k]) }), h('small', { text: `0 to ${SIZES[k] - 1} steps` })));
-  const marks = Array.from({ length: RUNNERS }, () => h('i', { class: 'trk-mark', 'aria-hidden': 'true' }));
+  const marks = Array.from({ length: RUNNERS }, (_, k) => h('i', { class: 'trk-mark', 'data-runner': String(k), 'aria-hidden': 'true' }));
   const dist = Array.from({ length: RUNNERS }, () => h('em', { class: 'trk-dist', text: '' }));
   const lanes = runners.map((r, k) => h('div', { class: 'trk-lane' }, r, h('div', { class: 'trk-track', 'aria-hidden': 'true' }, marks[k]), dist[k]));
   const board = h('div', { class: 'trk-board', role: 'group', 'aria-label': 'Three runners on a ten-step track' }, lanes);
-  const place = (k, steps) => { marks[k].style.left = `calc(${steps} * (100% - 18px) / 9)`; };
+  const place = (k, steps) => { marks[k].style.left = `calc(${steps} * (100% - 34px) / 9)`; }; // 34 px is the figure's width
   marks.forEach((_, k) => place(k, 0));
   const message = h('div', { class: 'dice-message', text: 'Set your stake and press Deal. Then choose the runner.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });

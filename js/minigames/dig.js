@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel } from './frame.js';
+import { frame, bestLabel, arrowGrid, preload } from './frame.js';
 import * as cue from './cue.js';
 import { FIELDS, FIELD_NAME, digScore, fieldPerfect, gemsTouching, placeGemsIn } from './dig-field.js';
 
@@ -27,12 +27,12 @@ export function placeGems(rand = Math.random) {
 }
 
 export function mount(root, ctx) {
+  preload(['assets/pieces/gem-diamond.webp', 'assets/gemdig/diamond.webp']);
   const fr = frame({
     title: 'Gem Dig',
     timeLabel: 'Digs left',
-    rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many gems touch it, sides and corners. You have twelve digs. With the keyboard, Tab to a cell and press Enter.',
+    rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many gems touch it, sides and corners. You have twelve digs. With the keyboard, the arrow keys move between cells; Tab to a cell and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = '';
@@ -40,7 +40,9 @@ export function mount(root, ctx) {
   const status = h('p', { class: 'gd-status', 'aria-live': 'polite', text: '' });
   const cellName = (i) => `Cell ${Math.floor(i / SIZE) + 1}, ${(i % SIZE) + 1}`;
   const cells = Array.from({ length: CELLS }, (_, i) => h('button', { class: 'gd-cell', 'aria-label': cellName(i), onclick: () => dig(i) }));
-  fr.board.append(status, h('div', { class: 'gd-grid' }, cells));
+  const field = h('div', { class: 'gd-grid' }, cells);
+  fr.board.append(status, field);
+  arrowGrid(field, SIZE);
 
   let gems = new Set();
   let digs = 0;
@@ -60,7 +62,9 @@ export function mount(root, ctx) {
       found += 1;
       cells[i].classList.add('gd-found');
       // The gem itself, the same sprite Whack-a-Gem and Gem Pairs use (REVIEW: art lane, 2026-11-25).
-      cells[i].append(h('img', { class: 'gd-gem', src: 'assets/symbols/diamond.svg', alt: '', draggable: 'false' }));
+      cells[i].append(h('img', { class: 'gd-gem', src: 'assets/pieces/gem-diamond.webp', alt: '', draggable: 'false' }));
+      heard = 'A gem. ';
+      cells[i].setAttribute('aria-label', `${cellName(i)}: a gem`);
     } else {
       cells[i].classList.add('gd-empty');
       const near = gemsTouching(FIELD, gems, i);
@@ -72,19 +76,25 @@ export function mount(root, ctx) {
     fr.score.textContent = `${digScore(found)} of ${PERFECT}`;
     status.textContent = `${heard}${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
     fr.time.textContent = digsLeft();
-    if (found === GEMS || digs === DIGS) end(fromBoard);
+    if (found === GEMS || digs === DIGS) return end(fromBoard);
+    // a dug cell is disabled and would drop the focus: it moves on to the next cell still to dig, for the keyboard
+    if (fromBoard) (cells.slice(i + 1).find((c) => !c.disabled) || cells.find((c) => !c.disabled))?.focus({ preventScroll: true });
   }
 
   function end(fromBoard) {
     live = false;
     cells.forEach((c) => (c.disabled = true));
     gems.forEach((i) => {
-      if (!cells[i].classList.contains('gd-found')) cells[i].classList.add('gd-missed');
+      if (!cells[i].classList.contains('gd-found')) {
+        cells[i].classList.add('gd-missed');
+        cells[i].setAttribute('aria-label', `${cellName(i)}: a gem was here`);
+      }
     });
     const points = digScore(found);
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
     if (points === PERFECT) store.addLifetime('perfects', 1); // lifetime perfect games
+    if (found === GEMS) store.addLifetime('digFull', 1); // fields with all their gems found
     store.addLifetime('gems', found); // lifetime gems found over all rounds
     fr.best.textContent = bestLabel(r.best, PERFECT);
     fr.score.textContent = `${points} of ${PERFECT}`;
@@ -126,7 +136,8 @@ export function mount(root, ctx) {
 
   status.textContent = `${DIGS} digs. ${GEMS} gems hidden in the field.`;
   fr.time.textContent = digsLeft();
-  fr.show('Gem Dig', 'Dig for three hidden gems with twelve digs. An empty cell shows how many gems touch it.', [{ label: 'Start', primary: true, onClick: start }]);
+  const full = store.getState().stats.digFull || 0;
+  fr.show('Gem Dig', 'Dig for three hidden gems with twelve digs. An empty cell shows how many gems touch it, corners included.' + (full ? ` All three found ${full === 1 ? 'once' : `${full} times`} on record.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

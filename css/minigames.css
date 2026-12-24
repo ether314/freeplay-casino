@@ -1306,6 +1306,36 @@ body:has(.mg.calm) #main.fx-lose,
 .lp-history li {
   margin: 4px 0;
 }
+/* a past guess: three tiles, each a digit and a mark whose shape as well as colour says which way to go */
+.lp-marks {
+  display: inline-flex;
+  gap: 6px;
+  vertical-align: middle;
+}
+.lp-mark {
+  display: inline-block;
+  min-width: 3.4em;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1.5px solid currentColor;
+  background: #1a0c33;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.lp-mark.higher { color: #ffd98a; }
+.lp-mark.lower { color: #a8d8ff; }
+.lp-mark.right { color: #7cf2b0; }
+.lp-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+}
+.lp-key[hidden] { display: none; }
+.lp-key .lp-mark { min-width: 0; }
 /* Three dials on one row at every width; the Try button takes the row under them. */
 html body .mg .lp-row {
   display: grid;
@@ -1320,6 +1350,7 @@ html body .mg .lp-row .lp-digit {
   width: 100%;
   padding-inline: 30%;
 }
+.mg-stage:has(> .mg-overlay:not([hidden])) .lp-key,
 .mg-stage:has(> .mg-overlay:not([hidden])) .lp-history {
   visibility: hidden;
 }
@@ -1814,7 +1845,8 @@ body .view .pg-page .btn.btn-danger:hover {
   font-weight: 700;
   font-size: 0.85rem;
 }
-.arcade-card-next {
+.arcade-card-next,
+.arcade-card-when {
   color: var(--ink2, #5d4f80);
   font-size: 0.75rem;
 }
@@ -1935,6 +1967,12 @@ body .view .arcade-page .arcade-now p.arcade-next {
 @media (max-width: 367px) {
   .mg .mg-overlay { gap: 6px; padding: 12px; }
   .mg .mg-actions { margin-top: 0; }
+  /* three buttons (Gem Echo's card): the two quieter ones share a row, so none drops below the card */
+  .mg .mg-actions:has(> :nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .mg .mg-actions:has(> :nth-child(3)) > .btn-primary { grid-column: 1 / -1; justify-self: center; }
+  .mg .mg-actions:has(> :nth-child(3)) > .btn-ghost { padding-inline: 6px; white-space: nowrap; min-height: 44px; }
+  /* and that card drops the next-achievement line, which the lobby and Progress carry too */
+  .mg .mg-overlay:has(.mg-actions > :nth-child(3)) .mg-next { display: none; }
 }
 
 /* ---- Marks of a best: the High Striker gauge's line, and the Arcade card's ribbon ---- */
@@ -1942,7 +1980,7 @@ body .view .arcade-page .arcade-now p.arcade-next {
 .arcade-ribbon.record { background: #c9f7da; color: #0b5a2d; }
 
 /* ---- Whack-a-Gem's golden gem: the same cut stone, turned gold, with a glow behind it ---- */
-.wg-item.gold img { filter: sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.12) drop-shadow(0 0 8px #ffd54a) drop-shadow(0 0 3px #fff3b0); }
+.wg-item.gold img { filter: drop-shadow(0 0 8px #ffd54a) drop-shadow(0 0 3px #fff3b0); } /* the golden gem is its own render (assets/pieces/gem-gold.webp), so no tint is needed */
 .wg-pop.gold { color: #ffd54a; }
 
 /* ---- Stars beside a best on the Progress page's mini-game table ---- */
@@ -1996,8 +2034,95 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
 .gc-basket.gold { filter: brightness(1.35) drop-shadow(0 0 10px #ffd54a); }
 
 /* a best set today, on the Progress page's mini-game table (drawn here, so the cell's text stays the best alone) */
-.pg-today::after { content: 'New today'; display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; background: #c9f7da; color: #0b5a2d; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+.pg-new-today::after { content: 'New today'; display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; background: #c9f7da; color: #0b5a2d; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
 
 /* ---- Gem Pairs: the pairs found so far, in a row under the grid (it keeps its height while empty) ---- */
 .gp-found { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 28px; margin-top: 8px; }
 .gp-found img { width: 28px; height: 28px; object-fit: contain; }
+/* The chip tables on the narrowest phones: app.css leaves 1px of padding, and "Move" ran into "Where", amount into amount. */
+@media (max-width: 360px) {
+  body :is(.pg-history, .pg-days) .pg-table :is(th, td) + :is(th, td) { padding-left: 4px; }
+  body .pg-days .pg-table { font-size: 0.7rem; } /* five money columns: the room the padding takes comes from the figures */
+}
+/* A round coming back from a hidden tab or a dialog holds still for a beat (js/minigames/frame.js). */
+.mg-ready { position: absolute; z-index: 3; top: 42%; left: 50%; transform: translate(-50%, -50%); margin: 0; padding: 10px 18px; border-radius: 999px; background: #2a1650; color: #fff3c4; border: 2px solid #ffd45e; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.mg-ready[hidden] { display: none; }
+/* A result card on the narrowest phones is 356px tall, and five games' cards ran 10 to 38px past it (features.cjs
+   cardsfit). Tighter lines, and the next goal is left to the lobby and the Progress page. */
+@media (max-width: 367px) {
+  body .mg .mg-overlay:has(.mg-standing) { gap: 4px; padding: 8px 10px; }
+  body .mg .mg-overlay:has(.mg-standing) h3 { font-size: 1.3rem; line-height: 1.15; }
+  body .mg .mg-overlay:has(.mg-standing) p { font-size: 0.85rem; line-height: 1.28; }
+  body .mg .mg-overlay:has(.mg-standing) .mg-next { display: none; }
+}
+/* Held sideways the stage was as low as 170px: Lockpick's start card ran 23px past it and Gem Echo's three-button result
+   card 13px (features.cjs cardsfit). The screen beside the score column has room for 200. */
+@media (orientation: landscape) and (max-height: 430px) {
+  html body .mg .mg-stage { min-height: 200px; }
+}
+/* "New best this week" broke over two lines on the 137px cards of a 320px phone. */
+@media (max-width: 367px) {
+  .arcade-ribbons .arcade-ribbon { font-size: 0.6rem; padding-inline: 5px; letter-spacing: 0; white-space: nowrap; }
+}
+/* The browser is refusing to save: said on the lobby strip and the Progress page. */
+body .pg-unsaved {
+  flex: 1 0 100%;
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  border: 2px solid #e0a100;
+  border-radius: 10px;
+  background: #fff3d1;
+  color: #4a2f00;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+body .pg-unsaved[hidden] { display: none; }
+/* Fast taps on a stage are not a double-tap zoom, and a finger held on a board selects nothing and opens no menu. */
+.mg-stage { touch-action: manipulation; }
+body .mg .mg-board { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* The round's score is past the saved best (frame.js). */
+body .mg .mg-stat.mg-ahead { background: #fff3c4; border-color: #e0a100; box-shadow: 0 0 0 2px #ffcf3d; }
+body .mg .mg-stat.mg-ahead span { color: #6b4500; font-weight: 800; white-space: nowrap; letter-spacing: 0.01em; }
+body .mg .mg-stat.mg-ahead strong { color: #4a2f00; }
+/* When an older best was set, under it (drawn here, so the cell's text stays the best alone). */
+body .pg-bests td[data-set]::after { content: 'set ' attr(data-set); display: block; font-size: 0.75rem; color: var(--ink2, #5d4f80); }
+/* "Yesterday," is wider than a date: with large amounts it pushed the history 1px past a 320px screen. */
+@media (max-width: 360px) {
+  body .pg-history .pg-table td:first-child { font-size: 0.7rem; }
+}
+/* Stack Tower: the height of the best tower (stack.js). */
+.st-best { position: absolute; left: 0; right: 0; z-index: 2; border-top: 2px dashed rgba(255, 226, 138, 0.75); pointer-events: none; }
+.st-best b { position: absolute; right: 4px; bottom: 2px; padding: 0 7px; border-radius: 99px; background: rgba(14, 6, 28, 0.85); color: #ffe28a; font: 800 0.75rem/1.4 var(--ui); white-space: nowrap; }
+/* Under the lobby strip once today's chest and bonus are taken. */
+body .pg-strip .pg-strip-later { flex: 1 0 100%; margin: 0; color: var(--ink2, #5d4f80); }
+body .pg-strip .pg-strip-later[hidden] { display: none; }
+/* "That beats 90, your best since Feb 20." Left off the smallest cards, which are full. */
+body .mg .mg-overlay .mg-beat { color: #ffe28a; }
+@media (max-width: 367px), (orientation: landscape) and (max-height: 430px) { body .mg .mg-overlay .mg-beat { display: none; } }
+/* The sortable headings of "Your games" are a finger's height. */
+body .pg-games thead .arcade-sort { min-height: 44px; }
+@media (max-width: 360px) { body .pg-games thead .arcade-sort { font-size: 0.75rem; } }
+/* "Play Gem Pairs" under the next achievement is a link: it looked like a line of text. */
+body .pg-page .pg-next-play a { color: #5226d9; font-weight: 800; text-decoration: underline; display: inline-block; min-height: 24px; }
+/* "Your arcade numbers": each fact on its own small card, so a dozen lines read as a board and not as a paragraph. */
+body .pg-page .arcade-stats { gap: 8px; align-items: stretch; }
+body .pg-page .arcade-stats p { margin: 0; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--card-line, rgba(90, 60, 170, 0.16)); box-shadow: var(--card-shadow, 0 2px 0 rgba(90, 60, 170, 0.08)); display: flex; align-items: center; color: var(--ink, #2a1656); }
+body .pg-page .arcade-stats p:empty { display: none; }
+@media (max-width: 699px) {
+  body .pg-page .arcade-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .pg-page .arcade-stats p { padding: 8px 9px; }
+}
+/* High-contrast (forced colors) mode drops our colors: stars then differ by shape, and bars keep a visible fill. */
+@media (forced-colors: active) {
+  .arcade-stars i:not(.on), .mg-star-row i:not(.on) { position: relative; visibility: hidden; }
+  .arcade-stars i:not(.on)::before, .mg-star-row i:not(.on)::before { content: '\2606'; position: absolute; left: 0; top: 0; visibility: visible; }
+  body .mg .mg-overlay { background: Canvas !important; } /* the card's dimming is a gradient, which this mode drops: the board showed through */
+  .pg-stars-0::after { content: '\2606\2606\2606'; }
+  .pg-stars-1::after { content: '\2606\2606'; }
+  .pg-stars-2::after { content: '\2606'; }
+  .pg-bar, .pg-meter, .mg-xp { border: 1px solid CanvasText; }
+  /* the chosen filter, the sort toggle and the level titles reached */
+  body .pg-page .pg-filter.on, body .pg-page .arcade-near[aria-pressed='true'], body .pg-page .pg-road li.reached { forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important; }
+  body .pg-page .pg-road li.reached * { color: HighlightText !important; }
+  .pg-bar i, .pg-meter i, .mg-xp i { forced-color-adjust: none !important; background: Highlight !important; } /* over the themed gradients */
+}

@@ -8,6 +8,22 @@
 // UNFINISHED (the round never finished, so only a refund would prove it safe and it did not refund), ERROR.
 // Usage: node tools/playtest/leave-check.cjs [--ids a,b] [--jobs 4] [--seeds 16] [--boosts] [--close] [--report FILE]
 //   --close      leave by reloading the tab instead of going to the lobby, as a closed or reloaded tab does
+//   --money      instead of leaving, play up to 60 rounds in one page and check each result line against the wallet: "You win X" must be the
+//                net gain, "Returned A of your B bet" must match both, "your stake comes back"/"push" must net 0, a loss line must net the
+//                stake. Verdicts MATCH, WRONG, UNREAD (no line it can read; look by hand), SILENT (the result line is not in a live region, so a
+//                screen reader never hears it), NOBET. Exit 1 on WRONG, SILENT or ERROR.
+//   --break      instead of leaving, start a break with the game open: pressing its buttons must move no money (MOVED), and once the break is
+//                over the game must take a stake again (STUCK when only a fresh page can). Verdicts HELD, MOVED, STUCK, NOBET. Exit 1 on MOVED,
+//                STUCK or ERROR. Every route takes about 25 minutes.
+//   --double     instead of leaving, press every button twice at once (a phone double tap) and compare with single presses of the same seeded
+//                round: TWICE when it takes more stakes, OVERPAY when it ends richer for the same stake, DIFF (read by hand: a second Hit is a
+//                second card) for any other difference, else SAME. Exit 1 on TWICE, OVERPAY or ERROR.
+//   --rotate     instead of leaving, turn the phone sideways and back and switch away and back in the middle of the round (390x844), and
+//                compare with the same seeded round left alone: DIFF when the stake or the end balance differs. Exit 1 on DIFF or ERROR.
+//   --listed     instead of leaving, play until six rounds have paid and check each one's multiple (all that came back over all that was staked)
+//                appears on the game's screen or in its Paytable, as "N×" or "N to 1". LISTED, OVERSTATED (a shown multiple is more than was paid), UNSTATED (no pay on the screen or in the Paytable
+//                before the first bet), else UNLISTED with the unexplained multiples: read
+//                by hand (two bets or several lines add up to a multiple no table lists). NOBET, NOWIN. Exit 1 on OVERSTATED, UNSTATED or ERROR.
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
 // LOST line on them by hand.
@@ -20,7 +36,7 @@ const opt = {};
 for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
 const JOBS = Math.max(1, Number(opt.jobs || 4));
 const SEEDS = Math.max(1, Number(opt.seeds || 16));
-const START = 100000; // hundredths: a wallet large enough that no bet is refused
+const START = 100000000; // hundredths: a wallet large enough that no bet is refused, the long search included
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -43,7 +59,8 @@ const HELPERS = () => {
   const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
   const NAMES = /^(deal|roll|spin|flip|play|draw|walk|start race|start|race|bet|rip pack|rip|ride|launch|drop a coin|drop a ball|drop|climb|call|buy card|shoot|throw|reveal|pull|go)\b/i;
   const root = () => document.querySelector('main .game') || document.querySelector('main');
-  const TOOL = /^(½|2×|clear|max|min|paytable|auto|turbo|add|\+|−|-|stop|repeat last|rules|binder|sound|mute)\b/i;
+  // a lone +, − or - is a stepper; a signed number ("+3") is a choice, as on Random Walk
+  const TOOL = /^(½|2×|clear|max|min|paytable|auto|turbo|add|\+(?!\d)|−(?!\d)|-(?!\d)|stop|repeat last|rules|binder|sound|mute)\b/i;
   window.__lc = {
     primary() {
       const bs = [...root().querySelectorAll('button')].filter(vis);
@@ -89,18 +106,19 @@ async function until(page, fn, ms, step = 20) {
 }
 
 /** Make the primary button usable and click it: true once the stake has left the wallet. */
-async function placeStake(page, id, seed) {
+async function placeStake(page, id, seed, twice = false) {
   for (let attempt = 0; attempt < 8; attempt++) {
-    const clicked = await page.evaluate((s) => {
+    const clicked = await page.evaluate(({ s, twice }) => {
       const p = window.__lc.primary();
       if (!p || p.disabled) return false;
       window.__seed(s * 7919 + 17); // not the page's load seed, or a Quick pick and its draw would replay each other
       window.__primary = p;
       window.__label = p.textContent.trim();
       p.click();
+      if (twice) p.click();
       return true;
-    }, seed);
-    if (clicked && (await until(page, () => window.__lc.wagered() > 0, 1500, 10))) return true;
+    }, { s: seed, twice });
+    if (clicked && (await until(page, () => window.__lc.wagered() > (window.__w0 || 0), 1500, 10))) return true;
     // a game may need a choice or a number first: chips, Quick pick, a board spot or one of the choice buttons
     await page.evaluate(({ attempt, id }) => {
       const root = document.querySelector('main .game') || document.querySelector('main');
@@ -122,12 +140,12 @@ async function placeStake(page, id, seed) {
 const rounds = (page) => page.evaluate(() => window.__lc.rounds());
 
 /** The next decision the game offers: waits until the round is over (returns done) or, when nothing happens for a moment, clicks an offered choice (returns its index). */
-async function step(page, want, ms, safe = false) {
+async function step(page, want, ms, safe = false, twice = false) {
   const t = Date.now();
   for (;;) {
-    if ((await rounds(page)) > 0) return { done: true };
+    if (await page.evaluate(() => window.__lc.rounds() > (window.__r0 || 0))) return { done: true };
     if (Date.now() - t > 900) {
-      const r = await page.evaluate(({ want, safe }) => {
+      const r = await page.evaluate(({ want, safe, twice }) => {
         const L = window.__lc;
         const p = window.__primary && window.__primary.isConnected ? window.__primary : L.primary();
         const c = L.candidates(p);
@@ -137,8 +155,9 @@ async function step(page, want, ms, safe = false) {
         if (i == null) { i = safe ? list.findIndex((b) => /^(stand|cash out|take|keep|collect|stay|hold|bank|stop here|reveal all)\b/i.test(b.textContent.trim())) : 0; if (i < 0) i = 0; }
         i = Math.min(i, list.length - 1);
         list[i].click();
+        if (twice) list[i].click();
         return { i };
-      }, { want, safe });
+      }, { want, safe, twice });
       if (r) return r;
     }
     if (Date.now() - t > ms) return { timeout: true };
@@ -203,10 +222,207 @@ async function leaveAll(browser, base, id, seed, d) {
 // Shut the Box and Yacht leaving settles by a fixed rule, and a player who chooses can beat or lose to any of them. Each has its own playtest that leaves the game and checks what is paid.
 const OWN_CHECK = { videopoker: 'tools/playtest/videopoker.cjs', videopokerboost: 'tools/playtest/videopoker.cjs', shutbox: 'tools/playtest/shutbox.cjs', shutboxboost: 'tools/playtest/shutbox.cjs', yacht: 'tools/playtest/yacht.cjs', yachtboost: 'tools/playtest/yacht.cjs' };
 
+// --money: what the result line says must be what the wallet did. Returns null for a line it cannot read.
+function claimed(line, stake) {
+  const money = (t) => Math.round(Number(t.replace(/,/g, '')) * 100);
+  let m;
+  if ((m = line.match(/Returned ₿([\d,.]+) of your ₿([\d,.]+) bet/))) return { net: money(m[1]) - money(m[2].replace(/\.$/, '')), stake: money(m[2].replace(/\.$/, '')) };
+  if ((m = line.match(/You win ₿([\d,]+\.\d\d)/i))) return { net: money(m[1]) };
+  if ((m = line.match(/You get ₿([\d,]+\.\d\d) back/i))) return { net: money(m[1]) - stake };
+  if ((m = line.match(/\+₿([\d,]+\.\d\d)/))) return { net: money(m[1]) };
+  if ((m = line.match(/^Paid ₿([\d,]+\.\d\d)/))) return { net: money(m[1]) - stake }; // a slot's win meter: the whole return
+  if ((m = line.match(/You lose ₿([\d,]+\.\d\d)/i))) return { net: -money(m[1]) };
+  if (/stake (comes )?back|\bpush\b/i.test(line)) return { net: 0 };
+  if (/\bno (win|prize|match)\b|not this time|nothing this time|dealer wins|you bust|you lose\b|^crashed at/i.test(line)) return { net: -stake };
+  return null;
+}
+
+// --break: during a break no press may move money, and the game must work again when the break ends.
+async function breakCheck(browser, base, id) {
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  const wallet = () => page.evaluate(() => ({ bal: window.__lc.balance(), staked: window.__lc.wagered() }));
+  const setBreak = (m) => page.evaluate(async (minutes) => { (await import('./js/store.js')).startBreak(minutes); }, m);
+  try {
+    await setBreak(30);
+    await page.waitForTimeout(100);
+    const before = await wallet();
+    await placeStake(page, id, 1);
+    const during = await wallet();
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    if (during.bal !== before.bal || during.staked !== before.staked) return { id, verdict: 'MOVED', note: `balance ${before.bal} to ${during.bal}, staked ${before.staked} to ${during.staked}` };
+    await setBreak(-1);
+    // the lock dialog only leads to the lobby, which would mount a fresh screen: taking it away instead keeps the same screen, the harder case
+    await page.evaluate(() => document.querySelectorAll('.modal-backdrop').forEach((d) => d.remove()));
+    await page.waitForTimeout(300);
+    const took = await placeStake(page, id, 1);
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    if (took) return { id, verdict: 'HELD' };
+  } finally { await ctx.close(); }
+  const fresh = await open(browser, base, id, 1, true);
+  try {
+    return (await placeStake(fresh.page, id, 1)) ? { id, verdict: 'STUCK', note: 'takes a stake on a fresh page, not after the break' } : { id, verdict: 'NOBET' };
+  } finally { await fresh.ctx.close(); }
+}
+
+// --rotate: the same seeded round left alone and disturbed (turned sideways, hidden, shown, turned back), both on a phone with motion on.
+async function rotateCheck(browser, base, id) {
+  const play = async (disturb) => {
+    const { ctx, page, errors } = await open(browser, base, id, 1, false);
+    const hide = (state) => page.evaluate((v) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => v === 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); }, state);
+    const shake = async () => {
+      await page.setViewportSize({ width: 844, height: 390 });
+      await sleep(120);
+      await hide('hidden');
+      await sleep(200);
+      await hide('visible');
+      await page.setViewportSize({ width: 390, height: 844 });
+    };
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
+      if (disturb) await shake();
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) {
+        await sleep(30);
+        const r = await step(page, null, 15000);
+        if (r.done) finished = true; else if (r.timeout) break;
+        else if (disturb) await shake();
+      }
+      await sleep(600);
+      return { finished, errors, ...(await page.evaluate(() => ({ end: window.__lc.balance(), staked: window.__lc.wagered() }))) };
+    } finally { await ctx.close(); }
+  };
+  const still = await play(false);
+  if (still.nobet) return { id, verdict: 'NOBET' };
+  const moved = await play(true);
+  const errors = [...still.errors, ...moved.errors];
+  if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+  const note = `left alone: staked ${still.staked} ends ${still.end} finished ${still.finished}; disturbed: staked ${moved.staked} ends ${moved.end} finished ${moved.finished}`;
+  if (still.staked !== moved.staked || still.end !== moved.end || still.finished !== moved.finished) return { id, verdict: 'DIFF', note };
+  return { id, verdict: 'SAME' };
+}
+
+// --double: the same seeded round pressed once and pressed twice, both with motion on.
+async function doubleCheck(browser, base, id) {
+  const play = async (twice) => {
+    const { ctx, page, errors } = await open(browser, base, id, 1, false);
+    try {
+      if (!(await placeStake(page, id, 1, twice))) return { nobet: true, errors };
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) {
+        await sleep(30);
+        const r = await step(page, null, 15000, false, twice);
+        if (r.done) finished = true; else if (r.timeout) break;
+      }
+      await sleep(2500); // a second round or a second payment would land by now
+      return { finished, errors, ...(await page.evaluate(() => ({ end: window.__lc.balance(), staked: window.__lc.wagered(), rounds: window.__lc.rounds() }))) };
+    } finally { await ctx.close(); }
+  };
+  const one = await play(false);
+  if (one.nobet) return { id, verdict: 'NOBET' };
+  const two = await play(true);
+  const errors = [...one.errors, ...two.errors];
+  if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+  const note = `once: staked ${one.staked} rounds ${one.rounds} ends ${one.end}; twice: staked ${two.staked} rounds ${two.rounds} ends ${two.end}`;
+  if (two.staked > one.staked || two.rounds > one.rounds) return { id, verdict: 'TWICE', note };
+  if (two.staked === one.staked && two.end > one.end) return { id, verdict: 'OVERPAY', note };
+  if (two.staked !== one.staked || two.end !== one.end || two.finished !== one.finished) return { id, verdict: 'DIFF', note };
+  return { id, verdict: 'SAME' };
+}
+
+async function moneyCheck(browser, base, id) {
+  if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  let read = 0, paying = 0, unread = 0, silent = 0, sample = '';
+  const t0 = Date.now();
+  try {
+    for (let seed = 1; seed <= 60 && paying < 3 && Date.now() - t0 < 150000; seed++) {
+      await page.evaluate(() => { window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance(); });
+      if (!(await placeStake(page, id, seed))) { if (seed === 1) return { id, verdict: 'NOBET' }; break; }
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) { await sleep(20); const r = await step(page, null, 8000, true); if (r.done) finished = true; else if (r.timeout) break; }
+      if (!finished) return { id, verdict: 'ERROR', note: `seed ${seed}: the round did not finish` };
+      await sleep(120);
+      const d = await page.evaluate(() => ({ stake: window.__lc.wagered() - window.__w0, net: window.__lc.balance() - window.__b0, ...(() => { const el = [...document.querySelectorAll('main .game [class*="message"], main .game [class*="-msg"], main [role="status"]')].find((e) => e.textContent.trim()); return { line: el ? el.textContent.trim() : '', said: !!el?.closest('[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"]') }; })() }));
+      if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+      if (d.net + d.stake > 0) paying++;
+      if (!d.said) silent++; // the line a screen reader is never told about
+      const c = claimed(d.line, d.stake);
+      if (!c) { unread++; sample = d.line; continue; }
+      read++;
+      if (c.net !== d.net || (c.stake !== undefined && c.stake !== d.stake)) return { id, verdict: 'WRONG', note: `seed ${seed}: staked ${d.stake}, wallet ${d.net}, the line says ${c.net} ("${d.line.slice(0, 100)}")` };
+    }
+    return { id, verdict: silent ? 'SILENT' : read && unread <= read ? 'MATCH' : 'UNREAD', note: `${silent ? `${silent} result lines outside a live region; ` : ''}${read} read, ${paying} paying${unread ? `, ${unread} unread, e.g. "${sample.slice(0, 70)}"` : ''}` };
+  } finally { await ctx.close(); }
+}
+
+// --listed: what a paying round returned, as a multiple of the stake, must be a number the game shows.
+const shown = () => {
+  const text = [document.querySelector('main .game'), ...document.querySelectorAll('.modal-backdrop')].map((e) => e?.innerText || '').join(' \n ');
+  const out = [];
+  const said = text.replace(/½\s*2×/g, ' '); // the bet bar's double button is not a pay
+  for (const m of said.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*times (?:the|your) (?:stake|bet)/gi)) out.push(Number(m[1].replace(/,/g, '')));
+  for (const m of said.matchAll(/₿1(?:\.00)? stake\)?\s*₿([\d,]+(?:\.\d+)?)/gi)) out.push(Number(m[1].replace(/,/g, '')));
+  for (const m of said.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*×|×\s*(\d[\d,]*(?:\.\d+)?)/g)) out.push(Number((m[1] || m[2]).replace(/,/g, '')));
+  for (const m of said.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(?:to|:)\s*([125])\b/g)) out.push(Number(m[1].replace(/,/g, '')) / Number(m[2]) + 1);
+  return out;
+};
+async function listedCheck(browser, base, id) {
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  const seen = new Set();
+  const paid = new Map(); // multiple -> the seed that paid it
+  const rounds = []; // every paying round, in hundredths
+  const collect = async () => { for (const n of await page.evaluate(shown)) seen.add(n); };
+  const t0 = Date.now();
+  try {
+    await collect();
+    if (await page.evaluate(() => { const b = [...document.querySelectorAll('main .game button, main .game a')].find((x) => /paytable|pay table/i.test(x.textContent)); b?.click(); return !!b; })) {
+      await page.waitForTimeout(250);
+      await collect();
+      await page.evaluate(() => document.querySelectorAll('.modal-backdrop button').forEach((b) => /close|ok|got it/i.test(b.textContent) && b.click()));
+      await page.evaluate(() => document.querySelectorAll('.modal-backdrop').forEach((d) => d.remove()));
+    }
+    const stated = seen.size; // what a player can read before the first bet
+    let paying = 0;
+    for (let seed = 1; seed <= 80 && paying < 6 && Date.now() - t0 < 120000; seed++) {
+      await page.evaluate(() => { window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance(); });
+      if (!(await placeStake(page, id, seed))) { if (seed === 1) return { id, verdict: 'NOBET' }; break; }
+      if (seed === 1 && !stated) return { id, verdict: 'UNSTATED', note: 'takes a stake and states no pay before it' };
+      await collect();
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) { await sleep(20); const r = await step(page, null, 8000, true); if (r.done) finished = true; else if (r.timeout) break; else await collect(); }
+      if (!finished) break;
+      await sleep(80);
+      await collect();
+      const d = await page.evaluate(() => ({ stake: window.__lc.wagered() - window.__w0, net: window.__lc.balance() - window.__b0 }));
+      const back = d.stake + d.net;
+      if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+      if (back > 0 && d.stake > 0 && back !== d.stake) { paying++; const x = Math.round((back / d.stake) * 100) / 100; if (!paid.has(x)) paid.set(x, seed); rounds.push({ x, back, stake: d.stake, seed }); }
+    }
+    if (!paid.size) return { id, verdict: 'NOWIN' };
+    // the number on screen must not be more than what was paid (a multiple rounded up)
+    const near = (x) => [...seen].filter((n) => Math.abs(n - x) < 0.0051);
+    const short = rounds.find((r) => near(r.x).length && near(r.x).every((n) => n * r.stake - r.back > 1.0001));
+    if (short) return { id, verdict: 'OVERSTATED', note: `seed ${short.seed}: staked ${short.stake}, got ${short.back}, the screen says ${near(short.x).join(' or ')}×` };
+    // a number shown rounded down is still listed: at least that much came back, and less than the next hundredth
+    const is = (r, n) => Math.abs(n - r.x) < 0.0051 || (r.back >= n * r.stake - 1.0001 && r.back < (n + 0.01) * r.stake);
+    const unlisted = [...paid].filter(([x]) => ![...seen].some((n) => is(rounds.find((r) => r.x === x), n)));
+    return unlisted.length
+      ? { id, verdict: 'UNLISTED', note: `paid ${unlisted.map(([x, seed]) => `${x}× (seed ${seed})`).join(', ')}; shows ${[...seen].sort((a, b) => a - b).slice(0, 14).join(' ')}` }
+      : { id, verdict: 'LISTED', note: `${[...paid.keys()].join(' ')}` };
+  } finally { await ctx.close(); }
+}
+
 async function check(browser, base, id) {
+  if (opt.money) return moneyCheck(browser, base, id);
+  if (opt.listed) return listedCheck(browser, base, id);
+  if (opt.break) return breakCheck(browser, base, id);
+  if (opt.double) return doubleCheck(browser, base, id);
+  if (opt.rotate) return rotateCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
-  for (let seed = 1; seed <= SEEDS; seed++) {
+  // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
+  const attempt = async (seed) => {
     const rounds = [];
     for (const safe of [false, true]) {
       const d = await finishedRun(browser, base, id, seed, safe);
@@ -218,16 +434,38 @@ async function check(browser, base, id) {
       if (!rounds.some((r) => r.decisions.join() === d.decisions.join())) rounds.push(d);
       if (!d.decisions.length) break; // nothing to choose: the two strategies are the same round
     }
-    if (!rounds.length) continue;
     let ok = null;
     for (const d of rounds) {
       const r = await leaveAll(browser, base, id, seed, d);
       if (r.verdict !== 'OK') return { id, ...r };
       ok = r;
     }
-    return { id, ...ok };
+    return ok && { id, ...ok };
+  };
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const r = await attempt(seed);
+    if (r) return r;
   }
-  return { id, verdict: 'NOWIN', note: `${tried} losing rounds` };
+  // rare payers: play on in one page (each round reseeds, so a seed found here pays the same in a fresh one), then test that seed
+  const seed = await findPayingSeed(browser, base, id);
+  if (seed) { const r = await attempt(seed); if (r) return r; }
+  return { id, verdict: 'NOWIN', note: `${tried} losing rounds and no paying seed up to 1500` };
+}
+
+async function findPayingSeed(browser, base, id) {
+  const { ctx, page } = await open(browser, base, id, 1, true);
+  const t0 = Date.now();
+  try {
+    for (let seed = SEEDS + 1; seed <= 1500 && Date.now() - t0 < 100000; seed++) {
+      await page.evaluate(() => { window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance(); });
+      if (!(await placeStake(page, id, seed))) return 0;
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) { await sleep(10); const r = await step(page, null, 8000, true); if (r.done) finished = true; else if (r.timeout) break; }
+      if (!finished) return 0;
+      if (await page.evaluate(() => window.__lc.balance() - window.__b0 + (window.__lc.wagered() - window.__w0) > 0)) return seed;
+    }
+    return 0;
+  } finally { await ctx.close(); }
 }
 
 server.listen(0, '127.0.0.1', async () => {
@@ -240,7 +478,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('a.tile', { timeout: 15000 });
     ids = await page.$$eval('a.tile', (els) => [...new Set(els.map((e) => (e.getAttribute('href') || '').replace(/^#\//, '')).filter(Boolean))]);
     await b.close();
-    if (!opt.boosts) ids = ids.filter((id) => !(id.endsWith('boost') && ids.includes(id.slice(0, -5))));
+    if (!opt.boosts && !opt.money) ids = ids.filter((id) => !(id.endsWith('boost') && ids.includes(id.slice(0, -5))));
   }
   const queue = [...ids];
   const results = [];
@@ -266,6 +504,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });

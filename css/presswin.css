@@ -7,6 +7,25 @@
 .prw-coin.win { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
 .prw-coin.lose { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
 .prw-second:empty { opacity: 0.35; }
+/* The coin and the die are renders (art lane, 2026-12-23): a gold H coin, a silver T coin, the casino die's faces, the same coin as the lobby picture. The word
+   stays in the element for screen readers, so it is drawn at no size. */
+.prw-coin.prw-coin { width: 88px; height: 88px; border: 0; border-radius: 0; background: url(../assets/pieces/pick-coin.webp) center / contain no-repeat; font-size: 0; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55)); }
+.prw-coin.prw-coin[data-face='h'] { background-image: url(../assets/pieces/pick-coin-h.webp); }
+.prw-coin.prw-coin[data-face='t'] { background-image: url(../assets/pieces/pick-coin-t.webp); }
+.prw-coin.prw-coin[data-face='roll'] { background-image: url(../assets/dice/face-5-192.webp); }
+.prw-coin.prw-coin[data-face='d1'] { background-image: url(../assets/dice/face-1-192.webp); }
+.prw-coin.prw-coin[data-face='d2'] { background-image: url(../assets/dice/face-2-192.webp); }
+.prw-coin.prw-coin[data-face='d3'] { background-image: url(../assets/dice/face-3-192.webp); }
+.prw-coin.prw-coin[data-face='d4'] { background-image: url(../assets/dice/face-4-192.webp); }
+.prw-coin.prw-coin[data-face='d5'] { background-image: url(../assets/dice/face-5-192.webp); }
+.prw-coin.prw-coin[data-face='d6'] { background-image: url(../assets/dice/face-6-192.webp); }
+.prw-coin.prw-coin.win { filter: drop-shadow(0 0 10px rgba(255, 214, 110, 0.95)); }
+.prw-coin.prw-coin.lose { opacity: 0.65; }
+.prw-coin.prw-coin.air { animation: prw-flip 0.25s linear infinite; }
+.prw-coin.prw-coin.air[data-face='roll'] { animation-name: prw-tumble; }
+@keyframes prw-flip { 50% { transform: translateY(-8px) scaleX(0.12); } }
+@keyframes prw-tumble { 25% { transform: translateY(-8px) rotate(90deg); } 50% { transform: rotate(180deg); } 75% { transform: translateY(-8px) rotate(270deg); } 100% { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .prw-coin.prw-coin.air { animation: none; } }
 .prw-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .prw-choice { min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
 .prw-name { font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; }
@@ -21,7 +40,7 @@
   .presswin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .presswin .game-head { grid-column: 1 / -1; }
   .presswin .prw-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; gap: 6px; }
-  .presswin .prw-coin { height: 52px; }
+  .presswin .prw-coin.prw-coin { width: 52px; height: 52px; }
   .presswin .prw-choice { min-height: 56px; }
   .presswin .dice-message, .presswin .bj-panel, .presswin .hint { grid-column: 2; width: 100%; margin: 0; }
   .presswin .hint { display: none; }

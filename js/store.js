@@ -42,7 +42,7 @@ const fresh = () => ({
   nextQuickAllowed: null,
   turbo: false,
   // won: every token paid back, stakes included. wins: rounds that paid more than they took. biggestWin: the most one won.
-  stats: { wagered: 0, won: 0, wins: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0, quickest: 0 },
+  stats: { wagered: 0, won: 0, wins: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0, quickest: 0, chestBest: 0, bonuses: 0, digFull: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
@@ -54,6 +54,7 @@ const fresh = () => ({
   lastGame: null, // the mini-game played most recently, for the lobby's Continue link
   pickDay: null, // the day today's arcade pick bonus was claimed
   chestCounted: null, // the day a progress reset took chestDay away: that day's chest is already in the counts
+  bonusCounted: null, // the same for dailyBonusDay
   pickCounted: null, // the same for pickDay
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   lastWeek: null, // what the last week with any play came to (see rollover)
@@ -85,7 +86,16 @@ function rollover(s) {
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const num = (v, d, lo = 0, hi = Infinity) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : d);
 const flag = (v, d) => (typeof v === 'boolean' ? v : d);
-const day = (v, d) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : d);
+/** A real calendar date as YYYY-MM-DD: "9999-99-99" has the shape and is no day. */
+const day = (v, d) => {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return d;
+  const t = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().startsWith(v) ? v : d;
+};
+// Upper limits no real player reaches: past them a save was damaged, and the screens would print 1e+300 or Invalid Date.
+const TOTAL_MAX = 1e12;
+const SCORE_MAX = 999999; // no mini-game reaches a million, and the Best box holds six digits
+const TIME_MAX = 4102444800000; // the year 2100 in milliseconds
 const KINDS = new Set(['bet', 'win', 'claim']);
 
 function sanitize(raw, base) {
@@ -106,20 +116,21 @@ function sanitize(raw, base) {
   out.lastGame = typeof raw.lastGame === 'string' && raw.lastGame.length < 40 ? raw.lastGame : null;
   out.pickDay = raw.pickDay == null ? null : day(raw.pickDay, null);
   out.chestCounted = raw.chestCounted == null ? null : day(raw.chestCounted, null);
+  out.bonusCounted = raw.bonusCounted == null ? null : day(raw.bonusCounted, null);
   out.pickCounted = raw.pickCounted == null ? null : day(raw.pickCounted, null);
   out.stats = { ...base.stats };
-  if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
+  if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0, TOTAL_MAX);
   out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {}, bestOn: {} };
   if (isObj(raw.arcade)) out.arcade.xp = Math.floor(num(raw.arcade.xp, 0, 0, 1e9));
   if (isObj(raw.arcade)) {
-    out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
+    out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0, TOTAL_MAX));
     for (const key of ['lastPlayed', 'bestOn']) {
-      if (isObj(raw.arcade[key])) for (const [id, v] of Object.entries(raw.arcade[key])) if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && id.length < 40) out.arcade[key][id] = v;
+      if (isObj(raw.arcade[key])) for (const [id, v] of Object.entries(raw.arcade[key])) if (day(v, null) && id.length < 40) out.arcade[key][id] = v;
     }
-    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
-    if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0));
+    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0, SCORE_MAX);
+    if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0, TOTAL_MAX));
     if (isObj(raw.arcade.recent)) for (const [id, list] of Object.entries(raw.arcade.recent)) {
-      if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0)).filter((v) => v !== null).slice(-5);
+      if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0, SCORE_MAX)).filter((v) => v !== null).slice(-5);
     }
   }
   out.arcadeSort = isObj(raw.arcadeSort) && ['best', 'plays', 'name', 'week'].includes(raw.arcadeSort.key) && ['asc', 'desc'].includes(raw.arcadeSort.dir) ? { key: raw.arcadeSort.key, dir: raw.arcadeSort.dir } : null;
@@ -127,9 +138,10 @@ function sanitize(raw, base) {
   if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
   out.achievements = {};
   // An unlock time of 0 or less (or junk) is no unlock: kept, it would read as locked and pay its XP again.
-  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) if (num(t, 0, 0) > 0) out.achievements[id] = t;
+  // A time that is no date stays an unlock (dropped, it would pay its XP again): it counts as unlocked now.
+  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) if (num(t, 0, 0) > 0) out.achievements[id] = num(t, Date.now(), 0, TIME_MAX);
   // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
-  const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
+  const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0, TIME_MAX) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
   const w = isObj(raw.week) ? raw.week : {};
   out.week = { start: day(w.start, null), chests: Math.floor(num(w.chests, 0, 0, 1e6)), xpClaimed: Math.floor(num(w.xpClaimed, 0, 0, 1e7)), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), games: Array.isArray(w.games) ? w.games.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], plays: isObj(w.plays) ? Object.fromEntries(Object.entries(w.plays).filter(([id, v]) => id.length < 40 && Number.isFinite(v) && v > 0).slice(0, 40).map(([id, v]) => [id, Math.floor(num(v, 0, 0, 1e7))])) : {}, claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
@@ -138,15 +150,19 @@ function sanitize(raw, base) {
   out.games = {};
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
-      if (isObj(g)) out.games[id] = { rounds: num(g.rounds, 0, 0), wagered: num(g.wagered, 0, 0), won: num(g.won, 0, 0), biggest: num(g.biggest, 0, 0) };
+      if (isObj(g)) out.games[id] = { rounds: num(g.rounds, 0, 0, TOTAL_MAX), wagered: num(g.wagered, 0, 0, TOTAL_MAX), won: num(g.won, 0, 0, TOTAL_MAX), biggest: num(g.biggest, 0, 0, TOTAL_MAX) };
     }
   }
   return out;
 }
 
 // Every tab of this browser shares one save. `seen` is the text this tab last read or wrote: when the stored text differs,
-// another tab has saved since, and this tab takes that copy (sync) before it writes anything.
+// another tab has saved since, and this tab takes that copy (sync): on the storage event, once a second, on coming back,
+// and before it saves as it closes.
 let seen = null;
+// The browser refused the last write (blocked site data, full storage): progress lives only in this page.
+let unsaved = false;
+export const isUnsaved = () => unsaved;
 
 function load() {
   const base = fresh();
@@ -198,9 +214,17 @@ function save() {
     const text = JSON.stringify(state);
     localStorage.setItem(KEY, text);
     seen = text;
+    unsaved = false;
   } catch {
-    /* private mode etc.: keep playing in memory */
+    unsaved = true; // keep playing in memory, and say so
   }
+}
+// Said from the start, before anything has been saved.
+try {
+  localStorage.setItem(KEY + '.probe', '1');
+  localStorage.removeItem(KEY + '.probe');
+} catch {
+  unsaved = true;
 }
 // The save as the screens show it, in one key order: all but the time played, which another tab saves every 15 seconds.
 const shown = (s) => JSON.stringify(s, (k, v) => (k === 'seconds' ? 0 : isObj(v) ? Object.fromEntries(Object.entries(v).sort()) : v));
@@ -311,6 +335,7 @@ export function placeBet(amount) {
 
 /** Tokens paid back: a win, a push or part of a stake. Whether the round was won is settled by finishRound. */
 export function payout(amount) {
+  amount = Math.round(amount); // whole hundredths: line and bonus pays can be fractions of one
   if (frozen || amount <= 0) return;
   pot.back += amount;
   state.balance += amount;
@@ -443,6 +468,7 @@ export const canClaimDailyBonus = () => state.dailyBonusDay !== today();
 export function claimDailyBonus() {
   if (!canClaimDailyBonus()) return 0;
   state.dailyBonusDay = today();
+  if (state.bonusCounted !== today()) state.stats.bonuses = (state.stats.bonuses || 0) + 1; // XP bonuses claimed
   state.xp += DAILY_BONUS_XP;
   save();
   emit();
@@ -539,6 +565,7 @@ export function resetProgress() {
   // The pick and the chest open again after a reset, and pay their XP again, but their day is not counted twice.
   state.pickCounted = state.pickDay || state.pickCounted;
   state.chestCounted = state.chestDay || state.chestCounted;
+  state.bonusCounted = state.dailyBonusDay || state.bonusCounted;
   state.pickDay = null;
   state.dailyBonusDay = null;
   state.challengeDay = null;
@@ -559,6 +586,7 @@ export function openChest() {
     state.stats.chests += 1;
     state.week.chests = (state.week.chests || 0) + 1; // this week's chests
     state.stats.chestXp = (state.stats.chestXp || 0) + xp; // counted with the chest, so "XP a chest" stays a true average
+    state.stats.chestBest = Math.max(state.stats.chestBest || 0, xp); // the biggest chest so far
   }
   state.xp += xp;
   save();
@@ -624,6 +652,7 @@ export function exportProgress() {
     challengeDay: s.challengeDay,
     chestDay: s.chestDay,
     week: s.week,
+    lastWeek: s.lastWeek, // the summary of the last week with any play
     stats: s.stats, // lifetime counters: rounds, days on the floor, picks, chests (a file never lowers them)
   };
 }
@@ -666,6 +695,10 @@ export function importProgress(raw) {
     // every total keeps the larger; the quickest tap keeps the smaller of the two that exist
     state.stats[k] = k === 'quickest' && here && theirs ? Math.min(here, theirs) : Math.max(here, theirs);
   }
+  // the later week's summary wins; for the same week, the larger counts
+  const [mine, theirs] = [state.lastWeek, clean.lastWeek];
+  if (theirs && (!mine || theirs.start > mine.start)) state.lastWeek = theirs;
+  else if (theirs && theirs.start === mine.start) state.lastWeek = { start: mine.start, rounds: Math.max(mine.rounds, theirs.rounds), games: Math.max(mine.games, theirs.games), xp: Math.max(mine.xp, theirs.xp) };
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];

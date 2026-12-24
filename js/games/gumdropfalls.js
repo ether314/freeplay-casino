@@ -894,7 +894,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       line.textContent = 'No win this spin.';
       sfx('lose');
     } else if (isQuietWin(total, cost)) line.textContent = quietLine(total, cost);
-    else line.textContent = `You win ${fmt(total)}${round.triggered ? ` from ${round.free.length} free spins` : ''}.`;
+    else line.textContent = `Paid ${fmt(total)}${round.triggered ? ` from ${round.free.length} free spins` : ''}.`;
     controls.finish({ auto });
     // a test can set window.__gdfRounds = [] to record each round's stake and pay; off by default
     if (Array.isArray(window.__gdfRounds)) window.__gdfRounds.push({ cost, total, triggered: round.triggered, freeSpins: round.free.length, before, after: store.getState().balance });

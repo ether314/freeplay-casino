@@ -5,7 +5,7 @@ import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
-import { drawSphere } from '../ball-sprite.js';
+import { drawSphere, spriteCanvas } from '../ball-sprite.js';
 
 const W = 360;
 const H = 540;
@@ -187,9 +187,11 @@ export function mount(root) {
     });
 
     // pins
-    // each pin is a small lit stud (art lane): a highlight up-left and a darker lower edge, drawn from one sprite made once per pixel ratio
-    if (!pinSprite || pinSprite.dpr !== dpr) {
-      const size = Math.ceil(PIN_R * 2 + 2);
+    // each pin is a brass nail head (art lane, assets/pieces/pk-pin.webp) with its own small shadow, drawn from one sprite made once per pixel
+    // ratio; a lit stud stands in until the picture loads
+    const pinPic = spriteCanvas('assets/pieces/pk-pin.webp', Math.round(PIN_R * 2.3 * dpr));
+    if (!pinSprite || pinSprite.dpr !== dpr || (pinPic && !pinSprite.rendered)) {
+      const size = Math.ceil(PIN_R * 2 + 6);
       const c = document.createElement('canvas');
       c.width = c.height = Math.round(size * dpr);
       const pg = c.getContext('2d');
@@ -199,10 +201,17 @@ export function mount(root) {
       grad.addColorStop(0.45, '#ffe28a');
       grad.addColorStop(1, '#b9892a');
       pg.fillStyle = grad;
-      pg.beginPath();
-      pg.arc(size / 2, size / 2, PIN_R, 0, Math.PI * 2);
-      pg.fill();
-      pinSprite = { canvas: c, size, dpr };
+      if (pinPic) {
+        pg.shadowColor = 'rgba(0, 0, 0, 0.5)';
+        pg.shadowBlur = 2 * dpr;
+        pg.shadowOffsetY = 1.5 * dpr;
+        pg.drawImage(pinPic, size / 2 - PIN_R * 1.15, size / 2 - PIN_R * 1.15, PIN_R * 2.3, PIN_R * 2.3);
+      } else {
+        pg.beginPath();
+        pg.arc(size / 2, size / 2, PIN_R, 0, Math.PI * 2);
+        pg.fill();
+      }
+      pinSprite = { canvas: c, size, dpr, rendered: !!pinPic };
     }
     for (const body of engine.world.bodies) {
       if (body.label !== 'pin') continue;

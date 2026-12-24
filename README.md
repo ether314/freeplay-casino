@@ -197,7 +197,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Cluster Pop Boost (player-favored) | Cluster Pop with the whole-grid pay raised for a 102% return: 8,234.22× on four colors, 1,097.02× on three, 88,248.7× on five (all other pays unchanged) | 102.0000% exact for every color count (`node tools/simulate-clusterpop.mjs`, enumerates all 19,683, 262,144 and 1,953,125 grids) |
 | Pack Rip (player-favored) | Trading-card packs of original creatures. Pick a Sprout (₿1), Ember (₿5) or Prism (₿25) pack, tear it open and flip five cards, rarest last. Six rarities pay a multiple of the stake (common 0.05× up to mythic 100×); the pack pays the sum of its five cards. The cards are a collection for show and have no value; twenty-six sets, Glowfen (81 creatures), Starfall (54), Frostveil (45), Tidepool (45), Cindervale (45), Cloudreach (45), Gearwick (45), Sandmere (45), Gloomwood (45), Dawnpetal (45), Sweetmoor (45), Gemhollow (45), Stormcrest (45), Hollowmoon (45), Neonvale (45), Papermere (45), Fairgleam (45), Glasshouse (45), Rainshrine (45), Archivale (45), Rootholm (45), Playmoor (45), Honeyglen (45), Sailhaven (45), Millstead (45) and Palmshore (45), switched on the set rack of mini packs beside the pack (nine sets and an All chip that opens a sheet of every set), each with a Binder kept in this browser (filters, missing-only, most pulled) | 102.0000% exact on every tier (`node tools/simulate-packrip.mjs`, exact by the slot odds and 4 million packs played per tier) |
 | Gem Rush Boost (player-favored) | Gem Rush on a boosted paytable: every payout scaled by 1.02/0.99, so the house pays back more than it takes | 102.0000% exact (`node tools/simulate-slots-exact.mjs`) |
-| Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (the default paytable, not Gem Rush's; exact, `node tools/simulate-slots-exact.mjs`) |
+| Pretty Girls | Slot machine with illustrated heroines (mage, archer, explorer, chef, astronaut, musician, painter), a queen wild and a star scatter | 99.0000% (the default paytable, not Gem Rush's; exact, `node tools/simulate-slots-exact.mjs`, and through the game's own pay code, `node tools/simulate-slots.mjs`) |
 | Seven Deadly Sins (7 machines) | Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust: one slot machine each, sharing nine symbols (a halo wild, a star scatter) | 99.0000% each (the default paytable, not Gem Rush's; exact, `node tools/simulate-slots-exact.mjs`) |
 | Gem Rush 3D HD | Gem Rush 3D with five of its symbols rendered from Blender models (tools/assets/): ruby, topaz, amethyst, emerald and diamond. Same math as Gem Rush 3D | 101.0000% (the Gem Rush paytable; exact, `node tools/simulate-slots-exact.mjs`) |
 | Horse Race | Back one of six horses; each has a one-in-six chance and a win returns 5.76 times the stake | 96.0000% exact (`node tools/simulate-horses.mjs`) |
@@ -530,7 +530,9 @@ supplied; no picture, sound, name or number was taken from that game.
 ## Free play
 
 Not every game here is for money. The lobby's "Free play" filter holds arcade games with no tokens. They do not stake or pay
-anything, so there is no return to measure, and their rounds are not counted in Your numbers.
+anything, so there is no return to measure, and their rounds are not counted as table rounds in Your numbers. The nine
+mini-games with points (Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw, Gem Catch, Gem Echo, High Striker, Lockpick and
+Gem Dig) keep your best and your plays there and earn XP (see "Levels, achievements and Your numbers").
 
 - **Gem Stack:** stack gem blocks on a tower with real physics. Your best height is kept in this browser.
 - **Coin Pusher:** tap the shelf to drop coins; a plate sweeps back and forth and pushes them off the front edge. The number
@@ -552,6 +554,22 @@ The lobby's **Jump back in** row lists the last four games you opened on this de
 
 Their physics come from [Matter.js](https://brm.io/matter-js/) 0.20.0 (MIT), self-hosted in `assets/vendor/matter/` with its
 licence and loaded only when one of these games opens.
+
+## Levels, achievements and Your numbers
+
+XP and levels are for show: they never add tokens and never cash out. A settled table round gives 1 XP, and mini-games
+give more (15 extra the first time each is played, 10 extra on the day's picked game). Levels carry titles, from Newcomer
+to Grand master.
+
+- **Every day:** a chest (10 to 50 XP), a 25 XP bonus and a 30 XP challenge (play ten table rounds). Nothing builds up over
+  consecutive days, so there is no streak to lose.
+- **Every week:** three challenges, chosen by the week, each claimed once.
+- **Achievements:** 35, earned once and kept. The Arcade page holds each mini-game's best, stars and recent scores.
+- **Your numbers:** lifetime stakes and pays, your games (sortable), mini-game bests, the last 200 chip moves, and settings.
+  Export saves XP, achievements, bests, history and challenges to a file; a file never changes your balance, limits or
+  breaks. Reset progress clears XP and bests but keeps achievements, balance, limits and breaks.
+
+Everything is kept in this browser only. If it refuses to save (blocked site data, full storage), the lobby says so.
 
 ## Look and feel
 

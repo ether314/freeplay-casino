@@ -1,0 +1,8 @@
+/* Quick Draw: the pad is a rendered arcade dome button (art lane, 2026-12-23; assets/pieces/qd-domes.webp, tools/assets/game-pieces.py). The one picture holds
+   the four states side by side (waiting, too early, go, hit), so it is loaded while the pad waits and the turn to green is as quick as before. The flat
+   colors of css/minigames.css stay underneath, in case the picture is slow or missing. Only the background and shadow change, never the size or the tap area.
+   Loaded on demand by js/card-skin.js when a .qd-pad is on the page. */
+html body .qd-pad { background: url('../assets/pieces/qd-domes.webp') 0 0 / 400% 100% no-repeat, radial-gradient(circle closest-side, #4a2a80 80%, transparent 81%); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); transition: box-shadow 0.15s; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
+html body .qd-pad.early { background: url('../assets/pieces/qd-domes.webp') 33.3333% 0 / 400% 100% no-repeat, radial-gradient(circle closest-side, #7a2020 80%, transparent 81%); }
+html body .qd-pad.go { background: url('../assets/pieces/qd-domes.webp') 66.6667% 0 / 400% 100% no-repeat, radial-gradient(circle closest-side, #22d283 80%, transparent 81%); box-shadow: 0 0 30px #22d283, 0 10px 20px rgba(0, 0, 0, 0.45); text-shadow: none; }
+html body .qd-pad.hit { background: url('../assets/pieces/qd-domes.webp') 100% 0 / 400% 100% no-repeat, radial-gradient(circle closest-side, #b8862a 80%, transparent 81%); text-shadow: none; }

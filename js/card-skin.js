@@ -25,18 +25,19 @@ const FACES = [
   ['.bhd-card:not(.empty)', 'b', 'span'],
 ];
 // a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
-const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]'];
-const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
+const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]', '.af-card', '.cr-card'];
+// (`.pr-back` only inside a pick game's slot: Pack Rip has its own `.pr-back`)
+const BACKS = ['.tcp-card.back', '.card > .card-inner > .back', '.pr-slot > .pr-back', '.af-back', '.cr-back'];
 
 // the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), Roulette's walnut stage (css/roulettestage.css), Keno's lottery balls (css/kenoballs.css), Lucky Wheel's stage (css/wheelstage.css), and the small slots'
 // reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
-const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die, .nh-die, .rf-die, .hnt-cup, .prw-second';
+const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die, .nh-die, .rf-die, .hnt-cup, .prw-second, .yht-face, .sbx-die';
 let diceStarted = false;
-const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
+const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .lr-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 // the puzzle boards drawn in SVG, whose pieces get a rendered gloss (js/gloss-skin.js); their HTML tiles are in css/glossskin.css
-const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg, .wjg-svg, .ldc-svg';
+const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg, .ldc-svg';
 let glossStarted = false;
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;
@@ -48,11 +49,11 @@ const STAGES = [
   ['.kn-board', 'css/kenoballs.css'],
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
-  ['.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
+  ['.coin3d, .cp-coin, .ft-coin, .lr-coin, .hrw-die, .rf-coin, .prw-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
   ['.wk-steps, .ew-track, .tb-balls', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag: rendered slabs and balls (css/walkskin.css)
   ['.pk-card, .pc-coin', 'css/pickskin.css'], // Pick a Card and Pick a Coin: card backs, ivory faces and rendered coins (css/pickskin.css)
   ['.rps-hands', 'css/rpsskin.css'], // Rock Paper Scissors: a rendered stone, sheet of paper and scissors (css/rpsskin.css)
-  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile', 'css/glossskin.css'],
+  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .bds-svg, .nh-svg, .tm-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile', 'css/glossskin.css'],
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
   ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)
   ['.pickthree .ck-num, .pickthreeboost .ck-num', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
@@ -63,10 +64,20 @@ const STAGES = [
   ['.bkt-peg', 'css/pegskin.css'], // Bucket Pick: Plinko's studs (css/pegskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
+  ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)
+  ['.rkn-ropes', 'css/knotskin.css'], // Rope Knots: coils of dyed rope and a hemp knot (css/knotskin.css)
+  ['.elv-shaft', 'css/liftskin.css'], // Elevator Stops: brass lift doors, a lamp where a rider pressed, a lit car where it stops (css/liftskin.css)
+  ['.hch-row', 'css/hatskin.css'], // Hat Check: a felt top hat per letter over an ivory check ticket (css/hatskin.css)
+  ['.ftn-tray', 'css/fantanskin.css'], // Fan-Tan: porcelain buttons, a brass cup and the croupier's bamboo wand (css/fantanskin.css)
+  ['.bg-card', 'css/bingoskin.css'], // Bingo: a lacquered ball for the call and glossy marker chips on called squares (css/bingoskin.css)
+  ['.mbx-row', 'css/mailskin.css'], // Mailbox Mix: brass post-office doors, each with a colored envelope (css/mailskin.css)
+  ['.chuck .ck-dice', 'css/chuckcage.css'], // Chuck-a-luck's brass cage round the three dice (css/chuckcage.css, assets/pieces/chuck-cage-*.webp; art lane)
+  ['.qd-pad', 'css/reactionskin.css'], ['.chuck .ck-picks, .sicbo .sb-bets', 'css/dicebetskin.css'], // Sic Bo and Chuck-a-luck: a rendered die on each number's button (css/dicebetskin.css)
   ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
   ['.pb-box', 'css/pickboxskin.css'], // Pick a Box: rendered gift boxes, closed, full of coins and empty (css/pickboxskin.css)
+  ['.sbx-tiles', 'css/shutboxskin.css'], // Shut the Box's flip tiles: maple blocks on brass pins (css/shutboxskin.css, assets/pieces/shutbox-tiles.webp)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
   ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)
@@ -164,6 +175,7 @@ function scan(root) {
     import('./sym-skin.js').then((m) => m.startSymSkin());
   }
   const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
+  for (const view of here('.crash-view')) import('./crash-skin.js').then((m) => m.dressRocket(view)); // the rocket on Crash's climb
   for (const [card, rk, st] of FACES) {
     for (const el of here(card)) {
       const r = el.querySelector(rk);

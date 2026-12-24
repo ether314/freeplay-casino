@@ -33,7 +33,16 @@ const lazy = (url) => ({
   mount(root, ctx) {
     let inst = null;
     let gone = false;
-    import(url).then((m) => { if (!gone) inst = m.mount(root, ctx); });
+    // a dropped connection left the screen blank; a reload also clears the browser's memory of the failed file
+    import(url).then((m) => { if (!gone) inst = m.mount(root, ctx); }, () => {
+      if (gone) return;
+      root.replaceChildren(h('section', { class: 'game load-failed' },
+        h('h1', { tabindex: '-1', text: 'This game did not load' }),
+        h('p', { text: 'Check your connection and try again. Nothing was staked.' }),
+        h('div', { class: 'bet-line' },
+          h('button', { class: 'btn btn-primary big', type: 'button', text: 'Try again', onclick: () => location.reload() }),
+          h('a', { class: 'btn btn-ghost', href: '#/', text: 'Back to the lobby' }))));
+    });
     return { unmount() { gone = true; inst?.unmount?.(); } };
   },
 });
@@ -1224,11 +1233,16 @@ function soundControl() {
     audio.setSoundOn(!audio.soundOn());
     toast(audio.soundOn() ? 'Sound on' : 'Sound off (press M to turn it back on)');
   });
+  let frames = 0;
+  let unseen = false; // the bars are not on screen (hidden on a phone, or sound off)
   (function animate() {
-    const lv = audio.getLevel();
+    if (frames++ % 30 === 0) unseen = !bars[0].getClientRects().length;
+    const lv = unseen ? 0 : audio.getLevel();
     const t = performance.now();
     bars.forEach((b, i) => b.style.setProperty('--h', (0.2 + lv * (0.55 + 0.45 * Math.sin(t / (170 + i * 60) + i * 2))).toFixed(2)));
-    requestAnimationFrame(animate);
+    // in silence, look again in a tenth of a second rather than at every frame
+    if (lv > 0) requestAnimationFrame(animate);
+    else { frames = 0; setTimeout(animate, unseen ? 400 : 100); }
   })();
   return wrap;
 }

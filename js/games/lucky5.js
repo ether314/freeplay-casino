@@ -138,6 +138,11 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
       gridEl,
       message,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET PER LINE' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn), wagerEl),
+      // the pay table: what three, four or five of a symbol from the left pays, to one, on a line's bet
+      h('table', {}, // no class: js/theme.js then keeps it light, like the page
+        h('caption', { text: 'What a line pays, for the bet on that line' }),
+        h('thead', {}, h('tr', {}, ['Symbol', '3 in a row', '4 in a row', '5 in a row'].map((t) => h('th', { scope: 'col', text: t })))),
+        h('tbody', {}, Object.entries(pay).map(([name, p]) => h('tr', {}, h('th', { scope: 'row' }, symImg(name)), p.map((v) => h('td', { text: `${v.toLocaleString('en-US')}:1` })))))),
       h('p', { class: 'hint', text: note }),
     ),
   );

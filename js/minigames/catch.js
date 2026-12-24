@@ -1,9 +1,9 @@
-// Gem Catch: move the basket with the mouse, a touch drag or the arrow keys. Gems fall; catch them.
+// Gem Catch: move the basket with the mouse, a touch drag, the arrow keys or A and D. Gems fall; catch them.
 // Crowns are worth 30. A gem you miss, or a bomb you catch, costs a life. Three lives, then the round ends.
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading } from './frame.js';
+import { frame, newBestHeading, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'catch';
@@ -18,12 +18,12 @@ const PTS = { gem: 10, crown: 30 };
 export const scoreFor = (points) => Math.max(0, points);
 
 export function mount(root, ctx) {
+  preload(['assets/pieces/gem-diamond.webp', 'assets/symbols-3d/webp/crown-128.webp']);
   const fr = frame({
     title: 'Gem Catch',
     timeLabel: 'Lives',
-    rules: 'Move the basket with the mouse, a touch drag or the arrow keys. Catch gems (+10) and crowns (+30). A missed gem or a bomb costs a life. Three lives.',
+    rules: 'Move the basket with the mouse, a touch drag, the arrow keys or A and D. Catch gems (+10) and crowns (+30). A missed gem or a bomb costs a life. Three lives. Switch away and the round waits for you.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';
@@ -45,6 +45,8 @@ export function mount(root, ctx) {
   let elapsed = 0;
 
   // Lives are shown in the HUD's Time stat ("2 lives"), so the board has no separate lives box.
+  // the last life needs no line of its own: the result follows at once
+  const sayLives = () => { if (lives > 0) fr.say(`Lost a life. ${lives} ${lives === 1 ? 'life' : 'lives'} left.`); };
   const drawLives = () => {
     fr.time.textContent = `${Math.max(0, lives)} ${lives === 1 ? 'life' : 'lives'}`;
   };
@@ -56,7 +58,7 @@ export function mount(root, ctx) {
     if (!running) return;
     const r = Math.random();
     const kind = r < 0.16 ? 'bomb' : r < 0.26 ? 'crown' : 'gem';
-    const el = h('div', { class: 'gc-item ' + kind }, kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: kind === 'crown' ? 'assets/symbols/crown.svg' : 'assets/symbols/diamond.svg', alt: '', draggable: 'false' }));
+    const el = h('div', { class: 'gc-item ' + kind }, kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: kind === 'crown' ? 'assets/symbols-3d/webp/crown-128.webp' : 'assets/pieces/gem-diamond.webp', alt: '', draggable: 'false' }));
     field.append(el);
     const x = Math.random() * (W - 28);
     const speed = Math.min(230, 90 + elapsed * 2.2) * (0.85 + Math.random() * 0.3);
@@ -89,6 +91,8 @@ export function mount(root, ctx) {
     goldTimer = setTimeout(() => basket.classList.remove('gold'), 450);
   }
   let hurtTimer = 0;
+  let roundCrowns = 0; // crowns caught this round, named on the result
+  let roundBombs = 0; // bombs that landed in the basket this round, named on the result
   function hurt(x, y) {
     note('-1 life', x, y, 'bad');
     field.classList.add('gc-hurt');
@@ -118,12 +122,17 @@ export function mount(root, ctx) {
       if (caught) {
         if (it.kind === 'bomb') {
           lives -= 1; // the buzz is the feel layer's (js/fx.js watches the lives drop)
+          roundBombs += 1;
           it.el.classList.add('hit');
           hurt(basketX + 8, BASKET_Y - 34);
+          sayLives();
         } else {
           score += PTS[it.kind];
           note(`+${PTS[it.kind]}`, basketX + 18, BASKET_Y - 34, 'good');
-          if (it.kind === 'crown') store.addLifetime('crowns', 1); // lifetime crowns caught over all rounds
+          if (it.kind === 'crown') {
+            store.addLifetime('crowns', 1); // lifetime crowns caught over all rounds
+            roundCrowns += 1;
+          }
         }
         removeItem(it, it.kind === 'bomb' ? 150 : 0);
         hud();
@@ -133,6 +142,7 @@ export function mount(root, ctx) {
           lives -= 1;
           cue.miss();
           hurt(it.x, H - 40);
+          sayLives();
           hud();
           removeItem(it);
           if (lives <= 0) return finish();
@@ -154,6 +164,8 @@ export function mount(root, ctx) {
 
   function start() {
     if (!ctx.ensurePlayable()) return;
+    roundCrowns = 0;
+    roundBombs = 0;
     items.forEach((it) => it.el.remove());
     items = [];
     field.querySelectorAll('.gc-pop, .gc-item').forEach((el) => el.remove());
@@ -189,7 +201,9 @@ export function mount(root, ctx) {
     lives = 0;
     drawLives();
     const heading = r.newBest && s > 0 ? newBestHeading(r, s) : 'Out of lives';
-    fr.show(heading, `You caught ${s} points and earned ${xp} XP.`, [
+    const crowns = roundCrowns ? ` ${roundCrowns} ${roundCrowns === 1 ? 'crown' : 'crowns'} among them.` : '';
+    const bombs = roundBombs ? ` ${roundBombs} ${roundBombs === 1 ? 'bomb' : 'bombs'} hit the basket.` : '';
+    fr.show(heading, `You caught ${s} points and earned ${xp} XP.${crowns}${bombs}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);
@@ -203,16 +217,15 @@ export function mount(root, ctx) {
   field.addEventListener('pointerdown', onMove);
   field.addEventListener('pointerleave', onMove); // a fast mouse leaves between two moves: the basket still reaches that edge
 
+  // the arrows, or A and D (by where they sit on the keyboard); a chord such as Ctrl+D is the browser's
+  const STEER = { ArrowLeft: -1, ArrowRight: 1, KeyA: -1, KeyD: 1 };
   const onKeyDown = (e) => {
-    if (!running) return;
-    if (e.code === 'ArrowLeft') keyDir = -1;
-    else if (e.code === 'ArrowRight') keyDir = 1;
-    else return;
+    if (!running || !(e.code in STEER) || e.ctrlKey || e.metaKey || e.altKey) return;
+    keyDir = STEER[e.code];
     e.preventDefault();
   };
   const onKeyUp = (e) => {
-    if (e.code === 'ArrowLeft' && keyDir === -1) keyDir = 0;
-    if (e.code === 'ArrowRight' && keyDir === 1) keyDir = 0;
+    if (keyDir === STEER[e.code]) keyDir = 0;
   };
   // a key released while the window is away sends no keyup, so the basket stops at once
   const onBlur = () => {
@@ -233,7 +246,8 @@ export function mount(root, ctx) {
 
   placeBasket();
   drawLives();
-  fr.show('Gem Catch', 'Gems fall from the top. Slide the basket under them. Three lives: a missed gem or a bomb costs one.', [{ label: 'Start', primary: true, onClick: start }]);
+  const toBeat = store.getState().arcade.best[ID];
+  fr.show('Gem Catch', 'Gems fall from the top. Slide the basket under them. Three lives: a missed gem or a bomb costs one.' + (toBeat ? ` Your best: ${toBeat} points.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

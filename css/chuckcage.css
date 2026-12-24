@@ -1,0 +1,28 @@
+/* Chuck-a-luck's cage (art lane, 2026-12-23): a brass wire barrel on two uprights with a crank, the three dice inside it (assets/pieces/chuck-cage-back.webp behind the dice and
+   chuck-cage-front.webp over them, made by tools/assets/chuck-cage.py). The dice had nothing to tumble in. Both layers hang on the .ck-dice row and scale with it, so a phone held
+   sideways, with its small dice, gets a small cage. No die, message or button moves, and the front wires pass only above and below the faces. Loaded on demand by js/card-skin.js. */
+html body .chuck .ck-dice { position: relative; isolation: isolate; }
+html body .chuck .ck-dice::before,
+html body .chuck .ck-dice::after { content: ''; position: absolute; inset: -13px -8px; pointer-events: none; background: url('../assets/pieces/chuck-cage-back.webp') center / 100% 100% no-repeat; z-index: -1; }
+html body .chuck .ck-dice::after { background-image: url('../assets/pieces/chuck-cage-front.webp'); z-index: 2; }
+/* held sideways the screen has 4 px of padding, so the cage stays inside it */
+@media (orientation: landscape) and (max-height: 430px) { html body .chuck .ck-dice::before, html body .chuck .ck-dice::after { inset: -4px -8px; } }
+/* the screen is a felt table here: the shared dice backdrop (bg-dice) has faint dice painted into it, and one showed through the wires as a fourth die */
+html body .game.chuck .ck-screen {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 34%, rgba(255, 246, 196, 0.09), rgba(255, 246, 196, 0) 72%),
+    radial-gradient(ellipse 85% 85% at 50% 48%, rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.5) 100%),
+    url('../assets/felt-fibers.webp') 0 0 / 128px 128px repeat,
+    radial-gradient(ellipse at 50% 30%, #0e6a45, #094a30 58%, #04281c);
+  background-blend-mode: normal, normal, overlay, normal;
+}
+/* the six numbers are the betting layout, printed on the same cloth (cream lines, the picked one stays gold); the strip's padding is taken back from the boxes */
+html body .game.chuck .ck-picks { box-sizing: border-box; padding: 6px; border-radius: 14px;
+  background: radial-gradient(ellipse 80% 90% at 50% 40%, rgba(255, 246, 196, 0.08), rgba(255, 246, 196, 0) 70%), url('../assets/felt-fibers.webp') 0 0 / 128px 128px repeat, radial-gradient(ellipse at 50% 30%, #0e6a45, #094a30 58%, #04281c);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow: inset 0 0 0 1px rgba(10, 4, 2, 0.7), 0 0 0 1px rgba(255, 214, 120, 0.45), 0 8px 16px rgba(20, 8, 0, 0.35); }
+html body .game.chuck .ck-picks .ck-num { border-radius: 6px; }
+/* the strip's side padding cost each number 2 px on a 320 px phone, under the 44 px tap target */
+@media (max-width: 340px) { html body .game.chuck .ck-picks { padding-left: 2px; padding-right: 2px; } }
+html body .game.chuck .ck-picks .ck-num:not(.on):not([aria-pressed='true']) { border: 1.5px solid rgba(247, 232, 186, 0.78); background: rgba(0, 0, 0, 0.16); }
+html body .game.chuck .ck-picks .label { color: #fffaea; opacity: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }

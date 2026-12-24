@@ -11,6 +11,52 @@ proofs, phone layout. The old goal (grow the library) is over.
 Every "Next: new game ..." line, every queue of new games and every Vision list of game ideas in this file is history and is not to be
 started, including Boule and anything half built (drop it; do not register it). `ship.cjs` refuses a new lobby id.
 
+Maintenance pass 1 (2026-12-23): simulate-all 237 (235 pass, 1 sampled, 1 no exact figure); leave-check both modes 267 routes, 0 lost (16 NOWIN, 19 NOBET,
+3 OWN); new-games.sh 109, two test bugs fixed (Fan-Tan, Respin Wheel); audit clean; fold-check at 390 by 844 had 16 screens, now 0.
+
+Payout comparison (2026-12-23): 241 base games played with the same seeds on the code before the leave fix (3a6c46e98~1) and on main. Keno was the one
+payout it broke (counted the hits before the draw; paid nothing for about nine hours; fixed, with `tools/playtest/keno.cjs` now checking the money). Crash
+differs by click timing only and was not changed. Lesson: a payout must come from the drawn result, never from a set or counter the animation fills;
+and "both sides paid the same" (leave-check) says nothing about whether the amount is right.
+
+All playtests (2026-12-23): the 280 outside new-games.sh ran. Three games-lane checks were stale and are fixed (draw-flow met the big-win banner,
+lottery-result and chuckaluck-result expected old text). Still failing and not this lane's: 3 features mini-game checks (cross-lane.md), 19 that failed the
+same way before the leave fix (art, feel and UI checks such as dice-counts, blackjack-double), long sweeps over the 280 s limit, and tools that need arguments.
+
+Money check (2026-12-23, `leave-check.cjs --money`, 499 routes): 458 lines matched the wallet at first run; fixed Dragon Tiger Boost's win line (it stated the
+stake), Roulette and Gumdrop Falls (they stated the whole return as a win) and fractional payouts in 4 slots (`store.payout` rounds). The 8 UNREAD are loss
+lines without a figure. Text and dialog checks over every route: all clean after two widowed last lines (Frog Pond, Shut the Box). The independent review of the older decision games found four
+edges, all fixed (`tools/playtest/money-edges.cjs`). Random Walk had slipped past leave-check as NOBET: its "+1" choices were read as stepper buttons
+(fixed; the other 18 NOBET routes take no stake). Second pass of the queue: all clean (simulate-all, leave-check both modes and the Back check, 109 playtests, audit,
+fold 0). Two tabs playing at once lose no stake or payout. leave-check now searches for a paying round, so no staking game is left NOWIN (15 were).
+Dialogs now hold the keyboard themselves (`js/ui.js`, see cross-lane).
+`simulate-slots.mjs` now enumerates every stop through the game's own `evaluate()` and fails off 99% (it could not fail before).
+Later, same day: all 239 `placeBet` calls test for refusal and leave the function, and no function takes two stakes, so a
+refused bet strands no money; Yacht's digit keys now ignore an open dialog. Queue (existing games only), each with its check:
+(1) DONE: sideways phones and 320x568, no sideways scroll, every dialog's Close reachable (main buttons below the fold there are the recorded height limit, unchanged from the older tree);
+(2) DONE: `leave-check.cjs --break`, 499 routes, 481 HELD and 18 NOBET (the free arcade games);
+(3) DONE: only Blackjack and Three Card Poker take a second stake; both now keep the hand when it is refused;
+(4) DONE: 320 px, nothing clipped; no widow on a game screen (whack, dig and lockpick have one each, logged for the features lane);
+(5) DONE: 1452 dialogs, contrast clean.
+Next items: (6) DONE: a held Enter staked round after round (60 dice rounds from one press); blocked in `js/ui.js`, `money-edges.cjs` case 7;
+(7) DONE: `leave-check.cjs --double`, 249 routes the same or paid once, 18 NOBET; Crash can differ by a few hundredths (it pays by the moment), never twice;
+(8) DONE: `--money` on every route, 467 MATCH, no error; (9) DONE: `tap-gap.cjs` at 320 px found Chuck-a-Luck's numbers 43 px wide, now 44;
+(10) DONE: Frog Pond's 9 px odds line is 11 px. Kept: Plinko's 7 px slot labels (17 slots of about 17 px each; larger text clips) and the 10 px captions elsewhere.
+Items after that: (11) DONE: `touch-action: manipulation` on game and dialog buttons; (12) DONE: `leave-check.cjs --rotate`, every route the same
+(Crash cashes out when hidden, on purpose); (13) DONE: huge balance and bet at 320 px: Dice payout/profit fit their boxes, the Wheel's bet line wraps.
+Blackjack's message can read off-center for one frame as the 3D table lays out; not worth a change.
+(14) DONE: `tools/playtest/tour-check.cjs` visits every route in one page: no listener or interval left behind, keys on the lobby stake nothing, no
+error (a planted leak is found). (15) DONE: every game's result is in a live region (`--money` reports SILENT; Roulette was the only one);
+(16) DONE: a game whose file fails to load showed a blank screen; it now says so with Try again (`money-edges.cjs` case 8).
+(17) DONE: `leave-check --listed` compares each pay with the numbers on screen. Found: Mines, Hi-Lo and Ladder rounded the shown multiple up (now
+down); Lucky Five had no pay table (added); Dragon Tiger did not state its win pay. The rest of the UNLISTED rows are sums of lines or cascades.
+Decision: round the text down, never change a payout. Next: (18) DONE: `--listed` says UNSTATED for a staked game with no pay on screen (fixed Hi-Lo, Roulette, Blackjack; none left).
+(19) DONE: **money bug** found by (18)'s run: Red Five Boost paid the base table (`returnFor` took no table), 96% not 102%. Its proof had its own
+copy of the formula. Rule: a proof calls the game's pay function, never a copy. Next: (20) sample many paying rounds of every boost for pays its
+screen does not list, and point every proof with its own formula at the game's function; (21) Let It Ride shows no pay table.
+
+Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
+
 Queue (maintenance, in order):
 1. Return proofs: `node tools/simulate-all.mjs`; fix any FAIL or ERROR. Check: exits with 0 failures.
 2. Money safety: `node tools/playtest/leave-check.cjs`, then `--close`; fix any route that loses a stake. Check: both clean.

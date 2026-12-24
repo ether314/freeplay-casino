@@ -25,8 +25,9 @@ const svgEl = (tag, attrs = {}, text) => {
 const CX = 168, CY = 100, R = 76;
 const PX = (p) => CX + R * Math.sin((p * 2 * Math.PI) / PLAYERS);
 const PY = (p) => CY - R * Math.cos((p * 2 * Math.PI) / PLAYERS);
-const LX = (p) => CX + (R + 38) * Math.sin((p * 2 * Math.PI) / PLAYERS);
-const LY = (p) => CY - (R + 38) * Math.cos((p * 2 * Math.PI) / PLAYERS);
+// A sits at the top of the ring: a label past it would be above the drawing, so A's goes beside its disc instead
+const LX = (p) => (p ? CX + (R + 42) * Math.sin((p * 2 * Math.PI) / PLAYERS) : CX + 48);
+const LY = (p) => (p ? CY - (R + 42) * Math.cos((p * 2 * Math.PI) / PLAYERS) : CY - R);
 const COLORS = ['#ffd777', '#7fe0a8', '#86bdff', '#ff8b95', '#c9a3ff'];
 
 export function mount(root, ctx) {

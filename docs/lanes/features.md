@@ -77,9 +77,7 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Catch's result names the crowns caught that round.** Check: a round with a crown says so.
-- [ ] **Stack Tower's result names the longest run of perfect drops.** Check: two perfects in a row read "2 in a row".
-- [ ] **Gem Echo: "Show me again" on the result card** replays the sequence that was missed. Check: the pads light in order.
+- [ ] **Whole-lobby smoke (recurring, every few hours).** Check: no page errors; record the time and commit.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -90,16 +88,23 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
-  are on screen at 320 px.
-- Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
-  `audio.js` (needs a hook from the feel lane).
-- Lockpick's result says how many guesses were left, as Gem Dig does for digs. Check: a first-guess crack says so.
-- Quick Draw names how this round's average compares with the last round's. Check: a seeded recent score is compared.
-- Whack-a-Gem's result says how many golden gems were caught. Check: a caught golden gem is counted.
-- The Arcade card of a game shows the day its best was set. Check: seeded `bestOn` reads on the card.
+- Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
+- In German, Arabic and Japanese locales, dates and times on Progress fit and nothing reads "Invalid". Check: `locales`.
+- With a full save, a filter press on Progress redraws in under 100 ms on a 4x slower processor. Check: `redraw`.
+- A mini-game round finished while storage is full keeps its best for the visit and says it is not saved. Check: `fullstore`.
+
+
+
+
 
 ## Decisions
+
+- 2026-12-23: a record that starts being kept today is worded "on record" rather than dated or backfilled. Rejected:
+  guessing old values from averages.
+- 2026-12-23: a result card keeps focus on the card, not on "Play again" after a moment (the queued item is dropped): the
+  frame holds it there on purpose, so a key still being tapped in a game cannot start the next round.
+- 2026-12-23: the chest button does not show what the last chest paid (dropped): that amount is not saved, and the toast
+  and the chest facts already say it.
 
 - 2026-12-23: the lobby card and Trophies name the achievement closest to done only once one is at least half way;
   before that, the next in list order. Rejected: always the highest share, which tells a first-time visitor to reach
@@ -207,6 +212,14 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 19:55 UTC, on `1c60a798a`: 500 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
+
+- 2026-12-23, about 17:50 UTC, on `a0464f118`: 500 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
+
+- 2026-12-23, about 15:45 UTC, the layout sweep on the 11 lane routes: `audit.cjs all` clean (layout, contrast, keyboard,
+  arcade HUD), `text-overlap` 0 pairs at 320 and 390 px (560 and 523 boxes), `focus-contrast` 0 of 128 under 3:1.
+  Nothing to fix.
+
 - 2026-12-23, about 14:55 UTC, on `000461836`: 498 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
 
 - 2026-12-23, about 13:00 UTC (the store merge, before `77f4dd1c6`): 488 routes, no page errors, exit 0 under
@@ -254,6 +267,227 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Large text and high contrast on the cards (2026-12-24).** At 200% text the Start button sat below an inner scroll;
+  the board now grows to hold a card that does not fit (`frame.js` `fitCard`, nothing changes when it fits). In forced
+  colors the card's gradient dimming vanished and the board showed through the words; it is solid there now. Checks:
+  `bigtext`, `forced`.
+- **More probes, nothing to fix (2026-12-24).** Reduce-motion stillness, Tab order, turning the phone mid-round, Sound
+  off, and the save after 600 rounds. Checks: `stillness`, `taborder`, `rotate`, `muted`, `savesize`.
+- **OPEN, intermittent: `toaststack` at 1280 (2026-12-24 02:4x).** In two full runs in a row no two pop-ups were up
+  together after the Dice round (`[]`, the second time within 20 s); it passes alone (6 of 6) and passed the next two
+  full runs. No app code had changed. The check now prints rounds, XP, unlocks and pop-ups when it fails: read those
+  before changing anything.
+- **Probes with nothing to fix (2026-12-24).** Pop-ups over the result card (one at a time, clear of the buttons), wider
+  spacing with everything shown, Gem Pairs card names, the reset dialog's focus, and a round ending while hidden. Checks:
+  `mgtoast`, `textspacingopen`, `cardnames`, `resetfocus`, `hiddenfinish`.
+- **"Last week" after the clocks change (2026-12-24).** It subtracted 7 × 24 hours, so for an hour after midnight on the
+  Monday following spring forward the summary read "Your last week here". Now calendar days. Check: `lastweekclock`
+  (the other week and day helpers were already calendar based).
+- **Older chip moves (2026-12-24).** 200 moves were kept and only 40 could be seen. "Show 40 older moves" now reaches all
+  of them. Check: `historyolder`. Also checked, nothing to fix: hammering Start and Play again, Back then Forward
+  mid-round (`hammered`).
+- **Round pictures load when the game opens (2026-12-24).** Gem Dig, Gem Pairs, Stack Tower, Gem Catch and Whack-a-Gem
+  fetched a picture the first time it appeared mid-round. `preload()` in `frame.js`. Check: the card checks record each
+  round's requests (none, nine games).
+- **Huge totals (2026-12-24).** Twelve-digit totals stay inside their boxes at 320; only an impossible score overflowed a
+  Best box, so stored scores are capped at 999,999. Check: `bignumbers`.
+- **"Fewer flashes and shakes" reaches the open game (2026-12-24).** Each mini-game read it once on opening; the shared
+  frame now follows it, so a change in another tab applies at once. Nine copies became one. Check: `tabsettings`.
+- **Export and import round trip (2026-12-24).** A full save exported, imported into a new browser and exported again is
+  the same field by field (time played aside); nothing to fix. Check: `roundtrip`.
+- **Damaged saves (2026-12-24).** Five kinds of damaged data on four screens: no page error, but far-future times printed
+  "Invalid Date", absurd totals "1e+300" and impossible days "undefined 99". `sanitize` now bounds totals (1e12) and
+  times (year 2100; an unlock keeps its achievement) and takes only real calendar days. Check: `fuzzsave`.
+- **Play by keyboard (2026-12-24).** One move by key in Gem Echo, Gem Pairs, Gem Catch and Whack-a-Gem (the other five are
+  driven by key in the card checks); all act, nothing to fix. Check: `keysonly`. `clockback` dropped: refusing a claim
+  dated later than today would lock out anyone whose clock was once set ahead, to stop cosmetic XP in their own browser.
+- **High-contrast (forced colors) mode (2026-12-24).** Earned and unearned stars looked the same (an unplayed game showed
+  three), progress bars lost their fill, and the chosen history filter and the sort toggle did not stand out. Unearned
+  stars are now outlines; bars and chosen states use system colors. Check: `forced`.
+- **Wider text spacing (2026-12-24).** With WCAG 1.4.12 spacing at 320 nothing on Progress, Arcade or the nine start
+  screens is cut off; nothing to fix (control: a clipped label fails it). Check: `textspacing`. The announced-result item
+  was already done (`.mg-voice`), so it is dropped.
+- **A refused import says why (2026-12-24).** Plain words for an unreadable file, another kind of file and one over 1 MB
+  (which is no longer read into memory), each ending "Nothing changed." Check: `badimport`.
+- **Whole-lobby smoke, 2026-12-24 01:18 UTC on 2aba1750f:** 500 entries, no page errors (about 20 minutes: run it in the background).
+- **Idle work (2026-12-24, cross-lane: `js/fx.js`, `js/main.js`).** An idle page spent about 40 ms of every second in the
+  main thread: the gold-dust canvas the light theme hides was still painted each frame, and the Sound button's meter ran
+  through silence. Now 3 ms. Checks: `idlework`, `tools/playtest/eqbars.cjs`.
+
+- **The lobby leaked on every visit (2026-12-24, cross-lane: `js/lobby.js`).** A heap measure over repeated routes found
+  about 7,400 elements and 53 listeners kept per lobby visit (1.1 million elements after some 150); every other screen was
+  flat. `unmount()` now removes its media-query, key and window listeners and both observers. Check: `lobbyleak`.
+
+- **A desktop look (2026-12-24).** Both pages at 1280 with a lived-in save: the achievements XP was printed twice, the
+  Recent list still wrote full dates, "Play Gem Pairs" did not look like a link, and "Your arcade numbers" was a wall of
+  gray lines, now a card each (two columns on a phone). Checks: `features.cjs` achsummary, arcadetiles.
+
+- **The README describes progress (2026-12-24).** A short section on XP, the daily and weekly claims, achievements, Your
+  numbers, export and reset; and the Free play paragraph no longer says the nine mini-games go unrecorded.
+
+- **The features check, faster and steadier (2026-12-24).** It now names its 15 slowest scenarios (stderr). Full run 344 to
+  311 s: `midnight` jumps one tick instead of replaying two minutes of frames, `toastclear` runs its sizes side by side
+  (108 to 33 s), the card checks are two scenarios. `dighints` plays again when luck leaves no empty cell (it failed one
+  full run; 15 of 15 alone). Self-review of the night's code: nothing to fix. Keep a full run under 500 s.
+
+- **Your games sorts; the week names what is untried (2026-12-24).** The ten highest by rounds, net or biggest win; the
+  five-games challenge lists the games still untried; unlocks from today and yesterday say so. Dropped as already there:
+  the daily challenge's count, Gem Dig's record on its card. Whole-lobby smoke 2026-12-23 23:59 UTC on `407f2a43a`: 500
+  entries, no page errors. Checks: `features.cjs` gamesort, weekleft.
+
+- **What you saved, what you beat (2026-12-23).** The export toast counts its XP, achievements and bests; a round that
+  beats an older best says since when it stood (left off the smallest cards). Dropped as already there: the level-up title
+  and the Arcade pick. Checks: `features.cjs` exportsaid, beatline.
+
+- **Something to climb to, something to come back for (2026-12-23).** Stack Tower draws a dashed "Best N" line at the top
+  of your best tower; with the chest and bonus both taken the lobby strip says they return at midnight (rejected: leaving
+  it quiet). Checks: `features.cjs` stackline, stripLater.
+
+- **Days in words, bests with dates (2026-12-23).** Chip history and daily totals say Today and Yesterday; the bests
+  table says under an older best when it was set. The Quick Draw idea was already there (the best's milliseconds sit
+  above the board). Checks: `features.cjs` daynames, bestwhen.
+
+- **A round that passes your best says so (2026-12-23).** The Score box turns gold and reads "New best" (said once) in
+  the six games whose score is a running total, and steps back if a bomb drops it under. Decided: no sound mid-round, so
+  Gem Echo's tones stay clear. Check: `features.cjs` pastbest.
+
+- **A guard for reachable goals (2026-12-23).** Every star and arcade achievement is held against its game's top score,
+  read from the game's own code; a control run with a 151 star on High Striker fails it. All reachable today. The weekly
+  picks were already covered by `progress-check.cjs`. Check: `features.cjs` reachable.
+
+- **Sweep about 22:45 UTC (2026-12-23), nothing to fix on this lane's screens.** Rotating mid-round (Catch, Stack, Whack,
+  Striker), a 200-move save on a 4x slower CPU, 150% text, the pop-up over a result card, a round across midnight, a
+  refused import (all closed). Text overlap 0 on 11 routes at 320 and 390; no clipped text; no crowded targets on these
+  screens. Eight weak focus rings belong to other lanes (see `cross-lane.md`).
+
+- **A finger on a board only plays (2026-12-23).** Eight boards let a double tap zoom and a long press select text (Gem
+  Catch's drag was already right). One rule for the stage and board (two queued items closed). Check: `features.cjs`
+  touchboards. Person-only: try the taps on a real iPhone.
+
+- **A browser that will not save says so (2026-12-23).** With site data blocked or storage full, play went on and was
+  lost on reload with no word. `store.isUnsaved()` (a probe at load, then every write) puts a notice on the lobby strip and
+  the Progress page. Whole-lobby smoke 22:04 UTC on `831b1013b`: 500 entries, no page errors. Check: `features.cjs` unsaved.
+
+- **Self-review of the evening's changes (2026-12-23).** Read the diff since the last one (pause beat, export merge,
+  result lines, labels): nothing to fix. The 200 px sideways stage also fits at 568 by 320 (cards and Start buttons). The
+  history filter already existed; thousands commas were not worth an item (both closed).
+
+- **One-line ribbons at 320 (2026-12-23).** "New best this week" broke over two lines on every Arcade card. The weekly
+  cards read fine with large figures; the "Get ready" badge has no motion to remove (both queued items closed). Check:
+  `features.cjs` ribbonline.
+
+- **Cards on a phone held sideways (2026-12-23).** The stage is at least 200 px there: Lockpick's start card ran 23 px
+  over, Gem Echo's result card 13. Start cards at 320 were fine. The achievement badges already say Locked or Unlocked
+  (queued item closed). Check: `features.cjs` cardsfit (320 by 568 and 667 by 375; `CARD_SIZES` sets others).
+
+- **Result cards fit the smallest phone (2026-12-23).** A real finished round of each game at 320 by 568: five cards ran
+  10 to 38 px past their 356 px (the only fit check measured width, with made-up words). Under 368 px a result card is
+  tighter and leaves out the "Next" line. "Last five" is said "Newest first: …". The lobby strip at 320 needed nothing.
+  Checks: `features.cjs` cardsfit, recentsaid.
+
+- **What the score was made of; two hidden checks (2026-12-23).** Gem Catch's result counts the bombs that hit the
+  basket, Whack-a-Gem's how many of the gems and crowns that rose were tapped; Tab from a card goes Play again, then
+  Lobby. `features.cjs` had two scenario names used twice (`catchcrowns`, `chestweek`), so one of each never ran: renamed
+  (`crownresult`, `chesttoast`), and the runner now refuses a duplicate. Checks: catchbombs, whackhits, resulttab.
+
+- **High Striker's two stray ticks (2026-12-23).** A first animation frame stamped earlier than the swing's start stepped
+  the marker back over the middle and forward again. `tick()` reads the clock itself now. Check: `features.cjs`
+  strikeframe (2 ticks without the fix, 0 with it).
+
+- **What switching away does; the tower's top slab (2026-12-23).** The five timed games' rules say the round waits (Quick
+  Draw: starts over); Stack Tower's result names the top slab's width against the base. High Striker already paused (that
+  queued item was wrong). `landscape` failed once the merged layout put the test's resting pointer on a Start button's
+  bottom edge (hover lift flicker); it moves the pointer away. Checks: `features.cjs` waitsrule, topslab.
+
+- **A beat before a round resumes; last week in the export (2026-12-23).** Back from a hidden tab or a dialog, a round on
+  screen with something moving (an animation loop or a waiting timer) holds 900 ms under "Get ready…"; a still board
+  resumes at once. The progress file now carries `lastWeek` (the later week wins). Checks: `features.cjs` resumebeat,
+  lastweekfile.
+
+- **Said twice, heard twice (2026-12-23).** `say()` marks a repeated sentence as new, so a second "Show again" or a
+  second bomb at the same score is announced. Checked at 320 px: Echo's longer best fits its box; the achievements list
+  has nothing crowded (queued item closed, as were "next star on the card" and the days-left line, both already there).
+
+- **Chip tables at 320, Gem Dig's start card (2026-12-23).** The history and daily totals tables get 4 px between
+  columns (app.css leaves 1 px, so words and amounts ran together); Gem Dig's start card says corners count. The queued
+  Quick Draw taps row already existed. Check: `features.cjs` historygaps.
+
+- **Echo's run, what is left today, a tidier table at 320 (2026-12-23).** Gem Echo's best names its longest run; the
+  Today card lists what is still open; in the Arcade table's stacked rows the notes fit one line ("First: +15 XP",
+  "Perfect: 204", then "100% of 204" once played, without repeating the perfect score). Checks: `features.cjs` echobest,
+  todayleft, tablenotes.
+
+- **Lockpick guesses at a glance (2026-12-23).** Each past guess is three tiles, a digit with ▲, ▼ or ✓, with a one-line
+  key; the sentence stays for screen readers and is now said after each guess (only the count was). `lockpick-skin.cjs`
+  had been failing since Start began handing focus to the first dial; it drops focus before reading the idle picture.
+  Check: `features.cjs` lockmarks.
+
+- **Two load-flaky checks (2026-12-23).** Full runs failed on `toastclear` (blackjack at 844x390) and `crownflash`.
+  Replaying the hand 60 times: toasts covered Hit and Stand only while the hand was still open (the check gave Stand two
+  seconds and went on), never once it had ended. The check now plays the hand out. `crownflash` held keys for set times;
+  it puts the basket with the pointer. Seen for the ui lane: three toasts at once during an open hand on a landscape
+  phone would sit over Hit and Stand (no round brings three mid-hand by itself).
+
+- **Tables a screen reader can follow (2026-12-23).** Every header cell on the Arcade and Progress tables is a column
+  header (`scope="col"`), and the sort arrow is hidden from the button's name (`aria-sort` says the direction). The
+  queued focus-after-a-claim item was already handled: a spent button hands focus to its card. Check: `features.cjs`
+  tableheads.
+
+- **Gem Dig by ear, the XP bar's words (2026-12-23).** A found gem is said and its cell named (it read as unchanged
+  before), missed gems are named at the end, and the lobby strip's bar says the XP to the next level. Checks:
+  `features.cjs` digvoice, levelwords.
+
+- **Playable by ear (2026-12-23).** A turned Gem Pairs card is named (it stayed "Hidden card" before), matches and misses
+  are said; Gem Echo says each sequence in words; Quick Draw says wait and tap (the pad's fixed name hid its words);
+  Whack-a-Gem says a bomb and the last ten seconds. Checks: `features.cjs` pairsvoice, playvoice, whackvoice.
+
+- **Results said aloud (2026-12-23).** `frame.js` has a polite live region outside the board: a round's heading and words,
+  and `fr.say()` for what happens while it runs (Gem Catch's lost lives). The Arcade page says a new pick comes at
+  midnight once today's is claimed. Checks: `features.cjs` resultvoice, nextpick.
+
+- **Five fixes from a fresh review of the day's work (2026-12-23).** The "New today" mark shared its class with the Today
+  card, which wore it on every visit (now `pg-new-today`). Records kept only from today (`chestBest`, `quickest`,
+  `digFull`, `bonuses`) say "on record", and the chest and tap lines are left out where an older one must beat them.
+  "Show again" no longer reads as a new round to `js/fx.js` (cross-lane line). A progress reset no longer counts the
+  day's bonus twice (`bonusCounted`). The strip reads "Weekly 1 of 3". Checks: newtoday, biggestchest, bonuscount,
+  stripgoals, echoagain.
+
+- **A and D in Gem Catch (2026-12-23).** The basket also steers with A and D. Check: `features.cjs` catchad.
+
+- **Arrows, the middle tick, a buzz (2026-12-23).** Arrow keys walk Gem Dig's cells and Gem Pairs' cards (`arrowGrid()`),
+  a dug cell hands the focus on; High Striker ticks as the marker passes the middle (sound on); a bomb or a wrong gem
+  shakes the phone (`cue.lose`), not with reduced motion or fewer shakes. Checks: `features.cjs` gridarrows, middletick,
+  bombbuzz.
+
+- **Records on start cards, gem notes, number keys (2026-12-23).** Gem Catch, High Striker and Gem Dig start cards name
+  the record (`stats.digFull` from now on). Each Gem Echo gem has its own note (the existing `chime` effect takes a step,
+  so no change in the feel lane's files, and the Vision item that waited on a hook is done). Keys 1-4 play Echo, 1-9 tap
+  Whack's holes (`numberKeys()` in `frame.js`). Checks: `features.cjs` startbests, numberkeys.
+
+- **New title, bonus count, Whack's best (2026-12-23).** The level toast says when a level brings a new title, the daily
+  bonus toast how many have been claimed (`stats.bonuses`, from now on; `dailyClaims` counts the daily tokens, not this),
+  and Whack-a-Gem's start card the best to beat. Checks: `features.cjs` newtitle, bonuscount.
+
+- **Start cards name your records (2026-12-23).** Gem Echo's longest run and Lockpick's quickest crack on their start
+  cards; the Arcade page invites a first game when nothing is played. Check: `features.cjs` startrecords.
+
+- **Tallest tower, perfect pairs, biggest chest (2026-12-23).** Stack Tower's start card names the best tower, a Gem
+  Pairs clear with no miss is headed "Perfect pairs", and the chest row names the biggest chest (`stats.chestBest`, from
+  now on). Checks: `features.cjs` tallest, perfectpairs, biggestchest.
+
+- **Star total, set dates, closest swing (2026-12-23).** The Arcade page counts the stars earned of 27 and each card says
+  when its best was set (where on record); High Striker's card names the closest of the five swings. The queued "stars
+  still to go on a result" went to the Arcade page instead: the result card is full at 320 px. Checks: `features.cjs`
+  cardwhen, strikeclose.
+
+- **Spare guesses, the change since last time, golden gems (2026-12-23).** Lockpick's card says how many guesses were
+  left, Quick Draw's how its points compare with the last round, Whack-a-Gem's how many golden gems were among the score.
+  Checks: `features.cjs` lockspare, lastround, whackgold.
+
+- **Round recaps (2026-12-23).** Gem Catch counts the crowns, Stack Tower names the longest perfect run, and a broken
+  Gem Echo round can play its sequence again ("Show again": `frame.peek()` puts the card aside and brings it back). The
+  three-button card keeps every button on a 320 px phone. Checks: `features.cjs` catchcrowns, stackbestrun, echoagain.
 
 - **Found pairs, where the week stands, the nearest goal (2026-12-23).** Gem Pairs lines the found symbols up under the
   grid; the lobby strip says "Week 1 of 3" when nothing there waits to be claimed; "Next:" names a goal past half way

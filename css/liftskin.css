@@ -1,0 +1,9 @@
+/* Elevator Stops (art lane, 2026-12-23): each floor is a lift door in a brass frame (assets/pieces/floor-shut.webp), with a lamp over it where a
+   rider pressed (floor-hit.webp), open on a lit car where the lift stops (floor-open.webp); tools/assets/game-pieces.py. The floor number sits on
+   the door's header plate and the riders' dots on its sill. js/card-skin.js loads this sheet when the shaft appears; the game's markup is unchanged. */
+html body .elv-shaft .elv-floor { border: 0; border-radius: 4px; box-shadow: none; background: url('../assets/pieces/floor-shut.webp') center / 100% 100% no-repeat; }
+html body .elv-shaft .elv-floor.hit { background-image: url('../assets/pieces/floor-hit.webp'); }
+html body .elv-shaft .elv-floor.stop { background-image: url('../assets/pieces/floor-open.webp'); box-shadow: 0 0 10px rgba(242, 199, 92, 0.6); }
+html body .elv-shaft .elv-floor::after { content: none; }  /* the door is its own render: no flat gloss over it (css/glossskin.css) */
+html body .elv-shaft .elv-floor small { top: 1px; }
+html body .elv-shaft .elv-floor b { padding: 0 3px 5px; }

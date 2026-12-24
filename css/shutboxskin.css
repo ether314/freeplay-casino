@@ -1,0 +1,8 @@
+/* Shut the Box's flip tiles (art lane, 2026-12-23): maple blocks on brass pins (assets/pieces/shutbox-tiles.webp, tools/assets/shutbox-tiles.py)
+   under the numbers the game writes. Three grains in turn. The game's own .shut (tipped back, dimmed) and .pick (green outline) still apply.
+   Loaded on demand by js/card-skin.js. */
+html body .sbx-tiles .sbx-tile { background: url('../assets/pieces/shutbox-tiles.webp') 0% 0 / 300% 100% no-repeat; box-shadow: none; border-radius: 8px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45)); }
+html body .sbx-tiles .sbx-tile:nth-child(3n + 2) { background-position: 50% 0; }
+html body .sbx-tiles .sbx-tile:nth-child(3n) { background-position: 100% 0; }
+html body .sbx-tiles .sbx-tile.shut { filter: brightness(0.42); }
+html body .sbx-tiles .sbx-tile b { color: #3b1c04; text-shadow: 0 1px 0 rgba(255, 236, 196, 0.8); }

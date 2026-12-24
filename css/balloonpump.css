@@ -29,3 +29,10 @@
   .balloonpump .hint { display: none; }
   .balloonpump .bj-panel { gap: 6px; }
 }
+
+/* The floor pump (art lane, assets/pieces/blp-pump.webp): its hose runs to the balloon's knot, at the middle of the stage's floor. The picture holds two
+   frames, handle up and handle down; js/games/balloonpump.js puts .stroke on the board on every other pump. */
+.blp-stage { position: relative; }
+.blp-balloon { position: relative; } /* so the popped shreds stay above the nozzle too */
+.blp-stage::before { content: ''; position: absolute; right: 50%; bottom: 0; height: 94%; aspect-ratio: 260 / 240; background: url(../assets/pieces/blp-pump.webp) 0 0 / 200% 100% no-repeat; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.5)); pointer-events: none; }
+.blp-board.stroke .blp-stage::before { background-position: 100% 0; }

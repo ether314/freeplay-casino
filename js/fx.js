@@ -11,6 +11,8 @@ export function startAmbient() {
   ambientOn = true;
   const canvas = h('canvas', { class: 'ambient', 'aria-hidden': 'true' });
   document.body.prepend(canvas);
+  // the light theme hides this layer (css/theme.css): nothing to paint, so no loop runs behind every screen
+  if (getComputedStyle(canvas).display === 'none') return canvas.remove();
   const g = canvas.getContext('2d');
   let w = 0;
   let ht = 0;
@@ -422,6 +424,7 @@ new MutationObserver((records) => {
   }
   for (const r of records) {
     if (r.type !== 'attributes' || !r.target.classList?.contains('mg-overlay')) continue;
+    if (r.target.dataset.peek !== undefined) continue; // frame.peek(): the card only steps aside
     if (r.target.hidden) {
       mgRunning = true; // the start overlay went away: a round is running
       mgLast = parseInt(sc.textContent, 10) || 0;

@@ -132,3 +132,63 @@ html body .tcp-felt::before {
    aside while that line has text (found by tools/playtest/stage-skin.cjs after a deal: they overlapped by 10 px at 390 px). A browser without :has() prints no legend at all. */
 html body .tcp-felt:has(.tcp-hint:not(:empty))::before { content: none; }
 @supports not selector(:has(a)) { html body .tcp-felt::before { content: none; } }
+
+/* ---- Sic Bo's dice dome (2026-12-23; tools/assets/dice-dome.py). The three dice sit in a path-traced tray under a glass cover: the tray is painted
+   behind the dice and the glass's reflections over them, both as pieces of the dice row, sized by it, so every breakpoint's die size carries its own
+   dome. Decoration only: no pointer events, nothing to read. ---- */
+html body .sb-felt .sb-dice { position: relative; isolation: isolate; width: max-content; justify-self: center; margin: 2px 0 26px; }
+html body .sb-felt .sb-dice::before,
+html body .sb-felt .sb-dice::after {
+  content: '';
+  position: absolute;
+  inset: -8.3% -5.9% -39% -5.9%;
+  background: url('../assets/table/dome-tray.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html body .sb-felt .sb-dice::before { z-index: -1; }
+html body .sb-felt .sb-dice::after { z-index: 2; background-image: url('../assets/table/dome-glass.webp'); }
+/* the shaker: tray, dice and glass jolt together while the dice tumble inside */
+@media (prefers-reduced-motion: no-preference) {
+  html body .sb-felt .sb-dice:has(.rolling) { animation: domeShake 0.42s ease-in-out; }
+}
+@keyframes domeShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-4px, 1px) rotate(-0.6deg); } 40% { transform: translate(4px, -2px) rotate(0.6deg); } 60% { transform: translate(-3px, -1px); } 80% { transform: translate(2px, 1px); } }
+
+/* ---- Craps' puck (2026-12-23; tools/assets/craps-puck.py). OFF beside the dice on the come-out, turned over to ON while a point is running: the
+   roll log says which (a point step with no win or lose step yet), so the game's code has no part in it. Decoration: the log says the same in words. A
+   browser without :has() shows no puck rather than one that never turns. ---- */
+@supports selector(:has(a)) {
+  html body .craps-felt::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 62px;
+    left: max(14px, calc(50% - 196px));
+    width: 46px;
+    height: 46px;
+    background: url('../assets/table/puck-off.webp') center / contain no-repeat;
+    pointer-events: none;
+  }
+  html body .craps-felt:has(.craps-step.point):not(:has(.craps-step.win, .craps-step.lose))::after { background-image: url('../assets/table/puck-on.webp'); }
+  @media (prefers-reduced-motion: no-preference) {
+    html body .craps-felt:has(.craps-step.point):not(:has(.craps-step.win, .craps-step.lose))::after { animation: puckTurn 0.45s ease-out; }
+  }
+  @media (max-width: 340px) { html body .craps-felt::after { top: 68px; left: 2px; width: 34px; height: 34px; } } /* the dice stay 96 px there: the puck goes to the rail */
+}
+@keyframes puckTurn { 0% { transform: translateY(-14px) scaleY(0.1); } 60% { transform: translateY(-4px) scaleY(1.08); } 100% { transform: none; } }
+
+/* ---- Baccarat's and Dragon Tiger's bets, printed on the cloth (art lane, 2026-12-23): cream-lined boxes on the woven felt, each side's name in its color.
+   The picked box keeps its own fill. The strip's padding adds 12 px of height to Dragon Tiger and 4 px to Baccarat. ---- */
+html body .game.baccarat .bac-zones, html body .game.dragontiger .dice-modes {
+  box-sizing: border-box; padding: 6px; border-radius: 14px;
+  background: radial-gradient(ellipse 80% 90% at 50% 40%, rgba(255, 246, 196, 0.08), rgba(255, 246, 196, 0) 70%), var(--felt-fibers) 0 0 / 128px 128px repeat, radial-gradient(ellipse at 50% 30%, #0e6a45, #094a30 58%, #04281c);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow: inset 0 0 0 1px rgba(10, 4, 2, 0.7), 0 0 0 1px rgba(255, 214, 120, 0.45), 0 8px 16px rgba(20, 8, 0, 0.35);
+}
+html body .game.baccarat .bac-zones .bac-zone, html body .game.dragontiger .dice-modes .dice-mode { border-radius: 6px; }
+/* Baccarat's boxes give back 8 of the strip's 12 px, so Deal stays on a 390 by 844 screen */
+html body .game.baccarat .bac-zones .bac-zone { padding-top: 4px; padding-bottom: 4px; }
+html body .game.baccarat .bac-zones .bac-zone:not(.on), html body .game.dragontiger .dice-modes .dice-mode:not(.on) { border: 1.5px solid rgba(247, 232, 186, 0.78); background: rgba(0, 0, 0, 0.16); }
+html body .game.baccarat .bac-zones .bac-player:not(.on) .bac-zone-name { color: #b4d2ff; }
+html body .game.baccarat .bac-zones .bac-banker:not(.on) .bac-zone-name { color: #ffbcc3; }
+html body .game.baccarat .bac-zones .bac-tie:not(.on) .bac-zone-name { color: #b0f2cd; }
+html body .game.baccarat .bac-zones .bac-zone:not(.on) .bac-zone-odds { color: #f4ead0; }

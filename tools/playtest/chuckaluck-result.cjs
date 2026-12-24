@@ -40,13 +40,18 @@ server.listen(0, '127.0.0.1', async () => {
       return m && !/Rolling/.test(m.textContent || '') && /(match|No |Not this time)/.test(m.textContent || '');
     }, null, { timeout: 30000 });
     await page.waitForTimeout(400);
-    const faces = (await page.locator('.ck-die').allTextContents()).map((t) => t.trim());
+    // the faces are pictures (js/dice-faces.js): each box names its number in data-face and holds a loaded img
+    const boxes = await page.locator('.ck-dice .ck-die').evaluateAll((els) => els.map((el) => {
+      const img = el.querySelector('img');
+      return { face: Number(el.getAttribute('data-face')), drawn: !!img && img.complete && img.naturalWidth > 0 };
+    }));
+    const faces = boxes.map((b) => b.face);
     const msg = ((await page.locator('.dice-message').first().textContent()) || '').trim();
     console.log(`dice faces: ${JSON.stringify(faces)}`);
     console.log(`message: "${msg}"`);
-    // the faces are the Unicode die glyphs (⚀ to ⚅), not digits
-    const real = faces.filter((t) => /^[⚀⚁⚂⚃⚄⚅]$/.test(t));
+    const real = boxes.filter((b) => b.drawn && b.face >= 1 && b.face <= 6);
     if (real.length !== 3) throw new Error(`${real.length} die faces show, not 3`);
+    if (!msg.startsWith(faces.join(' · '))) throw new Error(`the result line does not name the faces shown (${faces.join(' · ')})`);
     await page.screenshot({ path: out, fullPage: false });
     console.log(`screenshot: ${out}`);
     if (errors.length) throw new Error(`page errors: ${errors.slice(0, 2).join('; ')}`);

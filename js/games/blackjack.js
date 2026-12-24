@@ -47,7 +47,7 @@ function cardEl(card, faceDown) {
   );
 }
 
-const BASE_NOTE = 'Dealer stands on all 17s · Double on any two cards · No split yet · Each hand is dealt from a fresh six-deck shoe. Played to the suggested chart, the return is 99.10% on average.';
+const BASE_NOTE = 'A win pays 1 to 1, a blackjack 3 to 2 · Dealer stands on all 17s · Double on any two cards · No split yet · Each hand is dealt from a fresh six-deck shoe. Played to the suggested chart, the return is 99.10% on average.';
 
 export function mount(root, ctx) {
   return mountBlackjack(root, ctx, { natural: BASE_NATURAL_PAY, title: 'Blackjack', subtitle: '6 decks · pays 3:2', note: BASE_NOTE });

@@ -1,0 +1,17 @@
+/* Mailbox Mix (art lane, 2026-12-23): each tile is a brass post-office door (assets/pieces/mbx-empty.webp) with, once dealt, the envelope of the
+   letter inside standing in its slot (mbx-0.webp to mbx-5.webp, one paper color per letter); tools/assets/game-pieces.py. The box letter sits on the
+   door's name plate and the letter inside is live text on the envelope. js/card-skin.js loads this sheet when the row appears. */
+html body .mbx-row .mbx-guest { position: relative; border: 0; border-radius: 5px; padding: 0; background: url('../assets/pieces/mbx-empty.webp') center / 100% 100% no-repeat; }
+html body .mbx-row .mbx-guest.h0 { background-image: url('../assets/pieces/mbx-0.webp'); }
+html body .mbx-row .mbx-guest.h1 { background-image: url('../assets/pieces/mbx-1.webp'); }
+html body .mbx-row .mbx-guest.h2 { background-image: url('../assets/pieces/mbx-2.webp'); }
+html body .mbx-row .mbx-guest.h3 { background-image: url('../assets/pieces/mbx-3.webp'); }
+html body .mbx-row .mbx-guest.h4 { background-image: url('../assets/pieces/mbx-4.webp'); }
+html body .mbx-row .mbx-guest.h5 { background-image: url('../assets/pieces/mbx-5.webp'); }
+html body .mbx-row .mbx-guest::after { content: none; }  /* the door is a render: no flat gloss over it (css/glossskin.css) */
+html body .mbx-row .mbx-guest small { position: absolute; left: 0; right: 0; top: 14%; transform: translateY(-50%); text-align: center; color: #fff; }
+html body .mbx-row .mbx-guest b { position: absolute; left: 0; right: 0; top: 66%; transform: translateY(-50%); text-align: center; font-size: 20px; line-height: 1; color: #1b1230; }
+@media (orientation: landscape) and (max-height: 520px) {
+  html body .mbx-row .mbx-guest small { font-size: 11px; }
+  html body .mbx-row .mbx-guest b { font-size: 15px; }
+}

@@ -57,13 +57,21 @@ export function mountJugs(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const riskRow = h('div', { class: 'wjg-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  // the glass pitchers (art lane, tools/assets/game-pieces.py): each picture is 96 wide and reaches 13 above its capacity line and 5 below the floor
+  const glasses = JUGS.map((j) => svgEl('image', { class: 'wjg-glass', href: `assets/pieces/jug-${j.cap}.webp`, x: j.x + j.w / 2 - 48, y: BASE - j.cap * UNIT - 13, width: 96, height: j.cap * UNIT + 18 }));
+  glasses[0].addEventListener('load', () => svg.classList.add('has-art')); // without the pictures, the drawn outline stays
+
   /** Draw the two jugs holding `levels` ([a, b]). */
   function draw(levels) {
     svg.replaceChildren();
     JUGS.forEach((j, i) => {
       const top = BASE - j.cap * UNIT;
       const lvl = levels[i];
-      if (lvl > 0) svg.append(svgEl('rect', { class: 'wjg-water', 'data-jug': String(j.cap), x: j.x + 2, y: BASE - lvl * UNIT, width: j.w - 4, height: lvl * UNIT, fill: j.color }));
+      if (lvl > 0) {
+        svg.append(svgEl('rect', { class: 'wjg-water', 'data-jug': String(j.cap), x: j.x + 2, y: BASE - lvl * UNIT, width: j.w - 4, height: lvl * UNIT, fill: j.color }));
+        svg.append(svgEl('rect', { class: 'wjg-surface', x: j.x + 2, y: BASE - lvl * UNIT, width: j.w - 4, height: 2.5, fill: '#fff' }));
+      }
+      svg.append(glasses[i]);
       for (let u = 1; u < j.cap; u++) svg.append(svgEl('line', { class: 'wjg-tick', x1: j.x, y1: BASE - u * UNIT, x2: j.x + 10, y2: BASE - u * UNIT }));
       svg.append(svgEl('path', { class: 'wjg-jug', d: `M${j.x} ${top} V${BASE} H${j.x + j.w} V${top}` }));
       svg.append(svgEl('text', { class: 'wjg-cap', x: j.x + j.w / 2, y: BASE + 20, 'text-anchor': 'middle' }, `${j.cap}-unit jug: ${lvl}`));

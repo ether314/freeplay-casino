@@ -4,6 +4,534 @@
 - A big win drops a hoard of bars and coins under its banner, and the coin shower mixes gold, silver and bars.
 - The balance coin, the welcome banner, the open vault and the prize door use the new coins and bars.
 
+## Games lane: Red Five Boost now pays what it says (2026-12-24)
+
+- **Fixed a pay bug.** Red Five Boost showed 4.4 to 1 for four red cards but paid 4 to 1, so it returned 96% instead of its stated 102%. It now pays 4.4 to 1. Rounds already played are not adjusted.
+- Hi-Lo, Roulette and Blackjack say what their ordinary wins pay.
+
+## Features lane: large text in mini-games (2026-12-24)
+
+- With very large text, a mini-game's board grows so that "Start" and "Play again" are always in view.
+- In high-contrast mode, the board no longer shows through the words on a mini-game's card.
+
+## Games lane: pays you can read (2026-12-24)
+
+- Lucky Five and Lucky Five Boost now show their pay table: they paid without ever saying what.
+- Dragon Tiger says a win pays 1 to 1.
+- Mines, Hi-Lo and Ladder round the multiple on screen down, so it is never more than what is paid (some showed 1.25× and paid 1.246×). The pays are unchanged.
+
+## Features lane: older chip moves (2026-12-24)
+
+- Your chip history now goes back as far as it is kept: "Show 40 older moves" under the list, up to 200.
+
+## Art lane: a real carnival booth for Whack-a-Gem and High Striker (2026-12-24)
+
+- The stall behind Whack-a-Gem and High Striker (and the Whack lobby card) now has a sagging striped awning with a scalloped, gold-trimmed edge,
+  bulbs in brass sockets, a velvet curtain, two turned wooden posts and a plank counter with a brass rail, in place of flat color blocks.
+
+## Features lane: mini-game pictures ready (2026-12-24)
+
+- Gems, slabs and cards are ready when a mini-game opens, so none appears blank in the middle of a round on a slow connection.
+
+## Games lane: Roulette results for screen readers (2026-12-24)
+
+- A screen reader now announces the number and what you won after a Roulette spin.
+
+## Features lane: settings reach open games (2026-12-24)
+
+- Turning on "fewer flashes and shakes" in another tab now applies to a mini-game that is already open.
+
+## Features lane: damaged saves (2026-12-24)
+
+- A damaged or hand-edited save no longer shows "Invalid Date", "1e+300" or "undefined" on your numbers.
+
+## Games lane: a game that fails to load says so (2026-12-24)
+
+- If a game cannot be downloaded (a dropped connection), the screen now says so, with Try again and a way back, instead of staying blank.
+
+## Features lane: high-contrast mode (2026-12-24)
+
+- With Windows high contrast on, stars, progress bars and the chosen filter can be told apart again.
+
+## Art lane: a real dice tray behind the dice games (2026-12-24)
+
+- The picture behind the dice games is a velvet tray with a padded, stitched leather rail and satin brass, in place of a thin ring.
+- The three dice painted into the old picture are gone: they sat behind the games' own dice and could read as part of a throw.
+
+## Features lane: clearer import errors (2026-12-24)
+
+- Choosing the wrong file in Import now says what is wrong in plain words, and that nothing changed.
+
+## Games lane: big bets on small phones (2026-12-24)
+
+- With a six-figure bet, Dice and Boost Dice no longer scroll sideways on a narrow phone: the payout and profit figures shrink to fit.
+- The Wheel moves Spin to a second row instead of pushing its bet off the screen.
+
+## Art lane: a real vault door (2026-12-24)
+
+- The picture behind Lockpick, Vault Rush and Vault Key is a modeled vault door: machined steel in a brass frame, locking bars, hex bolts, a six-handled wheel, a marked combination dial and hinges, in place of a plain black disc.
+
+## Features lane: quieter on the battery (2026-12-24)
+
+- A screen left alone now does almost no work in the background.
+
+## Art lane: Mines' lobby picture is a rendered board (2026-12-23)
+
+- Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
+
+## Art lane: Twin Wheels get lamps and a brass pointer (2026-12-24)
+
+- The red and blue wheels have lit rims and the brass-and-ruby pointer of the Lucky Wheel, in place of plain yellow triangles.
+- Their lobby card shows the same numbered, lamp-rimmed wheels.
+
+## Art lane: Lucky Wheel's lobby picture is a rendered wheel (2026-12-24)
+
+- The Lucky Wheel card shows a brass-rimmed prize wheel with lamps, drawn with the game's real five slices, in place of a screenshot.
+
+## Art lane: roulette bets are chips on the cloth (2026-12-24)
+
+- A bet on the roulette layout now shows as a rendered chip with its amount, in the color of the biggest chip it covers, instead of a gold tag.
+- The Gem Breaker lobby picture and backdrop are sharper on several screen sizes.
+
+## Games lane: no zoom on quick taps (2026-12-24)
+
+- Tapping Deal or Roll quickly on an iPhone no longer zooms the page. Pinch to zoom still works.
+
+## Features lane: a lighter lobby (2026-12-24)
+
+- Going back to the lobby again and again no longer uses more and more memory.
+
+## Features lane: tidier numbers (2026-12-24)
+
+- The Arcade page's numbers are laid out as cards.
+- Small fixes on "Your numbers": nothing said twice, recent unlocks say today, and the link to a game looks like a link.
+
+## Games lane: Frog Pond's labels (2026-12-24)
+
+- The "8 in 16" line on Frog Pond's bet buttons is larger and easier to read.
+
+## Games lane: Chuck-a-Luck on a small phone (2026-12-24)
+
+- On a 320 px phone, Chuck-a-Luck's six number buttons are 44 px wide again, a comfortable tap target.
+
+## Features lane: sort your games (2026-12-24)
+
+- "Your games" can be ordered by rounds, net or biggest win.
+- The five-games weekly challenge names the mini-games you haven't tried this week.
+- Achievements unlocked today or yesterday say so.
+
+## Games lane: one press, one round (2026-12-23)
+
+- Holding Enter on a game's button no longer plays round after round. One press is one round, as it already was with Space and the slots.
+
+## Art lane: Keno's lobby picture is rendered balls (2026-12-23)
+
+- It was a screenshot of the number grid. It is now a brass tray of glossy numbered balls, with three still falling.
+
+## Features lane: what you saved, what you beat (2026-12-23)
+
+- Exporting progress now says what went into the file.
+- Beating a mini-game best that had stood for a while says since when.
+
+## Art lane: a real Plinko board in the lobby (2026-12-23)
+
+- Plinko's lobby picture was a screenshot of the flat board. It is now a rendered one: a gold rim, chrome pegs, glossy balls mid-drop and raised enamel buckets.
+
+## Features lane: a line to beat (2026-12-23)
+
+- Stack Tower marks the height of your best tower.
+- Once today's chest and bonus are taken, the lobby says they return at midnight.
+
+## Art lane: Baccarat's and Dragon Tiger's bets are printed on the felt (2026-12-23)
+
+- The bet buttons under both tables are now cream-lined boxes on green felt, with Player, Tie and Banker lettered in their colors. The picked bet keeps its bright fill.
+
+## Features lane: days in words, bests with dates (2026-12-23)
+
+- Chip history now says Today and Yesterday.
+- "Your numbers" shows when each older mini-game best was set.
+
+## Art lane: Sic Bo's bets are printed on the felt (2026-12-23)
+
+- The eight betting boxes were dark buttons under the table. They are now cream-lined boxes on green felt, like a real layout; your picked bet stays gold.
+
+## Art lane: the roulette layout is printed on the cloth (2026-12-23)
+
+- The number boxes were flat buttons. The felt's weave now shows through their red, black and green paint, with cream lines like a printed layout.
+
+## Features lane: see your best fall (2026-12-23)
+
+- In six mini-games the score box turns gold and says "New best" the moment a round passes your best.
+
+## Art lane: the roulette wheel's diamonds are solid brass (2026-12-23)
+
+- The eight diamonds on the bowl showed as faint gray slivers. They are now raised brass, each with its shadow on the wood.
+
+## Art lane: Horse Race has a real course (2026-12-23)
+
+- The lanes were flat green stripes. They are now grass mown in bands, with a white running rail on posts, a winning post, and the start and finish painted on the turf.
+
+## Art lane: Chuck-a-Luck has its cage (2026-12-23)
+
+- The three dice now sit inside a brass wire cage on two uprights with a crank, on the game screen and in the lobby picture.
+- The screen behind it is now green felt. The old backdrop had faint painted dice, and one showed through the wires as a fourth die.
+- The six number boxes are printed on the same felt, like a real layout.
+
+## Art lane: Gem Catch's lobby picture shows the woven basket (2026-12-23)
+
+- The lobby tile had a smooth gold bowl; it now shows the basket the game draws.
+
+## Art lane: a woven basket and a real bomb in Gem Catch (2026-12-23)
+
+- The basket is now woven strand by strand with a twisted gold rim, where it was a dark flat tray.
+- Gem Catch's bombs were a shaded circle with an orange chip. They, and Whack-a-Gem's, are now the Mines bomb: cast iron, brass collar, twisted fuse.
+
+## Features lane: taps on phones only play (2026-12-23)
+
+- On a phone, fast taps in the mini-games no longer zoom the page, and holding a finger on a board no longer selects text.
+
+## Games lane: Yacht keys and dialogs (2026-12-23)
+
+- In Yacht, pressing 1 to 5 while a dialog is open no longer holds a die behind it.
+
+## Art lane: Gem Echo's stones are properly cut (2026-12-23)
+
+- The four pads were nearly flat squares of color. Each is now a step-cut gem with visible facets, held by gold claws, and it flashes brighter when lit.
+
+## Features lane: a warning when nothing is being saved (2026-12-23)
+
+- If your browser blocks or refuses saving, the lobby and the Progress page now say your progress will not be kept.
+
+## Art lane: lobby pictures caught up with the games (2026-12-23)
+
+- Eighteen lobby pictures retaken. Orbit Match, Longest Run and Water Jugs now show their new symbols, coins and pitchers. The others mostly take a new background color.
+
+## Games lane: dialogs keep the keyboard (2026-12-23)
+
+- While a dialog is open (the reality check included), a game finishing behind it can no longer move the keyboard back to its own buttons.
+
+## Art lane: a real goalkeeper for Penalty Shootout (2026-12-23)
+
+- The toy figure of egg shapes is replaced by a proportioned athlete: long-sleeved jersey, shorts, socks, boots, gloves with fingers, a face and hair, standing and diving. The lobby picture shows the new keeper.
+
+## Art lane: Coin Pusher's coins (2026-12-23)
+
+- The coin is struck in relief: a raised lip, a dished field, a ring of beads and a faceted star, in place of a flat printed disc.
+
+## Art lane: Gem Breaker plays in front of a sunset sea (2026-12-23)
+
+- The flat striped disc is replaced by a rendered sunset: clouds, a setting sun and water that carries its reflection.
+- Its lobby picture shows the same cut stones.
+
+## Art lane: real stones in Gem Stack and Gem Breaker, and a new night sky (2026-12-23)
+
+- The slabs and bricks are rendered cut stones in gold bezels, six colors, in place of plain gradient bars; Gem Breaker's paddle is a gold rod.
+- Gem Stack's sky is re-rendered: the moon is a cratered ball lit from one side (the old one had a black disc stuck over it), and the two flat ribbons are aurora curtains.
+
+## Features lane: tidier Arcade cards (2026-12-23)
+
+- On narrow phones the Arcade cards' ribbons sit on one line.
+
+## Features lane: cards on a sideways phone (2026-12-23)
+
+- With the phone held sideways, Lockpick's opening card and Gem Echo's result no longer run off the bottom.
+
+## Features lane: results fit small phones (2026-12-23)
+
+- On the narrowest phones, mini-game result cards no longer run off the bottom.
+- With a screen reader, the Arcade page's last five scores are read newest first.
+
+## Features lane: what made up your score (2026-12-23)
+
+- Gem Catch's result says how many bombs hit the basket.
+- Whack-a-Gem's result says how many of the gems that came up you tapped.
+
+## Art lane: the Mines gem, bomb and blast (2026-12-23)
+
+- Mines now shows an emerald cut with real facets, a cast-iron bomb with a twisted fuse and sparks, and a rendered fireball in place of a flat octagon, a smooth ball and a cartoon star. Crash uses the same blast, and the lobby picture shows the new emeralds.
+
+## Features lane: High Striker's ticks (2026-12-23)
+
+- High Striker no longer sometimes ticks twice extra as a swing starts.
+
+## Features lane: what happens when you look away (2026-12-23)
+
+- The timed mini-games' rules say that switching away pauses the round.
+- Stack Tower's result says how wide your top slab was.
+
+## Art lane: Orbit Match's pieces (2026-12-23)
+
+- The typed symbols on the discs are now a rendered gold star, crown, emerald and ruby.
+
+## Art lane: Respin Wheel is a real wheel (2026-12-23)
+
+- A rendered lacquered face with brass spokes and pegs, inside the Money Wheel's brass rim, in place of a flat pie. The wedge it lands on still lights.
+
+## Games lane: four money edges (2026-12-23)
+
+- Random Walk (and its Boost) no longer loses the stake if the page is reloaded or closed mid-walk.
+- Crash: an auto cash out now wins when the round crashes exactly at your target, as the stated return counts it.
+- Three Card Poker: if the Play bet is refused (a break started in another tab), the hand stays open instead of being folded.
+- Roulette leaves the keyboard in an open dialog when a spin ends.
+
+## Art lane: glass pitchers at Water Jugs (2026-12-23)
+
+- The 3-unit and 5-unit jugs are rendered glass pitchers, with spout and handle, and the water rises inside them.
+
+## Features lane: a moment to get ready (2026-12-23)
+
+- Coming back to a mini-game round shows "Get ready…" for a moment before it moves again.
+- An exported progress file now includes last week's summary.
+
+## Art lane: real coins in four more games (2026-12-23)
+
+- Coin Pattern, First Tail, Longest Run and Roll and Flip flip the rendered gold and silver coins, with a "?" coin before the flip (they were flat painted discs).
+
+## Art lane: real card backs on the pick games (2026-12-23)
+
+- Ace First, Card Run, Pick a Color, Pick a Rank, Pick a Suit, Plus Three, Three Color and their Boosts showed blue striped placeholders; they now wear the casino's rendered card back and faces.
+
+## Art lane: a real coin and die at Press Your Win (2026-12-23)
+
+- The two text ovals are now a rendered gold "H" coin, a silver "T" coin and the casino die showing the roll, with a flip and a tumble while they are in the air (not under reduced motion).
+
+## Art lane: ropes and slides you can see (2026-12-23)
+
+- Ropes and Slides and its Boost put the four jumps on the board as rendered hemp ropes and red slides, between a row of squares 7 to 12 and a row of 0 to 6 above the start.
+
+## Art lane: Bracket Pick's gems (2026-12-23)
+
+- Ruby, Sky, Moss and Sun each have their own rendered gem, on their buttons, in the winners' slots and on the lobby picture.
+
+## Games lane: win lines and whole hundredths (2026-12-23)
+
+- Dragon Tiger Boost's win line now states what you won (1.13 to 1), not your stake. Payments were correct.
+- Gumdrop Falls says "Paid" for the whole return, so it no longer reads as profit.
+- The wallet holds whole hundredths: some slot pays had left fractions behind.
+
+## Art lane: Track Pick's runners (2026-12-23)
+
+- The turtle, fox and falcon are rendered figures on their lanes (they were three identical gold dots), and the lobby picture races the same three in place of marbles.
+
+## Art lane: a real city behind Stack Tower (2026-12-23)
+
+- The night skyline is rebuilt in Blender: three depths of buildings with window grids, water tanks and antennas, a cratered moon with its halo, stars and clouds, in place of one row of flat black blocks.
+
+## Art lane: a pump at Balloon Pump (2026-12-23)
+
+- Balloon Pump and its Boost have a rendered brass floor pump with a hose to the balloon's knot; its handle strokes as the pumps count up.
+
+## Art lane: Quick Draw's arcade button (2026-12-23)
+
+- Quick Draw's pad is a rendered arcade dome button with a chrome bezel: purple while waiting, red if too early, green to go, gold on a hit.
+
+## Features lane: room between the chip columns (2026-12-23)
+
+- On narrow phones the chip history and daily totals no longer run their columns together.
+- Gem Dig's start card says that a count includes the corners.
+
+## Art lane: the urn at Urn Draw (2026-12-23)
+
+- Urn Draw and its Boost show the urn the balls are drawn from: a rendered glass urn holding the game's three red, two blue and one gold.
+
+## Features lane: today at a glance (2026-12-23)
+
+- The Progress page's Today card lists what you can still claim.
+- Gem Echo's best says how many gems your longest run had.
+- The Arcade table's small notes no longer wrap on narrow phones.
+
+## Art lane: gems on the Whack-a-Gem and Gem Catch tiles (2026-12-23)
+
+- The lobby pictures of Whack-a-Gem (it showed a mole) and Gem Catch (green pebbles) now show the faceted diamonds and gold gems the games drop.
+
+## Games lane: Roulette says what you gained (2026-12-23)
+
+- Roulette's win line and big-win banner state the net gain, as every other game does. They had stated the total returned, stake included.
+
+## Art lane: faceted gems in the mini-games (2026-12-23)
+
+- Gem Catch, Whack-a-Gem, Gem Dig and Gem Pairs show a new rendered, faceted diamond in place of the flat drawing; Whack-a-Gem's golden gem is its own gold render instead of a tinted diamond. Gem Pairs' other seven symbols are the rendered ones too.
+
+## Features lane: Lockpick guesses at a glance (2026-12-23)
+
+- Each past guess in Lockpick shows three tiles with ▲ (higher), ▼ (lower) or ✓ (right), with a key above.
+- With a screen reader, the hints are now read after each guess.
+
+## Art lane: brass pins at Pachinko (2026-12-23)
+
+- Pachinko's pins are domed brass nail heads with a glint.
+
+## Features lane: tables read cleanly (2026-12-23)
+
+- With a screen reader, the Arcade and Progress tables name their columns, and sort arrows are no longer read as shapes.
+
+## Art lane: dice on the Sic Bo and Chuck-a-luck buttons (2026-12-23)
+
+- Each 1 to 6 bet button shows its die face beside the number.
+
+## Art lane: brass mailboxes at Mailbox Mix (2026-12-23)
+
+- Mailbox Mix's six boxes are brass post-office doors, each with a colored envelope.
+
+## Art lane: a real ball and marker chips at Bingo (2026-12-23)
+
+- The called number shows on a lacquered ball, and dabbed squares carry glossy marker chips.
+
+## Art lane: a real Fan-Tan table, and four photographed lobby tiles (2026-12-23)
+
+- Fan-Tan's heap is porcelain buttons, covered by a brass cup, with the croupier's bamboo wand on the cloth.
+- The Fan-Tan, Andar Bahar, Shut the Box and Yacht lobby tiles show the real tables; they were flat drawings.
+
+## Art lane: the dolly on the winning roulette number (2026-12-23)
+
+- After a spin, a glass marker with a brass foot stands on the winning number, as a croupier sets it, until the next spin.
+
+## Features lane: Gem Dig by ear (2026-12-23)
+
+- With a screen reader, Gem Dig says when you find a gem and where the missed ones were.
+- The lobby's XP bar reads as the XP to your next level.
+
+## Art lane: top hats at Hat Check (2026-12-23)
+
+- Hat Check's tiles hold felt top hats, one color per letter, over an ivory check ticket.
+
+## Features lane: playable by ear (2026-12-23)
+
+- With a screen reader, Gem Pairs names each card you turn and says whether it matched.
+- Gem Echo says each sequence in words, and Quick Draw says when to tap.
+- Whack-a-Gem announces a bomb and the last ten seconds.
+
+## Art lane: lift doors at Elevator Stops (2026-12-23)
+
+- Elevator Stops' eight floors are brass lift doors. Where the lift stops, the doors open on a lit car.
+
+## Art lane: lacquered disks at Tower Moves (2026-12-23)
+
+- Tower Moves' four disks are turned, lacquered wood.
+
+## Art lane: matchsticks at Nim Heaps (2026-12-23)
+
+- Nim Heaps' sticks are matches with a head color for each heap. The winning move's matches catch fire, and a lost hand's are burnt out.
+
+## Features lane: results read aloud (2026-12-23)
+
+- With a screen reader, every mini-game round now announces its result, and Gem Catch each life you lose.
+- Once today's pick is claimed, the Arcade page says a new one comes at midnight.
+
+## Art lane: medallions on Map Colors and Link Up (2026-12-23)
+
+- Map Colors' regions and Link Up's points are the same enamel medallions as Round Robin's players, in each game's colors.
+
+## Art lane: ceramic blocks at Code Breaker (2026-12-23)
+
+- Code Breaker's colors are glazed ceramic blocks, and its black and white marks are domed pegs with metal rims.
+
+## Art lane: pearl beads at Bead String (2026-12-23)
+
+- Bead String's beads are glazed pink and aqua pearls on a gold cord.
+- The empty necklace now shows before your first deal.
+
+## Art lane: medallions at Round Robin (2026-12-23)
+
+- Round Robin's five players are enamel medallions with beaded gilt rims; a leader turns gold.
+- Player A's win count now shows: it was drawn above the top of the picture.
+
+## Games lane: dialogs keep the keys (2026-12-23)
+
+- Shut the Box (and its Boost) and Pack Rip no longer move the keyboard to the table while the reality check or another dialog is open. Before, Enter could play on behind it.
+
+## Games lane: Keno pays again (2026-12-23)
+
+- Keno and Keno Boost had paid nothing on matching numbers since the leave-a-game fix earlier today: the matches were counted before the draw. They are counted from the draw now.
+
+## Features lane: fixes to today's additions (2026-12-23)
+
+- The Progress page's Today card no longer wears a "New today" mark.
+- Records that are only now being kept say "on record".
+- "Show again" in Gem Echo no longer plays the round-start sound.
+- A progress reset no longer counts the day's bonus twice.
+
+## Features lane: A and D in Gem Catch (2026-12-23)
+
+- The basket also moves with the A and D keys.
+
+## Art lane: real rope at Rope Knots (2026-12-23)
+
+- Rope Knots' seven ends are coils of dyed rope with numbered brass tags, and each tied pair shows a hemp knot.
+
+## Features lane: arrows, a tick and a buzz (2026-12-23)
+
+- Arrow keys move around Gem Dig and Gem Pairs.
+- High Striker ticks each time the marker passes the middle.
+- On a phone that can, a bomb or a wrong gem gives a short shake.
+
+## Games lane: buttons stay on screen (2026-12-23)
+
+- On a 390 by 844 phone, 16 screens (Lucky Numbers and several Boost games with long names) now show their Deal, Spin or Draw button without scrolling.
+
+## Art lane: chairs at the Seating Chart (2026-12-23)
+
+- Seating Chart's ten seats are velvet chairs with gilt frames, one color per couple, each with an ivory place card. Couples side by side glow gold.
+
+## Features lane: hear the gems, play them by number (2026-12-23)
+
+- Each gem in Gem Echo has its own note, so you can remember a sequence by ear.
+- With a keyboard, 1 to 4 play Gem Echo and 1 to 9 tap the holes in Whack-a-Gem.
+- Gem Catch, High Striker and Gem Dig show your record on their start cards.
+
+## Art lane: casino dice on the face buttons (2026-12-23)
+
+- The face buttons of Face Pick and the Two to Five Faces games show the top of the ivory casino die, with dimpled pips, in place of text symbols.
+
+## Features lane: new titles and counts (2026-12-23)
+
+- A level that gives you a new title says so.
+- The daily bonus says how many times you have claimed it.
+- Whack-a-Gem's start card shows your best.
+
+## Features lane: the record to beat (2026-12-23)
+
+- Gem Echo and Lockpick name your record on their start cards.
+
+## Art lane: casino dice for Yacht and Shut the Box, wooden flip tiles (2026-12-23)
+
+- Yacht and Shut the Box roll the casino's ivory dice.
+- Shut the Box's tiles are maple blocks on brass pins.
+
+## Features lane: records worth seeing (2026-12-23)
+
+- Stack Tower's start card names your tallest tower.
+- A Gem Pairs game with no miss is headed "Perfect pairs".
+- The Progress page names the biggest daily chest you have opened.
+
+## Features lane: your stars, and when (2026-12-23)
+
+- The Arcade page counts your stars out of 27, and each card says when its best was set.
+- High Striker says how close your best swing came.
+
+## Art lane: a rocket in Crash (2026-12-23)
+
+- A modeled rocket rides Crash's climb, flame and all, and goes up in a fireball when it crashes.
+
+## Features lane: how the round went (2026-12-23)
+
+- Lockpick says how many guesses you had to spare.
+- Quick Draw says how many points more or fewer you made than last time.
+- Whack-a-Gem says how many golden gems you caught.
+
+## Art lane: a puck on the Craps table (2026-12-23)
+
+- Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
+
+## Features lane: more from each round (2026-12-23)
+
+- After a wrong gem in Gem Echo, "Show again" plays the sequence once more.
+- Gem Catch says how many crowns you caught, and Stack Tower your longest run of perfect drops.
+
+## Art lane: Sic Bo's dice dome (2026-12-23)
+
+- Sic Bo's three dice sit in a modeled brass tray under a glass cover, and it jolts when they roll.
+
 ## Features lane: what you have found, and where the week stands (2026-12-23)
 
 - Gem Pairs lines up the pairs you have found under the grid.

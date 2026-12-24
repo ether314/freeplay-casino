@@ -7,22 +7,55 @@ const NS = 'http://www.w3.org/2000/svg';
 const RULES = [
   ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
   ['.nh-stick', 'gloss-stick'],
-  ['.tm-disk > rect', 'gloss-bar'],
+  ['.tm-disk > rect', 'disk'], // Tower Moves: lacquered disks, one render per size
   ['.pk-cake > rect', 'pancake'],
   ['.tm-svg > rect:first-of-type, .pk-svg > rect:first-of-type', 'rung-wood'],
   ['.tm-svg > rect:not(:first-of-type)', 'rail-brass'],
-  ['.wjg-jug', 'jug-glass'],
   ['.ldc-rail', 'rail-brass'],
   ['.ldc-rung', 'mb-rail'],
-  ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .rr-player > circle, .cb-mark, .bds-bead', 'gloss-disc'],
+  ['.th-node > circle, .hp-node > circle, .bds-bead.empty', 'gloss-disc'],
+  ['.lu-pt > circle, .mc-node > circle', 'medal'], // Link Up's points and Map Colors' regions, by their color
+  ['.cb-peg > rect', 'cbtile'], // Code Breaker: glazed blocks by color, and domed pegs for the marks
+  ['.cb-mark.black', 'mark-black'],
+  ['.cb-mark.white', 'mark-white'],
+  ['.nh-stick', 'match'], // Nim Heaps: matchsticks, burning for the winning move and spent for a lost hand
+  ['.bds-bead.b0', 'pearl-a'], // Bead String: pearly beads, pink and aqua
+  ['.bds-bead.b1', 'pearl-b'],
+  ['.rr-player > circle', 'medal'], // Round Robin's players: an enamel medallion each, gold for a leader
   ['.gt-gear > .gt-spin > path', 'gear'], // one layer per tooth count, turning with the gear; a gear rests with its mark back on top, so its light does too
 ];
 const layers = new Set();
 
 const set = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAttribute(name, value); };
 
+/** Which medallion a disc's group takes: a Round Robin player (or its leader), a Map Colors color number, or a Link Up group (none, the biggest, the rest). */
+function medalOf(g) {
+  if (g.classList.contains('rr-player')) return g.classList.contains('lead') ? 'lead' : g.dataset.player.toLowerCase();
+  if (g.classList.contains('mc-node')) return g.dataset.color === undefined ? 'n' : 'agefch'[Number(g.dataset.color)] || 'n';
+  return g.dataset.g === '' ? 'w' : Number(g.dataset.g) === 0 ? 'a' : 'dcbef'[(Number(g.dataset.g) - 1) % 5];
+}
+
 /** The picture and the box of a shape's layer. A gear's outline is a path: its box is the circle through its tooth tips (geartrain.js). */
 function fit(shape, name) {
+  if (name === 'disk') return [`disk-${shape.parentNode.dataset.d}`, box(shape)];
+  if (name === 'match') {
+    const state = shape.classList.contains('lost') ? 'spent' : shape.classList.contains('take') ? 'lit' : shape.dataset.heap;
+    return [`match-${state}`, box(shape)];
+  }
+  if (name === 'cbtile') {
+    const g = shape.parentNode;
+    const [x, y, w, h] = box(shape);
+    return [`tile-${g.classList.contains('hidden') ? 'hid' : g.dataset.color}`, [x - 1.5, y - 1.5, w + 3, h + 3]];
+  }
+  if (name.startsWith('pearl') || name.startsWith('mark-')) { // over the shape's outline too
+    const [x, y, w, h] = box(shape);
+    return [name, [x - 1.5, y - 1.5, w + 3, h + 3]];
+  }
+  if (name === 'medal') { // by player and lead; drawn a little past the disc, over its outline
+    const g = shape.parentNode;
+    const [x, y, w, h] = box(shape);
+    return [`medal-${medalOf(g)}`, [x - 2, y - 2, w + 4, h + 4]];
+  }
   if (name !== 'gear') return [name, box(shape)];
   const teeth = Number(shape.closest('.gt-gear').dataset.teeth);
   const r = teeth * 4.2 + 6;
@@ -36,7 +69,6 @@ function box(el) {
     const [x1, y1, x2, y2] = [n('x1'), n('y1'), n('x2'), n('y2')];
     return x1 === x2 ? [x1 - 3.5, Math.min(y1, y2) - 3, 7, Math.abs(y2 - y1) + 6] : [Math.min(x1, x2) - 3, y1 - 4, Math.abs(x2 - x1) + 6, 8];
   }
-  if (el.tagName === 'path') { const b = el.getBBox(); return [b.x - 2, b.y - 3, b.width + 4, b.height + 5]; } // a jug's outline
   return [n('x'), n('y'), n('width'), n('height')];
 }
 
@@ -54,6 +86,7 @@ function dress() {
         layer.glossShape = shape;
         layers.add(layer);
       }
+      set(layer, 'href', `assets/pieces/${picture}.webp`);
       set(layer, 'x', String(x));
       set(layer, 'y', String(y));
       set(layer, 'width', String(w));

@@ -2,12 +2,15 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading } from './frame.js';
+import { frame, bestLabel, newBestHeading, arrowGrid, preload } from './frame.js';
 import * as cue from './cue.js';
 import { chipBurst, winSparkles } from '../fx.js';
 
 const ID = 'memory';
 const SYMBOLS = ['diamond', 'cherry', 'bell', 'coin', 'crown', 'seven', 'star', 'bar'];
+// each symbol's Blender render (art lane)
+const R3 = 'assets/symbols-3d/webp/';
+const PIC = { diamond: 'assets/pieces/gem-diamond.webp', cherry: 'assets/slotscenes/sym-vegas-cherry.webp', bell: 'assets/slotscenes/sym-vegas-bell.webp', coin: `${R3}coin-128.webp`, crown: `${R3}crown-128.webp`, seven: `${R3}seven-128.webp`, star: `${R3}star-128.webp`, bar: `${R3}bars-128.webp` };
 const IDEAL = 8; // attempts if every pair is found at once
 const top = 120; // score for the ideal run; each extra attempt costs 4
 
@@ -24,13 +27,15 @@ export function scoreFor(attempts) {
   return Math.max(0, top - 4 * Math.max(0, attempts - IDEAL));
 }
 
+const name = (sym) => sym[0].toUpperCase() + sym.slice(1);
+
 export function mount(root, ctx) {
+  preload([...Object.values(PIC), 'assets/gempairs/plates.webp']);
   const fr = frame({
     title: 'Gem Pairs',
     timeLabel: 'Attempts',
-    rules: 'Find the eight matching pairs. Each attempt costs a little, so fewer attempts score more. The top score is 120. With the keyboard, Tab to a card and press Enter.',
+    rules: 'Find the eight matching pairs. Each attempt costs a little, so fewer attempts score more. The top score is 120. With the keyboard, Tab to a card, move with the arrow keys and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, top);
   fr.time.textContent = '';
@@ -41,6 +46,7 @@ export function mount(root, ctx) {
   // the pairs found this round, in the order they were found
   const found = h('div', { class: 'gp-found', role: 'img', 'aria-label': 'Pairs found: none yet' });
   fr.board.append(grid, found);
+  arrowGrid(grid, 4);
   fr.time.textContent = attemptsText(0);
   fr.score.textContent = `${scoreFor(0)} of ${top}`;
 
@@ -63,6 +69,7 @@ export function mount(root, ctx) {
     }
     c.up = true;
     c.el.classList.add('up');
+    c.el.setAttribute('aria-label', name(c.sym)); // a turned card is named: its picture alone says nothing to a screen reader
     open.push(c);
     if (open.length < 2) return;
     attempts += 1;
@@ -76,9 +83,11 @@ export function mount(root, ctx) {
         a.el.classList.add('match');
         b.el.classList.add('match');
         winSparkles(a.el, 8); // a found pair sparkles on its card (item 209; the sparkles stay off with reduced motion)
+        for (const c of [a, b]) c.el.setAttribute('aria-label', `${name(c.sym)}, matched`);
+        fr.say(`${name(a.sym)}: a pair.`);
         matched += 1; // the feel layer (js/fx.js) already chimes once per matched pair, so no cue here
         store.addLifetime('pairs', 1); // lifetime pairs matched over all rounds
-        found.append(h('img', { src: `assets/symbols/${a.sym}.svg`, alt: '', draggable: 'false' }));
+        found.append(h('img', { src: PIC[a.sym], alt: '', draggable: 'false' }));
         found.setAttribute('aria-label', `Pairs found: ${matched} of ${SYMBOLS.length}`);
         open = [];
         busy = false;
@@ -89,6 +98,8 @@ export function mount(root, ctx) {
       later(() => {
         cue.miss();
         a.up = b.up = false;
+        fr.say(`No match: ${name(a.sym)} and ${name(b.sym)}.`);
+        for (const c of [a, b]) c.el.setAttribute('aria-label', 'Hidden card');
         a.el.classList.remove('up');
         b.el.classList.remove('up');
         open = [];
@@ -110,7 +121,7 @@ export function mount(root, ctx) {
     grid.replaceChildren();
     const deck = shuffle([...SYMBOLS, ...SYMBOLS]);
     cards = deck.map((sym) => {
-      const img = h('img', { src: `assets/symbols/${sym}.svg`, alt: '', draggable: 'false' });
+      const img = h('img', { src: PIC[sym], alt: '', draggable: 'false' });
       const el = h('button', { class: 'gp-card', 'aria-label': 'Hidden card', onclick: () => flip(c) }, h('span', { class: 'gp-back' }), h('span', { class: 'gp-front' }, img));
       const c = { sym, el, up: false, gone: false };
       return c;
@@ -144,7 +155,8 @@ export function mount(root, ctx) {
     chipBurst(root); // the board is cleared: the coins fly (item 184; a celebration, no money)
     if (r.newBest) cue.best();
     fr.best.textContent = bestLabel(r.best, top);
-    const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'All pairs found';
+    // a clear with no miss says so, whether or not it is a new best
+    const heading = attempts === IDEAL ? 'Perfect pairs' : r.newBest && score > 0 ? newBestHeading(r, score) : 'All pairs found';
     later(() => {
       fr.show(heading, `You found every pair in ${attempts} attempts: ${score} points and ${xp} XP.`, [
         { label: 'Play again', primary: true, onClick: start },
@@ -173,5 +185,5 @@ export const art = () =>
     'div',
     { class: 'art art-memory' },
     h('div', { class: 'art-rays' }),
-    h('div', { class: 'gp-tile' }, h('span', { class: 'gp-t back' }), h('span', { class: 'gp-t front' }, h('img', { src: 'assets/symbols/diamond.svg', alt: '', draggable: 'false' })), h('span', { class: 'gp-t back' })),
+    h('div', { class: 'gp-tile' }, h('span', { class: 'gp-t back' }), h('span', { class: 'gp-t front' }, h('img', { src: PIC.diamond, alt: '', draggable: 'false' })), h('span', { class: 'gp-t back' })),
   );
