@@ -1,11 +1,17 @@
-# The three flagship slots' lobby covers (art lane, 2026-12-24): full rendered scenes in place of small objects floating on flat rays.
+# Rendered lobby covers (art lane, 2026-12-24): full scenes in place of small objects floating on flat rays.
+#   roulette the game's own wheel (tools/assets/roulette-model.py) on a felt layout with stacked chips (tools/assets/casino-chips.py)
+#   plinko   a peg board with glossy balls falling into its pockets
+#   crash    a rocket climbing its curve through a night sky
+#   baccarat, dragontiger, threecard   the game's own cards (tools/assets/card-faces.cjs) and chips on a felt
 #   gemrush  the brand crown on a hoard of struck gold coins with cut stones, on violet velvet
 #   gem3d    a slot window with three real reel drums carrying the game's own rendered symbols
 #   vault    a steel vault door standing open on stacked bullion
 #
 #   python3 tools/assets/flagship-covers.py --strips DIR   (once, before the gem3d render)
+#   node tools/assets/card-faces.cjs DIR/faces             (once, before a card scene, with --out DIR)
 #   blender -b -P tools/assets/flagship-covers.py -- --out DIR --scene gemrush [--samples 128] [--width 900]   (one run per scene)
 #   python3 tools/assets/flagship-covers.py --finish DIR     writes assets/machine/tile-{gem-rush,gem3d,vault}-cover-{200,400,600}.webp
+#                                                             and assets/tables/cover-<scene>.webp (510 by 312) for the other scenes
 import importlib.util
 import json
 import math
@@ -23,6 +29,7 @@ def opt(name, default):
 
 
 SCENES = {"gemrush": "tile-gem-rush-cover", "gem3d": "tile-gem3d-cover", "vault": "tile-vault-cover"}
+TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard")  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
 SIZES = (200, 400, 600)
 ASPECT = 600 / 368
 ORDERS = (("diamond", "ruby", "crown", "seven", "emerald", "star", "amethyst", "bars"),
@@ -67,7 +74,7 @@ if "--finish" in argv:
             pts.append((x + c * reach, y + s * reach))
         ImageDraw.Draw(layer).polygon(pts, fill=(255, 255, 255, alpha))
 
-    for scene, name in SCENES.items():
+    for scene in list(SCENES) + list(TABLE_SCENES):
         path = os.path.join(src, scene + ".png")
         if not os.path.exists(path):
             continue
@@ -84,8 +91,13 @@ if "--finish" in argv:
             for x, y, r, a in json.load(f):
                 sparkle(stars, x * w, y * h, r * w, a)
         im.alpha_composite(stars)
+        if scene in TABLE_SCENES:
+            out = os.path.join(ROOT, "assets", "tables", f"cover-{scene}.webp")
+            im.convert("RGB").resize((510, 312), Image.LANCZOS).save(out, "WEBP", quality=88, method=6, use_sharp_yuv=True)
+            print(out, os.path.getsize(out), "bytes")
+            continue
         for width in SIZES:
-            out = os.path.join(ROOT, "assets", "machine", f"{name}-{width}.webp")
+            out = os.path.join(ROOT, "assets", "machine", f"{SCENES[scene]}-{width}.webp")
             small = im.convert("RGB").resize((width, round(width / ASPECT)), Image.LANCZOS)
             small.save(out, "WEBP", quality=82 if width > 200 else 90, method=6, use_sharp_yuv=True)
             print(out, small.size, os.path.getsize(out), "bytes")
@@ -605,9 +617,410 @@ def scene_vault():
     area((-0.5, -5.5, 1.6), 4.0, 90, (1.0, 0.92, 0.8), (0.5, 0, 1))
 
 
+def load(name):
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), os.path.join(HERE, name + ".py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def camera(target, frame_w, lens, pitch, dof=None, fstop=0.5, yaw=0.0):
+    """A camera on `target` that sees `frame_w` across there, `pitch` degrees above level."""
+    sc = bpy.context.scene
+    cam = bpy.data.cameras.new("c")
+    cam.lens = lens
+    cam.sensor_width = 36
+    ob = bpy.data.objects.new("c", cam)
+    sc.collection.objects.link(ob)
+    sc.camera = ob
+    t = Vector(target)
+    p, a = math.radians(pitch), math.radians(yaw)
+    dist = frame_w / 2 / (18 / lens)
+    ob.location = t + Vector((dist * math.cos(p) * math.sin(a), -dist * math.cos(p) * math.cos(a), dist * math.sin(p)))
+    ob.rotation_euler = (t - ob.location).to_track_quat("-Z", "Y").to_euler()
+    if dof:
+        cam.dof.use_dof = True
+        cam.dof.focus_distance = (Vector(dof) - ob.location).length
+        cam.dof.aperture_fstop = fstop
+
+
+def output(transform="Standard", exposure=0.0):
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"  # studio() sets these for its scenes; the others come here without it
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = SAMPLES
+    sc.cycles.use_denoising = False
+    sc.cycles.max_bounces = 8
+    sc.cycles.sample_clamp_indirect = 4
+    sc.render.film_transparent = False
+    sc.render.resolution_x = WIDTH
+    sc.render.resolution_y = round(WIDTH / ASPECT)
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGB"
+    sc.view_settings.view_transform = transform
+    sc.view_settings.exposure = exposure
+
+
+def scene_roulette():
+    rm, chips = load("roulette-model"), load("casino-chips")
+    rotor = os.path.join(OUT, "rotor.png")
+    rm.rotor_atlas(rotor)
+    rm.dressed_wheel(rotor)  # starts a fresh scene: everything else comes after
+    output("Filmic", 0.35)
+    bpy.context.scene.view_settings.look = "Medium High Contrast"
+    felt = chips.material("felt", chips.linear("#0f7a4a"), 0.95, grain=0.5, spec=0.08)
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, -0.46))
+    link(bpy.context.object, felt, smooth=False)
+    # the betting layout printed on the cloth, to the right of the wheel
+    line = material("line", (0.75, 0.66, 0.4), 0.7)
+    red = material("lred", (0.3, 0.004, 0.012), 0.85)
+    black = material("lblack", (0.006, 0.006, 0.008), 0.85)
+    x0, y0, w, h = 4.55, -2.2, 1.25, 1.5
+    for c in range(5):
+        for r in range(3):
+            cx, cy = x0 + w * (c + 0.5), y0 + h * (r + 0.5)
+            box((cx, cy, -0.456), (w * 0.62, h * 0.66, 0.004), red if (c + r) % 2 == 0 else black, bevel=0)
+    for c in range(6):
+        box((x0 + w * c, y0 + h * 1.5, -0.452), (0.05, h * 3, 0.004), line, bevel=0)
+    for r in range(4):
+        box((x0 + w * 2.5, y0 + h * r, -0.452), (w * 5, 0.05, 0.004), line, bevel=0)
+
+    white = chips.material("white", chips.linear("#f1ece0"), 0.5, grain=0.2)
+    foil = chips.material("foil", (0.9, 0.63, 0.24), 0.24, metallic=1.0)
+    masters = {}
+    for key, color in (("red", "#c1202f"), ("blue", "#2563eb"), ("green", "#15803d"), ("violet", "#6d28d9"), ("black", "#17171c")):
+        clay = chips.material("clay-" + key, chips.linear(color), 0.45, grain=0.2)
+        inlay = chips.material("inlay-" + key, chips.linear(color, 0.9), 0.6, spec=0.25)
+        masters[key] = chips.body([clay, white, foil, inlay])
+    R = 0.74
+
+    def chip(key, loc, spin, tilt=0.0):
+        ob = masters[key].copy()
+        bpy.context.collection.objects.link(ob)
+        ob.scale = (R, R, R)
+        ob.location = loc
+        ob.rotation_euler = (tilt, 0, spin)
+
+    step = 0.222 * R + 0.004
+    for key, x, y, n in (("red", 5.1, -0.4, 9), ("violet", 6.5, 0.35, 12), ("blue", 6.15, -1.45, 6), ("green", 7.55, -0.75, 8), ("black", 5.05, 1.3, 7)):
+        for i in range(n):
+            chip(key, (x + rnd.uniform(-0.03, 0.03), y + rnd.uniform(-0.03, 0.03), -0.46 + i * step), rnd.uniform(0, 6.28))
+    chip("green", (4.55, -3.0, -0.46), 0.4)
+    chip("red", (5.25, -3.25, -0.46 + step), 1.3, 0.13)
+    chip("blue", (7.0, -2.95, -0.46), 2.2)
+    for m in masters.values():
+        bpy.data.objects.remove(m, do_unlink=True)
+    camera((1.55, -0.35, 0.0), 13.0, 70, 37, dof=(0.6, -1.8, 0.3), fstop=0.35)
+    area((-7.0, -4.0, 9.0), 3.0, 800, (1.0, 0.93, 0.8), (0, 0, 0))
+    area((10.0, -6.0, 5.0), 5.0, 330, (0.82, 0.9, 1.0), (4, 0, 0))
+    area((6.0, 6.0, 4.0), 3.0, 420, (1.0, 0.82, 0.55), (2, 0, 0))
+    GLINTS.extend([((1.0, -0.4, 1.1), 0.022, 210), ((-2.2, -2.9, 0.55), 0.015, 180), ((6.85, -0.2, 2.0), 0.014, 170)])
+
+
+def scene_plinko():
+    board = material("board", (0.008, 0.02, 0.1), 0.72)
+    board.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.12
+    chrome = material("chrome", (0.86, 0.88, 0.95), 0.07, metal=1.0)
+    gold = material("gold", (1.0, 0.68, 0.18), 0.2, metal=1.0)
+    studio((0, 0, 0), 7.4, lens=75, pitch=0)
+    bpy.data.objects.remove(bpy.context.scene.camera, do_unlink=True)
+    camera((0, 0, -0.02), 7.3, 75, 7, dof=(0.2, -0.35, 0.3), fstop=0.35, yaw=-13)
+    box((0, 0.2, 0), (14, 0.3, 8), board, bevel=0)
+    rows, gx, gz, top = 8, 0.66, 0.43, 2.02
+    for r in range(rows):
+        n = r + 3
+        for c in range(n):
+            x, z = (c - (n - 1) / 2) * gx, top - r * gz
+            cylinder((x, -0.1, z), 0.035, 0.3, chrome, rot=(math.pi / 2, 0, 0), bevel=0, verts=20)
+            sphere((x, -0.27, z), 0.072, chrome)
+    colours = ((0.85, 0.01, 0.05), (1.0, 0.16, 0.0), (1.0, 0.48, 0.0), (0.95, 0.72, 0.02), (0.1, 0.6, 0.12))
+    bins = rows + 1
+    for i in range(bins):
+        x = (i - (bins - 1) / 2) * gx
+        k = min(int(abs(i - (bins - 1) / 2)), 4)
+        col = colours[4 - k]
+        box((x, -0.22, top - rows * gz + 0.01), (gx * 0.86, 0.34, 0.36), material(f"bin{i}", col, 0.18, coat=1.0, emit=0.35), bevel=0.08)
+    for sx in (-1, 1):
+        cylinder((sx * 3.42, -0.15, -0.02), 0.11, 4.9, gold, bevel=0.04)
+    red = material("ballr", (0.9, 0.012, 0.06), 0.06, coat=1.0, emit=0.16)
+    yellow = material("bally", (1.0, 0.66, 0.02), 0.06, coat=1.0, emit=0.2)
+    violet = material("ballv", (0.36, 0.05, 0.9), 0.06, coat=1.0, emit=0.3)
+    # balls on their way down, each with a fading wake that shows the path it came by
+    for mat, path in ((red, [(0.02, 2.55), (0.3, 1.95), (0.02, 1.45), (0.36, 0.95), (0.33, 0.56)]),
+                      (yellow, [(-0.34, 1.6), (-0.66, 1.15), (-0.95, 0.7), (-0.68, 0.22), (-1.0, -0.2), (-1.3, -0.62)]),
+                      (violet, [(0.99, 0.72), (1.3, 0.28), (1.64, -0.12), (1.34, -0.56), (1.32, -0.9)])):
+        x, z = path[-1]
+        sphere((x, -0.42, z), 0.19, mat)
+        for i in range(len(path) - 1):
+            (ax, az), (bx, bz) = path[i], path[i + 1]
+            for k in range(5):
+                t = (k + 0.5) / 5
+                age = (i + t) / (len(path) - 1)
+                if age > 0.93:
+                    continue
+                sphere((ax + (bx - ax) * t, -0.36, az + (bz - az) * t + 0.07 * math.sin(math.pi * t)), 0.012 + 0.045 * age ** 2, material("wake", tuple(min(1, v + 0.15) for v in mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value[:3]), 0.5, emit=1.2))
+    area((-4.0, -4.5, 3.5), 2.5, 190, (1.0, 0.95, 0.9), (0, 0, 0))
+    area((4.5, -3.5, 0.5), 2.0, 120, (0.6, 0.72, 1.0), (0, 0, 0))
+    area((0, -2.5, 3.6), 3.0, 80, (1.0, 0.9, 0.7), (0, 0, 0))
+    GLINTS.extend([((0.27, -0.6, 0.68), 0.022, 235), ((-1.36, -0.6, -0.5), 0.016, 200), ((1.26, -0.6, -0.78), 0.012, 180), ((3.42, -0.3, 2.1), 0.016, 190)])
+
+
+def lathe(name, profile, mat, seg=64):
+    """A body turned about the Z axis from (radius, height) points."""
+    verts, faces = [], []
+    n = len(profile)
+    for i in range(seg):
+        a = math.tau * i / seg
+        for r, z in profile:
+            verts.append(Vector((r * math.cos(a), r * math.sin(a), z)))
+    for i in range(seg):
+        k = (i + 1) % seg
+        for j in range(n - 1):
+            faces.append((i * n + j, k * n + j, k * n + j + 1, i * n + j + 1))
+    return mesh(name, verts, faces, mat)
+
+
+def scene_crash():
+    studio((0, 0, 0), 7.4, lens=75, pitch=0)
+    backdrop(6.0, (0.05, 0.1, 0.42), (0.004, 0.004, 0.03), (0.0, 0.0, 0.0), centre=(1.5, 1.0))
+    star = material("starlight", (1.0, 0.95, 0.85), 0.5, emit=3.0)
+    for i in range(130):
+        sphere((rnd.uniform(-7, 7), rnd.uniform(3.5, 5.5), rnd.uniform(-4, 4.5)), rnd.uniform(0.006, 0.022), star)
+    # the curve it has climbed: flat at the start, steeper and steeper
+    pts = []
+    for i in range(61):
+        t = i / 60
+        pts.append(Vector((-3.6 + 4.5 * t, 0.25, -1.75 + 2.05 * t ** 2.6)))
+    for radius, strength, colour, y in ((0.05, 3.2, (1.0, 0.72, 0.18), 0.0), (0.018, 6.0, (1.0, 0.96, 0.8), -0.05)):
+        cu = bpy.data.curves.new("trail", "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = radius
+        sp = cu.splines.new("POLY")
+        sp.points.add(len(pts) - 1)
+        for i, v in enumerate(pts):
+            sp.points[i].co = (v.x, v.y + y, v.z, 1)
+            sp.points[i].radius = 0.35 + 0.65 * i / 60
+        ob = bpy.data.objects.new("trail", cu)
+        bpy.context.collection.objects.link(ob)
+        link(ob, material(f"trail{radius}", colour, 0.5, emit=strength), smooth=False)
+    smoke = material("smoke", (0.62, 0.66, 0.85), 1.0, emit=0.22)
+    smoke.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.2
+    for i in range(260):
+        t = rnd.random() ** 0.8
+        v = pts[int(t * 52)]
+        spread = 0.06 + 0.3 * (1 - t)
+        sphere((v.x + rnd.uniform(-spread, spread), 0.5 + rnd.uniform(-0.1, 0.3), v.z - 0.1 + rnd.uniform(-spread, spread) * 0.6), rnd.uniform(0.07, 0.14) + 0.2 * (1 - t) * rnd.random(), smoke)
+
+    before = set(bpy.data.objects)
+    white = material("hull", (0.86, 0.88, 0.94), 0.14, coat=1.0)
+    red = material("fin", (0.75, 0.008, 0.035), 0.12, coat=1.0, emit=0.05)
+    chrome = material("chrome", (0.86, 0.88, 0.95), 0.08, metal=1.0)
+    glass = material("glass", (0.03, 0.3, 0.85), 0.02, coat=1.0, emit=0.35)
+    lathe("body", [(0.0, 0.0), (0.26, 0.0), (0.33, 0.14), (0.42, 0.46), (0.45, 0.82), (0.42, 1.18), (0.34, 1.46)], white)
+    lathe("nose", [(0.34, 1.46), (0.28, 1.66), (0.18, 1.86), (0.08, 2.0), (0.0, 2.06)], red)
+    lathe("nozzle", [(0.2, -0.16), (0.27, -0.16), (0.21, 0.02)], chrome)
+    ring((0, 0, 1.46), 0.34, 0.028, chrome)
+    ring((0, 0, 0.16), 0.335, 0.028, chrome)
+    sphere((0, -0.42, 0.94), 0.17, glass, (1, 0.45, 1))
+    ring((0, -0.45, 0.94), 0.185, 0.042, chrome, rot=(math.pi / 2, 0, 0))
+    for a in (0, math.pi):  # the two side fins, and one that faces us edge on
+        d = Vector((math.cos(a), math.sin(a), 0))
+        fin = [(0.34, 0.62), (0.82, 0.08), (0.84, -0.26), (0.34, 0.06)]
+        verts = [d * r + Vector((0, s, z)) for s in (-0.035, 0.035) for r, z in fin]
+        ob = mesh("fin", verts, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], red)
+        bev = ob.modifiers.new("b", "BEVEL")
+        bev.width = 0.02
+    box((0, -0.5, 0.2), (0.07, 0.2, 0.62), red, bevel=0.03)
+    for radius, length, colour, strength in ((0.21, 1.0, (1.0, 0.22, 0.01), 2.4), (0.14, 0.7, (1.0, 0.62, 0.05), 3.2), (0.08, 0.42, (1.0, 0.95, 0.75), 4.0)):
+        lathe("flame", [(0.0, -0.14 - length), (radius * 0.55, -0.14 - length * 0.55), (radius, -0.3), (radius * 0.7, -0.12), (0.0, -0.1)], material(f"flame{radius}", colour, 0.5, emit=strength))
+    hold = bpy.data.objects.new("rocket", None)
+    bpy.context.collection.objects.link(hold)
+    for ob in set(bpy.data.objects) - before - {hold}:
+        ob.parent = hold
+    lean = math.radians(48)  # along the curve's end
+    hold.location = Vector((0.9, 0.0, 0.3)) + Vector((math.sin(lean), 0, math.cos(lean))) * 0.55
+    hold.rotation_euler = (0, lean, 0)
+    hold.scale = (0.96, 0.96, 0.96)
+    area((-3.5, -5.0, 3.0), 2.5, 210, (1.0, 0.96, 0.92), (1, 0, 1))
+    area((5.0, -3.0, -0.5), 1.5, 150, (0.55, 0.6, 1.0), (1.5, 0, 1))
+    area((3.5, 1.5, 3.5), 1.2, 160, (1.0, 0.55, 0.8), (1.5, 0, 1.2))
+    area((0.5, -1.2, -0.2), 0.8, 26, (1.0, 0.55, 0.15), (1.5, 0, 1.2))
+    GLINTS.extend([((-2.4, 0, 1.6), 0.018, 220), ((3.1, 0, -0.9), 0.012, 190), ((-0.8, 0, 0.6), 0.010, 170), ((3.0, 0, 0.6), 0.008, 160)])
+
+
+def felt_table(colour, z=0.0):
+    felt = material("felt" + colour, linear(colour), 0.95)
+    felt.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.06
+    nt = felt.node_tree
+    noise, bump = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")
+    noise.inputs["Scale"].default_value = 45.0
+    coords = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(coords.outputs["Object"], noise.inputs["Vector"])
+    bump.inputs["Strength"].default_value = 0.5
+    bump.inputs["Distance"].default_value = 0.02
+    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z))
+    ob = bpy.context.object
+    ob.scale = (60, 60, 1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    link(ob, felt, smooth=False)
+
+
+def linear(colour):
+    return tuple(((c / 255 + 0.055) / 1.055) ** 2.4 if c / 255 > 0.04045 else c / 255 / 12.92 for c in (int(colour[i:i + 2], 16) for i in (1, 3, 5)))
+
+
+def picture_material(path):
+    m = material("card-" + os.path.basename(path), (1, 1, 1), 0.5)
+    nt = m.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(path)
+    tex.interpolation = "Cubic"
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["Specular IOR Level"].default_value = 0.2
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    return m
+
+
+def card(face, loc, spin=0.0, w=1.2, lift=0.0, roll=0.0):
+    """One of the game's cards: `face` names a picture from card-faces.cjs ("As", "10h", "back"); `lift` raises its far edge."""
+    h, r, t = w * 716 / 512, w * 0.075, 0.012
+    ring_points = []
+    for cx, cy, start in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        for k in range(9):
+            a = math.radians(start + k * 90 / 8)
+            ring_points.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    n = len(ring_points)
+    verts = [(x, y, t / 2) for x, y in ring_points] + [(x, y, -t / 2) for x, y in ring_points]
+    faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
+    me = bpy.data.meshes.new("card")
+    me.from_pydata(verts, [], faces)
+    folder = os.path.join(OUT, "faces")
+    for m in (picture_material(os.path.join(folder, face + ".png")), picture_material(os.path.join(folder, "back.png")), material("edge", (0.7, 0.67, 0.6), 0.6)):
+        me.materials.append(m)
+    uv = me.uv_layers.new()
+    for poly in me.polygons:
+        poly.material_index = poly.index if poly.index < 2 else 2
+        for li in poly.loop_indices:
+            x, y, _ = verts[me.loops[li].vertex_index]
+            uv.data[li].uv = ((x / w + 0.5) if poly.index != 1 else (0.5 - x / w), y / h + 0.5)
+    ob = bpy.data.objects.new("card", me)
+    bpy.context.collection.objects.link(ob)
+    ob.location = (loc[0], loc[1], loc[2] + abs(math.sin(lift)) * h / 2 + abs(math.sin(roll)) * w / 2)
+    ob.rotation_euler = (lift, roll, spin)
+    return ob
+
+
+def lettering(text, loc, size, mat, spin=0.0):
+    cu = bpy.data.curves.new(text, "FONT")
+    cu.body = text
+    cu.align_x = cu.align_y = "CENTER"
+    cu.size = size
+    cu.extrude = 0.004
+    cu.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", check_existing=True)
+    cu.materials.append(mat)
+    ob = bpy.data.objects.new(text, cu)
+    bpy.context.collection.objects.link(ob)
+    ob.location = loc
+    ob.rotation_euler = (0, 0, spin)
+    return ob
+
+
+def chip_stacks(spots, radius=0.42):
+    """Stacks of the casino's chips: (colour, x, y, how many)."""
+    chips = load("casino-chips")
+    white = chips.material("white", chips.linear("#f1ece0"), 0.5, grain=0.2)
+    foil = chips.material("foil", (0.9, 0.63, 0.24), 0.24, metallic=1.0)
+    colours = {"red": "#c1202f", "blue": "#2563eb", "green": "#15803d", "violet": "#6d28d9", "black": "#17171c"}
+    masters = {}
+    step = 0.222 * radius + 0.003
+    for key, x, y, n in spots:
+        if key not in masters:
+            clay = chips.material("clay-" + key, chips.linear(colours[key]), 0.45, grain=0.2)
+            inlay = chips.material("inlay-" + key, chips.linear(colours[key], 0.9), 0.6, spec=0.25)
+            masters[key] = chips.body([clay, white, foil, inlay])
+        for i in range(n):
+            ob = masters[key].copy()
+            bpy.context.collection.objects.link(ob)
+            ob.scale = (radius, radius, radius)
+            ob.location = (x + rnd.uniform(-0.02, 0.02), y + rnd.uniform(-0.02, 0.02), i * step)
+            ob.rotation_euler = (0, 0, rnd.uniform(0, 6.28))
+    for m in masters.values():
+        bpy.data.objects.remove(m, do_unlink=True)
+
+
+def table_light():
+    output()
+    world = bpy.data.worlds.new("room")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.3, 0.3, 0.32, 1)
+    bpy.context.scene.world = world
+    area((-4.5, -2.5, 6.0), 2.5, 330, (1.0, 0.94, 0.82), (0, 0, 0))
+    area((6.0, -4.0, 3.5), 4.0, 90, (0.82, 0.9, 1.0), (1, 0, 0))
+    area((2.5, 4.5, 3.0), 2.0, 150, (1.0, 0.82, 0.55), (0, 0, 0))
+
+
+def gold_print():
+    return material("goldprint", (0.85, 0.6, 0.2), 0.32, metal=1.0)
+
+
+def scene_baccarat():
+    felt_table("#0d6e47")
+    gold = gold_print()
+    cream = material("cream", (0.8, 0.74, 0.55), 0.8)
+    lettering("PLAYER", (-1.75, 1.66, 0.005), 0.52, cream)
+    lettering("BANKER", (1.75, 1.66, 0.005), 0.52, gold)
+    box((0, 0.5, 0.002), (0.035, 3.0, 0.004), gold, bevel=0)
+    card("4h", (-2.17, 0.02, 0.02), 0.09, w=1.32, lift=0.16)
+    card("5s", (-1.25, -0.07, 0.05), -0.07, w=1.32, lift=0.16)
+    card("Kd", (1.25, -0.07, 0.02), 0.07, w=1.32, lift=0.16)
+    card("7c", (2.17, 0.02, 0.05), -0.09, w=1.32, lift=0.16)
+    chip_stacks((("red", -3.45, -0.55, 9), ("black", -3.45, 0.75, 5), ("blue", -0.42, -1.45, 4), ("violet", 0.42, -1.3, 6), ("green", 3.45, -0.5, 10), ("red", 3.2, 0.65, 6)))
+    table_light()
+    camera((0, 0.12, 0.25), 7.75, 70, 50, dof=(0, -0.2, 0.3), fstop=0.4)
+    GLINTS.extend([((-3.45, -0.55, 0.95), 0.014, 190), ((3.45, -0.5, 1.05), 0.016, 200), ((0.42, -1.3, 0.65), 0.010, 170)])
+
+
+def scene_dragontiger():
+    felt_table("#8c1218")
+    gold = gold_print()
+    cream = material("cream", (0.85, 0.78, 0.58), 0.8)
+    lettering("DRAGON", (-1.45, -1.72, 0.005), 0.55, cream)  # in front: the lobby's badge sits over the top left corner
+    lettering("TIGER", (1.45, -1.72, 0.005), 0.55, cream)
+    for x in (-1.62, 1.62):
+        ring((x, -0.02, 0.004), 1.32, 0.022, gold)
+    card("Ks", (-1.62, 0.0, 0.03), 0.07, w=1.5, lift=0.42)
+    card("9h", (1.62, 0.0, 0.03), -0.07, w=1.5, lift=0.42)
+    cylinder((0, -0.15, 0.09), 0.46, 0.14, gold, bevel=0.04)
+    ring((0, -0.15, 0.165), 0.36, 0.028, gold)
+    lettering("VS", (0, -0.15, 0.17), 0.36, material("vsink", (0.12, 0.004, 0.006), 0.5))
+    chip_stacks((("black", -3.3, -0.35, 8), ("red", -2.85, -1.2, 4), ("green", 3.3, -0.35, 7), ("violet", 2.85, -1.2, 5), ("blue", 0.0, -1.55, 3)))
+    table_light()
+    camera((0, -0.27, 0.45), 7.4, 70, 45, dof=(0, -0.2, 0.6), fstop=0.4)
+    GLINTS.extend([((0.28, -0.3, 0.2), 0.020, 220), ((-3.3, -0.35, 0.85), 0.012, 180), ((3.3, -0.35, 0.75), 0.012, 180)])
+
+
+def scene_threecard():
+    felt_table("#47207e")
+    gold = gold_print()
+    for i, x in enumerate((-0.86, 0.0, 0.86)):
+        card("back", (x, 2.2, 0.01), (i - 1) * -0.03, w=0.8)
+    for x in (-2.75, 2.75):
+        ring((x, -0.35, 0.004), 0.66, 0.022, gold)
+    # the hand, fanned and held up to the camera
+    for face, x, z, spin in (("Qh", -0.98, 0.05, 0.22), ("Kh", 0.0, 0.11, 0.0), ("Ah", 0.98, 0.17, -0.22)):
+        card(face, (x, -0.2 - abs(x) * 0.13, z), spin, w=1.42, lift=0.5)
+    chip_stacks((("red", -2.95, -0.35, 8), ("blue", -2.3, -0.6, 5), ("green", 2.55, -0.55, 7), ("black", 3.05, 0.05, 10)))
+    table_light()
+    camera((0, 0.12, 0.55), 6.9, 70, 43, dof=(0, -0.4, 0.8), fstop=0.4)
+    GLINTS.extend([((-2.95, -0.35, 0.85), 0.012, 180), ((3.05, 0.05, 1.0), 0.012, 180)])
+
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
-{"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault}[SCENE]()
+{"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash,
+ "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard}[SCENE]()
 bpy.context.view_layer.update()
 glints = []
 for p, r, a in GLINTS:

@@ -1,7 +1,6 @@
 // Lobby tile checks for the 3D tiles. Three checks, each printed and each saved as a screenshot:
 //   row    the Roulette tile at 1280 px: its size and the tiles beside it in the same row (a 3D tile must keep its size beside its neighbours)
-//   hover  the Roulette tile at 390 px: the wheel while the tile is hovered and turning, against the tile's edges (the wheel's rotated box can be
-//          wider than the wheel drawn, so the screenshot is read as well as the box)
+//   hover  the Roulette tile at 390 px: its picture while the tile is hovered, against the tile's edges
 //   tile   the Gem Rush 3D tile at a given width (default 320 px): the picture and the copy in the tile
 //
 // Usage: node tools/playtest/tile-states.cjs [--out=DIR] [--check=row,hover,tile] [--row-width=1280] [--tile-width=320] [--route=roulette] [--hover-width=390]    (the screens go to --out, default the system temp folder)
@@ -70,15 +69,15 @@ server.listen(0, '127.0.0.1', async () => {
     await tile.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     const edges = () => page.evaluate((route) => {
-      const t = document.querySelector(`a.tile[href="#/${route}"]`); const w = t.querySelector('.mini-wheel');
+      const t = document.querySelector(`a.tile[href="#/${route}"]`); const w = t.querySelector('.art img');
       const tr = t.getBoundingClientRect(); const wr = w.getBoundingClientRect();
-      return { tile: [tr.left, tr.top, tr.right, tr.bottom], wheel: [wr.left, wr.top, wr.right, wr.bottom], turn: getComputedStyle(w).transform };
+      return { tile: [tr.left, tr.top, tr.right, tr.bottom], wheel: [wr.left, wr.top, wr.right, wr.bottom] };
     }, hoverRoute);
     await tile.hover();
-    await page.waitForTimeout(350); // a third of the way through the turn
+    await page.waitForTimeout(350); // let the hover settle
     const mid = await edges();
     const drawnInside = mid.wheel[0] >= mid.tile[0] && mid.wheel[2] <= mid.tile[2];
-    check(drawnInside, `hover ${hoverRoute} at ${hoverWidth} px: the wheel mid-turn (${mid.turn === 'none' ? 'no turn' : 'turning'}) keeps inside the tile's left and right edges; its box top ${Math.round(mid.wheel[1])} against the tile's top ${Math.round(mid.tile[1])} (rotated box, read on the screenshot)`);
+    check(drawnInside, `hover ${hoverRoute} at ${hoverWidth} px: the picture keeps inside the tile's left and right edges (${mid.wheel.map(Math.round).join(', ')} in ${mid.tile.map(Math.round).join(', ')})`);
     await tile.screenshot({ path: path.join(out, `hover-${hoverRoute}-${hoverWidth}-mid.png`) });
     await ctx.close();
   }

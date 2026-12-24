@@ -190,7 +190,8 @@ def render(cls, color):
     print('wrote', os.path.relpath(webp, ROOT), os.path.getsize(webp), 'bytes', flush=True)
 
 
-os.makedirs(OUT, exist_ok=True)
-for cls, color in COLORS.items():
-    if not ONLY or ONLY == cls:
-        render(cls, color)
+if __name__ == '__main__':  # tools/assets/flagship-covers.py loads this file for body() and material()
+    os.makedirs(OUT, exist_ok=True)
+    for cls, color in COLORS.items():
+        if not ONLY or ONLY == cls:
+            render(cls, color)

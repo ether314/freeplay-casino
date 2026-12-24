@@ -273,6 +273,7 @@ export function balanceLine(history) {
   return h('figure', { class: 'pg-balance' }, svg, h('figcaption', { class: 'muted small', text: `Balance over the last ${values.length} moves: ${fmt(values[0])} to ${fmt(values.at(-1))}. Lowest ${fmt(lo)}, highest ${fmt(hi)}.` }));
 }
 
+const DAYS_SHOWN = 7;
 /** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
 function dayTable(days) {
   if (!days.length) return null;
@@ -526,6 +527,7 @@ export function mount(root, ctx) {
   let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
   let allAchievements = false;
   let allHistory = false;
+  let allDays = false; // the daily totals show the newest week until asked for the rest
 
   /** The Today card: the four things that come back each day. XP only; a missed day costs nothing. */
   function todayCard(st) {
@@ -866,7 +868,8 @@ export function mount(root, ctx) {
       heads.history,
       h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept, listed newest first.` : 'Your bets and wins will be listed here.' }),
       balanceLine([...store.getHistory()]) || '',
-      dayTable(days) || '',
+      dayTable(allDays ? days : days.slice(0, DAYS_SHOWN)) || '',
+      days.length > DAYS_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-days', 'aria-expanded': String(allDays), text: allDays ? `Show the last ${DAYS_SHOWN} days` : `Show all ${days.length} days`, onclick: () => { allDays = !allDays; render(); } }) : '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'When' }), h('th', { scope: 'col', text: 'Move' }), h('th', { scope: 'col', text: 'Where' }), h('th', { scope: 'col', text: 'Amount' }), h('th', { scope: 'col', text: 'Balance after' }))), h('tbody', {}, rows)))

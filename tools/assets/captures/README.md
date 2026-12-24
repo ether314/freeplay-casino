@@ -8,14 +8,14 @@ Each table cover shows one seeded frame of its game. "Frame-only" means the audi
 
 | Game | Cover | Audit |
 |---|---|---|
-| Baccarat | `cover-baccarat.webp` | frame-only |
-| Dragon Tiger | `cover-dragontiger.webp` | frame-only |
-| Three Card | `cover-threecard.webp` | frame-only |
-| Roulette | `cover-roulette.webp` | frame-only |
+| Baccarat | `cover-baccarat.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Dragon Tiger | `cover-dragontiger.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Three Card | `cover-threecard.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Roulette | `cover-roulette.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Bridge Hands | `cover-bridgehands.webp` | frame-only |
 | Lucky Wheel | `cover-wheel.webp` | a Blender render (2026-12-24), no longer a screenshot |
-| Plinko | `cover-plinko.webp` | a Blender render (`tools/assets/game-covers.py`), no capture |
-| Crash | `cover-crash.webp` | frame-only |
+| Plinko | `cover-plinko.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Crash | `cover-crash.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Mines | `cover-mines.webp` | a Blender render (`tools/assets/game-covers.py`), no capture |
 | Keno | `cover-keno.webp` | a Blender render (`tools/assets/game-covers.py`), no capture |
 | Pride | `cover-pride.webp` | frame-only |
