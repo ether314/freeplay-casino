@@ -4071,6 +4071,70 @@ const scenarios = {
     t.check('one press returns to the section buttons', down > 1000 && got.y === 0 && got.on === 'Today' && got.seen && got.hash === '#/progress', JSON.stringify({ down, ...got }));
   },
 
+  async quietunlock(t) {
+    // With achievement pop-ups quiet, the result card names what the round unlocked; with them on, it does not.
+    for (const quiet of [true, false]) {
+      // nine mini-games played: this round is the tenth, which unlocks "Arcade regular"
+      const page = await t.page({ seed: { settings: { quietToasts: quiet }, arcade: { plays: 9, counts: { strike: 9 }, best: { strike: 1 } } }, width: 390 });
+      await open(page, t.base, '#/strike');
+      await start(page);
+      for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+      await finished(page, 15000);
+      const got = await page.evaluate(() => ({ line: document.querySelector('.mg-unlocked')?.textContent || '', have: Object.keys(JSON.parse(localStorage.getItem('freeplay.v1')).achievements || {}), toasts: [...document.querySelectorAll('.toast')].filter((e) => /Achievement/.test(e.textContent)).length }));
+      if (quiet) t.check('quiet: the card names what was unlocked, and no pop-up does', /^Unlocked: Arcade regular \(\+\d+ XP\)/.test(got.line) && got.toasts === 0, JSON.stringify(got));
+      else t.check('not quiet: the card leaves it to the pop-up', got.have.length > 0 && got.line === '', JSON.stringify(got));
+      await page.context().close();
+    }
+  },
+
+  async numbersmidround(t) {
+    // "Your numbers", opened from the header in the middle of a round, holds the round until it is closed.
+    for (const [game, read] of [['whack', '.mg-time'], ['catch', '.mg-time'], ['stack', '.mg-score']]) {
+      const page = await t.page({ seed: {} });
+      await open(page, t.base, `#/${game}`);
+      await start(page);
+      await page.waitForTimeout(1500);
+      await page.locator('header button', { hasText: /Your numbers/i }).first().click();
+      await page.waitForSelector('.modal');
+      const snap = () => page.evaluate((sel) => `${document.querySelector(sel).textContent}|${document.querySelector('.mg-time').textContent}|${[...document.querySelectorAll('.gc-item, .st-block, .wg-hole.up')].map((e) => e.getAttribute('style') || e.className).join(';').slice(0, 200)}|${document.querySelector('.mg-overlay').hidden}`, read);
+      const a = await snap();
+      await page.waitForTimeout(3000);
+      const b = await snap();
+      t.check(`${game}: the round waits while the dialog is open`, a === b && a.endsWith('|true'), `${a.slice(0, 90)} then ${b.slice(0, 90)}`);
+      await page.locator('.modal button', { hasText: 'Close' }).click();
+      if (game === 'stack') await page.locator('.mg-board').click();
+      await page.waitForTimeout(2500);
+      const c = await snap();
+      t.check(`${game}: and carries on once it is closed`, c !== b, `${b.slice(0, 90)} then ${c.slice(0, 90)}`);
+      await page.context().close();
+    }
+  },
+
+  async weeklylinks(t) {
+    // The weekly "five different mini-games" line leads to each game not yet tried.
+    const now = await t.page({ seed: {} });
+    await open(now, t.base, '#/progress');
+    // a week that has the challenge, so this does not depend on the day it is run
+    const day = await now.evaluate(async () => {
+      const W = await import('/js/features/weekly.js');
+      for (let i = 0; i < 20; i++) {
+        const d = new Date(2026, 2, 4 + 7 * i, 12);
+        if (W.challengesFor(W.weekStart(d)).some((c) => c.id === 'arcade5')) return { time: d.getTime(), start: W.weekStart(d) };
+      }
+      return null;
+    });
+    await now.context().close();
+    const page = await t.page({ seed: { week: { start: day.start, rounds: 0, payouts: 0, wagered: 0, games: ['whack', 'stack'], claimed: [] } }, width: 390 });
+    await page.clock.install({ time: day.time });
+    await open(page, t.base, '#/progress');
+    const list = page.locator('.pg-week-left a');
+    const got = await list.evaluateAll((as) => as.map((a) => ({ to: a.getAttribute('href'), tall: Math.round(a.getBoundingClientRect().height) })));
+    t.check('seven games still to try, each a link big enough to press', got.length === 7 && got.every((g) => g.tall >= 24 && !/whack|stack/.test(g.to)), JSON.stringify(got.slice(0, 3)));
+    await list.first().click({ timeout: 5000 });
+    await page.waitForFunction((to) => location.hash === to, got[0]?.to, { timeout: 5000 });
+    t.check('and a link opens its game', true);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

@@ -1,3 +1,8 @@
+## Features lane: quiet unlocks and weekly links (2026-12-24)
+
+- With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.
+- In the weekly challenge, each mini-game still to try is a link to it.
+
 ## Features lane: back to the top (2026-12-24)
 
 - "Your numbers" has a "Back to the top" button at its foot.
