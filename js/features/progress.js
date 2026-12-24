@@ -931,18 +931,23 @@ export function mount(root, ctx) {
     }
     const r = store.importProgress(raw);
     if (!r.ok) return refused(r.reason);
-    toast(`Progress restored: ${r.xp} XP, ${r.achievements} achievements`);
+    toast(r.changed ? `Progress restored: ${r.xp} XP, ${r.achievements} achievements` : 'Nothing new in that file: this browser already has all of it.');
   }
 
   async function confirmReset() {
-    const choice = await modal({
-      title: 'Reset progress?',
-      body: h('p', { text: 'This clears your XP and level, chip history, arcade bests and the daily bonus day. Achievements stay. Your balance, limits and breaks are not touched.' }),
-      actions: [
-        { label: 'Keep it', value: false, subtle: true },
-        { label: 'Reset progress', value: true, primary: true },
-      ],
-    });
+    let choice;
+    do {
+      choice = await modal({
+        title: 'Reset progress?',
+        body: h('p', { text: 'This clears your XP and level, chip history, arcade bests and the daily bonus day. Achievements stay. Your balance, limits and breaks are not touched. A file saved first can bring it all back.' }),
+        actions: [
+          { label: 'Keep it', value: false, subtle: true },
+          { label: 'Export first', value: 'export' },
+          { label: 'Reset progress', value: true, primary: true },
+        ],
+      });
+      if (choice === 'export') exportProgressFile(); // then ask again: the export is not the answer
+    } while (choice === 'export');
     if (choice) {
       store.resetProgress();
       toast('Progress reset');

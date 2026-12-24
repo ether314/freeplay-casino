@@ -88,9 +88,7 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- "Reset progress" offers to export first, from the same dialog. Check: `resetexport`.
 - On a phone, Arcade's table is folded behind a button, so the page is much shorter. Check: `arcadefold`.
-- An import says what it brought in (XP, achievements, bests), or that nothing was new. Check: `importsays`.
 
 
 
@@ -270,6 +268,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Export before reset; honest import message (2026-12-24).** The Reset dialog has "Export first", which saves the file
+  and asks again. Importing a file with nothing new says so (`store.importProgress` returns `changed`) instead of
+  "Progress restored". Check: `resetexport`.
 - **Claims across tabs and files (2026-12-24).** Nothing to fix: a second open tab cannot retake the chest or bonus, a
   locked-only list drops an achievement unlocked elsewhere, and an older file leaves today's claims open. Checks:
   `twotabclaim`, `livefilter`, `staleimport`. Rules lines match the constants in all nine games (read, no check).

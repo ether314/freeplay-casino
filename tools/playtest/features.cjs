@@ -3962,6 +3962,32 @@ const scenarios = {
     t.check('today’s file, taken after claiming elsewhere, leaves them used', !got.fresh[0] && !got.fresh[1], JSON.stringify(got));
   },
 
+  async resetexport(t) {
+    // The Reset dialog can save a file first and asks again; that file brings the progress back after a reset, and a file
+    // with nothing new says so.
+    const page = await t.page({ seed: { xp: 700, arcade: { best: { strike: 140 }, plays: 3, counts: { strike: 3 } }, achievements: { 'first-round': 1000 } } });
+    await open(page, t.base, '#/progress');
+    const xp = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).xp);
+    const had = await xp(); // the seeded XP and what its own achievements add as the page opens
+    await page.locator('button', { hasText: 'Reset progress' }).first().click();
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.modal button', { hasText: 'Export first' }).click()]);
+    const file = await download.path();
+    await page.waitForSelector('.modal');
+    t.check('the dialog asks again after the file is saved, and nothing is reset yet', (await page.locator('.modal').count()) === 1 && had >= 700 && (await xp()) === had);
+    await page.locator('.modal button', { hasText: 'Reset progress' }).click();
+    t.check('then Reset resets', (await xp()) === 0, String(await xp()));
+    const bring = async () => {
+      const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('button', { hasText: 'Import progress' }).click()]);
+      await chooser.setFiles(file);
+      await page.waitForTimeout(500);
+      return (await page.locator('.toast').last().textContent().catch(() => '')) || '';
+    };
+    const first = await bring();
+    t.check('the file brings the XP and best back', (await xp()) === had && /Progress restored/.test(first) && (await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade.best.strike)) === 140, first);
+    const again = await bring();
+    t.check('the same file again says there was nothing new', /Nothing new in that file/.test(again), again);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

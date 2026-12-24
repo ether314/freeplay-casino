@@ -665,6 +665,7 @@ export function importProgress(raw) {
   }
   const clean = sanitize(raw, fresh()); // only the progress fields below are read from the file
   rollover(state);
+  const before = shown(state);
   const xpBefore = state.xp;
   state.xp = Math.max(state.xp, clean.xp);
   sessionStartXp += state.xp - xpBefore; // XP brought in by a file was not earned this visit
@@ -707,9 +708,10 @@ export function importProgress(raw) {
     state.week.xpClaimed = Math.max(state.week.xpClaimed || 0, clean.week.xpClaimed || 0);
     for (const [id, v] of Object.entries(clean.week.plays || {})) state.week.plays[id] = Math.max(state.week.plays[id] || 0, v);
   }
+  const changed = shown(state) !== before;
   save();
   emit();
-  return { ok: true, xp: state.xp, achievements: Object.keys(state.achievements).length };
+  return { ok: true, changed, xp: state.xp, achievements: Object.keys(state.achievements).length };
 }
 
 /** Per-game lifetime tallies, most played first. */
