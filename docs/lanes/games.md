@@ -936,4 +936,13 @@ Dice plays one round, listeners 28 -> 29, intervals 2 -> 2.
 (55) DONE, no fault: `leave-check --grow` (new): 249 games keep a steady element count from round 8 to round 24.
 (56) DONE, no fault: play goes on with storage blocked or full (11 screens, no page error); `rng.js` uses rejection sampling and
 `Math.random` only moves pictures and the free physics mini-games.
-Next: (57) slow connection: press Deal the moment the button is there, while art, styles and tables still load (`leave-check --slow`).
+(57) DONE, no fault: `leave-check --slow` (new): 244 games dealt while their files were 1.5 s late all played one round cleanly.
+
+### Vision (games lane, existing games only)
+- V1: every game with a bet deals on Space, as the 223 that say so do (`leave-check --space --all`).
+- V2: each Paytable says how often a round pays back more than the stake, from the math module (checked by the simulators).
+- V3: `money-edges` covers two tabs playing the same multi-decision game.
+- V4: a `--zoom` check: the screen at 200% text size keeps the main button reachable and nothing clipped.
+- V5: a `--reality` check: the reality-check and break dialogs during a round leave the stake and the result right.
+
+Next: (58) = V1.
