@@ -2,6 +2,16 @@
 
 - Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
 
+## Art lane: Lattice Walk and Tide Pools (2026-12-24)
+
+- Lattice Walk's grid is slate tiles, with ivory marble along the walk and a gold tile on the exit.
+- Tide Pools and its Boost show sandstone blocks and rippled water in place of flat squares, and the lobby card is retaken.
+
+## Art lane: Hint Shop's dice cup (2026-12-24)
+
+- Hint Shop's plain box is now a rendered leather dice cup with a gold coin on its front; a bought hint sits beside it, and the reveal lifts
+  the cup off the die. On a phone held sideways the cup no longer disappears once a hint is bought.
+
 ## Art lane: Card Pair deals drawn playing cards (2026-12-24)
 
 - Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
