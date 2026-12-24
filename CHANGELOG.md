@@ -6,6 +6,7 @@
 ## Art lane: Andar Bahar on a real table (2026-12-24)
 
 - Andar Bahar's cards lie on woven felt in the padded leather and mahogany rail.
+- Fan-Tan's beads lie on red woven felt in the same rail.
 
 ## Features lane: a first visit to Arcade and Your numbers (2026-12-24)
 

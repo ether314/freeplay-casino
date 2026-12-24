@@ -17762,3 +17762,4 @@ TAKEN session 1 (2026-12-24): Andar Bahar's stage (.anb-stage) gets the rendered
 DONE session 1: Andar Bahar on the felt and rail (css/feltskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): Fan-Tan's table (rail and a rendered brass cup).
+DONE session 1: Fan-Tan on red felt and rail (css/feltskin.css; check: stage-skin --only felt). Cup and wand were already rendered.

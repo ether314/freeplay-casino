@@ -47,7 +47,7 @@ let winStarted = false;
 const SYM_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board'; // the small slots' reels, whose symbols are modeled per world (js/sym-skin.js)
 let symStarted = false;
 const STAGES = [
-  ['.felt, .hl-row, .anb-stage', 'css/feltskin.css'],
+  ['.felt, .hl-row, .anb-stage, .ftn-stage', 'css/feltskin.css'],
   ['.rl-top', 'css/roulettestage.css'],
   ['.kn-board', 'css/kenoballs.css'],
   ['.pg-medal', 'css/medalskin.css'], // the progress page's achievement medals (css/medalskin.css, assets/pieces/pg-medals.webp)
