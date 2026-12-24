@@ -39,8 +39,8 @@ LEDGE = 0.135                # the dealer's ledge, behind the felt's straight ed
 RAIL = 0.042                 # the padded rail's radius
 SHOE = {'at': (0.292, 0.118), 'turn': math.radians(204)}     # the shoe's mouth points this way (toward the middle of the cloth)
 DISCARD = {'at': (-0.3, 0.125), 'turn': math.radians(-18)}
-# the holder's plastic: the tint each face gives the light through it, its own red, and how much of the surface is that red (--acrylic tint,body,share)
-ACRYLIC_TINT, ACRYLIC_BODY, ACRYLIC_BODY_SHARE = (lambda v: (v[0], v[1], float(v[2])))(opt('--acrylic', '#f7b4b8,#b5121b,0.3').split(','))
+# the tray's plastic: the tint each face gives the light through it, its own colour, and how much of the surface is that colour (--acrylic tint,body,share)
+ACRYLIC_TINT, ACRYLIC_BODY, ACRYLIC_BODY_SHARE = (lambda v: (v[0], v[1], float(v[2])))(opt('--acrylic', '#e8f2f6,#d4e9f2,0.07').split(','))
 LAMP = (-0.14, 0.06, 1.08)   # the pendant lamp
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -308,7 +308,6 @@ BRASS = simple('brass', '#e2b25a', metal=1.0, rough=0.24)
 STEEL = simple('steel', '#c9ccd4', metal=1.0, rough=0.3, aniso=0.6)
 GLOSS_BLACK = simple('acrylic-black', '#08080b', rough=0.07, coat=1.0, coat_rough=0.03)
 CARD_EDGE = simple('card-stock', '#efe9dc', rough=0.6)
-CARD_BACK = simple('card-back', '#7a1420', rough=0.42, coat=0.3)
 DARK = simple('under', '#0a0707', rough=0.8)
 
 # the felt
@@ -381,89 +380,235 @@ for i, (col, count) in enumerate((('black', 11), ('purple', 17), ('green', 20), 
         o.matrix_world = (Matrix.Translation((cx + random.uniform(-0.0004, 0.0004), y, 0.0135 + CHIP_R)) @ Matrix.Rotation(math.pi / 2, 4, 'X')
                           @ Matrix.Rotation(random.uniform(0, 6.283), 4, 'Z'))
 
-# the shoe: a black acrylic wedge, tall at the back, with the next card showing at its mouth
+# ---- the shoe and the discard tray: what both are made of ----
+def make_acrylic(name, tint, body, share):
+    # A tinted pane with a little body colour and a gloss on its outside. The gloss is mixed in by Fresnel on front faces only:
+    # a Fresnel node on a back face (the ray leaving the plastic) is total reflection past 42 degrees, which made a whole holder a black
+    # mirror of the dark room (2026-12-14: it rendered as a solid black box).
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    clear = nt.nodes.new('ShaderNodeBsdfTransparent')       # light passes through tinted
+    clear.inputs['Color'].default_value = rgb(tint)         # pale: a ray crosses several faces of it, and each one tints
+    lit = nt.nodes.new('ShaderNodeBsdfDiffuse')             # the plastic's own colour, lit by the lamp
+    lit.inputs['Color'].default_value = rgb(body)
+    mixed = nt.nodes.new('ShaderNodeMixShader')
+    mixed.inputs[0].default_value = share
+    nt.links.new(clear.outputs[0], mixed.inputs[1])
+    nt.links.new(lit.outputs[0], mixed.inputs[2])
+    gloss = nt.nodes.new('ShaderNodeBsdfGlossy')
+    gloss.inputs['Roughness'].default_value = 0.03
+    fres = nt.nodes.new('ShaderNodeFresnel')
+    fres.inputs['IOR'].default_value = 1.49
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    front = nt.nodes.new('ShaderNodeMath')                  # 1 on a front face, 0 on a back face
+    front.operation = 'SUBTRACT'
+    front.inputs[0].default_value = 1.0
+    nt.links.new(geo.outputs['Backfacing'], front.inputs[1])
+    shine = nt.nodes.new('ShaderNodeMath')
+    shine.operation = 'MULTIPLY'
+    nt.links.new(fres.outputs[0], shine.inputs[0])
+    nt.links.new(front.outputs[0], shine.inputs[1])
+    top = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(shine.outputs[0], top.inputs[0])
+    nt.links.new(mixed.outputs[0], top.inputs[1])
+    nt.links.new(gloss.outputs[0], top.inputs[2])
+    nt.links.new(top.outputs[0], out.inputs['Surface'])
+    return m
+
+
+def prism(name, verts, extrude, mat, parent, bevel=0.0):
+    # a flat polygon (its corners in order) pushed along `extrude`
+    bm = bmesh.new()
+    face = bm.faces.new([bm.verts.new(v) for v in verts])
+    ext = bmesh.ops.extrude_face_region(bm, geom=[face])
+    bmesh.ops.translate(bm, verts=[v for v in ext['geom'] if isinstance(v, bmesh.types.BMVert)], vec=Vector(extrude))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = add_obj(name, me, mat)
+    if bevel:
+        mod = o.modifiers.new('bevel', 'BEVEL')
+        mod.width = bevel
+        mod.segments = 3
+        mod.limit_method = 'ANGLE'
+        for p in o.data.polygons:
+            p.use_smooth = True
+    o.parent = parent
+    return o
+
+
+def rod(name, pts, radius, mat, parent):
+    # a round rod along a path in space: the shoe's brass rails and the tray's polished edges
+    cu = bpy.data.curves.new(name, 'CURVE')
+    cu.dimensions = '3D'
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 6
+    cu.use_fill_caps = True
+    sp = cu.splines.new('POLY')
+    sp.points.add(len(pts) - 1)
+    for p, co in zip(sp.points, pts):
+        p.co = (*co, 1.0)
+    o = bpy.data.objects.new(name, cu)
+    scene.collection.objects.link(o)
+    o.data.materials.append(mat)
+    o.parent = parent
+    return o
+
+
+def box_in(parent, *args, **kw):
+    o = box(*args, **kw)
+    o.parent = parent
+    return o
+
+
+# the casino's card back (assets/cards/back.png, the one js/bj3d.js draws), for the cards in the shoe and the tray
+BACK, _nt, _bsdf = material('card-back-art')
+_img = _nt.nodes.new('ShaderNodeTexImage')
+_img.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'cards', 'back.png'))
+_nt.links.new(_img.outputs['Color'], _bsdf.inputs['Base Color'])
+setp(_bsdf, rough=0.34, coat=0.3, coat_rough=0.12, spec=0.4)
+CARD_W, CARD_L, CARD_T = 0.0826, 0.1156, 0.0007      # as in js/bj3d.js
+
+
+def flat_card(name, at, yaw, parent):
+    # a face-down card: cream stock with rounded corners and the back printed on its upper side; its long side is y before the yaw
+    r = 0.0044
+    pts = []
+    for cx, cy, a0 in ((CARD_W / 2 - r, CARD_L / 2 - r, 0.0), (-CARD_W / 2 + r, CARD_L / 2 - r, 0.5), (-CARD_W / 2 + r, -CARD_L / 2 + r, 1.0), (CARD_W / 2 - r, -CARD_L / 2 + r, 1.5)):
+        pts += [(cx + r * math.cos((a0 + 0.125 * k) * math.pi), cy + r * math.sin((a0 + 0.125 * k) * math.pi)) for k in range(5)]
+    stock = prism(name, [(x, y, -CARD_T / 2) for x, y in pts], (0, 0, CARD_T), CARD_EDGE, parent)
+    bm = bmesh.new()
+    face = bm.faces.new([bm.verts.new((x, y, CARD_T / 2 + 0.00004)) for x, y in pts])
+    uv = bm.loops.layers.uv.new()
+    for loop in face.loops:
+        loop[uv].uv = (loop.vert.co.x / CARD_W + 0.5, loop.vert.co.y / CARD_L + 0.5)
+    me = bpy.data.meshes.new(name + '-back')
+    bm.to_mesh(me)
+    bm.free()
+    art = add_obj(name + '-back', me, BACK)
+    art.parent = parent
+    for o in (stock, art):
+        o.location = at
+        o.rotation_euler.z = yaw
+
+
+# ---- the dealing shoe: a lacquered base and hood, clear sides under brass rails, the pack standing inside and the next card out at the mouth ----
+# Its outline is the one js/bj3d.js hides a card behind until it has left the mouth (SHOE there): change both together.
 shoe = bpy.data.objects.new('shoe', None)
 scene.collection.objects.link(shoe)
 shoe.location = (SHOE['at'][0], SHOE['at'][1], 0.0)
 shoe.rotation_euler.z = SHOE['turn']
 SL, SW = 0.205, 0.112       # length, width
+H, E = SL / 2, SW / 2
+NOSE, SHOULDER, TAIL = 0.046, 0.064, 0.112     # heights: at the mouth, where the hood meets the rails, and at the back
+LACQUER = simple('shoe-lacquer', '#5c0a14', rough=0.12, coat=1.0, coat_rough=0.03)
+CLEAR_WALL = make_acrylic('shoe-acrylic', '#eef4f6', '#dcebf2', 0.035)
+EDGE = make_acrylic('polished-edge', '#ffffff', '#eef8ff', 0.55)
+CARD_SHADE = simple('card-stock-shade', '#cfc6b2', rough=0.65)
+CUT_CARD = simple('cut-card', '#f2b91c', rough=0.3, coat=0.4)
+
+
+def roof(x):
+    # the height of the outline at x (behind the shoulder)
+    return SHOULDER + (H - 0.03 - x) * (TAIL - SHOULDER) / (SL - 0.03)
+
+
+# the base, with a brass rule round it, and the lip the next card lies on
+box_in(shoe, 'shoe-base', -H - 0.004, H - 0.002, -E - 0.003, E + 0.003, 0.0, 0.005, LACQUER, bevel=0.0018)
+for sgn in (-1, 1):
+    rod('shoe-base-rule', [(-H - 0.001, sgn * (E + 0.0022), 0.0042), (H - 0.004, sgn * (E + 0.0022), 0.0042)], 0.0011, BRASS, shoe)
+box_in(shoe, 'shoe-lip', H - 0.004, H + 0.008, -E + 0.008, E - 0.008, 0.0, 0.0045, LACQUER, bevel=0.0018)
+# the back
+box_in(shoe, 'shoe-back', -H, -H + 0.009, -E, E, 0.005, TAIL - 0.004, LACQUER, bevel=0.0025)
+# clear sides, each topped by a brass rail that draws the shoe's slope
+for sgn in (-1, 1):
+    y = sgn * (E - 0.004) - 0.002
+    prism('shoe-side', [(-H + 0.008, y, 0.005), (H, y, 0.005), (H, y, NOSE), (H - 0.03, y, SHOULDER), (-H + 0.008, y, roof(-H + 0.008))],
+          (0.0, 0.004, 0.0), CLEAR_WALL, shoe, bevel=0.0009)
+    yr = sgn * (E - 0.004)
+    rod('shoe-rail', [(-H + 0.002, yr, roof(-H + 0.002)), (H - 0.03, yr, SHOULDER), (H, yr, NOSE), (H, yr, 0.006)], 0.0026, BRASS, shoe)
+# the pack: cards standing on edge and leaning back, their top edges showing as a ridged stack; a yellow cut card among them
+LEAN, PITCH, FIRST, LAST, CARD_HALF = 0.5, 0.0026, -H + 0.056, H - 0.012, 0.043     # LEAN: metres back per metre up
+n = int((LAST - FIRST) / PITCH) + 1
+for i in range(n):
+    x = FIRST + i * PITCH
+    z = 0.075
+    for _ in range(4):                                # the top stays under the rails: the lean moves it back, where the roof is higher
+        z = min(0.075, roof(min(H - 0.03, x - LEAN * (z - 0.005))) - 0.008)
+    z += random.uniform(-0.0006, 0.0006)
+    cut = i == n // 4
+    top = z + (0.006 if cut else 0.0)
+    w = CARD_HALF + (0.0015 if cut else 0.0)
+    xt = x - LEAN * (top - 0.005)
+    prism('pack-card', [(x, -w, 0.005), (x, w, 0.005), (xt, w, top), (xt, -w, top)], (0.0017, 0.0, 0.0),
+          CUT_CARD if cut else (CARD_SHADE if i % 2 else CARD_EDGE), shoe)
+# the front card's back, seen through the thumb notch
+zf = 0.046
+xf = LAST + PITCH + 0.001
 bm = bmesh.new()
-prof = [(-SL / 2, 0.0), (SL / 2, 0.0), (SL / 2, 0.046), (SL / 2 - 0.03, 0.064), (-SL / 2, 0.112)]
-vs = [bm.verts.new((x, -SW / 2, z)) for x, z in prof]
-f = bm.faces.new(vs)
-ext = bmesh.ops.extrude_face_region(bm, geom=[f])
-bmesh.ops.translate(bm, verts=[v for v in ext['geom'] if isinstance(v, bmesh.types.BMVert)], vec=(0, SW, 0))
-bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-me = bpy.data.meshes.new('shoe-body')
+face = bm.faces.new([bm.verts.new(v) for v in ((xf, -CARD_HALF, 0.006), (xf, CARD_HALF, 0.006), (xf - LEAN * (zf - 0.006), CARD_HALF, zf), (xf - LEAN * (zf - 0.006), -CARD_HALF, zf))])
+uv = bm.loops.layers.uv.new()
+for loop, c in zip(face.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+    loop[uv].uv = c
+me = bpy.data.meshes.new('pack-front')
 bm.to_mesh(me)
 bm.free()
-body = add_obj('shoe-body', me, GLOSS_BLACK)
-mod = body.modifiers.new('bevel', 'BEVEL')
-mod.width = 0.004
-mod.segments = 4
-mod.limit_method = 'ANGLE'
-for p in body.data.polygons:
-    p.use_smooth = True
-body.parent = shoe
-# the mouth: a brass plate with the top card's back in it, leaning with the slope
-plate = box('shoe-plate', SL / 2 - 0.0005, SL / 2 + 0.0022, -SW / 2 + 0.008, SW / 2 - 0.008, 0.004, 0.044, BRASS, bevel=0.0008)
-plate.parent = shoe
-cardface = box('shoe-card', SL / 2 + 0.0018, SL / 2 + 0.003, -0.0405, 0.0405, 0.0, 0.036, CARD_BACK)
-cardface.parent = shoe
-lip = box('shoe-lip', SL / 2 - 0.004, SL / 2 + 0.012, -SW / 2, SW / 2, 0.0, 0.0045, GLOSS_BLACK, bevel=0.0015)
-lip.parent = shoe
-for sgn in (-1, 1):         # a brass line along each top edge
-    strip = box('shoe-trim', -SL / 2 + 0.004, SL / 2 - 0.034, sgn * (SW / 2 - 0.006) - 0.0012, sgn * (SW / 2 - 0.006) + 0.0012, 0.0, 0.0016, BRASS)
-    strip.parent = shoe
-    strip.location = (0.0, 0.0, 0.0)
-    strip.matrix_parent_inverse = Matrix.Identity(4)
-    strip.matrix_basis = Matrix.Translation((0.0, 0.0, 0.0894)) @ Matrix.Rotation(math.atan2(0.048, SL - 0.03), 4, 'Y')
+add_obj('pack-front', me, BACK).parent = shoe
+# the weighted wedge that pushes the pack forward, with its brass roller
+xw = FIRST - 0.002
+prism('shoe-wedge', [(-H + 0.012, -0.043, 0.005), (xw, -0.043, 0.005), (xw - LEAN * 0.055, -0.043, 0.06), (-H + 0.012, -0.043, 0.06)],
+      (0.0, 0.086, 0.0), GLOSS_BLACK, shoe, bevel=0.003)
+rod('shoe-roller', [(xw - LEAN * 0.055 - 0.008, -0.036, 0.064), (xw - LEAN * 0.055 - 0.008, 0.036, 0.064)], 0.0065, BRASS, shoe)
+# the front: two cheeks either side of the thumb notch, and the hood sloping back over the first cards
+for sgn in (-1, 1):
+    box_in(shoe, 'shoe-cheek', H - 0.006, H, min(sgn * 0.025, sgn * E), max(sgn * 0.025, sgn * E), 0.0095, NOSE, LACQUER, bevel=0.0018)
+prism('shoe-hood', [(H, -E, NOSE - 0.001), (H - 0.032, -E, SHOULDER + 0.001), (H - 0.032, -E, SHOULDER - 0.003), (H - 0.006, -E, NOSE - 0.008), (H, -E, NOSE - 0.008)],
+      (0.0, SW, 0.0), LACQUER, shoe, bevel=0.0016)
+rod('shoe-hood-rule', [(H - 0.031, -E + 0.002, SHOULDER + 0.0012), (H - 0.031, E - 0.002, SHOULDER + 0.0012)], 0.0017, BRASS, shoe)
+rod('shoe-nose-rule', [(H + 0.0004, -E + 0.002, NOSE - 0.001), (H + 0.0004, E - 0.002, NOSE - 0.001)], 0.0017, BRASS, shoe)
+rod('shoe-notch', [(H + 0.0003, -0.025, 0.0095), (H + 0.0003, -0.025, 0.028), (H + 0.0003, -0.016, 0.037), (H + 0.0003, 0.016, 0.037), (H + 0.0003, 0.025, 0.028),
+                   (H + 0.0003, 0.025, 0.0095)], 0.0013, BRASS, shoe)
+slope = math.atan2(SHOULDER - NOSE, 0.03)
+diamond = box_in(shoe, 'shoe-badge', -0.0065, 0.0065, -0.0065, 0.0065, -0.0006, 0.0006, BRASS, bevel=0.0004)
+diamond.matrix_basis = Matrix.Translation((H - 0.016, 0.0, (NOSE + SHOULDER) / 2 + 0.0009)) @ Matrix.Rotation(slope, 4, 'Y') @ Matrix.Rotation(math.pi / 4, 4, 'Z')
+# the next card, half out of the mouth: its long side along the shoe, as js/bj3d.js starts a dealt card
+flat_card('shoe-next', (H - 0.046, 0.0, 0.0058), -math.pi / 2, shoe)
 turn = Matrix.Rotation(SHOE['turn'], 4, 'Z')
 mouth = Vector((SHOE['at'][0], SHOE['at'][1], 0.0)) + turn @ Vector((SL / 2 + 0.004, 0.0, 0.006))
 
-# the discard holder: clear red acrylic, empty at the start of a hand (every hand is dealt from a fresh shoe)
-# The plastic is a tinted pane with a little body colour and a gloss on its outside. The gloss is mixed in by Fresnel on front faces only:
-# a Fresnel node on a back face (the ray leaving the plastic) is total reflection past 42 degrees, which made the whole holder a black
-# mirror of the dark room (2026-12-14: it rendered as a solid black box).
-ACRYLIC = bpy.data.materials.new('acrylic-red')
-ACRYLIC.use_nodes = True
-_nt = ACRYLIC.node_tree
-_nt.nodes.clear()
-_out = _nt.nodes.new('ShaderNodeOutputMaterial')
-_clear = _nt.nodes.new('ShaderNodeBsdfTransparent')      # light passes through tinted, so the cloth shows red behind each wall
-_clear.inputs['Color'].default_value = rgb(ACRYLIC_TINT)  # pale: a ray crosses up to six faces of it, and each one tints
-_tint = _nt.nodes.new('ShaderNodeBsdfDiffuse')            # the plastic's own red, lit by the lamp: without it red over green cloth is only dark
-_tint.inputs['Color'].default_value = rgb(ACRYLIC_BODY)
-_body = _nt.nodes.new('ShaderNodeMixShader')
-_body.inputs[0].default_value = ACRYLIC_BODY_SHARE
-_nt.links.new(_clear.outputs[0], _body.inputs[1])
-_nt.links.new(_tint.outputs[0], _body.inputs[2])
-_gloss = _nt.nodes.new('ShaderNodeBsdfGlossy')
-_gloss.inputs['Roughness'].default_value = 0.03
-_fres = _nt.nodes.new('ShaderNodeFresnel')
-_fres.inputs['IOR'].default_value = 1.49
-_geo = _nt.nodes.new('ShaderNodeNewGeometry')
-_front = _nt.nodes.new('ShaderNodeMath')                  # 1 on a front face, 0 on a back face
-_front.operation = 'SUBTRACT'
-_front.inputs[0].default_value = 1.0
-_nt.links.new(_geo.outputs['Backfacing'], _front.inputs[1])
-_shine = _nt.nodes.new('ShaderNodeMath')
-_shine.operation = 'MULTIPLY'
-_nt.links.new(_fres.outputs[0], _shine.inputs[0])
-_nt.links.new(_front.outputs[0], _shine.inputs[1])
-_mix = _nt.nodes.new('ShaderNodeMixShader')
-_nt.links.new(_shine.outputs[0], _mix.inputs[0])
-_nt.links.new(_body.outputs[0], _mix.inputs[1])
-_nt.links.new(_gloss.outputs[0], _mix.inputs[2])
-_nt.links.new(_mix.outputs[0], _out.inputs['Surface'])
+# ---- the discard tray: clear acrylic with polished edges, a tall back with a finger notch, one tall side that falls to the front, two low
+# lips, and the few cards burnt from the new shoe lying in it. The game's last hand lands on them (PILE_Z in js/bj3d.js). Walls stand only
+# on the far sides from the player's seat, so the cards js/bj3d.js draws over this picture are never in front of a wall they should be behind.
+ACRYLIC = make_acrylic('acrylic-clear', ACRYLIC_TINT, ACRYLIC_BODY, ACRYLIC_BODY_SHARE)
 disc = bpy.data.objects.new('discard', None)
 scene.collection.objects.link(disc)
 disc.location = (DISCARD['at'][0], DISCARD['at'][1], 0.0)
 disc.rotation_euler.z = DISCARD['turn']
-DW, DL, DT, DH = 0.094, 0.128, 0.004, 0.055
-for (x0, x1, y0, y1, z0, z1) in ((-DW / 2, DW / 2, -DL / 2, DL / 2, 0.0, DT), (-DW / 2, DW / 2, DL / 2 - DT, DL / 2, DT, DH), (-DW / 2, -DW / 2 + DT, -DL / 2, DL / 2 - DT, DT, DH)):
-    part = box('discard-wall', x0, x1, y0, y1, z0, z1, ACRYLIC, bevel=0.0012)
-    part.parent = disc
+DW, DL, DT, DH, LOW, LIP = 0.1, 0.134, 0.004, 0.064, 0.024, 0.0075
+WALL = 0.006
+X0, X1, Y0, Y1 = -DW / 2, DW / 2, -DL / 2, DL / 2
+prism('discard-base', [(X0, Y0, 0.0), (X1, Y0, 0.0), (X1, Y1, 0.0), (X0, Y1, 0.0)], (0.0, 0.0, DT), ACRYLIC, disc, bevel=0.0012)
+# the back wall, notched for the fingers
+prism('discard-back', [(X0, Y1 - WALL, DT), (X1, Y1 - WALL, DT), (X1, Y1 - WALL, DH), (0.019, Y1 - WALL, DH), (0.013, Y1 - WALL, DH - 0.026),
+                       (-0.013, Y1 - WALL, DH - 0.026), (-0.019, Y1 - WALL, DH), (X0, Y1 - WALL, DH)], (0.0, WALL, 0.0), ACRYLIC, disc, bevel=0.0012)
+prism('discard-side', [(X0, Y0, DT), (X0, Y1 - WALL, DT), (X0, Y1 - WALL, DH), (X0, Y0, LOW)], (WALL, 0.0, 0.0), ACRYLIC, disc, bevel=0.0012)
+box_in(disc, 'discard-lip', X1 - 0.003, X1, Y0, Y1 - WALL, DT, LIP, ACRYLIC, bevel=0.001)
+box_in(disc, 'discard-lip', X0 + WALL, X1 - 0.003, Y0, Y0 + 0.003, DT, LIP, ACRYLIC, bevel=0.001)
+# the polished edges catch the lamp: they are what draws a clear tray against the cloth
+ym = Y1 - WALL / 2
+xm = X0 + WALL / 2
+rod('discard-edge-back', [(xm, ym, DH), (-0.019, ym, DH), (-0.013, ym, DH - 0.026), (0.013, ym, DH - 0.026), (0.019, ym, DH), (X1, ym, DH)], 0.0018, EDGE, disc)
+rod('discard-edge-side', [(xm, ym, DH), (xm, Y0, LOW)], 0.0018, EDGE, disc)
+rod('discard-edge-front', [(xm, Y0, LOW), (xm, Y0, 0.002), (X1 - 0.0015, Y0, 0.002), (X1 - 0.0015, ym, 0.002), (X1 - 0.0015, ym, DH)], 0.0014, EDGE, disc)
+rod('discard-edge-lip', [(X0 + WALL, Y0 + 0.0015, LIP), (X1 - 0.0015, Y0 + 0.0015, LIP), (X1 - 0.0015, Y1 - WALL, LIP)], 0.0012, EDGE, disc)
+BURNT = 5
+for i in range(BURNT):
+    flat_card('discard-card', ((WALL - 0.003) / 2 + random.uniform(-0.0006, 0.0006), -(WALL - 0.003) / 2 + random.uniform(-0.0008, 0.0008), DT + CARD_T / 2 + i * 0.0008),
+              random.uniform(-0.025, 0.025), disc)
 
 # ---------------------------------------------------------------- the room and the light
 world = bpy.data.worlds.new('room')
