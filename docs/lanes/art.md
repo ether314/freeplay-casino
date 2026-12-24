@@ -18068,3 +18068,5 @@ DONE session 1: the step pills (css/lampskin.css).
   A winning cell pulses to about 140 device px on a phone: the 144 copy reads 37.7 to 38.9 dB there (bar 39, the sins' 128 reads 37.8 to 41.8), 42 dB at 121 px.
 - OPEN (art): the scatter star's medallion has tiny flat glint stars that read as specks at 64 px; drop or enlarge them (`girls-symbols.py`, `star`). Check: the sheet at 64 px.
 - OPEN (art): Ring Echo's Boost and calm faces share plain ivory and gold wedges; render a felt or enamel wedge texture for the ring (`css/dialskin.css`). Check: contrast audit on both routes, a spin at 390 px.
+
+TAKEN galileo (2026-12-24): Mirror Maze's mirrors and the girls' scatter glints.
