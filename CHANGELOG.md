@@ -65,6 +65,7 @@
 ## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
 
 - On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+- The other card games that deal along a wide felt row (Red Dog, Five Card, Ace Hunt and more) have the same shoe and tray.
 
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
