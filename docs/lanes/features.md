@@ -88,10 +88,13 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- A new visitor who opens Arcade or Progress first sees no empty table, dash or zero that reads as a fault. Check: `firstvisit`.
+- A round finished just after a reality-check dialog opens is still recorded and the dialog keeps focus. Check: `realityround`.
+- "Take a break" locks the tables and leaves mini-games and Progress usable, and each says so. Check: `breakarcade`.
+- A second tab's Reset progress while a mini-game round runs here does not bring the old totals back. Check: `resetround`.
+- Every button on Progress has a name that says what it does when read on its own. Check: `buttonnames`.
+
 - Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
-- In German, Arabic and Japanese locales, dates and times on Progress fit and nothing reads "Invalid". Check: `locales`.
-- With a full save, a filter press on Progress redraws in under 100 ms on a 4x slower processor. Check: `redraw`.
-- A mini-game round finished while storage is full keeps its best for the visit and says it is not saved. Check: `fullstore`.
 
 
 
@@ -268,6 +271,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **More probes, nothing to fix (2026-12-24).** German, Arabic, Japanese and Finnish dates at 320, a filter redraw with a
+  full save (47 to 96 ms at a quarter speed), and a round with storage full. Checks: `locales`, `redraw`, `fullstore`.
+  Whole-lobby smoke 2026-12-24 03:42 UTC on `57070b27f`: 500 routes, no errors.
 - **Large text and high contrast on the cards (2026-12-24).** At 200% text the Start button sat below an inner scroll;
   the board now grows to hold a card that does not fit (`frame.js` `fitCard`, nothing changes when it fits). In forced
   colors the card's gradient dimming vanished and the board showed through the words; it is solid there now. Checks:

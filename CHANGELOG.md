@@ -3,6 +3,12 @@
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
 - Let It Ride Boost lists all its pays instead of pointing at "the usual table".
 
+## Art lane: gold bullion and silver coins (2026-12-23)
+
+- New rendered art: struck gold and silver coins, a stamped gold bar, coin stacks and a treasure hoard (our own designs).
+- A big win drops a hoard of bars and coins under its banner, and the coin shower mixes gold, silver and bars.
+- The balance coin, the welcome banner, the open vault and the prize door use the new coins and bars.
+
 ## Games lane: Red Five Boost now pays what it says (2026-12-24)
 
 - **Fixed a pay bug.** Red Five Boost showed 4.4 to 1 for four red cards but paid 4 to 1, so it returned 96% instead of its stated 102%. It now pays 4.4 to 1. Rounds already played are not adjusted.
