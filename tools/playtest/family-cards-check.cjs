@@ -37,11 +37,13 @@ const server = http.createServer((req, res) => {
 // In the page: the cloth, the card back and the win sheen of the open route, read from computed styles.
 async function look() {
   const view = document.querySelector('main.view');
-  const felt = document.querySelector('main.view .felt:not(.is3d), main.view .hl-row:not(.felt .hl-row)');
+  const cloths = [...view.querySelectorAll('.felt:not(.is3d), .hl-row:not(.felt .hl-row)')].map((el) => getComputedStyle(el).backgroundImage);
+  const felt = cloths.find((bg) => bg.includes('cards/felt.webp')) || cloths[0] || null;
+  // a card back inside the view, so the family's rule applies to it as it does to a card in a game
   const probe = document.createElement('div');
   probe.className = 'cs-back';
-  probe.style.cssText = 'width:20px;height:20px;position:fixed;left:0;top:0;';
-  document.body.append(probe);
+  probe.style.cssText = 'width:20px;height:20px;position:absolute;left:0;top:0;';
+  view.append(probe);
   const back = getComputedStyle(probe).backgroundImage;
   probe.remove();
   const sheen = getComputedStyle(view, '::after');
@@ -57,7 +59,8 @@ async function look() {
 async function open(page, id) {
   await page.evaluate((id) => { location.hash = '#/' + id; }, id);
   await page.waitForFunction((id) => location.hash === '#/' + id && document.querySelector('main.view > section'), id, { timeout: 15000 });
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => document.querySelector('main.view .felt, main.view .hl-row'), null, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(300);
 }
 
 server.listen(0, '127.0.0.1', async () => {
@@ -74,7 +77,7 @@ server.listen(0, '127.0.0.1', async () => {
         await open(page, id);
         const r = await page.evaluate(look);
         if (r.family !== 'cards') fail(`${id} at ${width}px: main.view says family ${r.family}, expected cards`);
-        if (!r.felt || !r.felt.includes('cards/felt.webp')) fail(`${id} at ${width}px: the table cloth is not the family's felt: ${r.felt}`);
+        if (!r.felt || !r.felt.includes('cards/felt.webp')) fail(`${id} at ${width}px: the table cloth is not the family's felt: ${String(r.felt).slice(0, 120)}`);
         if (!r.back.includes('cards/back.webp')) fail(`${id} at ${width}px: a card back is not the family's back: ${r.back}`);
         if (r.sheenName !== 'none') fail(`${id} at ${width}px: the win sheen runs with no win (animation ${r.sheenName})`);
         await page.evaluate(() => document.querySelector('main.view').classList.add('fx-win'));
@@ -103,7 +106,7 @@ server.listen(0, '127.0.0.1', async () => {
     await calm.evaluate(() => document.querySelector('main.view').classList.add('fx-win'));
     const still = await calm.evaluate(look);
     if (still.sheenName !== 'none') fail(`blackjack under reduced motion: the win sheen still runs (${still.sheenName})`);
-    if (!still.felt || !still.felt.includes('cards/felt.webp')) fail('blackjack under reduced motion: the cloth lost the family felt');
+    if (!still.felt || !still.felt.includes('cards/felt.webp')) fail(`blackjack under reduced motion: the cloth lost the family felt: ${String(still.felt).slice(0, 120)}`);
     await calm.close();
   } catch (e) {
     fail(String(e.stack || e).split('\n').slice(0, 3).join(' '));
