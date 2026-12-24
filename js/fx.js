@@ -641,11 +641,14 @@ new MutationObserver((records) => {
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
 // ---- reward pop-ups carry the picture their reward has elsewhere (css/toast-art.css): told apart by their wording ----
+const RANK_STEPS = [40, 30, 20, 15, 10, 8, 5, 3, 1];
+export const rankCoinFor = (level) => `rank-${RANK_STEPS.find((r) => level >= r)}`; // the chest-art coin of a level's rank
+
 function toastArt(text) {
   const xp = Number(/^Achievement unlocked.*\+(\d+) XP/.exec(text)?.[1]);
   if (xp) return xp >= 50 ? 'gold' : xp >= 25 ? 'silver' : 'bronze'; // the progress page's medal for that achievement
   const level = Number(/^Level (\d+) ·/.exec(text)?.[1]);
-  if (level) return `rank-${[40, 30, 20, 15, 10, 8, 5, 3, 1].find((r) => level >= r)}`; // the coin of the rank reached
+  if (level) return rankCoinFor(level); // the coin of the rank reached
   if (/^\+\d+ XP for /.test(text)) return 'rosette';
   if (/^\+\d+ XP daily bonus/.test(text)) return 'gift';
   if (/^The chest held /.test(text)) return 'chest';
@@ -671,6 +674,39 @@ new MutationObserver((records) => {
   }
 // toasts sit in the live region inside the page, so watch the whole body (the filter above keeps it to toasts)
 }).observe(document.body, { childList: true, subtree: true });
+
+// ---- level-up reveal: the coin of the rank reached, light rays and a confetti shower, for a few seconds under the header.
+// It takes no taps except its close button (Escape also closes it), and it waits out a big win banner rather than stack on it.
+// Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
+// chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab. ----
+export function levelReveal(level, title, newTitle, calm = false) {
+  if (document.querySelector('.bw') || performance.now() - lastBigAt < 2500) return;
+  document.querySelector('.lvl-reveal')?.remove();
+  const close = h('button', { class: 'lvl-close', type: 'button', 'aria-label': 'Close', text: '×' });
+  const card = h('div', { class: calm ? 'lvl-reveal calm' : 'lvl-reveal' },
+    h('div', { class: 'lvl-rays', 'aria-hidden': 'true' }),
+    h('img', { class: 'lvl-coin', src: `assets/chest/${rankCoinFor(level)}.webp`, alt: '' }),
+    h('div', { class: 'lvl-text' },
+      h('div', { class: 'lvl-kicker', text: newTitle ? 'New title' : 'Level up' }),
+      h('div', { class: 'lvl-level', text: `Level ${level}` }),
+      newTitle ? h('div', { class: 'lvl-title', text: title }) : null),
+    close);
+  let timer = 0;
+  const onKey = (e) => { if (e.key === 'Escape') dismiss(); };
+  const dismiss = () => {
+    clearTimeout(timer);
+    document.removeEventListener('keydown', onKey, true);
+    card.classList.add('out');
+    setTimeout(() => card.remove(), 400);
+  };
+  close.addEventListener('click', dismiss);
+  document.addEventListener('keydown', onKey, true);
+  document.body.append(card);
+  if (!calm) confetti(48);
+  if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
+  lastUnlockChimeAt = performance.now();
+  timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
+}
 
 // ---- navigation sounds on the lobby and the progress page: a soft tick on hover over a tile, a click on a tile or a page
 // control. Only these elements, so the game screens keep their own sounds and nothing is doubled. Mouse hover only:
