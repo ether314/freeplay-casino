@@ -3,7 +3,7 @@
 
 Usage: python3 tools/playtest/win-psnr.py <device_px> <file> [<file> ...]
   <file> is a copy's file name as the browser drew it, e.g. star-burst-288.webp, crown-halo-192.webp,
-  or a sin's win copy, e.g. envy-win-288.webp (its master is assets/sins/win/envy-win.webp).
+  or a sin's win copy, e.g. envy-win-256.webp (its master is assets/sins/3d/envy-win-384.webp).
 The method is the one the art lane uses (docs/lanes/art.md): copy and master, both premultiplied (RGBa),
 Lanczos-resized to the drawn device size, composited over (30, 20, 40), compared as RGB.
 Prints one line per file. Exits 1 if any copy is under 39 dB (the bar); a master against itself is 99 dB.
@@ -18,7 +18,7 @@ from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 SYMBOLS = os.path.join(ROOT, 'assets', 'symbols-3d', 'webp')
-SINS = os.path.join(ROOT, 'assets', 'sins', 'win')
+SINS = os.path.join(ROOT, 'assets', 'sins', '3d')
 BG = (30, 20, 40, 255)
 BAR = 39.0
 # Accepted limits: copies under the bar that the art lane has decided to keep, each with its reason
@@ -62,8 +62,9 @@ def master_for(name):
         if os.path.exists(png):
             return png
     base = re.sub(r'-\d+\.webp$', '.webp', name)
-    if re.match(r'^[a-z]+-win\.webp$', base) and os.path.exists(os.path.join(SINS, base)):
-        return os.path.join(SINS, base)
+    sin = re.match(r'^([a-z]+-win)-\d+\.webp$', name)  # a sin's glow: its largest width is the master
+    if sin and os.path.exists(os.path.join(SINS, sin.group(1) + '-384.webp')):
+        return os.path.join(SINS, sin.group(1) + '-384.webp')
     if os.path.exists(os.path.join(SYMBOLS, base)):
         return os.path.join(SYMBOLS, base)
     return find_asset(base) or os.path.join(SYMBOLS, base)

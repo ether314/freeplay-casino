@@ -2,6 +2,11 @@
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
 
+## Art lane: the seven sin machines' reel symbols are 3D (2026-12-24)
+
+- The reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed flat drawings. All 21 pictures are now solid pieces rendered in Blender: the mirror, coin bag, flame, eye, snail, apple and rose, each machine's glowing halo (wild) and gold-rimmed seal (scatter), and a win glow for each sin.
+- The Paytable of those machines and of the girls' machine now names their own wild and scatter instead of "Crown" and "Star".
+
 ## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
 
 - The shapes are now rendered jewels in gold settings: ruby, sapphire, emerald, topaz, amethyst and aquamarine.

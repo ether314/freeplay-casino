@@ -35,7 +35,7 @@ const FLAT = [
   { route: 'slotsboost', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven-gem', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: true },
   { route: 'girls', dir: 'assets/girls', files: async () => (await import('/js/games/girls.js')).GIRL_FILES, boost: false },
   // files() is sent to the page as source text, so it cannot use variables from here: the route id is passed to it instead
-  ...SIN_IDS.map((id) => ({ route: id, dir: 'assets/sins', files: async (route) => ({ ...(await import('/js/games/sins.js')).SIN_FILES, star: route + '-seal', crown: route + '-halo' }), boost: false })),
+  ...SIN_IDS.map((id) => ({ route: id, dir: 'assets/sins/3d', ext: '-192.webp', files: async (route) => ({ ...(await import('/js/games/sins.js')).SIN_FILES, star: route + '-seal', crown: route + '-halo' }), boost: false })),
 ];
 const FLAT_SPINS = [[24, 26, 28, 20, 36], [10, 26, 28, 8, 18]]; // a win and a no-win in slots-math.js, 38 stops per reel
 
@@ -171,10 +171,10 @@ server.listen(0, '127.0.0.1', async () => {
       const spinningRest = await page.evaluate(() => document.querySelectorAll('.reel.spinning').length);
       const after = await readBalance();
       const wrong = [];
-      // a winning cell shows its symbol's glow: Seven Sins' `<dir>/win/<name>-win[-288].webp`, and Gem Rush's `<name>-halo-288.webp`. A glow is the same symbol,
+      // a winning cell shows its symbol's glow: Seven Sins' `<dir>/<name>-win-192.webp`, and Gem Rush's `<name>-halo-288.webp`. A glow is the same symbol,
       // so it matches its base file
       const baseOf = (src) => src
-        .replace(/\/win\/([a-z]+)-win(?:-288)?\.webp$/, (_, name) => `/${name}${m.ext || '.svg'}`)
+        .replace(/(\/sins\/3d\/[a-z]+)-win-192\.webp$/, '$1-192.webp')
         .replace(/\/seven-halo-288\.webp$/, '/seven-gem-288.webp') // the Lucky 7's glow is the resting picture seven-gem (the Gem Rush map)
         .replace(/-halo-288\.webp$/, '-288.webp');
       landed.forEach((col, r) => col.forEach((src, row) => { if (baseOf(src) !== exp.srcs[r][row]) wrong.push(`reel ${r + 1} row ${row + 1}: showed ${src}, expected ${exp.srcs[r][row]}`); }));
