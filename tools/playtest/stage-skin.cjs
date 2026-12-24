@@ -172,6 +172,15 @@ server.listen(0, async () => {
   }
   ok('shut the box and yacht: the walnut box');
 
+  // The progress page's achievement medals are renders (css/medalskin.css)
+  {
+    const page = await open('progress');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.pg-medal')).backgroundImage.includes('pieces/pg-medals.webp'), null, { timeout: 5000 }).catch(() => fail('progress: the achievement medals are not the rendered sheet'));
+    if (page.errs.length) fail(`progress: page error ${page.errs[0]}`);
+    await page.close();
+    ok('progress: rendered medals');
+  }
+
   // Lucky Numbers plays with the rendered balls (css/lotteryskin.css)
   {
     const page = await open('lottery');
