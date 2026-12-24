@@ -2,6 +2,10 @@
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
 
+## Art lane: lacquer tabs for the puzzle games' result boxes (2026-12-24)
+
+- The result boxes under Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking and Tide Pools are dark lacquer tabs in gold rims; the one that pays still lights up.
+
 ## Art lane: a brass rail for Dice Roll (2026-12-24)
 
 - Dice Roll and Boost Dice show their 1 to 100 track as a brass rail, and a gold pointer with a ruby rides to the roll.
