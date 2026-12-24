@@ -17725,3 +17725,7 @@ Puzzle and instant-game pieces only (session "1" has the table stages and dealer
 1. Dice faces on the face-picker buttons (facepick, two to five faces, double and triple pick): rendered dice, not text glyphs. Check: smoke those routes, a 390 px screenshot of each.
 2. Card backs and boxes still drawn flat (pickrank, picksuit, pickcolor, cardrun, acefirst, pickcard): the Blackjack table's card look. Check: the same.
 3. Survey every non-Boost route at 390 px for flat art left beside rendered art; add what is found here, or end the queue.
+
+## Table stages and dealer props (session "1")
+
+RESULT 2026-12-24: Card Pair's cards use js/card-art.js (rank 1 added) through js/card-skin.js, which now redraws when text is written into a card's children. Check: the card-skin, cardpair and letitride-result tests. Next: wooden box frames for Shut the Box and Yacht, then scan the table routes for flat pieces. Usage figures: not visible.
