@@ -172,6 +172,17 @@ server.listen(0, async () => {
   }
   ok('shut the box and yacht: the walnut box');
 
+  // Lucky Numbers plays with the rendered balls (css/lotteryskin.css)
+  {
+    const page = await open('lottery');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.lt-num'), '::before').backgroundImage.includes('keno/balls.webp'), null, { timeout: 5000 }).catch(() => fail('lottery: the numbers are not rendered balls'));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/keno/balls.webp'] !== 200) fail(`lottery: assets/keno/balls.webp came back ${page.hits['/assets/keno/balls.webp']}`);
+    if (page.errs.length) fail(`lottery: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('lottery: rendered balls');
+
   // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
   // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.
   for (const route of ['crash', 'crashboost']) {

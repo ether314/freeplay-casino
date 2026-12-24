@@ -1,3 +1,7 @@
+## Art lane: Lucky Numbers plays with rendered balls (2026-12-24)
+
+- Lucky Numbers' grid, draw and picks are glossy lottery balls: violet for your picks, green for matches, red for drawn numbers you did not pick.
+
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
