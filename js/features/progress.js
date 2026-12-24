@@ -10,6 +10,8 @@ import { dailyPickId, PICK_XP } from './pick.js';
 import { bestNote } from './arcade.js';
 import { starsFor } from './medals.js';
 
+const IMPORT_MAX_BYTES = 1024 * 1024; // a real export is well under 100 KB
+
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
@@ -899,15 +901,18 @@ export function mount(root, ctx) {
     const file = input.files && input.files[0];
     input.value = '';
     if (!file) return;
+    const refused = (why) => toast(`${why} Nothing changed.`);
+    // an export holds a few hundred short records: a big file is something else, and reading it all could freeze the tab
+    if (file.size > IMPORT_MAX_BYTES) return refused('That file is too large to be a Freeplay progress file.');
     let raw;
     try {
       raw = JSON.parse(await file.text());
     } catch {
-      toast('That file is not valid JSON.');
-      return;
+      return refused('That file could not be read. Choose a file saved with Export.');
     }
     const r = store.importProgress(raw);
-    toast(r.ok ? `Progress restored: ${r.xp} XP, ${r.achievements} achievements` : r.reason);
+    if (!r.ok) return refused(r.reason);
+    toast(`Progress restored: ${r.xp} XP, ${r.achievements} achievements`);
   }
 
   async function confirmReset() {

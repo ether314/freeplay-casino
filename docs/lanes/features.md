@@ -77,7 +77,6 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **A refused import says why** (not a save file, unreadable, too large) and changes nothing. Check: one file each.
 - [ ] **Whole-lobby smoke (recurring, every few hours).** Check: no page errors; record the time and commit.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
@@ -88,6 +87,13 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 ## Vision
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
+
+- A damaged saved game of any shape never breaks a screen. Check: `fuzzsave`.
+- Very large totals (XP, rounds, wagered, plays) keep Progress, Arcade and the lobby strip inside their boxes at 320. Check: `bignumbers`.
+- Settings changed on one screen show at once on an open mini-game in another tab. Check: `tabsettings`.
+- Export from one browser, Import into a fresh one, then Export again gives the same progress. Check: `roundtrip`.
+- A mini-game opened offline after one visit still plays (nothing is fetched mid-round). Check: `midfetch`.
+
 
 ## Decisions
 
@@ -260,6 +266,17 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Play by keyboard (2026-12-24).** One move by key in Gem Echo, Gem Pairs, Gem Catch and Whack-a-Gem (the other five are
+  driven by key in the card checks); all act, nothing to fix. Check: `keysonly`. `clockback` dropped: refusing a claim
+  dated later than today would lock out anyone whose clock was once set ahead, to stop cosmetic XP in their own browser.
+- **High-contrast (forced colors) mode (2026-12-24).** Earned and unearned stars looked the same (an unplayed game showed
+  three), progress bars lost their fill, and the chosen history filter and the sort toggle did not stand out. Unearned
+  stars are now outlines; bars and chosen states use system colors. Check: `forced`.
+- **Wider text spacing (2026-12-24).** With WCAG 1.4.12 spacing at 320 nothing on Progress, Arcade or the nine start
+  screens is cut off; nothing to fix (control: a clipped label fails it). Check: `textspacing`. The announced-result item
+  was already done (`.mg-voice`), so it is dropped.
+- **A refused import says why (2026-12-24).** Plain words for an unreadable file, another kind of file and one over 1 MB
+  (which is no longer read into memory), each ending "Nothing changed." Check: `badimport`.
 - **Whole-lobby smoke, 2026-12-24 01:18 UTC on 2aba1750f:** 500 entries, no page errors (about 20 minutes: run it in the background).
 - **Idle work (2026-12-24, cross-lane: `js/fx.js`, `js/main.js`).** An idle page spent about 40 ms of every second in the
   main thread: the gold-dust canvas the light theme hides was still painted each frame, and the Sound button's meter ran
