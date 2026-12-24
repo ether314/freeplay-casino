@@ -17868,5 +17868,16 @@ TAKEN galileo (2026-12-24): rendered lobby covers for Baccarat, Dragon Tiger and
 
 RESULT 2026-12-24 (bold-lovelace, round 3): item 2 needed nothing (Double Pick's and Triple Pick's picker dice are already rendered by css/facepickskin.css; the scan caught them before the sheet loaded). Item 3 shipped: tools/assets/node-coins.py, rules in js/gloss-skin.js.
 TAKEN bold-lovelace (2026-12-24): items 4 and 5 (the daily task pictures, Video Poker's paytable).
+
+RESULT 2026-12-24 (bold-lovelace, round 3): item 4 shipped: tools/assets/task-icons.py, rules in css/chestskin.css (no change to js/features/).
+
 - RESULT galileo (2026-12-24): Baccarat, Dragon Tiger and Three Card covers are rendered tables (`flagship-covers.py` `card()`, `chip_stacks()`, `felt_table()`; faces from `card-faces.cjs` into `<out>/faces`). Note: the lobby badge covers the top left of a tile, so put no lettering there.
 - OPEN (art): the other card-table covers are still flat pictures (Bridge Hands a framed screenshot; Hi-Lo, Red Dog, Let It Ride a leather tray from `card-hands.py`). Render them the same way. Check: tiles seen in the lobby, `ref-check.cjs`, `art-checks.sh --quick`, smoke.
+
+TAKEN galileo (2026-12-24): rendered lobby covers for Hi-Lo, Red Dog, Let It Ride and Bridge Hands, with their Boosts (tools/assets/flagship-covers.py).
+
+RESULT 2026-12-24 (bold-lovelace, round 3): item 5 shipped: the winning `.vp-pay.on` line is a lit lamp (css/vpheldskin.css). Round 3's queue is done.
+
+DONE session 1: the gem covers (mines, catch, whack, bracketpick; horses shows no gems). glass() in game-covers.py is the stone for any cover: a mirror-metal cut read flat, plain glass read pale, a glow read plastic; its own reflected-ray studio is what works.
+
+TAKEN session 1 (2026-12-24): Bucket Pick's five buckets as rendered enamel pails.

@@ -1211,10 +1211,47 @@ def octagon(w, h, c):
     return [(-w / 2 + c, -h / 2), (w / 2 - c, -h / 2), (w / 2, -h / 2 + c), (w / 2, h / 2 - c), (w / 2 - c, h / 2), (-w / 2 + c, h / 2), (-w / 2, h / 2 - c), (-w / 2, -h / 2 + c)]
 
 
+def glass(color):
+    """A gem's body: refracting colored glass, plus a studio of small bright panels that only the stone sees (looked up along the reflected ray),
+    so each facet flashes its own tone: nearly black, the body color or a white glint, whatever the scene's own light is."""
+    m = bpy.data.materials.new("stone")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    body = lin(color)
+    b.inputs["Base Color"].default_value = body
+    b.inputs["Roughness"].default_value = 0.0
+    b.inputs["Transmission Weight"].default_value = 1.0
+    b.inputs["IOR"].default_value = 1.9
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 2.6
+    nt.links.new(tc.outputs["Reflection"], vor.inputs["Vector"])
+    bw = nt.nodes.new("ShaderNodeRGBToBW")
+    nt.links.new(vor.outputs["Color"], bw.inputs["Color"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    el = ramp.color_ramp.elements
+    el[0].position, el[0].color = 0.32, tuple(c * 0.1 for c in body[:3]) + (1,)
+    el[1].position, el[1].color = 0.82, (1.25, 1.22, 1.18, 1)
+    ramp.color_ramp.elements.new(0.56).color = body
+    nt.links.new(bw.outputs["Val"], ramp.inputs["Fac"])
+    glow = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(ramp.outputs["Color"], glow.inputs["Color"])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    mix.inputs["Fac"].default_value = 0.62
+    nt.links.new(b.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(glow.outputs["Emission"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
 def brilliant(shades, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
     """A brilliant cut: table on top, point below, every facet flat and tinted from shades ((color, glow), the table's first) so each flashes alone.
     At scale 1 it is 2.04 wide, its table 0.48 above the girdle and its point 1.12 below."""
-    mats = [mat(c, 0.04, metal=0.85, coat=1.0, emit=e) for c, e in shades]
+    # one refracting stone (2026-12-24, as tools/assets/gems-refract.py cuts the sprites): the table's color lightens the rim glints only
+    # the same deep body colors as the in-game sprites, told apart by each list's mid shade
+    body = {"#bfe6ff": "#3f9cff", "#ff6a7a": "#d80a22", "#6fe890": "#06994a", "#ffd04a": "#ffa200"}.get(shades[1][0], shades[1][0])
+    mats = [glass(body)] * len(shades)
     n = 8
 
     def circle(r, z, shift):

@@ -6,9 +6,17 @@
 
 - Daily totals show the last seven days, with a button for the rest.
 
+## Art lane: a lit winning line at Video Poker (2026-12-24)
+
+- The winning hand on the pay table now glows like a lamp behind the glass, with three slow pulses (still with reduced motion).
+
 ## Features lane: a restored export keeps today's progress (2026-12-24)
 
 - A progress file now carries today's table-challenge count and your last mini-game.
+
+## Art lane: pictures for the daily tasks (2026-12-24)
+
+- On "Your numbers", the daily bonus, table challenge and arcade pick each have their own picture: a gift box, a die on a chip stack and a joystick.
 
 ## Art lane: rendered covers for Baccarat, Dragon Tiger and Three Card Poker (2026-12-24)
 
@@ -22,6 +30,10 @@
 ## Features lane: easier reading on wide screens (2026-12-24)
 
 - Long notes on Arcade and Your numbers wrap sooner on a wide screen.
+
+## Art lane: cut stones on the gem covers (2026-12-24)
+
+- The lobby pictures for Mines, Gem Catch, Whack-a-Gem and Bracket Pick show faceted, sparkling stones.
 
 ## Features lane: no blank boards on a slow connection (2026-12-24)
 
