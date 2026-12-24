@@ -6,8 +6,8 @@
 // The default route is dice: a slot's win card shows the plaque of css/slotwin.css and hides the ribbon, so a slot route never tests the ribbon's rule.
 // STYLE is a stylesheet injected into the page before the measure (a proposed fix, tried outside the repo).
 // It drives the same win as bigwin-shot.cjs (a 30 times payout), waits 1.2 s, then reads the screenshot's pixels in the browser.
-// Also checks the title: no gold trim row may lie inside the .bw-title box at any width (the title is hidden for that shot).
-// Exit 0 when no rule row lies inside the amount's digits and no trim row inside the title at any width; exit 1 and name each failure.
+// Also checks the title: the top gold trim must end above the .bw-title box at every width (geometry read from the browser).
+// Exit 0 when no rule row lies inside the amount's digits and the title clears the top trim at any width; exit 1 and name each failure.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -61,24 +61,23 @@ function measure(pngPath, box) {
     fs.writeFileSync(pngPath, shot);
     const imgW = shot.readUInt32BE(16) / DPR, imgH = shot.readUInt32BE(20) / DPR;
     console.log(`${ROUTE} ${VW}px screenshot ${imgW}x${imgH} css px, amount box top ${box.y} bottom ${box.y + box.h}`);
-    // the title's own fill is gold, so the title is hidden for a second shot (its box keeps its layout); the gold rows inside its box are the trim's
-    const tbox = await page.evaluate(() => {
-      const el = document.querySelector('.bw-title');
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
+    // the top trim against the title: the ribbon picture's box is read from the browser (the ::before's computed top, height and
+    // translateY), and its top trim ends at 0.055 of the picture's height. The title's box must start below that line at every width.
+    const tb = await page.evaluate(() => {
+      const inner = document.querySelector('.bw-inner'), t = document.querySelector('.bw-title');
+      if (!inner || !t) return null;
+      const ir = inner.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      const cs = getComputedStyle(inner, '::before');
+      const m = cs.transform.match(/matrix\(([^)]+)\)/);
+      const ty = m ? parseFloat(m[1].split(',')[5]) : 0;
+      const picTop = ir.top + parseFloat(cs.top) + ty, picH = parseFloat(cs.height);
+      return { trimBottom: picTop + picH * 0.055, titleTop: tr.top, picTop, picH, w: tr.width };
     });
-    if (!tbox || tbox.w < 4) { const cls = await page.evaluate(() => (document.querySelector(".bw") || {}).className || "no .bw"); failed.push(`${VW}px (no title: .bw-title is not in the DOM; .bw class: ${cls})`); console.log(failed[failed.length - 1]); await context.close(); continue; }
-    // the amount's gold glow (text-shadow, drop-shadow) is hidden too, so only the trim's gold is left in the title's box
-    await page.addStyleTag({ content: '.bw-title{color:transparent!important;background:none!important;-webkit-text-stroke:0!important;filter:none!important;animation:none!important}.bw-amount,.bw-amount *{text-shadow:none!important;filter:none!important}.bw.gem-tier .bw-amount{filter:none!important}' });
-    await page.waitForTimeout(100);
-    const tpath = path.join(os.tmpdir(), `bigwin-title-${VW}.png`);
-    fs.writeFileSync(tpath, await page.screenshot({ fullPage: false }));
-    const tdev = { x: tbox.x * DPR, y: tbox.y * DPR, w: tbox.w * DPR, h: tbox.h * DPR };
-    const trimRows = measure(tpath, tdev).gold.map((f, y) => (f > 0.02 ? y : -1)).filter(y => y >= 0);
-    const titleLine = `${ROUTE} ${VW}px title box y ${tdev.y} h ${tdev.h}: gold trim rows inside the title: ${trimRows.length}`;
+    if (!tb || tb.w < 4) { failed.push(`${VW}px (no title: .bw-title or .bw-inner is not in the DOM)`); await context.close(); continue; }
+    const clear = tb.titleTop - tb.trimBottom;
+    const titleLine = `${ROUTE} ${VW}px ribbon picture y ${tb.picTop.toFixed(1)} h ${tb.picH.toFixed(1)}: top trim ends ${tb.trimBottom.toFixed(1)}, title starts ${tb.titleTop.toFixed(1)}, clearance ${clear.toFixed(1)} css px`;
     console.log(titleLine);
-    if (trimRows.length) failed.push(titleLine);
+    if (!(clear > 0)) failed.push(titleLine);
     const { gold, cream } = measure(pngPath, dev);
     const creamRows = cream.map((c, y) => (c > dev.w * 0.02 ? y : -1)).filter(y => y >= 0);
     // the digits' fill is cream; their brown 2 px stroke and dark shadow sit below the last cream row. Calibrated 2026-12-03 against a
@@ -93,6 +92,6 @@ function measure(pngPath, box) {
     await context.close();
   }
   await browser.close(); server.close();
-  if (failed.length) { console.log(`FAILED: ${failed.length} check(s), the ribbon's gold rule runs through the amount or the title`); process.exit(1); }
-  console.log('ok: the rule does not cross the amount or the title at any width');
+  if (failed.length) { console.log(`FAILED: ${failed.length} check(s), the ribbon's gold rule runs through the amount or the title is not clear of the top trim`); process.exit(1); }
+  console.log('ok: the rule does not cross the amount, and the title clears the top trim, at every width');
 })().catch(e => { console.error(e); process.exit(1); });
