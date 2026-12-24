@@ -49,6 +49,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   let busy = false;
   let dead = false;
   let owed = 0; // units won in a round whose show is still running; paid at its end, or on leaving
+  let open = false; // a round's stake is taken and its close (controls.finish) has not run: leaving closes it, even a losing one
   let inFree = false;
   let skip = null; // set while something on screen can be skipped with a press
   let loaded = false; // the sweets' pictures, the frame and the logo have arrived (see "the loading moment")
@@ -799,6 +800,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       else shortOfStake(cost);
       return { spun: false };
     }
+    open = true;
     busy = true;
     controls.busy(true);
     paint();
@@ -879,6 +881,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
 
     // the round's close
     owed = 0;
+    open = false; // controls.finish below counts the round
     if (total > 0) store.payout(total);
     countUp(winEl, total, 300);
     if (inFree) {
@@ -998,18 +1001,19 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   const offSpace = onSpace(() => (skip ? skip() : controls.press()));
 
   /** Pays what a running show still owes (the player left, or closed the page, before it ended). */
+  // A losing round is closed too: its stake is already taken, so it must count as a round (owed is 0, so nothing is paid).
   const settle = () => {
-    if (owed > 0) {
-      const amount = owed;
-      owed = 0;
-      store.payout(amount);
-      store.finishRound({});
-    }
+    if (!open) return;
+    const amount = owed;
+    owed = 0;
+    open = false;
+    if (amount > 0) store.payout(amount);
+    store.finishRound({ fast: store.turboOn(), auto: controls.isAuto() });
   };
   // a page brought back from the back/forward cache after that would finish the show and pay it again, so it is loaded fresh
   let stale = false;
   const onHide = (e) => {
-    stale ||= owed > 0;
+    stale ||= open;
     settle();
     if (e.persisted && stale) store.freeze(); // the show still running on a restored page must not pay again before the reload lands
   };
