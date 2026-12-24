@@ -10,6 +10,10 @@
 
 - A progress file now carries today's table-challenge count and your last mini-game.
 
+## Art lane: rendered covers for Baccarat, Dragon Tiger and Three Card Poker (2026-12-24)
+
+- Their lobby cards (and the Boosts') were small screenshots in a gold frame. Each is now a rendered table: the game's own cards standing on felt with stacked chips and printed lettering (`tools/assets/flagship-covers.py`; 19 to 23 KB each).
+
 ## Art lane: coins and plates on the puzzle boards (2026-12-24)
 
 - Tree Height's and Heap Swaps' numbers sit on struck coins: silver, electrum for the one just added or compared, gold on the winning path.

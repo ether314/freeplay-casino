@@ -2,14 +2,16 @@
 #   roulette the game's own wheel (tools/assets/roulette-model.py) on a felt layout with stacked chips (tools/assets/casino-chips.py)
 #   plinko   a peg board with glossy balls falling into its pockets
 #   crash    a rocket climbing its curve through a night sky
+#   baccarat, dragontiger, threecard   the game's own cards (tools/assets/card-faces.cjs) and chips on a felt
 #   gemrush  the brand crown on a hoard of struck gold coins with cut stones, on violet velvet
 #   gem3d    a slot window with three real reel drums carrying the game's own rendered symbols
 #   vault    a steel vault door standing open on stacked bullion
 #
 #   python3 tools/assets/flagship-covers.py --strips DIR   (once, before the gem3d render)
+#   node tools/assets/card-faces.cjs DIR/faces             (once, before a card scene, with --out DIR)
 #   blender -b -P tools/assets/flagship-covers.py -- --out DIR --scene gemrush [--samples 128] [--width 900]   (one run per scene)
 #   python3 tools/assets/flagship-covers.py --finish DIR     writes assets/machine/tile-{gem-rush,gem3d,vault}-cover-{200,400,600}.webp
-#                                                             and assets/tables/cover-{roulette,plinko,crash}.webp (510 by 312)
+#                                                             and assets/tables/cover-<scene>.webp (510 by 312) for the other scenes
 import importlib.util
 import json
 import math
@@ -27,7 +29,7 @@ def opt(name, default):
 
 
 SCENES = {"gemrush": "tile-gem-rush-cover", "gem3d": "tile-gem3d-cover", "vault": "tile-vault-cover"}
-TABLE_SCENES = ("roulette", "plinko", "crash")  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
+TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard")  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
 SIZES = (200, 400, 600)
 ASPECT = 600 / 368
 ORDERS = (("diamond", "ruby", "crown", "seven", "emerald", "star", "amethyst", "bars"),
@@ -644,6 +646,8 @@ def camera(target, frame_w, lens, pitch, dof=None, fstop=0.5, yaw=0.0):
 
 def output(transform="Standard", exposure=0.0):
     sc = bpy.context.scene
+    sc.render.engine = "CYCLES"  # studio() sets these for its scenes; the others come here without it
+    sc.cycles.device = "CPU"
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = False
     sc.cycles.max_bounces = 8
@@ -844,9 +848,179 @@ def scene_crash():
     GLINTS.extend([((-2.4, 0, 1.6), 0.018, 220), ((3.1, 0, -0.9), 0.012, 190), ((-0.8, 0, 0.6), 0.010, 170), ((3.0, 0, 0.6), 0.008, 160)])
 
 
+def felt_table(colour, z=0.0):
+    felt = material("felt" + colour, linear(colour), 0.95)
+    felt.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.06
+    nt = felt.node_tree
+    noise, bump = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")
+    noise.inputs["Scale"].default_value = 45.0
+    coords = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(coords.outputs["Object"], noise.inputs["Vector"])
+    bump.inputs["Strength"].default_value = 0.5
+    bump.inputs["Distance"].default_value = 0.02
+    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, z))
+    ob = bpy.context.object
+    ob.scale = (60, 60, 1)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    link(ob, felt, smooth=False)
+
+
+def linear(colour):
+    return tuple(((c / 255 + 0.055) / 1.055) ** 2.4 if c / 255 > 0.04045 else c / 255 / 12.92 for c in (int(colour[i:i + 2], 16) for i in (1, 3, 5)))
+
+
+def picture_material(path):
+    m = material("card-" + os.path.basename(path), (1, 1, 1), 0.5)
+    nt = m.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(path)
+    tex.interpolation = "Cubic"
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["Specular IOR Level"].default_value = 0.2
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    return m
+
+
+def card(face, loc, spin=0.0, w=1.2, lift=0.0, roll=0.0):
+    """One of the game's cards: `face` names a picture from card-faces.cjs ("As", "10h", "back"); `lift` raises its far edge."""
+    h, r, t = w * 716 / 512, w * 0.075, 0.012
+    ring_points = []
+    for cx, cy, start in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        for k in range(9):
+            a = math.radians(start + k * 90 / 8)
+            ring_points.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    n = len(ring_points)
+    verts = [(x, y, t / 2) for x, y in ring_points] + [(x, y, -t / 2) for x, y in ring_points]
+    faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
+    me = bpy.data.meshes.new("card")
+    me.from_pydata(verts, [], faces)
+    folder = os.path.join(OUT, "faces")
+    for m in (picture_material(os.path.join(folder, face + ".png")), picture_material(os.path.join(folder, "back.png")), material("edge", (0.7, 0.67, 0.6), 0.6)):
+        me.materials.append(m)
+    uv = me.uv_layers.new()
+    for poly in me.polygons:
+        poly.material_index = poly.index if poly.index < 2 else 2
+        for li in poly.loop_indices:
+            x, y, _ = verts[me.loops[li].vertex_index]
+            uv.data[li].uv = ((x / w + 0.5) if poly.index != 1 else (0.5 - x / w), y / h + 0.5)
+    ob = bpy.data.objects.new("card", me)
+    bpy.context.collection.objects.link(ob)
+    ob.location = (loc[0], loc[1], loc[2] + abs(math.sin(lift)) * h / 2 + abs(math.sin(roll)) * w / 2)
+    ob.rotation_euler = (lift, roll, spin)
+    return ob
+
+
+def lettering(text, loc, size, mat, spin=0.0):
+    cu = bpy.data.curves.new(text, "FONT")
+    cu.body = text
+    cu.align_x = cu.align_y = "CENTER"
+    cu.size = size
+    cu.extrude = 0.004
+    cu.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", check_existing=True)
+    cu.materials.append(mat)
+    ob = bpy.data.objects.new(text, cu)
+    bpy.context.collection.objects.link(ob)
+    ob.location = loc
+    ob.rotation_euler = (0, 0, spin)
+    return ob
+
+
+def chip_stacks(spots, radius=0.42):
+    """Stacks of the casino's chips: (colour, x, y, how many)."""
+    chips = load("casino-chips")
+    white = chips.material("white", chips.linear("#f1ece0"), 0.5, grain=0.2)
+    foil = chips.material("foil", (0.9, 0.63, 0.24), 0.24, metallic=1.0)
+    colours = {"red": "#c1202f", "blue": "#2563eb", "green": "#15803d", "violet": "#6d28d9", "black": "#17171c"}
+    masters = {}
+    step = 0.222 * radius + 0.003
+    for key, x, y, n in spots:
+        if key not in masters:
+            clay = chips.material("clay-" + key, chips.linear(colours[key]), 0.45, grain=0.2)
+            inlay = chips.material("inlay-" + key, chips.linear(colours[key], 0.9), 0.6, spec=0.25)
+            masters[key] = chips.body([clay, white, foil, inlay])
+        for i in range(n):
+            ob = masters[key].copy()
+            bpy.context.collection.objects.link(ob)
+            ob.scale = (radius, radius, radius)
+            ob.location = (x + rnd.uniform(-0.02, 0.02), y + rnd.uniform(-0.02, 0.02), i * step)
+            ob.rotation_euler = (0, 0, rnd.uniform(0, 6.28))
+    for m in masters.values():
+        bpy.data.objects.remove(m, do_unlink=True)
+
+
+def table_light():
+    output()
+    world = bpy.data.worlds.new("room")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.3, 0.3, 0.32, 1)
+    bpy.context.scene.world = world
+    area((-4.5, -2.5, 6.0), 2.5, 330, (1.0, 0.94, 0.82), (0, 0, 0))
+    area((6.0, -4.0, 3.5), 4.0, 90, (0.82, 0.9, 1.0), (1, 0, 0))
+    area((2.5, 4.5, 3.0), 2.0, 150, (1.0, 0.82, 0.55), (0, 0, 0))
+
+
+def gold_print():
+    return material("goldprint", (0.85, 0.6, 0.2), 0.32, metal=1.0)
+
+
+def scene_baccarat():
+    felt_table("#0d6e47")
+    gold = gold_print()
+    cream = material("cream", (0.8, 0.74, 0.55), 0.8)
+    lettering("PLAYER", (-1.75, 1.66, 0.005), 0.52, cream)
+    lettering("BANKER", (1.75, 1.66, 0.005), 0.52, gold)
+    box((0, 0.5, 0.002), (0.035, 3.0, 0.004), gold, bevel=0)
+    card("4h", (-2.17, 0.02, 0.02), 0.09, w=1.32, lift=0.16)
+    card("5s", (-1.25, -0.07, 0.05), -0.07, w=1.32, lift=0.16)
+    card("Kd", (1.25, -0.07, 0.02), 0.07, w=1.32, lift=0.16)
+    card("7c", (2.17, 0.02, 0.05), -0.09, w=1.32, lift=0.16)
+    chip_stacks((("red", -3.45, -0.55, 9), ("black", -3.45, 0.75, 5), ("blue", -0.42, -1.45, 4), ("violet", 0.42, -1.3, 6), ("green", 3.45, -0.5, 10), ("red", 3.2, 0.65, 6)))
+    table_light()
+    camera((0, 0.12, 0.25), 7.75, 70, 50, dof=(0, -0.2, 0.3), fstop=0.4)
+    GLINTS.extend([((-3.45, -0.55, 0.95), 0.014, 190), ((3.45, -0.5, 1.05), 0.016, 200), ((0.42, -1.3, 0.65), 0.010, 170)])
+
+
+def scene_dragontiger():
+    felt_table("#8c1218")
+    gold = gold_print()
+    cream = material("cream", (0.85, 0.78, 0.58), 0.8)
+    lettering("DRAGON", (-1.45, -1.72, 0.005), 0.55, cream)  # in front: the lobby's badge sits over the top left corner
+    lettering("TIGER", (1.45, -1.72, 0.005), 0.55, cream)
+    for x in (-1.62, 1.62):
+        ring((x, -0.02, 0.004), 1.32, 0.022, gold)
+    card("Ks", (-1.62, 0.0, 0.03), 0.07, w=1.5, lift=0.42)
+    card("9h", (1.62, 0.0, 0.03), -0.07, w=1.5, lift=0.42)
+    cylinder((0, -0.15, 0.09), 0.46, 0.14, gold, bevel=0.04)
+    ring((0, -0.15, 0.165), 0.36, 0.028, gold)
+    lettering("VS", (0, -0.15, 0.17), 0.36, material("vsink", (0.12, 0.004, 0.006), 0.5))
+    chip_stacks((("black", -3.3, -0.35, 8), ("red", -2.85, -1.2, 4), ("green", 3.3, -0.35, 7), ("violet", 2.85, -1.2, 5), ("blue", 0.0, -1.55, 3)))
+    table_light()
+    camera((0, -0.27, 0.45), 7.4, 70, 45, dof=(0, -0.2, 0.6), fstop=0.4)
+    GLINTS.extend([((0.28, -0.3, 0.2), 0.020, 220), ((-3.3, -0.35, 0.85), 0.012, 180), ((3.3, -0.35, 0.75), 0.012, 180)])
+
+
+def scene_threecard():
+    felt_table("#47207e")
+    gold = gold_print()
+    for i, x in enumerate((-0.86, 0.0, 0.86)):
+        card("back", (x, 2.2, 0.01), (i - 1) * -0.03, w=0.8)
+    for x in (-2.75, 2.75):
+        ring((x, -0.35, 0.004), 0.66, 0.022, gold)
+    # the hand, fanned and held up to the camera
+    for face, x, z, spin in (("Qh", -0.98, 0.05, 0.22), ("Kh", 0.0, 0.11, 0.0), ("Ah", 0.98, 0.17, -0.22)):
+        card(face, (x, -0.2 - abs(x) * 0.13, z), spin, w=1.42, lift=0.5)
+    chip_stacks((("red", -2.95, -0.35, 8), ("blue", -2.3, -0.6, 5), ("green", 2.55, -0.55, 7), ("black", 3.05, 0.05, 10)))
+    table_light()
+    camera((0, 0.12, 0.55), 6.9, 70, 43, dof=(0, -0.4, 0.8), fstop=0.4)
+    GLINTS.extend([((-2.95, -0.35, 0.85), 0.012, 180), ((3.05, 0.05, 1.0), 0.012, 180)])
+
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
-{"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash}[SCENE]()
+{"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash,
+ "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard}[SCENE]()
 bpy.context.view_layer.update()
 glints = []
 for p, r, a in GLINTS:
