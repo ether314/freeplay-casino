@@ -36,7 +36,7 @@
 //   --narrow     instead of leaving, play one round on a 320px phone and check the screen it leaves: no sideways scroll, nothing in the
 //                game off the side, no line of text cut off (OVERFLOW).
 //   --announce   instead of leaving, play one round and check a screen reader hears the outcome: a live region that was on the screen
-//                before the deal (so it is announced) holds new words about the result afterwards (HEARD; QUIET when none does)
+//                before the deal (so it is announced) holds new words about the result afterwards (HEARD; QUIET when none does; CHATTY when a region gets more than 12 changes in the round)
 //   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
@@ -519,7 +519,14 @@ async function announceCheck(browser, base, id) {
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
   try {
     const LIVE = 'main .game [aria-live]:not([aria-live="off"]), main .game [role="status"], main .game [role="alert"], main .game output, .live-region';
-    await page.evaluate((sel) => { window.__heard = new Map([...document.querySelectorAll(sel)].map((e) => [e, e.textContent.trim()])); }, LIVE);
+    await page.evaluate((sel) => { window.__heard = new Map([...document.querySelectorAll(sel)].map((e) => [e, e.textContent.trim()]));
+      // how often each region gets new words in the round: a screen reader queues every one
+      window.__said = new Map();
+      for (const e of window.__heard.keys()) {
+        let last = e.textContent;
+        new MutationObserver(() => { if (e.textContent !== last) { last = e.textContent; window.__said.set(e, (window.__said.get(e) || 0) + 1); } }).observe(e, { childList: true, characterData: true, subtree: true });
+      }
+    }, LIVE);
     if (!(await placeStake(page, id, 1))) return { id, verdict: 'NOBET' };
     let done = false;
     for (let n = 0; n < 40; n++) {
@@ -537,6 +544,8 @@ async function announceCheck(browser, base, id) {
       return e.textContent.trim() && e.textContent.trim() !== was;
     }).map(([e]) => e.textContent.trim().replace(/\s+/g, ' ')));
     const outcome = said.find((t) => /\b(win|wins|won|lose|loses|lost|pays?|paid|returns?|returned|push|tie[sd]?|bust|busts|crash(ed)?|cashed|nothing|not this time|miss(ed)?)\b|₿|×\d|\d×/i.test(t));
+    const chatty = await page.evaluate(() => [...window.__said].filter(([, n]) => n > 12).map(([e, n]) => `${String(e.className).split(' ')[0]} changed ${n} times`));
+    if (chatty.length) return { id, verdict: 'CHATTY', note: chatty.join('; ') };
     return outcome ? { id, verdict: 'HEARD', note: outcome.slice(0, 90) } : { id, verdict: 'QUIET', note: said.join(' | ').slice(0, 160) || 'no live region changed' };
   } finally { await ctx.close(); }
 }
@@ -764,6 +773,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || tally.CHATTY || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });
