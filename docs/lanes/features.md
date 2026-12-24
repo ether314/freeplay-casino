@@ -88,6 +88,15 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- An unknown achievement id is also left out of the Arcade page's and lobby's counts. Check: `ghostach` covering both.
+- A mini-game's result card names the next goal and offers no way to see the rest: "Next" links to Your numbers'
+  achievements. Check: `nextlink`.
+- On Arcade, a card says how many of this game's achievements are earned. Check: `cardachs`.
+- The chip history filter and the daily totals fold are remembered while the page stays open, across a visit to a game.
+  Check: `filterkept`.
+- Your numbers' jump chips (Today, Trophies, Games, History, Settings) show which section is on screen. Check:
+  `jumphere`.
+
 
 ## Decisions
 
@@ -261,7 +270,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 ## Shipped
 
 - **Only real achievements are counted (2026-12-24).** An id in the save that matches no achievement was counted by
-  "unlocked this week" (which could exceed the total) and by the export message. Check: `ghostach`.
+  "unlocked this week" (which could exceed the total) and by the export message. Check: `ghostach`. Whole-lobby smoke
+  2026-12-24 08:50 UTC on `58fad5f33`: 500 routes, no errors.
 - **A result card names this game's own goal (2026-12-24).** Gem Catch, Dig, Echo, High Striker and Lockpick all ended on
   "Next: Gem hunter… in Whack-a-Gem", the first locked arcade achievement in list order. The card now takes this game's
   goal first (`PLAYS_AT`, now exported by `achievements.js`), then falls back as before. Check: `ownnext`.
