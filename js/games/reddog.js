@@ -38,7 +38,7 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRows = [`Same rank · ${same}:1`, 'Adjacent ranks · push', `Gap 1 · ${spread[1]}:1`, `Gap 2 · ${spread[2]}:1`, `Gap 3 · ${spread[3]}:1`, 'Outside or on an edge · lose'].map((text) => h('span', { class: 'ck-pay', text }));
+  const payRows = [`Same rank · ${same}:1`, 'Adjacent ranks · push', `Gap 1 · ${spread[1]}:1`, `Gap 2 · ${spread[2]}:1`, `Gap 3 · ${spread[3]}:1`, `Gap 4+ · up to ${spread[4]}:1`, 'Outside or on an edge · lose'].map((text) => h('span', { class: 'ck-pay', text }));
 
   function setBet(v) {
     if (busy) return;
@@ -138,7 +138,8 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
         chipRow,
         h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn),
       ),
-      h('p', { class: 'hint', text: note }),
+      // the pills name gaps 1 to 3; the wider ones pay too, each its own rate
+      h('p', { class: 'hint', text: `${note} Wider gaps pay less: ${spread.slice(4).map((v, i) => `gap ${i + 4} ${v}:1`).join(', ')}.` }),
     ),
   );
   return {

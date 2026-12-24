@@ -2116,6 +2116,7 @@ body .pg-page .arcade-stats p:empty { display: none; }
 @media (forced-colors: active) {
   .arcade-stars i:not(.on), .mg-star-row i:not(.on) { position: relative; visibility: hidden; }
   .arcade-stars i:not(.on)::before, .mg-star-row i:not(.on)::before { content: '\2606'; position: absolute; left: 0; top: 0; visibility: visible; }
+  body .mg .mg-overlay { background: Canvas !important; } /* the card's dimming is a gradient, which this mode drops: the board showed through */
   .pg-stars-0::after { content: '\2606\2606\2606'; }
   .pg-stars-1::after { content: '\2606\2606'; }
   .pg-stars-2::after { content: '\2606'; }

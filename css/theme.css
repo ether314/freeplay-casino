@@ -204,9 +204,10 @@ body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-messag
 .fb-mascot { width: min(88%, 250px); filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.28)); animation: fb-bob 3.6s ease-in-out infinite; }
 @keyframes fb-bob { 50% { transform: translateY(-10px) rotate(2deg); } }
 .fb-coin, .fb-star { position: absolute; display: block; }
-.fb-coin { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff6b8, #ffd23d 45%, #f59a00); box-shadow: 0 3px 0 #c97700, 0 10px 14px rgba(0, 0, 0, 0.22); animation: fb-bob 4.4s ease-in-out infinite; }
+.fb-coin { width: 48px; height: 48px; background: url('../assets/bullion/coin-gold.webp') center / contain no-repeat; filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.28)); animation: fb-bob 4.4s ease-in-out infinite; }
 .fb-coin1 { left: 4%; top: 14%; }
-.fb-coin2 { right: 2%; bottom: 10%; width: 32px; height: 32px; animation-delay: -1.8s; }
+.fb-coin2 { right: 2%; bottom: 14%; width: 40px; height: 40px; background-image: url('../assets/bullion/coin-silver.webp'); animation-delay: -1.8s; }
+.fb-stacks { position: absolute; left: 0; bottom: 4%; width: clamp(92px, 36%, 160px); pointer-events: none; } /* gold and silver coins piled by the mascot (art lane, assets/bullion/stacks.webp) */
 .fb-star { width: 30px; height: 30px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0.9; animation: fb-twinkle 2.6s ease-in-out infinite; }
 .fb-star1 { right: 10%; top: 8%; }
 .fb-star2 { left: 12%; bottom: 14%; width: 20px; height: 20px; animation-delay: -1.2s; }
