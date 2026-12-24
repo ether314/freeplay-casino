@@ -1,7 +1,8 @@
 # The numbers and puzzles family's rendered tile face (css/families.css, --fam-tile): assets/family/tile-numbers.webp, 160 x 160.
-# A lilac lacquered tile: a lit lacquer with a soft sheen from the upper left, a brass inlay line 9 px in from the edge and a
-# faint dot lattice, over the family's deep violet (--fam-deep). The picture is square and opaque; a tile's own border-radius
-# clips its corners. Deterministic (no random terms), NumPy and Pillow only, the same method as family-backdrops.py.
+# A light lilac lacquered tile: a lit lacquer that runs from the family's soft lilac (--fam-soft) at the top to its accent at the
+# foot, a sheen from the upper left, a faint dot lattice and a brass inlay line 9 px in from the edge, with a thin deep-violet rim
+# (--fam-deep). It is light on purpose: the tile's dark numbers (css/stacksort.css) stay readable on it. The picture is square and
+# opaque; a tile's own border-radius clips its corners. Deterministic (no random terms), NumPy and Pillow only, the same method as family-backdrops.py.
 # Run from the repo root:  python3 tools/assets/family_puzzles.py
 import os
 
@@ -14,6 +15,7 @@ DEEP = np.array([79, 58, 154], float)      # --fam-deep (#4f3a9a)
 SOFT = np.array([229, 221, 255], float)    # --fam-soft (#e5ddff)
 ACCENT = np.array([179, 157, 255], float)  # --fam-accent (#b39dff)
 BRASS = np.array([226, 186, 92], float)    # the walnut-and-brass tray's brass, kept close to the gold tokens
+WHITE = np.array([255, 255, 255], float)
 
 yy, xx = np.mgrid[0:N, 0:N].astype(float)
 
@@ -31,23 +33,23 @@ def lattice(px, py, step, radius):
 
 
 def render():
-    # lacquer: a vertical gradient from the accent to the deep violet, with a sheen from the upper left
+    # lacquer: a vertical gradient from the soft lilac to the accent, with a sheen from the upper left
     t = yy / (N - 1)
-    lacquer = ACCENT[None, None, :] * (1 - t)[..., None] + DEEP[None, None, :] * t[..., None]
-    sheen = np.clip(1 - np.hypot(xx - 40, yy - 36) / 120, 0, 1) ** 2 * 0.45
-    img = lacquer + sheen[..., None] * (SOFT - lacquer)
-    # the dot lattice, lighter than the lacquer, kept off the inlay
-    dots = lattice(xx, yy, 20, 2.2) * 0.35
-    img = img + dots[..., None] * (SOFT - img) * 0.5
+    lacquer = SOFT[None, None, :] * (1 - t)[..., None] + ACCENT[None, None, :] * t[..., None]
+    sheen = np.clip(1 - np.hypot(xx - 40, yy - 36) / 120, 0, 1) ** 2 * 0.5
+    img = lacquer + sheen[..., None] * (WHITE - lacquer)
+    # the dot lattice, a little deeper than the lacquer
+    dots = lattice(xx, yy, 20, 2.2) * 0.3
+    img = img + dots[..., None] * (ACCENT - img) * 0.5
     # the brass inlay: a line 9 px in from the edge, 1.6 px wide, with a soft highlight on its inside
     d = edge_dist(xx, yy)
     inlay = np.clip(1 - np.abs(d - 9) / 1.6, 0, 1)
     img = img * (1 - inlay[..., None]) + BRASS * inlay[..., None]
     lip = np.clip(1 - np.abs(d - 11) / 1.2, 0, 1) * 0.35
-    img = img + lip[..., None] * (SOFT - img)
-    # a thin dark rim at the very edge so the tile reads on the cloth
+    img = img + lip[..., None] * (WHITE - img)
+    # a thin deep-violet rim at the very edge so the tile reads on the cloth
     rim = np.clip((d - 1) / 1.5, 0, 1)
-    img = img * rim[..., None] + DEEP[None, None, :] * (1 - rim[..., None]) * 0.6
+    img = img * rim[..., None] + DEEP[None, None, :] * (1 - rim[..., None])
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGB')
 
 
