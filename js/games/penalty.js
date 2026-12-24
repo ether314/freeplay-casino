@@ -54,7 +54,7 @@ export function mount(root) {
   const zones = [];
   for (const row of ['high', 'low'])
     for (const column of COLUMNS) {
-      const btn = h('button', { class: 'pen-zone', type: 'button', 'aria-label': `Shoot ${row} ${column}`, onclick: () => shoot({ column, row }) });
+      const btn = h('button', { class: 'pen-zone', type: 'button', 'aria-label': `Shoot ${row} ${column === 'centre' ? 'middle' : column}`, onclick: () => shoot({ column, row }) });
       zones.push({ row, column, btn });
     }
   const zoneGrid = h('div', { class: 'pen-zones' }, zones.map((z) => z.btn));

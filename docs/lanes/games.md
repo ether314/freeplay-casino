@@ -79,7 +79,10 @@ one round; 468 pay the same. The rest are read by hand and are right: Crash, Hi-
 Plinko drops more balls (each its own stake), and Pack Rip waits behind a card dialog the keys opened (the pack is paid on leaving).
 (31) DONE: `leave-check --narrow` plays a round on a 320 px phone and looks at what is left. It found Ring Echo (and Boost) scrolling
 sideways once the ring had turned (fixed in `css/ringecho.css`: the ring clips its segments); then 481 routes and all 170 Wild routes fit.
-Next: (32) a second and third round in the same visit on every route: the screen resets, one stake per round, the wallet matches each result.
+(32) DONE, changed: `--money` already plays many rounds in one page, so this checked the odds counts in every Paytable instead: the 160
+columns that split one set of outcomes add up to it (10 more are separate bets, which need not).
+(33) DONE: what the player reads is American spelling (every screen, label and Paytable scanned; five games changed).
+Next: (34) headers that stack on a 390 px phone (Cycle Count puts title and Paytable on their own lines): one row where the words fit.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
