@@ -17818,3 +17818,15 @@ RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (rende
 DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/chipstackskin.css, from 1240 px; check: stage-skin --only felt).
 
 RESULT 2026-12-24 (bold-lovelace): queue item 5 shipped: the app icon's crown (tools/assets/crown-banner.py on crown-icon.py's render) above Video Poker's big-win banner (css/vpheldskin.css). Round 2's queue is done.
+
+## Asset queue (bold-lovelace, round 3, 2026-12-24)
+
+Found by scanning all 502 routes for large inline drawings and symbol characters, then viewing the boards after one round.
+
+1. Card rows at phone widths: the cards overlap the felt's rail top and bottom. Check: a script that measures card boxes against the felt's inner box at 390 and 320 px; landscape-check.cjs no worse.
+2. Double Pick and Triple Pick (and their Boosts): rendered die faces on the face picker in place of the outline characters. Check: 390 px screenshots, the games' tests.
+3. Tree Height, Heap Swaps and Pairing Up: the plain discs as struck gold and silver coins. Check: screenshots after one round.
+4. "Your numbers": a rendered picture for the daily bonus, table challenge and arcade pick rows, beside the chest. Check: progress-check.cjs, a screenshot.
+5. Video Poker: survey the paytable after a win; if the winning hand isn't lit like a machine's glass panel, make it so. Check: videopoker.cjs, a screenshot.
+
+TAKEN bold-lovelace (2026-12-24): items 1 to 3.
