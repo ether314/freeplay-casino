@@ -3226,6 +3226,34 @@ const scenarios = {
     }
   },
 
+  async textspacing(t) {
+    // WCAG 1.4.12: with wider letter, word, line and paragraph spacing at 320 px, no words are cut off or spill sideways.
+    const page = await t.page({ seed: { xp: 900, achievements: { 'first-round': 5 }, arcade: { best: { catch: 130, whack: 40, memory: 100, stack: 12 }, plays: 4, counts: { catch: 1, whack: 1, memory: 1, stack: 1 } }, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }] }, width: 320 });
+    const widen = () => page.addStyleTag({ content: '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }' });
+    const look = () => page.evaluate(() => {
+      const bad = [];
+      const scroller = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
+      for (const e of document.querySelectorAll('.view *')) {
+        if (e.closest('.sr-only, .sr, [aria-hidden="true"]') || !e.getClientRects().length) continue;
+        if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const cs = getComputedStyle(e);
+        const cut = (cs.overflowX !== 'visible' && !/(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 2);
+        const range = document.createRange(); range.selectNodeContents(e);
+        const out = !scroller(e) && [...range.getClientRects()].some((r) => r.right > innerWidth + 1 || r.left < -1);
+        if (cut || out) bad.push(`${e.className || e.tagName}: ${e.textContent.trim().slice(0, 30)}`);
+      }
+      return { bad: [...new Set(bad)].slice(0, 8), wide: document.documentElement.scrollWidth - innerWidth };
+    });
+    for (const route of ['progress', 'arcade', 'whack', 'stack', 'lockpick', 'memory', 'catch', 'strike', 'echo', 'reaction', 'dig']) {
+      await open(page, t.base, '#/' + route);
+      await widen();
+      await page.waitForTimeout(400);
+      const got = await look();
+      t.check(`${route}: nothing cut off with wider text spacing`, got.bad.length === 0 && got.wide <= 0, JSON.stringify(got));
+      if (process.env.SHOTS && (got.bad.length || got.wide > 0)) await page.screenshot({ path: `${process.env.SHOTS}/ts-${route}.png`, fullPage: true });
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
