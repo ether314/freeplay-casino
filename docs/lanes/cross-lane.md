@@ -1385,3 +1385,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane -> ui lane: css/scene.css's bg-dice image-set lists (stage, wide tile, phone tile) rewritten by tools/assets/backdrop-ladders.py for the new tray. Unblocks the art lane's dice tray item.
 - 2026-12-24, games lane: `css/app.css` styles Lucky Five's new pay table (`.game:is(.lucky5, .lucky5boost) > table`); the table has no class so `js/theme.js` keeps it light.
 - 2026-12-24, art lane -> ui lane: css/scene.css's bg-whack and bg-whack-strike image-set lists rewritten for the new booth (the card's 1.25x to 2.5x picks moved up a size). Unblocks the art lane's Whack backdrop item.
+- 2026-12-24, art lane -> ui lane: removed 34 `.art.art-<game>` image-set lines from css/scene.css (never rendered: js/slot-covers.js covers those games) and their 414 images. Any lane: tile-sweep.cjs and the tile-sweep steps of art-checks.sh are gone with them.
