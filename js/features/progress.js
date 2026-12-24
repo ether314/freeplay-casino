@@ -168,7 +168,8 @@ export function resetText(day) {
 
 function achievementsWeekXpLine(unlocked) {
   const xp = achievementXpSince(unlocked, weekStart());
-  return xp ? `${xp} XP from achievements this week.` : '';
+  // when all of it came this week, the total beside it has already said the number
+  return xp && xp !== achievementXp(unlocked) ? `${xp} XP from achievements this week.` : '';
 }
 
 function achievementsWeekLine(unlocked) {
@@ -696,7 +697,7 @@ export function mount(root, ctx) {
         { class: 'pg-recent' },
         h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
         recent.length
-          ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${new Date(when).toLocaleDateString()}` }))))
+          ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${unlockedOn(when)}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
       near.length ? h('h3', { class: 'pg-h4', text: 'Almost there' }) : null,

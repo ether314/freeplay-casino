@@ -260,6 +260,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **A desktop look (2026-12-24).** Both pages at 1280 with a lived-in save: the achievements XP was printed twice, the
+  Recent list still wrote full dates, "Play Gem Pairs" did not look like a link, and "Your arcade numbers" was a wall of
+  gray lines, now a card each (two columns on a phone). Checks: `features.cjs` achsummary, arcadetiles.
+
 - **The README describes progress (2026-12-24).** A short section on XP, the daily and weekly claims, achievements, Your
   numbers, export and reset; and the Free play paragraph no longer says the nine mini-games go unrecorded.
 
