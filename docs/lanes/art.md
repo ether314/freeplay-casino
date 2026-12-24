@@ -17962,3 +17962,5 @@ TAKEN galileo (2026-12-24): rendered lobby covers for the seven sin slots (flags
   (the `sin_stage` look of the covers), readable behind the reels at 390 px. Check: the backdrop capture at 390 and 1280 px, art-checks, smoke the seven routes.
 - OPEN (art): the sin reel symbols (`assets/sins/*.svg`) are flat vector next to the rendered covers. Render the same nine as 3D pieces from the cover scenes,
   with their win glows. Check: symbols tell apart at reel size at 390 px, art-checks, smoke the seven routes (a small change in `js/games/sins.js` for the paths).
+
+TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
