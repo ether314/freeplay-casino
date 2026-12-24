@@ -1,0 +1,10 @@
+/* Double Pick's and Triple Pick's face buttons show rendered dice, face on (art lane, 2026-12-24; assets/pieces/face-dice.webp,
+   tools/assets/face-dice.py), in place of the line-drawn glyphs. The glyph stays in the button at no size; the button's name is its aria-label,
+   and its chosen and hover looks are the game's own. Loaded on demand by js/card-skin.js. */
+html body .game .dp-face { font-size: 0; }
+html body .game .dp-face::before { content: ''; width: 40px; height: 40px; background: url('../assets/pieces/face-dice.webp') 0 0 / 600% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45)); }
+html body .game .dp-face:nth-child(2)::before { background-position: 20% 0; }
+html body .game .dp-face:nth-child(3)::before { background-position: 40% 0; }
+html body .game .dp-face:nth-child(4)::before { background-position: 60% 0; }
+html body .game .dp-face:nth-child(5)::before { background-position: 80% 0; }
+html body .game .dp-face:nth-child(6)::before { background-position: 100% 0; }

@@ -312,6 +312,54 @@ server.listen(0, async () => {
   }
   ok('lobby: the chest button reads clear of its picture');
 
+  // Double Pick's and Triple Pick's face buttons show the face-on dice renders (css/facepickskin.css)
+  for (const route of ['doublepick', 'triplepick']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/facepickskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/facepickskin.css did not load`));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.dp-face')].map((e) => { const s = getComputedStyle(e, '::before'); return s.backgroundImage.includes('pieces/face-dice.webp') ? s.backgroundPositionX : 'none'; }).join(' '));
+    if (got !== '0px 20% 40% 60% 80% 100%') fail(`${route}: the face buttons show ${got}`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/face-dice.webp'] !== 200) fail(`${route}: assets/pieces/face-dice.webp came back ${page.hits['/assets/pieces/face-dice.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('face picker: six face-on dice');
+
+  // Ropes and Slides' squares are walnut renders and a glass pawn stands on the current one (css/ropeslidesskin.css)
+  {
+    const page = await open('ropeslides', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/ropeslidesskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('ropeslides: css/ropeslidesskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForSelector('.rsl-sq.tok', { timeout: 8000 }).catch(() => fail('ropeslides: no square is marked'));
+    const got = await page.evaluate(() => ({
+      plain: [...document.querySelectorAll('.rsl-sq')].every((e) => getComputedStyle(e).backgroundImage.includes('pieces/rsl-tiles.webp')),
+      pawn: getComputedStyle(document.querySelector('.rsl-sq.tok'), '::after').backgroundImage.includes('pieces/rsl-pawn.webp'),
+    }));
+    if (!got.plain || !got.pawn) fail(`ropeslides: squares ${got.plain}, pawn ${got.pawn}`);
+    await page.waitForTimeout(300);
+    for (const f of ['rsl-tiles', 'rsl-pawn']) if (page.hits[`/assets/pieces/${f}.webp`] !== 200) fail(`ropeslides: assets/pieces/${f}.webp came back ${page.hits[`/assets/pieces/${f}.webp`]}`);
+    if (page.errs.length) fail(`ropeslides: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('ropeslides: walnut squares and the pawn');
+
+  // Color Runs' dealt gems are the cut-stone renders, each color its own cut (css/gemcutskin.css)
+  {
+    const page = await open('colorruns', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/gemcutskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('colorruns: css/gemcutskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.cr-gem[data-c]').length === 7, null, { timeout: 8000 }).catch(() => fail('colorruns: seven gems were not dealt'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.cr-gem[data-c]')].filter((e) => { const s = getComputedStyle(e); return !s.backgroundImage.includes('pieces/cut-gems.webp') || s.backgroundPositionX !== ['0px', '50%', '100%'][+e.dataset.c]; }).length);
+    if (bad) fail(`colorruns: ${bad} gems show the wrong stone`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/cut-gems.webp'] !== 200) fail(`colorruns: assets/pieces/cut-gems.webp came back ${page.hits['/assets/pieces/cut-gems.webp']}`);
+    if (page.errs.length) fail(`colorruns: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('colorruns: the cut gems');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

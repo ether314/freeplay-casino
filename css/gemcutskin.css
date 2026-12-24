@@ -1,0 +1,7 @@
+/* Color Runs' gems, cut and rendered (art lane, 2026-12-24; assets/pieces/cut-gems.webp, tools/assets/cut-gems.py): a round ruby, a trillion
+   sapphire and a square emerald in gold bezels. The shapes are the game's color-blind cue, so each stone keeps its own; the game's glyph stays in
+   the box, unseen. Loaded on demand by js/card-skin.js. */
+html body .game .cr-gem:is(.c0, .c1, .c2) { background: url('../assets/pieces/cut-gems.webp') 0 0 / 300% 100% no-repeat; color: transparent; text-shadow: none; box-shadow: none; border: 0; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
+html body .game .cr-gem.c1 { background-position: 50% 0; }
+html body .game .cr-gem.c2 { background-position: 100% 0; }
+html body .game .cr-gem:is(.c0, .c1, .c2)::after { content: none; } /* the shared gloss (css/glossskin.css): the render brings its own light */

@@ -8,7 +8,6 @@
 #   python3 tools/assets/gemrush-boost-png.py
 # Writes, as PNG (lossless):
 #   assets/machine/spin-gem-boost.png    560 by 300, from spin-gem.png (copper, -18 degrees)
-#   assets/machine/crest-gem-boost.png   384 by 384, from crest-gem.png (copper, -18 degrees)
 # Each job's hue, value, saturation and alpha checks are the ones in gemrush-boost-pieces.py (warm() asserts them).
 import importlib.util
 import os
@@ -18,7 +17,7 @@ spec = importlib.util.spec_from_file_location("gemrush_boost_pieces", os.path.jo
 pieces = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pieces)  # safe: the WebP jobs run only under __main__ in that file
 
-WANT = ("spin-gem-boost.webp", "crest-gem-boost.webp")
+WANT = ("spin-gem-boost.webp",)
 for src_name, dst_name, shift, target in [j for j in pieces.JOBS if j[1] in WANT]:
     out, before, after, n = pieces.warm(os.path.join(pieces.OUT_DIR, src_name), shift, target)
     dst = os.path.join(pieces.OUT_DIR, dst_name.replace(".webp", ".png"))

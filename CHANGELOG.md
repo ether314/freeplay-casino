@@ -1,6 +1,32 @@
+## Features lane: easier reading on wide screens (2026-12-24)
+
+- Long notes on Arcade and Your numbers wrap sooner on a wide screen.
+
 ## Features lane: no blank boards on a slow connection (2026-12-24)
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
+
+## Art lane: real-looking loose gems (2026-12-24)
+
+- The diamond, gold, ruby and emerald in Gem Catch, Gem Dig, Gem Pairs, Whack-a-Gem and Bracket Pick now sparkle like cut stones.
+
+## Art lane: cut gems for Color Runs (2026-12-24)
+
+- Color Runs deals real-looking stones: a round ruby, a triangular sapphire and a square emerald in gold.
+
+## Art lane: rendered covers for Gem Rush, Gem Rush 3D and Vault Rush (2026-12-24)
+
+- The three flagship slots have full 3D covers in the lobby: a crown on a hoard of gold coins and cut stones, a slot window with three real reel
+  drums, and a vault door standing open on stacked gold bars. Their Boosts wear the same pictures.
+- The small winged crest in the corner of the Gem Rush tiles is gone, and about 1.2 MB of pictures nothing draws any more were removed.
+
+## Art lane: a walnut board and glass pawn for Ropes and Slides (2026-12-24)
+
+- The squares are inlaid walnut, and a red glass pawn stands on the square you reach.
+
+## Art lane: real dice on the face buttons (2026-12-24)
+
+- Double Pick and Triple Pick show six rendered dice, face on, to choose from.
 
 ## Art lane: the Chest button reads clearly again (2026-12-24)
 

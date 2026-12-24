@@ -4165,6 +4165,17 @@ const scenarios = {
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { id: e.dataset.id || e.tagName, seen: r.top >= 0 && r.bottom <= innerHeight }; });
     t.check('focus is on the card of the game just left, on screen', got.id === 'dig' && got.seen, JSON.stringify(got));
+    // clear of the edges, so its focus ring is whole (also with no entrance animation to leave a margin)
+    const still = await t.page({ seed: {}, width: 390 });
+    await still.emulateMedia({ reducedMotion: 'reduce' });
+    await open(still, t.base, '#/arcade');
+    await still.locator('a.arcade-card[href="#/dig"]').click();
+    await still.waitForSelector('.mg-back');
+    await still.locator('.mg-back').click();
+    await still.waitForSelector('.arcade-page');
+    await still.waitForTimeout(300);
+    const edge = await still.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { top: Math.round(r.top), under: Math.round(innerHeight - r.bottom) }; });
+    t.check('and clear of the bottom edge, with room for the ring', edge.under >= 8 && edge.top >= 0, JSON.stringify(edge));
   },
 
   async slowskins(t) {
@@ -4224,6 +4235,27 @@ const scenarios = {
     await page.goto(`${t.base.replace(/\/$/, '')}/#/whack`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
     t.check('a picture that cannot be had does not hold Start', true);
+  },
+
+  async wide(t) {
+    // At 1920 wide, no paragraph on Arcade or Your numbers runs to a line too long to read.
+    const page = await t.page({ seed: {} });
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    for (const [route, sel] of [['arcade', '.arcade-page'], ['progress', '.pg-page']]) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForSelector(sel);
+      const got = await page.evaluate((s) => {
+        let longest = 0; let what = '';
+        for (const e of document.querySelectorAll(`${s} p`)) {
+          const range = document.createRange(); range.selectNodeContents(e);
+          const width = Math.max(0, ...[...range.getClientRects()].map((r) => r.width));
+          const chars = width / (parseFloat(getComputedStyle(e).fontSize) * 0.5); // half an em is about one letter
+          if (chars > longest) { longest = chars; what = e.textContent.slice(0, 40); }
+        }
+        return { longest: Math.round(longest), what, over: document.documentElement.scrollWidth - innerWidth };
+      }, sel);
+      t.check(`${route}: no line of over 90 characters, no sideways scroll`, got.longest > 20 && got.longest <= 90 && got.over <= 0, JSON.stringify(got));
+    }
   },
 
   async echolead(t) {
