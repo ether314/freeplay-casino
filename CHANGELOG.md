@@ -1,3 +1,7 @@
+## Features lane: a restored export keeps today's progress (2026-12-24)
+
+- A progress file now carries today's table-challenge count and your last mini-game.
+
 ## Features lane: easier reading on wide screens (2026-12-24)
 
 - Long notes on Arcade and Your numbers wrap sooner on a wide screen.

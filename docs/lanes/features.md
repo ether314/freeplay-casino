@@ -99,6 +99,7 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 
 
+
 ## Decisions
 
 - 2026-12-23: a record that starts being kept today is worded "on record" rather than dated or backfilled. Rejected:
@@ -270,6 +271,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **A restored file reads the same (2026-12-24).** Exporting and loading into a fresh browser lost two things: today's
+  table-round count (7 of 10 became 0 of 10) and the lobby's Continue game. Both are now in the file; the count is taken
+  only on the day it was made. Checks: `filesame`, `turned` (phone turned mid-round, all nine fine). Midnight, double
+  taps and keyboard focus were already covered by `midnight` and `mgfocus`; focus lands on the result card, not its
+  button, on purpose.
 - **Wide screens (2026-12-24).** At 1920 the two pages keep the site's 880 px column; two gray paragraphs ran to 90 to
   106 characters a line and now stop at 75. Check: `wide`.
 - **Features check time, measured and left alone (2026-12-24).** 405 s at six workers, under the 600 s a run is allowed.
