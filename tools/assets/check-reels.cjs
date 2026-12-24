@@ -33,7 +33,7 @@ const FLAT = [
   // base Gem Rush draws the Blender sprites since the Gem Rush machine work (js/games/slots.js GEM_SPRITES, the 288 px copies from the srcset): keep this map in step with GEM_SPRITES
   { route: 'slots', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven-gem', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: false },
   { route: 'slotsboost', dir: 'assets/symbols-3d/webp', ext: '-288.webp', files: () => ({ cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', bar: 'bars', seven: 'seven-gem', diamond: 'diamond', star: 'star', crown: 'crown' }), boost: true },
-  { route: 'girls', dir: 'assets/girls', files: async () => (await import('/js/games/girls.js')).GIRL_FILES, boost: false },
+  { route: 'girls', dir: 'assets/girls/3d', ext: '-192.webp', files: async () => (await import('/js/games/girls.js')).GIRL_FILES, boost: false },
   // files() is sent to the page as source text, so it cannot use variables from here: the route id is passed to it instead
   ...SIN_IDS.map((id) => ({ route: id, dir: 'assets/sins/3d', ext: '-192.webp', files: async (route) => ({ ...(await import('/js/games/sins.js')).SIN_FILES, star: route + '-seal', crown: route + '-halo' }), boost: false })),
 ];

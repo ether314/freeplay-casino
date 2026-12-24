@@ -43,6 +43,8 @@ const ROUTES = {
   sloth: { hash: '#/sloth', selector: 'img', paytable: false },
   gluttony: { hash: '#/gluttony', selector: 'img', paytable: false },
   lust: { hash: '#/lust', selector: 'img', paytable: false },
+  // the Pretty Girls busts (tools/assets/girls-symbols.py), reels only: the Paytable icons reuse the reels' loaded files
+  girls: { hash: '#/girls', selector: 'img[data-sym]', paytable: false },
 };
 
 const server = http.createServer((req, res) => {
