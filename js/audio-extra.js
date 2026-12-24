@@ -862,20 +862,22 @@ export function remapSfx(name, SFX) {
 }
 
 const SIGNATURE = /^(candy|candyfree|gem|gemhd|gemcrown|gemjackpot|gemstomp|gemvelvet|vault|vaultbonus)$/;
+/** A second tune for a loop that has only one (js/audio.js gives one to the song packs' loops too). */
+export function addSecondTune(name, def) {
+  if (def.melodyB) return;
+  const b = secondTune(name, def);
+  if (!b) return;
+  const t = twoTunes(Array.from(def.melody, (x) => Array.from(x)), b);
+  def.melody = t.melody;
+  def.bass = t.withLoop(def.bass);
+  def.melodyB = b;
+}
 export function installExtra(api) {
   A = api;
   Object.assign(A.INST, NEW_INST);
   Object.assign(A.DRUM, NEW_DRUM);
   Object.assign(A.TRACKS, newTracks());
   // the feel lane's older loops get a second tune too, except the machines' own signature tunes (Gumdrop Falls, Gem Rush, Vault Rush), which stay as they are
-  for (const [name, def] of Object.entries(A.TRACKS)) {
-    if (def.melodyB || SIGNATURE.test(name)) continue;
-    const b = secondTune(name, def);
-    if (!b) continue;
-    const t = twoTunes(Array.from(def.melody, (x) => Array.from(x)), b);
-    def.melody = t.melody;
-    def.bass = t.withLoop(def.bass);
-    def.melodyB = b;
-  }
+  for (const [name, def] of Object.entries(A.TRACKS)) if (!SIGNATURE.test(name)) addSecondTune(name, def);
   Object.assign(A.SFX, SFX_EXTRA, worldSfx());
 }

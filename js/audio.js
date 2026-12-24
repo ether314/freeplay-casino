@@ -11,7 +11,7 @@
 //     dips while it plays.
 // New songs and effects go in the packs under js/songs/ and js/sfx/.
 
-import { build, installExtra, remapSfx, worldTrack } from './audio-extra.js';
+import { addSecondTune, build, installExtra, remapSfx, worldTrack } from './audio-extra.js';
 import { oneTab } from './one-tab.js';
 import { SONG_PACKS } from './songs/index.js';
 import { SFX_PACKS } from './sfx/index.js';
@@ -2113,6 +2113,7 @@ function add(table, entries, what) {
 for (const pack of SONG_PACKS) {
   const { songs = {}, screens = {} } = pack(kit);
   add(TRACKS, songs, 'song');
+  for (const name of Object.keys(songs)) addSecondTune(name, TRACKS[name]);
   for (const [id, name] of Object.entries(screens)) screenSongs.set(id, name);
 }
 for (const pack of SFX_PACKS) {
