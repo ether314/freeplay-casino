@@ -564,6 +564,21 @@ server.listen(0, async () => {
   }
   ok('coinflip, mines: the mode toggles');
 
+  // Horse Race's picks are enamel discs, one colour each, and the picked one shows its whole face (css/horsepickskin.css)
+  {
+    const page = await open('horses', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/horsepickskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('horses: css/horsepickskin.css did not load'));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.hr-pick')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('horse-picks'), s.backgroundPosition, e.classList.contains('on'), Math.abs(e.offsetWidth - e.offsetHeight)]; }));
+    if (got.length !== 6 || got.some((g) => !g[0] || g[3] > 1)) fail(`horses: a pick is flat or not round (${JSON.stringify(got)})`);
+    if (new Set(got.map((g) => g[1])).size !== 6) fail('horses: two picks share a disc');
+    if (got.filter((g) => g[2] && g[1].endsWith('100%')).length !== 1) fail('horses: the picked disc does not show its face');
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/horse-picks.webp'] !== 200) fail(`horses: horse-picks.webp came back ${page.hits['/assets/pieces/horse-picks.webp']}`);
+    if (page.errs.length) fail(`horses: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('horses: the pick discs');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
