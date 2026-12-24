@@ -23,6 +23,11 @@ On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their ma
 
 - Whack-a-Gem's holes are polished brass rings, riveted, round velvet-lined pits, as on its lobby cover.
 
+## Art lane: rendered syrup on Gumdrop Falls' big win (2026-12-24)
+
+- The pink splash at each end of the big-win amount is now glossy, rounded syrup rendered in Blender instead of a flat drawing.
+- Pick a Box no longer flashes a drawn gift box before the rendered ones arrive.
+
 ## Art lane: lacquer plaques for the dice and coin games' choices (2026-12-24)
 
 - The bet choices of the dice, coin and walk games are violet lacquer plaques in gold rims; the chosen one stays gold.
