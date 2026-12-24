@@ -1,3 +1,11 @@
+## Features lane: "Next" goals match the game you played (2026-12-24)
+
+- After a mini-game round, the next goal named is one you can earn in that game.
+
+## Games lane: Ring Echo fits a narrow phone (2026-12-24)
+
+On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.
+
 ## Features lane: less scrolling on Your numbers (2026-12-24)
 
 - On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.
@@ -5,6 +13,10 @@
 ## Art lane: lit payout boxes (2026-12-24)
 
 - Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking, Tide Pools, Shut the Box and Yacht light the box that has paid like a lamp, not as a flat gold block.
+
+## Art lane: suit tiles for Pick a Suit (2026-12-24)
+
+- Pick a Suit's choices are porcelain tiles with enamel suits; the one you pick turns gold.
 
 ## Features lane: a shorter Your numbers (2026-12-24)
 

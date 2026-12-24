@@ -114,6 +114,9 @@ export function groupOf(id) {
   return Object.keys(GROUPS).find((g) => GROUPS[g].includes(id)) ?? 'Other';
 }
 
+/** The mini-game each score achievement is earned in. */
+export const PLAYS_AT = { 'whack-30': 'whack', 'whack-100': 'whack', 'stack-10': 'stack', 'stack-25': 'stack', 'match-100': 'memory', 'memory-120': 'memory', 'reaction-500': 'reaction', 'catch-150': 'catch', 'strike-150': 'strike', 'echo-204': 'echo', 'dig-90': 'dig', 'lockpick-80': 'lockpick' };
+
 /** The first locked achievement of a group, in list order, or null when the group is done. Pure given the saved unlocks. */
 export function nextInGroup(unlocked, group, defs = ACHIEVEMENTS) {
   return defs.find((a) => !unlocked[a.id] && (GROUPS[group] || []).includes(a.id)) ?? null;
