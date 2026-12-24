@@ -36,6 +36,12 @@ function buildTrack() {
   return { svg, zone, marker };
 }
 
+/** The rendered die: a gilded cube that tumbles while the number counts. Its faces carry a percent sign, not a value, so the number in the window stays the only result. */
+function buildCube() {
+  const faces = ['front', 'back', 'right', 'left', 'top', 'bottom'].map((f) => h('i', { class: 'dice-cube-face ' + f, text: '%' }));
+  return h('div', { class: 'dice-cube', 'aria-hidden': 'true' }, h('div', { class: 'dice-cube-body' }, ...faces));
+}
+
 export function mount(root, ctx) {
   const { store } = ctx;
   const rtp = ctx.rtp ?? RTP; // the boosted variant passes its own return
@@ -48,6 +54,7 @@ export function mount(root, ctx) {
   let alive = true;
 
   const track = buildTrack();
+  const cube = buildCube();
   const rollEl = h('div', { class: 'dice-roll', text: '—' }); // UI-V419-1 (cross-lane change for the games lane): no live region here; the roll is announced once, in the message line ("Rolled 17. You win…"), not twice
   const message = h('div', { class: 'dice-message', text: 'Pick your odds, then roll.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet), 'aria-live': 'polite' }); // UI-V9-1: one announcement per bet change
@@ -164,6 +171,8 @@ export function mount(root, ctx) {
     const stake = bet;
     paint();
     rollEl.classList.remove('win', 'lose');
+    cube.classList.remove('win', 'lose');
+    if (!reducedMotion()) cube.classList.add('rolling'); // css/dice.css tumbles the cube for the length of the count
     message.className = 'dice-message';
     message.textContent = 'Rolling…';
 
@@ -179,11 +188,13 @@ export function mount(root, ctx) {
     });
     await animateRoll(r);
     rollEl.removeAttribute('aria-busy');
+    cube.classList.remove('rolling');
 
     owed.pay();
     resultGlow(root, ret, stake);
 
     rollEl.classList.add(won ? 'win' : 'lose');
+    cube.classList.add(won ? 'win' : 'lose');
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -218,7 +229,7 @@ export function mount(root, ctx) {
   const table = h(
     'div',
     { class: 'felt dice-felt' },
-    h('div', { class: 'dice-screen' }, rollEl, h('div', { class: 'dice-track-wrap' }, track.svg, h('div', { class: 'dice-scale' }, h('span', { text: '0' }), h('span', { text: '50' }), h('span', { text: '100' }))), targetEl),
+    h('div', { class: 'dice-screen' }, h('div', { class: 'dice-stage' }, cube, rollEl), h('div', { class: 'dice-track-wrap' }, track.svg, h('div', { class: 'dice-scale' }, h('span', { text: '0' }), h('span', { text: '50' }), h('span', { text: '100' }))), targetEl),
     message,
   );
 

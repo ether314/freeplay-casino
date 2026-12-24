@@ -31,10 +31,12 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const offSpace = onSpace(() => deal());
 
   const cells = Array.from({ length: 2 * EDGE + 1 }, (_, i) => h('div', { class: 'trp-cell' + (Math.abs(i - EDGE) === EDGE ? ' edge' : '') + (i === EDGE ? ' mid' : ''), 'data-pos': String(i - EDGE), 'aria-hidden': 'true' }, h('small', { text: i - EDGE > 0 ? `+${i - EDGE}` : String(i - EDGE) }), h('b', { text: '' })));
+  const walker = h('div', { class: 'trp-walker', 'aria-hidden': 'true', 'data-pos': '0' }, h('i', { class: 'trp-pole' }), h('i', { class: 'trp-coin' }));
+  const stage = h('div', { class: 'trp-stage', 'aria-hidden': 'true' }, h('i', { class: 'trp-tent' }), h('i', { class: 'trp-post l' }), h('i', { class: 'trp-post r' }), h('i', { class: 'trp-line' }), walker);
   const rope = h('div', { class: 'trp-rope' }, cells);
   const steps = h('div', { class: 'trp-steps', 'aria-hidden': 'true' });
   const counter = h('div', { class: 'trp-count', 'aria-hidden': 'true', text: 'Step: –' });
-  const board = h('div', { class: 'trp-board', role: 'img', 'aria-label': 'A rope with a marker in the middle' }, rope, steps, counter);
+  const board = h('div', { class: 'trp-board', role: 'img', 'aria-label': 'A rope with a marker in the middle' }, stage, rope, steps, counter);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then flip. The step the marker falls on pays.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
@@ -47,6 +49,12 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   const placeMarker = (pos, fell = false) => {
     cells.forEach((c, i) => { const here = i - EDGE === pos; c.classList.toggle('here', here); c.classList.toggle('fell', here && fell); c.querySelector('b').textContent = here ? (fell ? '✕' : '●') : ''; });
+    // the walker stands over the same cell: the cells are 1/7 of the rope each, so its centre is (pos + EDGE + 0.5) / 7 across
+    walker.dataset.pos = String(pos);
+    walker.style.left = `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`;
+    walker.classList.toggle('fell', fell);
+    walker.classList.toggle('fell-l', fell && pos < 0);
+    walker.classList.toggle('fell-r', fell && pos > 0);
   };
   const clearRope = () => { placeMarker(0); steps.replaceChildren(); counter.textContent = 'Step: –'; };
 
@@ -152,6 +160,7 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   const hintText = () => `A marker on a rope moves one step per coin flip and falls off at either end; the step it falls on pays. ${risk === 'wild' ? 'Wild: falling on step 3 pays nothing, step 13 pays ' + fmtX(tables()[5]) + '.' : 'Calm: falling on step 3 pays ' + fmtX(tables()[0]) + ', step 13 pays ' + fmtX(tables()[5]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
+  placeMarker(0);
   paint();
   root.append(
     h('section', { class: 'game tightrope' },

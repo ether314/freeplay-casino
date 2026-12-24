@@ -1,7 +1,7 @@
 // Bingo, free play: a 5x5 card, balls called from 1 to 75, and BINGO when a row, column or diagonal is complete. Nothing is staked
 // or paid. Auto-dab marks each called number for you; turn it off to tap your own squares. The rules are in bingo-rules.js and
 // are checked in tools/check-bingo.mjs.
-import { h, onSpace, reducedMotion } from '../ui.js';
+import { h, onSpace, reducedMotion, isModalOpen } from '../ui.js';
 import { sfx } from '../audio.js';
 import { resultGlow, chipBurst } from '../fx.js';
 import { randInt } from '../rng.js';
@@ -140,9 +140,13 @@ export function mount(root) {
     paint();
   }
 
+  // The caller never calls a ball behind a dialog (the reality check, a paytable) or while the tab is hidden: it stops, as playmode.js does.
+  const awayFromTable = () => isModalOpen() || document.visibilityState !== 'visible';
+
   function toggleAuto() {
     if (autoCall) stopAuto();
     else {
+      if (awayFromTable()) return;
       autoCall = true;
       autoBtn.setAttribute('aria-pressed', 'true');
       autoBtn.textContent = 'Stop auto';
@@ -150,6 +154,7 @@ export function mount(root) {
         call();
         timer = setInterval(() => {
           if (won || calls >= 75) stopAuto();
+          else if (awayFromTable()) stopAuto();
           else call();
         }, reducedMotion() ? 300 : CALL_MS);
       }
