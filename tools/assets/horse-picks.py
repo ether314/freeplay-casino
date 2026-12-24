@@ -66,7 +66,8 @@ def disc(x, y, color, picked):
         o.location.y += y
 
 
-def main():
+def sheet(name, w, h, faces):
+    """Renders discs in a row or two: faces is a list of (column, row, colour, lit), 96 px a disc."""
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -75,18 +76,17 @@ def main():
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = False
     sc.cycles.sample_clamp_indirect = 8
-    w, h = 576, 192
     sc.render.resolution_x, sc.render.resolution_y = w * 2, h * 2
     sc.render.film_transparent = True
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGBA'
     sc.view_settings.view_transform = 'Standard'
-    for i, c in enumerate(COLOURS):
-        for row, picked in enumerate((False, True)):
-            disc(i * 2 - 5, 1 - row * 2, c, picked)
+    cols, rows = w // 96, h // 96
+    for col, row, colour, lit in faces:
+        disc(col * 2 - (cols - 1), (rows - 1) - row * 2, colour, lit)
     cam = bpy.data.cameras.new('cam')
     cam.type = 'ORTHO'
-    cam.ortho_scale = 12
+    cam.ortho_scale = max(w, h) / 48
     co = bpy.data.objects.new('cam', cam)
     bpy.context.collection.objects.link(co)
     co.location = (0, 0, 20)
@@ -104,15 +104,20 @@ def main():
         o = bpy.data.objects.new('s', d)
         bpy.context.collection.objects.link(o)
         o.rotation_euler = (-Vector(direction)).to_track_quat('-Z', 'Y').to_euler()
-    png = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'horse-picks.png')
+    png = os.path.join(os.environ.get('TMPDIR', '/tmp'), name + '.png')
     sc.render.filepath = png
     bpy.ops.render.render(write_still=True)
     finish = ('import sys\nfrom PIL import Image\n'
-              'im = Image.open(sys.argv[1]).convert("RGBa").resize((576, 192), Image.LANCZOS).convert("RGBA")\n'
+              'im = Image.open(sys.argv[1]).convert("RGBa").resize((int(sys.argv[3]), int(sys.argv[4])), Image.LANCZOS).convert("RGBA")\n'
               'im.save(sys.argv[2], "WEBP", quality=88, alpha_quality=95, method=6)\n')
-    dst = os.path.join(OUT, 'horse-picks.webp')
-    subprocess.check_call(['/usr/bin/python3', '-I', '-c', finish, png, dst])
+    dst = os.path.join(OUT, name + '.webp')
+    subprocess.check_call(['/usr/bin/python3', '-I', '-c', finish, png, dst, str(w), str(h)])
     print('WROTE', dst, os.path.getsize(dst))
 
 
-main()
+def main():
+    sheet('horse-picks', 576, 192, [(i, row, c, row == 1) for i, c in enumerate(COLOURS) for row in (0, 1)])
+
+
+if __name__ == "__main__":
+    main()

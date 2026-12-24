@@ -595,6 +595,19 @@ server.listen(0, async () => {
   }
   ok('combolock: the brass dial keys');
 
+  // Dial Window's sectors are enamel discs, and each state has its own face (css/sectorskin.css)
+  {
+    const page = await open('dialwindow', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/sectorskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('dialwindow: css/sectorskin.css did not load'));
+    const got = await page.evaluate(() => { const e = document.querySelector('.dwn-sector'); return ['', 'hot', 'won', 'lost'].map((c) => { e.className = 'dwn-sector ' + c; const s = getComputedStyle(e); return s.backgroundImage.includes('sector-discs') ? s.backgroundPositionX : 'flat'; }); });
+    if (got.includes('flat') || new Set(got).size !== 4) fail(`dialwindow: the states do not each have a face (${got})`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/sector-discs.webp'] !== 200) fail(`dialwindow: sector-discs.webp came back ${page.hits['/assets/pieces/sector-discs.webp']}`);
+    if (page.errs.length) fail(`dialwindow: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('dialwindow: the sector discs');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

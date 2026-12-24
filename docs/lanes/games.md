@@ -924,4 +924,5 @@ chatty; 18 free mini-games take no stake.
 (49) DONE: `leave-check --focus` (new): Hi-Lo and Scratch (and Boosts) dropped keyboard focus because they hide their button; fixed
 in `js/ui.js`. 478 KEPT; roulette needs chips again and packrip waits on its card dialog, so neither is driven this way. Whole-lobby
 smoke and `money-edges` pass.
-Next: (50) the same keyboard round in Roulette and Pack Rip by hand: chips by keyboard, and focus after the card dialog closes.
+(50) DONE: Roulette moves focus to Repeat last after a spin (fine); Pack Rip dropped it after the fifth card, now on Rip another.
+Next: (51) dialogs opened from inside a game (pack card viewer, set picker): does Escape give focus back to what opened them?
