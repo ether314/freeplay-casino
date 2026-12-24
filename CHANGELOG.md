@@ -1,6 +1,26 @@
+## Features lane: from Your games to its moves (2026-12-24)
+
+- Tap a table's number of rounds under Your games to see its moves in the chip history.
+
+## Features lane: chip history by table (2026-12-24)
+
+- Your numbers can show the chip history of one table at a time, with the new "Where" picker.
+
+## Art lane: lacquer step pills (2026-12-24)
+
+- The round bars in Bracket and the step and rider pills in Elevator Stops, Water Jugs and Bit Flip are lacquer tabs in gold rims.
+
 ## Games lane: Pack Rip plays through by keyboard (2026-12-24)
 
 After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
+
+## Art lane: real mirrors in Mirror Maze (2026-12-24)
+
+- The mirrors are rendered silvered glass in brass frames, and glow when the beam strikes them.
+
+## Art lane: lacquer tabs on Symmetry Grid (2026-12-24)
+
+- The six symmetry tiles are dark lacquer tabs in gold rims, lit like a lamp when the grid has that symmetry.
 
 ## Art lane: Pretty Girls winners light up (2026-12-24)
 
@@ -14,6 +34,10 @@ After a round started with Enter, focus is back on Deal or Buy card. Before, it 
 
 - On the narrowest phones, the daily rows on Your numbers are easier to read.
 - With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
+
+## Art lane: medals on achievement pop-ups (2026-12-24)
+
+- The "Achievement unlocked" pop-up now shows that achievement's struck medal (bronze, silver or gold), the same one the progress page gives it.
 
 ## Features lane: Arcade records at large text (2026-12-24)
 

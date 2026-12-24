@@ -1,0 +1,4 @@
+/* Mirror Maze's mirrors are silvered glass in brass frames (art lane, 2026-12-24; assets/pieces/mirror-*.webp, tools/assets/maze-mirrors.py), drawn
+   over the game's stroke. A mirror the beam has struck glows. Loaded on demand by js/card-skin.js. */
+html body .game .mm-cell .mm-mirror { stroke: transparent; }
+html body .game .mm-cell.hit .mm-glass { filter: brightness(1.18) drop-shadow(0 0 5px rgba(255, 226, 138, 0.95)); }

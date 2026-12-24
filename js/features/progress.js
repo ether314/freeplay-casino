@@ -517,6 +517,7 @@ export function rewardStrip() {
 // What the player has chosen on the page outlives its re-renders and a visit to a game, until the site is reloaded:
 // the history filter and how far it reaches, the sort of "Your games", the achievement boxes and the "Show all" lists.
 let filter = 'all'; // chip history filter: all | bet | win | claim
+let place = ''; // chip history's "Where": '' for everywhere, a game's id, or 'lobby'
 let listed = HISTORY_PAGE; // how far back the list reaches
 let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
 let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
@@ -752,9 +753,27 @@ export function mount(root, ctx) {
     ];
   }
 
+  // "Your games" to the history: one table's moves, with the picker in view and holding the focus.
+  function showPlace(id) {
+    place = id;
+    filter = 'all';
+    listed = HISTORY_PAGE;
+    render();
+    const pick = page.querySelector('[data-k="where"]');
+    pick.scrollIntoView({ block: 'center' });
+    pick.focus({ preventScroll: true });
+  }
+
   function render() {
     const st = store.getState();
-    const matching = store.getHistory().filter((e) => filter === 'all' || e.k === filter);
+    const placeName = (id) => (id === 'lobby' ? 'Lobby' : (ctx.games.find((g) => g.id === id)?.name ?? GAME_NAMES[id] ?? id));
+    // the places the kept history holds, by name; a choice that no longer has a move (a reset, an old one dropped) lapses
+    const places = [...new Set(store.getHistory().map((e) => e.g || 'lobby'))].sort((a, b) => placeName(a).localeCompare(placeName(b)));
+    if (place && !places.includes(place)) place = '';
+    const matching = store.getHistory().filter((e) => (filter === 'all' || e.k === filter) && (!place || (e.g || 'lobby') === place));
+    const where = h('select', { class: 'pg-where-pick', 'data-k': 'where', onchange: (ev) => { place = ev.target.value; listed = HISTORY_PAGE; render(); } },
+      h('option', { value: '', text: 'Everywhere' }), places.map((id) => h('option', { value: id, text: placeName(id) })));
+    where.value = place;
     const history = matching.slice(0, listed);
     const older = Math.min(HISTORY_PAGE, matching.length - history.length); // rows one more press would add
     const days = dailyTotals(store.getHistory());
@@ -763,7 +782,7 @@ export function mount(root, ctx) {
     );
 
     const rows = history.map((e, i) => {
-      const game = e.g ? (ctx.games.find((g) => g.id === e.g)?.name ?? GAME_NAMES[e.g] ?? e.g) : 'Lobby';
+      const game = placeName(e.g || 'lobby');
       const signed = e.k === 'bet' ? -e.a : e.a;
       const time = new Date(e.t);
       return h(
@@ -786,11 +805,13 @@ export function mount(root, ctx) {
       h('button', { class: 'arcade-sort', 'data-k': 'games-' + key, onclick: () => { gameSort = key; render(); } }, label, gameSort === key ? h('span', { 'aria-hidden': 'true', text: ' ▼' }) : null));
     const gameRows = store.getGameStats().sort((a, b) => figure(b) - figure(a)).slice(0, 10).map((g) => {
       const net = g.won - g.wagered;
+      // with moves kept from this table and others, its rounds figure shows them in the chip history
+      const moves = places.length > 1 && places.includes(g.id);
       return h(
         'tr',
         {},
         h('td', {}, h('a', { href: '#/' + g.id, text: ctx.games.find((x) => x.id === g.id)?.name ?? g.id })),
-        h('td', { class: 'num', text: String(g.rounds) }),
+        h('td', { class: 'num' }, moves ? h('button', { class: 'pg-moves', 'data-k': 'moves-' + g.id, text: String(g.rounds), 'aria-label': `${g.rounds} ${g.rounds === 1 ? 'round' : 'rounds'}: show ${placeName(g.id)} in the chip history`, onclick: () => showPlace(g.id) }) : String(g.rounds)),
         h('td', { class: 'num ' + (net > 0 ? 'up' : net < 0 ? 'down' : ''), text: fmtSigned(net) }),
         h('td', { class: 'num', text: fmt(g.biggest) }),
       );
@@ -823,7 +844,7 @@ export function mount(root, ctx) {
     // what it is and reads.
     const held = page.contains(document.activeElement) ? document.activeElement : null;
     const nameOf = (el) => el.dataset.k || `${el.tagName} ${el.getAttribute('href')} ${el.textContent}`;
-    const alike = (name) => [...page.querySelectorAll('a[href], button, input')].filter((el) => nameOf(el) === name);
+    const alike = (name) => [...page.querySelectorAll('a[href], button, input, select')].filter((el) => nameOf(el) === name);
     const active = held && nameOf(held);
     const nth = held ? Math.max(0, alike(active).indexOf(held)) : 0;
     page.replaceChildren(
@@ -868,10 +889,10 @@ export function mount(root, ctx) {
       balanceLine([...store.getHistory()]) || '',
       dayTable(allDays ? days : days.slice(0, DAYS_SHOWN)) || '',
       days.length > DAYS_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-days', 'aria-expanded': String(allDays), text: allDays ? `Show the last ${DAYS_SHOWN} days` : `Show all ${days.length} days`, onclick: () => { allDays = !allDays; render(); } }) : '',
-      h('div', { class: 'pg-filters' }, filterBtns),
+      h('div', { class: 'pg-filters' }, filterBtns, places.length > 1 ? h('label', { class: 'pg-where' }, h('span', { text: 'Where' }), where) : null),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'When' }), h('th', { scope: 'col', text: 'Move' }), h('th', { scope: 'col', text: 'Where' }), h('th', { scope: 'col', text: 'Amount' }), h('th', { scope: 'col', text: 'Balance after' }))), h('tbody', {}, rows)))
-        : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
+        : h('p', { class: 'muted', text: place ? 'No moves of this kind there.' : filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
       history.length > HISTORY_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-history', 'aria-expanded': String(allHistory), text: allHistory ? 'Show fewer' : matching.length > history.length ? `Show the newest ${history.length}` : `Show all ${history.length} moves`, onclick: () => { allHistory = !allHistory; if (!allHistory) listed = HISTORY_PAGE; render(); } }) : '',
       allHistory && older > 0 ? h('button', { class: 'btn btn-ghost pg-more pg-older', 'data-k': 'older-history', text: `Show ${older} older moves`, onclick: () => {
         listed += HISTORY_PAGE;

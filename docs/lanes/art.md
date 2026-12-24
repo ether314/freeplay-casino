@@ -18043,6 +18043,8 @@ DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyski
 
 TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
 12. TAKEN bold-lovelace (2026-12-24): a struck gold laurel medal on the "Achievement unlocked" pop-ups.
+RESULT (item 12): shipped, with one change of plan: the pop-up reuses the progress page medals (pg-medals.webp, cut to 88 px and inlined by tools/assets/toast-medals.py), so each achievement shows the same bronze, silver or gold in both places. Checks: features toastclear 20/20, no request during a round.
+
 
 DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/sectorskin.css).
 
@@ -18052,6 +18054,16 @@ DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/secto
 - OPEN (art): Mirror Maze's mirrors are flat white strokes; render a silvered strip in a brass frame. Check: a dealt board at 390 px, art-checks, its playtest.
 
 TAKEN galileo (2026-12-24): Pretty Girls win copies and the explorer's hat.
+
+TAKEN session 1 (2026-12-24): Symmetry Grid's symmetry tiles (.sg2-move) as lacquer tabs.
+DONE session 1: the symmetry tiles (css/lampskin.css).
+
+TAKEN session 1 (2026-12-24): Mirror Maze's mirrors (the OPEN item above): silvered strips in brass frames.
+DONE session 1: Mirror Maze's mirrors (tools/assets/maze-mirrors.py, css/mirrorskin.css; the OPEN item above).
+
+TAKEN session 1 (2026-12-24): the step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip as lacquer tabs.
+DONE session 1: the step pills (css/lampskin.css).
+
 - RESULT galileo (2026-12-24): Pretty Girls win copies (`girls-symbols.py --win`, 54 files, fetched only on a win) and the explorer's hat. Reels 30/30, forced win at 390 and 1280 clean.
   A winning cell pulses to about 140 device px on a phone: the 144 copy reads 37.7 to 38.9 dB there (bar 39, the sins' 128 reads 37.8 to 41.8), 42 dB at 121 px.
 - OPEN (art): the scatter star's medallion has tiny flat glint stars that read as specks at 64 px; drop or enlarge them (`girls-symbols.py`, `star`). Check: the sheet at 64 px.
