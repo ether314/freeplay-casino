@@ -17820,3 +17820,4 @@ DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/
 RESULT 2026-12-24 (bold-lovelace): queue item 5 shipped: the app icon's crown (tools/assets/crown-banner.py on crown-icon.py's render) above Video Poker's big-win banner (css/vpheldskin.css). Round 2's queue is done.
 
 TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
+DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin.css; check: stage-skin --only felt).
