@@ -17995,3 +17995,5 @@ DONE session 1: Star Pair's tiles (flip-faces.webp).
 
 TAKEN session 1 (2026-12-24): the bet-choice buttons of the dice, coin and walk games (.dc-pick, .cp-pick and the rest), onto the lacquer plaques.
 DONE session 1: the dice, coin and walk games' choices (css/pickplaqueskin.css).
+
+TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells (assets/whack/holes.webp).
