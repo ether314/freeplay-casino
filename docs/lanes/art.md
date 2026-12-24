@@ -18092,6 +18092,7 @@ Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-t
 
 TAKEN galileo (2026-12-24): rendered brass spokes and pins on the Lucky Wheel face (js/wheelart.js, assets/wheel/spoke.webp).
 - RESULT galileo (2026-12-24): Lucky Wheel spokes (`assets/wheel/spoke.webp`, 1.6 KB, turned in `js/wheelart.js` from the odds table). The four wheel playtests and contrast pass.
-- OPEN (art): a full `tools/assets/sprite-ratio.cjs` run prints 16 new out-of-band rows (it exits 1); find them, then fix each or park it with its reason. Check: it exits 0.
 
 TAKEN galileo (2026-12-24): the out-of-band rows of sprite-ratio.cjs.
+- RESULT galileo (2026-12-24): `sprite-ratio.cjs` exits 0 on a full run. The Pretty Girls side busts gained a 96 copy in the tile (`js/lobby.js`); the other ten rows are parked in the tool as bytes only, with reasons.
+- OPEN (art): the Lucky Wheel's lobby card (`flagship-covers.py` `s_wheel`) has no spokes; add the brass spokes and pins so it matches the wheel. Check: the card at 390 px, art-checks.

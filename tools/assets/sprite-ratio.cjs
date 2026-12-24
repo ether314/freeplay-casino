@@ -117,7 +117,13 @@ server.listen(0, '127.0.0.1', async () => {
           || (routeId === 'lobby' && c.label === '320x568@1.25' && x.name === 'diamond-192.webp' && x.ratio <= 1.55)
           // the HD and Vault Paytable icons at 390 by 844, 2x: the 192 copy at 104 device px, 1.85 times (games lane, 600eda5d; art notes,
           // twenty-third item 2, measured 48.8 to 53.6 dB at 104 px). Bytes only, accepted.
-          || (['gem3d', 'gemhd', 'vaultrush', 'vaultboost'].includes(routeId) && x.inPaytable && x.file === 192 && x.drawn === 104);
+          || (['gem3d', 'gemhd', 'vaultrush', 'vaultboost'].includes(routeId) && x.inPaytable && x.file === 192 && x.drawn === 104)
+          // art lane, 2026-12-24, bytes only: the HD tile's three gems on a 1x desktop draw 66 to 77 px from their 128 copies (the tile art is zoomed
+          // smaller than its `sizes` say). Emerald and topaz have no 96 copy in the lobby's list (the 96 files fail the sharpness bar at 95 px).
+          || (routeId === 'lobby' && c.label === '1280x800@1' && ['emerald-128.webp', 'star-128.webp', 'topaz-128.webp'].includes(x.name) && x.ratio <= 2)
+          // art lane, 2026-12-24, bytes only: on a phone-sized 1x window the Gem Rush reels draw 57 px (88 on the Boost at 320, 2x) from the lossless 95, 96
+          // or 143 px copies, which are kept for their sharpness.
+          || (['slots', 'slotsboost'].includes(routeId) && ['crown-96.webp', 'diamond-95.webp', 'diamond-143.webp'].includes(x.name) && x.ratio >= 0.9 && x.ratio <= 1.75);
         const outAll = sprites.filter((x) => x.ratio < 0.9 || x.ratio > 1.5);
         const out = outAll.filter((x) => !isParked(x));
         const parked = outAll.filter(isParked);

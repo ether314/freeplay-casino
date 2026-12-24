@@ -1435,3 +1435,4 @@ Format: `date | lane | files | item unblocked | commit`
 
 
 - 2026-12-24, art lane (galileo) in `js/games/girls.js` (games lane): a winning cell takes its `-win` picture (`winPictures`, `winSrcset`, as `js/games/sins.js` does).
+- 2026-12-24, art lane (galileo) in `js/lobby.js` (ui lane): the Pretty Girls tile's busts offer a 96 px copy.
