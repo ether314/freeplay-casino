@@ -22,6 +22,12 @@
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
 
+## Playing cards show again on the hosted site (2026-12-24)
+
+- Video Poker, and every other game that uses the drawn cards, showed empty outlines where the cards should be on the hosted and Docker builds:
+  the security policy refused the card pictures. `firebase.json` and `nginx.conf` now allow them, and the smoke test serves pages under the
+  same headers, so a blocked picture fails a ship.
+
 ## Art lane: struck medals for achievements (2026-12-24)
 
 - The progress page's achievement medals are rendered bronze, silver and gold with a laurel and a star; locked ones are pewter with a padlock.

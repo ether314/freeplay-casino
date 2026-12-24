@@ -11,11 +11,18 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
+// Play under the headers the hosted site sends (firebase.json), its security policy among them: a picture or a script the policy refuses is then an error here,
+// and not a blank card after a deploy (every card picture was blocked this way until 2026-12-24). nginx.conf must send the same policy.
+const HEADERS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
+if (!fs.readFileSync(path.join(ROOT, 'nginx.conf'), 'utf8').includes(HEADERS['Content-Security-Policy'])) {
+  console.error('nginx.conf and firebase.json send different Content-Security-Policy headers');
+  process.exit(1);
+}
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  res.writeHead(200, { ...HEADERS, 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
 });
 const GAMES = (process.env.GAMES || '').split(',').filter(Boolean);
