@@ -455,6 +455,20 @@ server.listen(0, async () => {
   }
   ok('marbles: the glass marbles');
 
+  // The dice-face and total buttons are lacquer plaques, gilt when chosen (css/numbtnskin.css)
+  for (const route of ['twodice', 'twofaces']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/numbtnskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/numbtnskin.css did not load`));
+    await page.locator('.ck-num').nth(2).click();
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.ck-picks > .ck-num')].filter((e) => { const s = getComputedStyle(e); return !s.backgroundImage.includes('pieces/pick-squares.webp') || s.backgroundPositionX !== (e.classList.contains('on') ? '100%' : '0px'); }).length);
+    if (bad) fail(`${route}: ${bad} buttons show the wrong plaque`);
+    await page.waitForTimeout(200);
+    if (page.hits['/assets/pieces/pick-squares.webp'] !== 200) fail(`${route}: assets/pieces/pick-squares.webp came back ${page.hits['/assets/pieces/pick-squares.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('twodice, twofaces: the number plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

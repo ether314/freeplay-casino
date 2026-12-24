@@ -17948,3 +17948,9 @@ DONE session 1: Marble Race's glass marbles (tools/assets/cats-eye.py, css/marbl
 TAKEN session 1 (2026-12-24): the dice-face and total buttons of Chuck-a-Luck, the face-count games and Two Dice Total as lacquer plaques.
 6. TAKEN bold-lovelace: Cluster Pop's and Pair Flip's shape pieces (characters) as cut stones: a rhombus, a star and a cross join cut-gems.py's three. Check: clusterpop.cjs, pairflip tests, screenshots at 390.
 RESULT (item 6): shipped. tools/assets/cut-gems.py `--set more` writes assets/pieces/cut-gems-more.webp; css/shapegemskin.css. clusterpop.cjs, pairflip.cjs and audit.cjs on the four routes exit 0. Chain React, Mirror Run and Domino Links still draw their shapes as characters beside a letter.
+
+
+TAKEN session 1 (2026-12-24): the dice-face and total buttons of the face-count games and Two Dice Total as lacquer plaques.
+DONE session 1: the number buttons (rank-tiles.py's pick-squares, css/numbtnskin.css). Chuck-a-Luck's printed felt boxes are left as they are (decided: they are the felt layout).
+
+TAKEN session 1 (2026-12-24): the purple option buttons (Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick, Twin Wheels) as lacquer plaques. Next: Frog Pond's lily pads.

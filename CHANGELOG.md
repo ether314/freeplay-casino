@@ -14,6 +14,10 @@ In about 30 games the pick buttons and the dice, coins or cards under them each 
 
 On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
 
+## Art lane: lacquer plaques for the dice and total buttons (2026-12-24)
+
+- The number and dice-face choices in Two Dice Total and the face-count games are black lacquer plaques that turn gold when chosen.
+
 ## Art lane: glass marbles for Marble Race (2026-12-24)
 
 - The five marbles are glass cat's eyes, on the pick buttons and on the rails, where they spin as they roll.
