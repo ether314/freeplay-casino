@@ -512,6 +512,21 @@ server.listen(0, async () => {
   }
   ok('tileflip, pairflip, starpair: the tile backs');
 
+  // The dice and coin games' bet choices are lacquer plaques (css/pickplaqueskin.css); the chosen one keeps the game's gold
+  {
+    const page = await open('topdie', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pickplaqueskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('topdie: css/pickplaqueskin.css did not load'));
+    const src = () => page.evaluate(() => [...document.querySelectorAll('.td-pick')].map((e) => (getComputedStyle(e).borderImageSource.includes('choice-violet') ? 'v' : '-')).join(''));
+    const idle = await src();
+    if (idle.length < 6 || idle.includes('-')) fail(`topdie: the idle plaques read ${idle}`);
+    await page.locator('.td-pick').nth(2).click();
+    const got = await src();
+    if (got[2] !== '-' || got.split('-').length !== 2) fail(`topdie: with one chosen they read ${got}`);
+    if (page.errs.length) fail(`topdie: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('topdie: the pick plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

@@ -17994,3 +17994,4 @@ TAKEN session 1 (2026-12-24): Star Pair's tiles (the jeweled back, and square fa
 DONE session 1: Star Pair's tiles (flip-faces.webp).
 
 TAKEN session 1 (2026-12-24): the bet-choice buttons of the dice, coin and walk games (.dc-pick, .cp-pick and the rest), onto the lacquer plaques.
+DONE session 1: the dice, coin and walk games' choices (css/pickplaqueskin.css).
