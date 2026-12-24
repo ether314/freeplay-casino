@@ -18090,3 +18090,5 @@ Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-t
 - OPEN (art): Lucky Wheel's face is flat color slices; render a lacquer face with the slices at the `SEGMENTS` odds, as `ring-face.py` does. Check: its playtest, contrast audit, a spin at 390 px, its cover.
 - OPEN (art): the sins' win copies read 37.8 to 41.8 dB at 140 device px (a phone's pulsing cell); give them a 144 copy, as the girls'. Check: `win-psnr.py 140`, `check-reels.cjs --flat`.
 - OPEN (art): run `tools/playtest/cover-fresh.py` (8 minutes) and retake any stale lobby cover. Check: it exits 0.
+
+TAKEN galileo (2026-12-24): rendered brass spokes and pins on the Lucky Wheel face (js/wheelart.js, assets/wheel/spoke.webp).
