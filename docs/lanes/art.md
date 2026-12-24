@@ -18004,3 +18004,4 @@ TAKEN galileo (2026-12-24): the Scratch card's gift box and Gumdrop Falls' win s
 DONE session 1: Whack-a-Gem's brass wells (tools/assets/whack-pieces.py).
 
 TAKEN session 1 (2026-12-24): the racing lanes of Dice Race and Track Pick (rim, walnut lane, rods).
+DONE session 1: the racing lanes (tools/assets/race-lanes.py, css/racelaneskin.css).
