@@ -1,3 +1,7 @@
+## Art lane: Mines' lobby picture is a rendered board (2026-12-23)
+
+- Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
+
 ## Art lane: Keno's lobby picture is rendered balls (2026-12-23)
 
 - It was a screenshot of the number grid. It is now a brass tray of glossy numbered balls, with three still falling.

@@ -1,4 +1,4 @@
-// Captures the felt or board of nine table and card games in play (and Crash and Mines, which need scripted play; the Plinko and Keno cards are Blender renders, tools/assets/game-covers.py), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
+// Captures the felt or board of nine table and card games in play (and Crash, which needs scripted play; the Plinko, Keno and Mines cards are Blender renders, tools/assets/game-covers.py), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
 // stream (every crypto.getRandomValues draw comes from one fixed generator), so a capture is the same hand every time. The cards are composed into
 // covers by tools/assets/table-covers.py.
 //   node tools/assets/table-covers.cjs <out dir> [--only baccarat,roulette]     (needs Playwright with Chromium; about a minute)
@@ -18,9 +18,8 @@ const GAMES = {
   threecard: ['.tcp-felt', 4, true],
   roulette: ['.rl-top', 1, false],
   bridgehands: ['.bhd-board', 7, true],
-  // the two that need scripted play (SCRIPTS below)
+  // the one that needs scripted play (SCRIPTS below)
   crash: ['.crash-screen', 4, false],
-  mines: ['.mn-grid', 6, false],
   wheel: ['.wheel-screen', 8, false],
   // the seven sin machines: the stage as it first opens (title plate, reel frame, the sin's own scenery), no spin
   ...Object.fromEntries(['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'].map((id, i) => [id, ['.stage', SIN_SEEDS[i], false]])),
@@ -39,13 +38,6 @@ const SCRIPTS = {
     for (let k = 0; k < 200; k++) { if (parseFloat(await page.locator('.crash-mult').innerText()) >= 2.6) break; await page.waitForTimeout(40); }
   },
   // six safe cells opened in a spread (seed 6 hides no mine under them); the round is left open, never cashed out
-  mines: async (page) => {
-    await page.locator('.game button.btn-primary:has-text("Start")').first().click();
-    await page.waitForTimeout(400);
-    for (const c of [6, 8, 12, 16, 18, 2]) { await page.locator('.mn-cell').nth(c).click(); await page.waitForTimeout(450); }
-    await page.waitForTimeout(500);
-  },
-  // a quick pick of ten, played, and the draw read to its end: seed 5 draws five of them, a payout small enough to raise no win banner over the board (seed 7's six hits did)
   // Lucky Wheel: the walnut stage with the wheel and its brass pointer, idle. The pointer pokes 12 px above the panel and an element capture would cut it, so the panel
   // gets a little top padding for the shot (a capture only: the game's layout is untouched).
   wheel: async (page) => {
