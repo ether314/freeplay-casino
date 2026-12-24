@@ -925,35 +925,41 @@ def s_presswin():
     die(5, 1.55, ivory(), lacquer("#181418", 0.2), (2.6, -0.1, 0.79), 28)
 
 
-def wheel_prop(x, n, color, color2):
+def wheel_prop(x, n, shades):
     R = 1.85
     zc = 2.55
     holder = link(bpy.data.objects.new("wheel", None))
     for k in range(n):
-        a0, a1 = 90 - 360 / n * k, 90 - 360 / n * (k + 1)
+        a0, a1 = 90 + 180 / n - 360 / n * k, 90 - 180 / n - 360 / n * k  # sector k centered k steps clockwise from the pointer
         pts = [(0, 0)] + [(R * math.cos(math.radians(a0 + (a1 - a0) * j / 24)), R * math.sin(math.radians(a0 + (a1 - a0) * j / 24))) for j in range(25)]
-        m = gold(0.24) if k == 0 else lacquer(color if k % 2 else color2, 0.14)
-        prism(pts, 0.24, m, round_=0.01).parent = holder
+        prism(pts, 0.24, lacquer(shades[k % len(shades)], 0.14), round_=0.01).parent = holder
+        a = math.radians(90 - 360 / n * k)  # the game's numbers, upright along each sector (tools/assets/game-pieces.py wheel)
+        text(str(k + 1), 0.62, mat("#fffaf0", 0.3, emit=0.35), (R * 0.62 * math.cos(a), R * 0.62 * math.sin(a), 0.265), (0, 0, -360 / n * k), depth=0.012).parent = holder
     b = brass()
     ring(R + 0.06, 0.14, b, (0, 0, 0.14)).parent = holder
     for k in range(n * 4):
         a = 2 * math.pi * k / (n * 4)
         sphere(0.07, steel(0.15), (R * 0.93 * math.cos(a), R * 0.93 * math.sin(a), 0.27)).parent = holder
+    on, dim = mat("#fff2c0", 0.3, emit=3.0), mat("#ffc454", 0.3, emit=0.9)  # the rim lamps the game's own wheels carry
+    for k in range(20):
+        a = 2 * math.pi * (k + 0.5) / 20
+        sphere(0.085, on if k % 2 == 0 else dim, ((R + 0.06) * math.cos(a), (R + 0.06) * math.sin(a), 0.3)).parent = holder
     sphere(0.34, b, (0, 0, 0.24), (1, 1, 0.8)).parent = holder
     for k in range(n):
-        a = math.radians(90 - 360 / n * k)
+        a = math.radians(90 + 180 / n - 360 / n * k)
         tube([(0, 0, 0.25), (R * math.cos(a), R * math.sin(a), 0.25)], 0.035, b, smooth=False).parent = holder
     holder.location = (x, 0, zc)
     holder.rotation_euler = (math.radians(90), 0, 0)
     cyl(0.16, zc, b, (x, 0.25, zc / 2))
     lathe([(0.0, 0), (1.0, 0), (1.05, 0.14), (0.6, 0.26), (0.0, 0.3)], walnut(), (x, 0.25, 0))
-    prism([(-0.24, 0.34), (0.24, 0.34), (0.0, -0.2)], 0.16, lacquer("#f4f0e8"), (x, -0.3, zc + R + 0.03), (90, 0, 0), round_=0.03)
+    prism([(-0.24, 0.34), (0.24, 0.34), (0.0, -0.22)], 0.16, gold(0.16), (x, -0.3, zc + R + 0.03), (90, 0, 0), round_=0.04)
+    sphere(0.12, lacquer("#d8102c", 0.05), (x, -0.48, zc + R + 0.22))
 
 
 def s_twinwheels():
     studio(8, 9.7, (0, 0, 2.4))
-    wheel_prop(-2.25, 3, "#d81e28", "#90101c")
-    wheel_prop(2.25, 4, "#1c60e0", "#0c2c80")
+    wheel_prop(-2.25, 3, ["#d2222c", "#9c1220", "#ee4a3c"])
+    wheel_prop(2.25, 4, ["#2460d8", "#12389a", "#3c86f0", "#1a4cb8"])
 
 
 def s_scratchsix():
