@@ -2,6 +2,10 @@
 
 - Daily totals show the last seven days, with a button for the rest.
 
+## Art lane: the daily chest's shadow and lid (2026-12-24)
+
+- The chest no longer sits in a grey box: its shadow fades to a soft pool, and the open lid is no longer cut off at the top.
+
 ## Art lane: a lit winning line at Video Poker (2026-12-24)
 
 - The winning hand on the pay table now glows like a lamp behind the glass, with three slow pulses (still with reduced motion).
