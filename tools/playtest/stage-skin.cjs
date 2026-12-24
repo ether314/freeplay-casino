@@ -486,6 +486,19 @@ server.listen(0, async () => {
   }
   ok('balloonpump: the option plaques');
 
+  // Frog Pond's frog, lily pads and bank are renders (css/frogpondskin.css)
+  {
+    const page = await open('frogpond', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/frogpondskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('frogpond: css/frogpondskin.css did not load'));
+    const got = await page.evaluate(() => [getComputedStyle(document.querySelector('.frg-frog')).backgroundImage.includes('pieces/frog.webp'), ...[...document.querySelectorAll('.frg-pad')].map((e) => getComputedStyle(e).backgroundImage.includes('pieces/lilypads.webp'))]);
+    if (got.length !== 10 || got.includes(false)) fail(`frogpond: the frog and pads read ${got}`);
+    await page.waitForTimeout(300);
+    for (const n of ['frog', 'lilypads']) if (page.hits[`/assets/pieces/${n}.webp`] !== 200) fail(`frogpond: ${n}.webp came back ${page.hits[`/assets/pieces/${n}.webp`]}`);
+    if (page.errs.length) fail(`frogpond: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('frogpond: the frog and pads');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
