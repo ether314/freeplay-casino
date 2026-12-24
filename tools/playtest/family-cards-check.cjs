@@ -1,8 +1,9 @@
 // The card family's dressing (css/families/cards.css, assets/families/cards/). Serves the repo on a free port under the hosted headers and checks:
-//   - the four pictures and the stylesheet exist, and index.html links the stylesheet after css/families.css and before css/theme.css;
-//   - on a card route (blackjack, baccarat) at 390 and 1280 px: the table's cloth is the family's felt picture, a card back drawn as
-//     `.cs-back` takes the family's back, and the win sheen runs on a win (`.fx-win`), but not under reduced motion;
-//   - on a route of another family (craps, the dice family) the cloth keeps its own look: no family felt picture;
+//   - the two pictures and the stylesheet exist, and index.html links the stylesheet after css/families.css and before css/theme.css;
+//   - on a card route (blackjack, baccarat) at 390 and 1280 px: a card back drawn as `.cs-back` takes the family's back, the win sheen
+//     runs on a win (`.fx-win`), but not under reduced motion, and a flat felt keeps the game's own cloth (no family picture on it) with
+//     the family's gold trim;
+//   - on a route of another family (craps, the dice family) the cloth keeps its own look: no family picture, and no card trim;
 //   - the lobby and the light parts are not touched: no card picture on the lobby's body.
 // Usage: node tools/playtest/family-cards-check.cjs      (needs Playwright with Chromium)
 const http = require('http');
@@ -13,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
-const PICTURES = ['felt', 'back', 'chip', 'suits'].map((n) => `assets/families/cards/${n}.webp`);
+const PICTURES = ['back', 'suits'].map((n) => `assets/families/cards/${n}.webp`);
 const CARD_ROUTES = ['blackjack', 'baccarat']; // blackjack's table is a 3D picture (.felt.is3d) and keeps its own; baccarat's flat felt takes the family's cloth
 const OTHER_ROUTE = 'craps';
 
@@ -37,8 +38,9 @@ const server = http.createServer((req, res) => {
 // In the page: the cloth, the card back and the win sheen of the open route, read from computed styles.
 async function look() {
   const view = document.querySelector('main.view');
-  const cloths = [...view.querySelectorAll('.felt:not(.is3d), .hl-row:not(.felt .hl-row)')].map((el) => getComputedStyle(el).backgroundImage);
-  const felt = cloths.find((bg) => bg.includes('cards/felt.webp')) || cloths[0] || null;
+  const flat = view.querySelector('.felt:not(.is3d)');
+  const felt = flat ? getComputedStyle(flat).backgroundImage : null;
+  const trim = flat ? getComputedStyle(flat).boxShadow : '';
   // a card back inside the view, so the family's rule applies to it as it does to a card in a game
   const probe = document.createElement('div');
   probe.className = 'cs-back';
@@ -47,10 +49,11 @@ async function look() {
   const back = getComputedStyle(probe).backgroundImage;
   probe.remove();
   const sheen = getComputedStyle(view, '::after');
-  const picture = [...view.querySelectorAll('.felt.is3d')].map((el) => getComputedStyle(el).backgroundImage).find((bg) => bg.includes('cards/felt.webp')) || null;
+  const picture = [...view.querySelectorAll('.felt.is3d')].map((el) => getComputedStyle(el).backgroundImage).find((bg) => bg.includes('/families/')) || null;
   return {
     family: view.dataset.family || null,
     felt,
+    trim,
     picture,
     back,
     sheenName: sheen.animationName,
@@ -79,8 +82,9 @@ server.listen(0, '127.0.0.1', async () => {
         await open(page, id);
         const r = await page.evaluate(look);
         if (r.family !== 'cards') fail(`${id} at ${width}px: main.view says family ${r.family}, expected cards`);
-        if (id === 'baccarat' && (!r.felt || !r.felt.includes('cards/felt.webp'))) fail(`${id} at ${width}px: the table cloth is not the family's felt: ${String(r.felt).slice(0, 120)}`);
-        if (id === 'blackjack' && r.picture) fail(`${id} at ${width}px: the 3D table took the family's cloth: ${String(r.picture).slice(0, 120)}`);
+        if (id === 'baccarat' && (!r.felt || r.felt.includes('/families/'))) fail(`${id} at ${width}px: the game's own cloth was replaced by a family picture: ${String(r.felt).slice(0, 120)}`);
+        if (id === 'baccarat' && !r.trim.includes('inset')) fail(`${id} at ${width}px: the family's gold trim is missing on the felt: ${String(r.trim).slice(0, 120)}`);
+        if (id === 'blackjack' && r.picture) fail(`${id} at ${width}px: the 3D table took a family picture: ${String(r.picture).slice(0, 120)}`);
         if (!r.back.includes('cards/back.webp')) fail(`${id} at ${width}px: a card back is not the family's back: ${r.back}`);
         if (r.sheenName !== 'none') fail(`${id} at ${width}px: the win sheen runs with no win (animation ${r.sheenName})`);
         await page.evaluate(() => document.querySelector('main.view').classList.add('fx-win'));
@@ -97,7 +101,8 @@ server.listen(0, '127.0.0.1', async () => {
       await open(other, OTHER_ROUTE);
       const o = await other.evaluate(look);
       if (o.family !== 'dice') fail(`${OTHER_ROUTE} at ${width}px: main.view says family ${o.family}, expected dice`);
-      if (o.felt && o.felt.includes('cards/felt.webp')) fail(`${OTHER_ROUTE} at ${width}px: a dice table took the card cloth`);
+      if (o.felt && o.felt.includes('/families/')) fail(`${OTHER_ROUTE} at ${width}px: a dice table took a card family picture`);
+      if (o.trim && o.trim.includes('inset') && o.family !== 'cards') fail(`${OTHER_ROUTE} at ${width}px: the card trim reached a dice table`);
       await other.close();
     }
 
@@ -109,7 +114,7 @@ server.listen(0, '127.0.0.1', async () => {
     await calm.evaluate(() => document.querySelector('main.view').classList.add('fx-win'));
     const still = await calm.evaluate(look);
     if (still.sheenName !== 'none') fail(`baccarat under reduced motion: the win sheen still runs (${still.sheenName})`);
-    if (!still.felt || !still.felt.includes('cards/felt.webp')) fail(`baccarat under reduced motion: the cloth lost the family felt: ${String(still.felt).slice(0, 120)}`);
+    if (!still.felt || still.felt.includes('/families/')) fail(`baccarat under reduced motion: a family picture reached the game's cloth: ${String(still.felt).slice(0, 120)}`);
     await calm.close();
   } catch (e) {
     fail(String(e.stack || e).split('\n').slice(0, 3).join(' '));

@@ -1,9 +1,9 @@
-# The card family's rendered pieces (css/families/cards.css): assets/families/cards/{felt,back,chip,suits}.webp.
-#   felt   a seamless emerald cloth with a diamond quilt stitched in it, shown as the table surface (384 px, 192 CSS px)
+# The card family's rendered pieces (css/families/cards.css): assets/families/cards/{back,suits}.webp.
 #   back   the family's card back: emerald, a gold frame, a lattice and a medallion (256 x 358, the card's own shape)
-#   chip   a poker chip seen from above, with a gold edge and white inserts, for the table's corner (256 px, alpha)
 #   suits  four gold suit emblems in one strip, for the card-themed win moment (256 x 64, alpha)
-# Deterministic (fixed seeds), NumPy and Pillow only, no Blender: a few seconds on the host.
+# (A table cloth and a chip were drafted here too and held back: a cloth over a flat felt replaces that game's own art, which
+# tools/playtest/families-check.cjs forbids, so they wait for a decision on the family rules.)
+# Deterministic, NumPy and Pillow only, no Blender: a few seconds on the host.
 #
 # Run from the repo root:  python3 tools/assets/family_cards.py
 import os
@@ -19,12 +19,6 @@ def grid(n, h=None):
     h = n if h is None else h
     yy, xx = np.mgrid[0:h, 0:n].astype(float)
     return xx, yy
-
-
-def grain(n, h, seed):
-    """Fibre noise, averaged over a 2 by 2 cell so the grain is soft; wraps at the edges, so it tiles."""
-    g = np.random.default_rng(seed).random((h, n))
-    return (g + np.roll(g, 1, 0) + np.roll(g, 1, 1) + np.roll(g, (1, 1), (0, 1))) / 4 - 0.5
 
 
 def lit(height):
@@ -52,19 +46,6 @@ def save_rgb(rgb, path, quality):
     Image.fromarray(np.clip(np.rint(rgb), 0, 255).astype(np.uint8), 'RGB').save(path, 'WEBP', quality=quality, method=6)
 
 
-def felt(path):
-    n = 384
-    xx, yy = grid(n)
-    ridge = np.maximum(np.cos(TAU * 6 * (xx + yy) / n), np.cos(TAU * 6 * (xx - yy) / n)) ** 24  # quilt stitches on the diagonals
-    puff = 0.5 + 0.5 * np.cos(TAU * 6 * xx / n) * np.cos(TAU * 6 * yy / n)  # soft quilted pillows between the stitches
-    height = 1.1 * ridge + 0.9 * puff + 0.6 * grain(n, n, 20261224)
-    light = lit(height)
-    base = np.array([15, 70, 49], float)
-    glow = np.array([150, 225, 175], float)
-    rgb = base * light[..., None] + glow * (0.09 * ridge + 0.03 * puff)[..., None]
-    save_rgb(rgb, path, 84)
-
-
 def back(path):
     w, h = 256, 358
     xx, yy = grid(w, h)
@@ -88,34 +69,6 @@ def back(path):
     rgb = np.where(medal[..., None], deep * light[..., None], rgb)
     rgb = np.where((ring | diamond | gold_edge)[..., None], gold * light[..., None], rgb)
     save_rgb(rgb, path, 88)
-
-
-def chip(path):
-    n = 256
-    xx, yy = grid(n)
-    c = (n - 1) / 2
-    x, y = xx - c, yy - c
-    r = np.hypot(x, y)
-    theta = np.arctan2(y, x)
-    edge_alpha = np.clip(124.5 - r, 0, 1)
-    height = np.zeros_like(r)
-    body = np.array([22, 108, 72], float)
-    gold = np.array([226, 180, 80], float)
-    white = np.array([244, 240, 230], float)
-    inserts = (np.cos(12 * theta) > 0.80) & (r >= 102) & (r <= 122)
-    rim = (r >= 100) & (r <= 124)
-    centre = r <= 66
-    ring = (r >= 66) & (r <= 71)
-    rgb = body * (1 + 0.30 * (1 - r / 124))[..., None]
-    rgb = np.where(rim[..., None], gold, rgb)
-    rgb = np.where(inserts[..., None], white, rgb)
-    rgb = np.where(ring[..., None], gold, rgb)
-    rgb = np.where(centre[..., None], body * 1.25, rgb)
-    height = height + 0.9 * (r > 98) + 0.8 * inserts
-    light = lit(height + 0.02 * r)
-    rgb = rgb * light[..., None]
-    rgba = np.dstack([np.clip(np.rint(rgb), 0, 255), np.rint(edge_alpha * 255)]).astype(np.uint8)
-    Image.fromarray(rgba, 'RGBA').save(path, 'WEBP', quality=90, method=6)
 
 
 def suit_masks(n):
@@ -149,7 +102,7 @@ def suits(path):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for name, make in [('felt', felt), ('back', back), ('chip', chip), ('suits', suits)]:
+    for name, make in [('back', back), ('suits', suits)]:
         path = f'{OUT}/{name}.webp'
         make(path)
         print(path, os.path.getsize(path))
