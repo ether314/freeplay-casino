@@ -4300,8 +4300,11 @@ const scenarios = {
       await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
       await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
       // the first round with 24 XP brings a level-up and at least one achievement at once
-      await page.waitForFunction(() => document.querySelectorAll('.toast').length >= 2, null, { timeout: 8000 }).catch(() => {});
-      const round = await toastBoxes(page);
+      // read in the same step as they are seen: on a busy machine they can be gone by the next one
+      const round = await page.waitForFunction(() => {
+        const list = [...document.querySelectorAll('.toast')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent.slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
+        return list.length >= 2 && list;
+      }, null, { timeout: 20000 }).then((h) => h.jsonValue(), () => []);
       t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round));
       await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {});
       await page.evaluate(async () => {
