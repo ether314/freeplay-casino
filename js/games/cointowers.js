@@ -107,7 +107,7 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
       if (dead) return;
       sizes[p]++;
       draw(sizes);
-      if (i === 0 || !(reducedMotion() || store.turboOn())) sfx('coin'); // coins that land in a blur ring once
+      if (!reducedMotion() && !store.turboOn()) sfx('coin'); // one per landing; in a blur the result's effect plays alone
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 400);
     if (dead) return;

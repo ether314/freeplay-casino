@@ -98,7 +98,7 @@ export function mountRow(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
       show(i, dice[i]);
-      if (i === 0 || !(reducedMotion() || store.turboOn())) sfx('coin'); // coins that land in a blur ring once
+      if (!reducedMotion() && !store.turboOn()) sfx('coin'); // one per landing; in a blur the result's effect plays alone
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
     if (dead) return;

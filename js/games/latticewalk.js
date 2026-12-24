@@ -96,7 +96,7 @@ export function mountWalk(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       prev.querySelector('b').textContent = pr === r ? '→' : '↓';
       tiles[r * N + c].classList.add('here');
       if (s > 1) tiles[pr * N + pc].classList.remove('here');
-      if (s === 1 || !(reducedMotion() || store.turboOn())) sfx('coin'); // coins that land in a blur ring once
+      if (!reducedMotion() && !store.turboOn()) sfx('coin'); // one per landing; in a blur the result's effect plays alone
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
     if (dead) return;

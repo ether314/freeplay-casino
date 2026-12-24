@@ -1,5 +1,5 @@
 // Checks that a game event plays its own effect, not the button click: a lost round plays one 'lose', a dice throw one 'dice', coins that
-// land 'coin' (one by one, or once when they land in a blur) and the Press Your Win toss 'flip'. With reduced motion the throw and the
+// land 'coin' (one by one) and the Press Your Win toss 'flip'. With reduced motion the throw, the coins and the
 // toss are silent, so the result's effect plays alone. First it reads every file in js/games
 // (tightrope.js, another session's, is left out), then it plays sample routes and reads window.__sfxLog.
 // Usage: node tools/playtest/game-event-sounds.cjs      (about a minute; run from anywhere, needs Playwright with Chromium)
@@ -113,12 +113,12 @@ server.listen(0, '127.0.0.1', async () => {
       }
     }
 
-    // coins: one sound for each that lands, one for the lot when they arrive at once
+    // coins: one sound for each that lands; none with reduced motion, where they arrive at once
     for (const [route, coins] of [['headsrow', () => 8], ['cointowers', () => 6], ['latticewalk', (r) => r.path.split(',').length - 1]]) {
       for (const motion of ['no-preference', 'reduce']) {
         const { page, context } = await open(route, motion);
         const r = await round(page);
-        const want = motion === 'reduce' ? 1 : coins(r);
+        const want = motion === 'reduce' ? 0 : coins(r);
         check(count(r.log, 'coin') === want, `${route} (${motion}): wanted ${want} coin sounds, logged ${r.log.join(',')}`);
         await context.close();
       }
