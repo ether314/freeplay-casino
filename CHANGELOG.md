@@ -11,6 +11,10 @@
 - "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
 - Importing a file that holds nothing new says so.
 
+## Art lane: a machine screen for Video Poker (2026-12-24)
+
+- Video Poker's pay table sits behind a rendered black, chrome and brass bezel, like the glass of a real machine.
+
 ## Art lane: Andar Bahar on a real table (2026-12-24)
 
 - Andar Bahar's cards lie on woven felt in the padded leather and mahogany rail.
@@ -48,6 +52,11 @@
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
+
+## Art lane: brighter bombs and a clearer Gem Rush win meter (2026-12-24)
+
+- The bombs in Mines, Whack-a-Gem and Gem Catch are rendered with a rim light, so the black iron stands out from dark tiles.
+- Gem Rush's WIN amount sits in a dark meter window with a thin gold edge, so the gold digits are easy to read after a win.
 
 ## Art lane: Lucky Numbers draws real balls (2026-12-24)
 

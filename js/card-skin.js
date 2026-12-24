@@ -51,6 +51,7 @@ const STAGES = [
   ['.rl-top', 'css/roulettestage.css'],
   ['.kn-board', 'css/kenoballs.css'],
   ['.pg-medal', 'css/medalskin.css'], // the progress page's achievement medals (css/medalskin.css, assets/pieces/pg-medals.webp)
+  ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)
   ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
   ['.wheel-game', 'css/wheelstage.css'],

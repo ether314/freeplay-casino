@@ -1,0 +1,14 @@
+/* Video Poker's pay table is the glass of a machine (art lane, 2026-12-24; assets/table/vp-bezel.webp, tools/assets/vp-bezel.py): black lacquer,
+   chrome and brass, screwed at the corners, with a slant of light across the glass. Drawn as a border image that reaches a little outside the box.
+   Loaded on demand by js/card-skin.js. */
+html body .vp-pays {
+  border: 2px solid transparent;
+  border-image: url('../assets/table/vp-bezel.webp') 96 / 20px / 9px round;
+  padding: 12px;
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, 0.11) 0, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0) 30.5%) padding-box,
+    radial-gradient(ellipse at 50% 30%, #1a2f8a, #0b1650 62%, #060c30) padding-box;
+  box-shadow: 0 14px 22px -10px rgba(20, 10, 50, 0.55);
+}
+@media (max-width: 480px) { html body .vp-pays { border-image-width: 14px; border-image-outset: 5px; padding: 8px; } }
+@media (orientation: landscape) and (max-height: 430px) { html body .vp-pays { border-image-width: 9px; border-image-outset: 2px; padding: 5px 6px; } }
