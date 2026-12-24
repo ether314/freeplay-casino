@@ -17804,3 +17804,4 @@ DONE session 1: shoe and tray in the wide card rows (css/shoeskin.css; check: st
 TAKEN session 1 (2026-12-24): croupier chip stacks and rake on the roulette stage (wide screens).
 RESULT 2026-12-24 (galileo): Sunny is rendered (tools/assets/mascot.py; --mark for the header; --finish encodes near-lossless, 42 dB or better). A phone loads 47 KB (330 px copy), a desktop 2x screen 105 KB. The favicon and app icons are still the flat drawing.
 TAKEN galileo (2026-12-24): the app icons (the crown: favicon, home-screen and install icons) as a Blender render.
+RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (render, then --finish). Full color PNG: 256 colors banded the background. favicon.png is 9 KB; icon-512 is 257 KB and only fetched on install.

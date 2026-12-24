@@ -2,6 +2,11 @@
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
 
+## Art lane: a jeweled crown rendered for the app icon (2026-12-24)
+
+- The browser tab, home-screen and install icons are a 3D render of the crown, with a velvet cap, cut stones and beaded gold, in place of the flat
+  drawing.
+
 ## Features lane: quiet unlocks and weekly links (2026-12-24)
 
 - With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.

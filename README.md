@@ -601,8 +601,8 @@ The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built 
 - **The coin** (`tools/assets/coin.py`) is built with `pip install bpy`, then `python tools/assets/coin.py`. Its raised ₿ is set in
   Inter ExtraBold (SIL Open Font License 1.1, licence in `assets/fonts/INTER-OFL.txt`): install the `fonts-inter` package or set
   `COIN_FONT` to the font file. The reel sprite is then re-rendered with `python tools/assets/sprite.py assets/3d/coin-gold.glb assets/symbols-3d/coin.png`.
-- **Plain-Python generators** (no Blender needed): `girls.py` the character busts and the scatter star, `coinfaces.py` the Coin Flip faces and `icons.py` the app
-  icon. Every generator and the files it writes are listed in `docs/lanes/art.md`.
+- **Plain-Python generators** (no Blender needed): `girls.py` the character busts and the scatter star, and `coinfaces.py` the Coin Flip faces. Every generator
+  and the files it writes are listed in `docs/lanes/art.md`. The app icon is a Blender render (`tools/assets/crown-icon.py`).
 - **Guards for the art:** `node tools/assets/check-all.cjs --quick` (about 3 minutes; the full run is about 20) checks that every referenced asset exists and loads, that no CSS 3D flip has been flattened by a filter, that the lobby
   hero is never cut off by its card, that the 3D and flat reels land on the symbols the game's own math says, that no raster image is drawn soft on a 2x screen, and that all text has at least 4.5:1 contrast against what is behind it. Each guard is a script in `tools/assets/` and is
   run with Playwright and Chromium. Two more tools report rather than fix: `node tools/assets/weight.cjs` (each route's cold gzipped first-load weight, with `--budget` limits) and
