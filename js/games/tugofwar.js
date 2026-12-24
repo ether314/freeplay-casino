@@ -113,7 +113,7 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       c.querySelector('.tgw-move').textContent = mv > 0 ? `+${mv}` : String(mv);
       placeFlag(g.flag[i + 1]);
       sumEl.textContent = `Flag: ${g.flag[i + 1] > 0 ? '+' : ''}${g.flag[i + 1]}`;
-      sfx('click');
+      if (!reducedMotion() && !store.turboOn()) sfx('tick');
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
     if (dead) return;
