@@ -418,10 +418,15 @@ export function setRealityMinutes(m) {
   emit();
 }
 
+/** Starts a break, or leaves the running one if it ends later: a new choice never shortens a break. Returns false then. */
 export function startBreak(minutes) {
-  state.breakUntil = minutes === 'day' ? nextMidnight() : Date.now() + minutes * 60000;
+  sync(); // another tab may have saved a longer one
+  const until = minutes === 'day' ? nextMidnight() : Date.now() + minutes * 60000;
+  const longerRuns = state.breakUntil > until;
+  if (!longerRuns) state.breakUntil = until;
   save();
   emit();
+  return !longerRuns;
 }
 
 /** js/main.js calls this once a second while the page is visible. */
