@@ -6,8 +6,11 @@
 //   - after Deal, cards are drawn beside each hand label (the pixels right of each label changed), each label is on the stage and ends
 //     left of its hand, and a far corner of the picture did not change (nothing else was redrawn over it);
 //   - no page error.
+// And in every picture file: the shoe shows the pack standing in it (pale card edges where a closed black box was), and the discard tray is
+// clear (the cloth shows green through its back wall, where a red block was) with face-down cards on its floor (red backs, cream borders).
 //
-// Usage: node tools/playtest/blackjack-table.cjs [--shots DIR]     (from the repo root; headless, about a minute; exit 0 when all hold)
+// Usage: node tools/playtest/blackjack-table.cjs [--shots DIR | --art]     (from the repo root; headless, about a minute; exit 0 when all hold)
+// --art checks only the picture files (the shoe and the tray), in seconds.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -15,6 +18,7 @@ const { chromium } = require('playwright');
 
 const argv = process.argv.slice(2);
 const SHOTS = argv.includes('--shots') ? argv[argv.indexOf('--shots') + 1] : '';
+const ART_ONLY = argv.includes('--art');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
@@ -70,7 +74,7 @@ server.listen(0, '127.0.0.1', async () => {
   const port = server.address().port;
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const fails = [];
-  for (const c of CASES) {
+  for (const c of ART_ONLY ? [] : CASES) {
     const tag = `${c.route} ${c.w}x${c.h}${c.dpr ? ' at ' + c.dpr + 'x' : ''}`;
     const fail = (m) => { fails.push(`${tag}: ${m}`); };
     const page = await browser.newPage({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: c.dpr || 1 });
@@ -207,7 +211,7 @@ server.listen(0, '127.0.0.1', async () => {
   // The table before its picture has loaded, and where it cannot load: the flat felt. On a phone held sideways the bet bar, then Hit and Stand,
   // must still be on screen beside it (since 2026-12-14; stacked, Deal ended at 631 px on a 390 px tall screen). The picture is blocked to hold that state.
   const FLAT = [{ route: 'blackjack', w: 844, h: 390 }, { route: 'blackjackboost', w: 667, h: 375 }, { route: 'blackjack', w: 568, h: 320 }];
-  for (const c of FLAT) {
+  for (const c of ART_ONLY ? [] : FLAT) {
     const tag = `${c.route} ${c.w}x${c.h} without the picture`;
     const fail = (m) => { fails.push(`${tag}: ${m}`); };
     const page = await browser.newPage({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: 1 });
@@ -241,8 +245,45 @@ server.listen(0, '127.0.0.1', async () => {
     }
     await page.close();
   }
+  // The shoe and the tray in the picture files themselves: each patch is [x0, y0, x1, y1] as shares of the picture.
+  const PATCH = {
+    wide: { pack: [0.755, 0.2, 0.775, 0.23], wall: [0.2, 0.19, 0.21, 0.2], floor: [0.19, 0.22, 0.29, 0.34] },
+    tall: { pack: [0.91, 0.26, 0.94, 0.28], wall: [0.085, 0.238, 0.1, 0.248], floor: [0.0, 0.25, 0.1, 0.38] },
+  };
+  const FILES = ['wide-base', 'wide-base-1280', 'wide-boost', 'wide-boost-1280', 'tall-base', 'tall-boost'];
+  const art = await browser.newPage();
+  await art.goto(`http://127.0.0.1:${port}/assets/blackjack/table-wide-base.webp`);
+  for (const file of FILES) {
+    const tag = `table-${file}.webp`;
+    const seen = await art.evaluate(async ({ src, patch }) => {
+      const img = new Image();
+      await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = src; });
+      const cv = document.createElement('canvas');
+      cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+      const g = cv.getContext('2d');
+      g.drawImage(img, 0, 0);
+      const share = ([x0, y0, x1, y1], test) => {
+        const d = g.getImageData(Math.round(x0 * cv.width), Math.round(y0 * cv.height), Math.round((x1 - x0) * cv.width), Math.round((y1 - y0) * cv.height)).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (test(d[i], d[i + 1], d[i + 2])) n++;
+        return n / (d.length / 4);
+      };
+      const cream = (r, gr, b) => r > 150 && gr > 140 && b > 120 && r - b < 60;
+      return {
+        pack: share(patch.pack, cream),
+        wall: share(patch.wall, (r, gr) => gr - r > 25),
+        back: share(patch.floor, (r, gr, b) => r > 110 && r - gr > 60 && r - b > 50),
+        border: share(patch.floor, cream),
+      };
+    }, { src: `/assets/blackjack/${tag}`, patch: PATCH[file.slice(0, 4)] });
+    if (seen.pack < 0.6) fails.push(`${tag}: the shoe shows no pack (${(seen.pack * 100).toFixed(0)}% card edges where the pack stands)`);
+    if (seen.wall < 0.6) fails.push(`${tag}: the discard tray is not clear (${(seen.wall * 100).toFixed(0)}% of its back wall shows the cloth)`);
+    if (seen.back < 0.08 || seen.border < 0.02) fails.push(`${tag}: no cards in the discard tray (${(seen.back * 100).toFixed(0)}% card back, ${(seen.border * 100).toFixed(1)}% cream border)`);
+    console.log(`${tag}: pack ${(seen.pack * 100).toFixed(0)}%, clear wall ${(seen.wall * 100).toFixed(0)}%, card back ${(seen.back * 100).toFixed(0)}%, border ${(seen.border * 100).toFixed(1)}%`);
+  }
+  await art.close();
   await browser.close();
   server.close();
   if (fails.length) { console.log('BLACKJACK TABLE: ' + fails.length + ' problem(s)\n  ' + fails.join('\n  ')); process.exit(1); }
-  console.log('BLACKJACK TABLE: clean (' + CASES.length + ' stages, ' + FLAT.length + ' without the picture)');
+  console.log(ART_ONLY ? `BLACKJACK TABLE: clean (${FILES.length} pictures)` : 'BLACKJACK TABLE: clean (' + CASES.length + ' stages, ' + FLAT.length + ' without the picture)');
 });
