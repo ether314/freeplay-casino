@@ -17812,3 +17812,5 @@ TAKEN bold-lovelace (2026-12-24): item 4, the weekly challenge rosettes.
 RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (render, then --finish). Full color PNG: 256 colors banded the background. favicon.png is 9 KB; icon-512 is 257 KB and only fetched on install.
 
 DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/chipstackskin.css, from 1240 px; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
