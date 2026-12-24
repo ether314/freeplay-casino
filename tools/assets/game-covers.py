@@ -25,6 +25,7 @@ COLORS = {
     "horses": ("#2e9a4a", "#06240f"), "gemstack": ("#5a4ac8", "#120c38"), "gembreaker": ("#8a3ab8", "#220a34"), "reaction": ("#6a52c8", "#160c3a"),
     "plinko": ("#19c3d6", "#032a33"), "keno": ("#c9822a", "#2e1502"), "mines": ("#1f9e58", "#043018"), "wheel": ("#c4971c", "#2c1d02"),
     "catch": ("#3a5ab8", "#0c1238"), "stack": ("#b0508a", "#2a0c2c"), "whack": ("#7a4ac0", "#1a0c34"), "memory": ("#b0405a", "#2c0a16"),
+    "coinflip": ("#d98a1c", "#3a1a02"), "videopoker": ("#2c4cc0", "#070d2e"), "respinwheel": ("#7a3ab0", "#14062a"),
 }
 
 
@@ -897,15 +898,15 @@ def s_nextcard():
     prism(arrow_points(1.45, 0.34, 0.86, 0.6), 0.22, steel(0.16), (0.0, -0.88, 0.1), (0, 0, 180), round_=0.05)
 
 
-def coin(r, loc, rot, letter):
+def coin(r, loc, rot, letter, metal=None, ink="#8a5608"):
     holder = link(bpy.data.objects.new("coin", None))
-    g = gold(0.2)
+    g = metal or gold(0.2)
     cyl(r, r * 0.2, g, verts=96, round_=r * 0.03).parent = holder
     for i in range(84):  # the reeded edge
         a = 2 * math.pi * i / 84
         cyl(r * 0.016, r * 0.19, g, (r * math.cos(a), r * math.sin(a), 0), verts=8, round_=0).parent = holder
     ring(r * 0.84, r * 0.045, g, (0, 0, r * 0.1)).parent = holder
-    dark = mat("#8a5608", 0.3, metal=1.0)
+    dark = mat(ink, 0.3, metal=1.0)
     if letter == "*":
         prism(star_points(r * 0.52, r * 0.23), r * 0.09, dark, (0, 0, r * 0.08), round_=r * 0.02).parent = holder
     else:
@@ -1345,6 +1346,76 @@ def s_gembreaker():
     for s in (-1, 1):
         cyl(0.27, 0.34, gold(0.12), (0.4 + s * 1.22, -0.1, 0.45), (0, 90, 0), round_=0.12)
         stone(0.15, "#e82038", (0.4 + s * 1.22, -0.36, 0.45))
+
+
+def s_coinflip():
+    """A gold coin caught mid-toss over a resting silver one and gold one: the game's two faces, H and T."""
+    studio(16, 8.4, (0, 0, 1.95))
+    coin(1.42, (0.0, 0.0, 2.5), (72, -14, 20), "H")
+    coin(0.86, (-2.55, 0.1, 0.2), (12, -6, -18), "T", steel(0.16), "#46535c")
+    coin(0.86, (2.55, -0.2, 0.3), (20, 9, 14), "H")
+    streak = mat("#fff0c8", 0.4, emit=1.3)
+    for r, a0, a1 in ((1.82, 118, 168), (2.12, 128, 160), (1.82, -62, -12), (2.12, -52, -20)):
+        tube([(r * math.cos(math.radians(a)), 0.0, 2.5 + r * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 5)], 0.028, streak, smooth=False)
+    for x, z, q in ((-2.4, 3.5, 0.2), (2.55, 3.3, 0.26), (2.0, 1.55, 0.13), (-1.9, 1.5, 0.11)):
+        prism(star_points(q, q * 0.3, 4), 0.02, mat("#ffffff", 0.3, emit=2.5), (x, 0, z), (90, 0, 0), round_=0)
+
+
+def s_videopoker():
+    """A held hand: five spades to the ace, the king and ace pushed up with their HELD plates, as the game shows a hold."""
+    studio(12, 8.2, (0, 0, 1.55))
+    for i, rank in enumerate(("10", "J", "Q", "K", "A")):
+        held = rank in ("K", "A")
+        x, fan = (i - 2) * 1.34, (i - 2) * 3.2
+        z = 1.52 - abs(i - 2) * 0.07 + (0.34 if held else 0.0)
+        card(os.path.join(FACES, rank + "s.png"), 1.28, 1.8, (x, -0.02 * i, z), (74, fan, 0))
+        if held:
+            box((1.04, 0.16, 0.4), gold(0.2), (x, -0.22, 0.34), round_=0.09)
+            text("HELD", 0.29, mat("#3a1c00", 0.4), (x, -0.31, 0.34), (90, 0, 0), depth=0.012)
+
+
+def s_respinwheel():
+    """Respin Wheel: its twelve sectors in the game's order with the Calm pays, the two Respin sectors in green, on a brass rim with lamps, and the arrow that sends it round again."""
+    studio(9, 9.9, (0, 0, 3.12))
+    R, zc = 2.4, 3.05
+    holder = link(bpy.data.objects.new("wheel", None))
+    b, g = brass(), gold(0.16)
+
+    def at(r, deg, z=0.0):
+        return (r * math.sin(math.radians(deg)), r * math.cos(math.radians(deg)), z)
+
+    pays = (0, 1, 0, 0.4, 2, 0, 0.4, 4.2, 0, 1.6)  # js/games/respinwheel-math.js PAYS and WHEEL
+    for s, prize in enumerate((0, 1, 2, -1, 3, 4, 5, 6, 7, -1, 8, 9)):
+        start, mid = s * 30, s * 30 + 15
+        color = "#119a58" if prize < 0 else "#e8930c" if pays[prize] == 4.2 else ("#3a2168" if s % 2 == 0 else "#7440c8")
+        pts = [(0, 0)] + [at(R, start + 30 * j / 10)[:2] for j in range(11)]
+        prism(pts, 0.24, lacquer(color, 0.14), round_=0.008).parent = holder
+        tube([(0, 0, 0.25), at(R, start, 0.25)], 0.026, g, smooth=False).parent = holder
+        label = "\u21bb" if prize < 0 else "0" if pays[prize] == 0 else f"{pays[prize]:g}\u00d7"
+        turn = (90 - mid + 180) % 360 - 180
+        turn = turn + 180 if turn > 90 else turn + 180 if turn < -90 else turn
+        text(label, 0.56 if prize < 0 else 0.33, mat("#fff6da", 0.35, emit=0.25), at(1.76, mid, 0.265), (0, 0, turn), depth=0.012).parent = holder
+    ring(R + 0.12, 0.19, b, (0, 0, 0.16)).parent = holder
+    ring(R - 0.04, 0.035, g, (0, 0, 0.27)).parent = holder
+    on, dim = mat("#fff2c0", 0.3, emit=3.2), mat("#ffc454", 0.3, emit=0.9)
+    for k in range(24):
+        sphere(0.072, on if k % 2 == 0 else dim, at(R + 0.12, k * 15 + 7.5, 0.36)).parent = holder
+        sphere(0.04, steel(0.12), at(R - 0.17, k * 15, 0.31)).parent = holder
+    lathe([(0.0, 0.22), (0.56, 0.24), (0.56, 0.32), (0.42, 0.38), (0.3, 0.36), (0.22, 0.5), (0.1, 0.58), (0.0, 0.6)], g, (0, 0, 0)).parent = holder
+    ring(0.46, 0.05, b, (0, 0, 0.36)).parent = holder
+    holder.location = (0, 0, zc)
+    holder.rotation_euler = (math.radians(90), 0, 0)
+    box((0.5, 0.3, zc), walnut(), (0, 0.3, zc / 2), round_=0.08)
+    lathe([(0.0, 0), (1.55, 0), (1.62, 0.16), (1.2, 0.3), (0.55, 0.42), (0.0, 0.45)], walnut(), (0, 0.2, 0))
+    ring(1.42, 0.05, b, (0, 0.2, 0.22))
+    prism([(-0.3, 0.42), (0.3, 0.42), (0.0, -0.3)], 0.14, g, (0, -0.42, zc + R + 0.08), (90, 0, 0), round_=0.04)
+    sphere(0.14, lacquer("#d8102c", 0.05), (0, -0.6, zc + R + 0.3))
+    green = mat("#3be08a", 0.2, coat=1.0, emit=0.35)  # the go-again arrow, curling beside the wheel
+    arc = [(3.45 + 0.78 * math.cos(math.radians(a)), -0.2, 1.75 + 0.78 * math.sin(math.radians(a))) for a in range(40, 331, 10)]
+    tube(arc, 0.17, green, smooth=False)
+    a = math.radians(40)
+    tip = (3.45 + 0.78 * math.cos(a), -0.2, 1.75 + 0.78 * math.sin(a))
+    prism([(-0.4, 0.0), (0.4, 0.0), (0.0, 0.56)], 0.24, green, (tip[0], -0.08, tip[2]), (90, -(180 + 40), 0), round_=0.05)
 
 
 def s_reaction():

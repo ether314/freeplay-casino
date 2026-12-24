@@ -35,15 +35,15 @@ server.listen(0, '127.0.0.1', async () => {
     const GEM = '.art-machine:not(.art-boost):has(> img[src*="tile-gem-rush"])';
     const BOOST = '.art-machine.art-boost:has(> img[src*="tile-gem-rush"])';
     const read = async (sel) => page.evaluate((s) => {
-      const art = document.querySelector(s);
+      const art = document.querySelector('.tile ' + s);
       if (!art) return null;
       return { crest: getComputedStyle(art, '::before').backgroundImage };
     }, sel);
-    // the lobby builds a tile's picture when the tile comes into view, so each tile is scrolled to before it is read
-    await page.locator('a[href="#/slots"]').scrollIntoViewIfNeeded();
+    // the lobby builds a tile's picture when the tile comes into view, so each grid tile is scrolled to before it is read (the shelves above link to the same games)
+    await page.locator('a.tile[href="#/slots"]').scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     const gem = await read(GEM);
-    await page.locator('a[href="#/slotsboost"]').scrollIntoViewIfNeeded();
+    await page.locator('a.tile[href="#/slotsboost"]').scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
     const boost = await read(BOOST);
     // the tile crests are size-suffixed copies (crest-gem-128, -288, -320; crest-gem-boost-128, -288, -320); the gold check excludes the copper ones

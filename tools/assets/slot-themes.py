@@ -413,7 +413,9 @@ body:has({every}) {{
     content: '';
     position: absolute;
     left: 50%;
+    top: auto;
     bottom: 100%;
+    transform: none; /* css/scene.css's older crest for Gem Rush moves this same ornament with a transform: the two added up and laid it over the title */
     width: min(330px, 84vw);
     aspect-ratio: 330 / 118;
     translate: -50% 4px;
@@ -422,9 +424,8 @@ body:has({every}) {{
     filter: drop-shadow(0 4px 0 var(--w-drop));
     animation: bwpop 0.8s cubic-bezier(.2, 1.6, .4, 1) 0.15s backwards;
   }}
-}}
-@media (prefers-reduced-motion: reduce) {{
-  body:has(.game) .bw:not(.star-card) .bw-inner::after {{ animation: none; }}
+  /* inside the block, so it weighs as much as the rule above and wins */
+  @media (prefers-reduced-motion: reduce) {{ .bw:not(.star-card) .bw-inner::after {{ animation: none; }} }}
 }}
 """)
     return "".join(o)

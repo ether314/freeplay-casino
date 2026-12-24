@@ -67,7 +67,12 @@ Next: (24) run `--money`, `--listed`, `--double` and `--break` again after other
 for that route and mode (20 seeded rounds each). Calm: 408 ON, 0 OFF, 61 with no table it can read, 6 whose rounds add several wins, 18 with
 no bet, 6 with no win. Wild: all 170 Wild routes ON (the four for Multiplier Duo and Ring Echo after it learned their format); result lines
 there match the money (only Multiplier Duo's two are unread). It catches a Calm table paid in Wild and the old Red Five bug when planted.
-Next: (26) `--break`, `--double` and leaving mid-round with `--wild`, so the stake rules are proved on the Wild tables too.
+(26) DONE: leaving, closing the tab, a break and a double tap with `--wild`, on all 170 Wild routes: 170 clean in each of the four.
+(27) DONE: in Wild mode each paying multiple is on the screen or in the Paytable (170 routes), and every Paytable shows Calm and Wild.
+(28) DONE: `leave-check --switch` presses the other pay table over and over while a round is open: on all 170 routes, starting from Calm and
+from Wild, the choice never moved and the round paid the same. It reports SWITCHED when a game's lock is taken out.
+Next: (29) the same for the other controls a player can change mid-round (bet chips, ½, 2×, Clear, choice buttons) on every route: the
+round must pay what it pays left alone.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

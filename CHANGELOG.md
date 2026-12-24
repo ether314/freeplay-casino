@@ -6,13 +6,30 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: real dice on the face buttons (2026-12-24)
+
+- Double Pick and Triple Pick show six rendered dice, face on, to choose from.
+
+## Art lane: the Chest button reads clearly again (2026-12-24)
+
+- The little chest picture no longer covers the word "Open" on the lobby's Chest button.
+
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.
 
+## Art lane: rendered lobby cards for Coin Flip, Video Poker and Respin Wheel (2026-12-24)
+
+- Their cards in the lobby (and the Boost ones) are now renders: a tossed gold coin, a held royal flush and the twelve-sector wheel.
+
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
+
+## Art lane: the Gem Rush big-win gems stay clear of the words (2026-12-24)
+
+- On a Gem Rush big win the three gems above the card had slid down over the win's title. They sit above it again.
+- With reduced motion on, the ornament on any slot's big-win card now appears without popping in.
 
 ## Art lane: rendered tiles for Tile Match (2026-12-24)
 
