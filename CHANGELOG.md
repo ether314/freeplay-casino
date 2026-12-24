@@ -1,3 +1,7 @@
+## Features lane: quieter on the battery (2026-12-24)
+
+- A screen left alone now does almost no work in the background.
+
 ## Features lane: a lighter lobby (2026-12-24)
 
 - Going back to the lobby again and again no longer uses more and more memory.

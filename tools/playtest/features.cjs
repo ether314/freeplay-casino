@@ -3191,6 +3191,22 @@ const scenarios = {
     t.check('six lobby visits keep nothing behind', b.nodes - a.nodes < 1500 && b.listeners - a.listeners < 20, JSON.stringify({ before: a, after: b }));
   },
 
+  async idlework(t) {
+    // A page nobody is touching asks for no frame after frame: no hidden particle layer, no meter loop over silence.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    await page.waitForTimeout(1500);
+    const got = await page.evaluate(async () => {
+      let n = 0;
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (f) => { n++; return raf(f); };
+      await new Promise((r) => setTimeout(r, 3000));
+      window.requestAnimationFrame = raf;
+      return { frames: n, dust: document.querySelectorAll('canvas.ambient').length };
+    });
+    t.check('three idle seconds ask for few frames and there is no hidden particle layer', got.frames < 45 && got.dust === 0, JSON.stringify(got));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
