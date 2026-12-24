@@ -143,6 +143,7 @@ def metal(name, colour, roughness):
 
 
 brass = metal('brass', (0.78, 0.55, 0.2, 1.0), 0.34)
+trim = metal('trim', (0.5, 0.35, 0.13, 1.0), 0.55)  # satin and darker: bright hairlines shimmered in the lobby tile
 dark_brass = metal('dark_brass', (0.3, 0.2, 0.08, 1.0), 0.4)
 
 # the curtain at the back, hanging in folds; a little of its own light keeps the folds from going black
@@ -178,19 +179,19 @@ for k in range(12):
         return (x0 + WIDE * u, FRONT_Y - 0.12 * belly - 0.04 * math.sin(math.pi * v), FRONT_Z + 0.1 * belly - drop * v)
 
     sheet(f'valance{k}', 24, 4, valance, mat)
-    cord(f'trim{k}', [valance(i / 32, 1.0) for i in range(33)], 0.045, brass)
-cord('front', [(-9.0 + 18.0 * i / 300, FRONT_Y - 0.12 * abs(math.sin(math.pi * (18.0 * i / 300) / WIDE)), FRONT_Z + 0.02 + 0.1 * abs(math.sin(math.pi * (18.0 * i / 300) / WIDE))) for i in range(301)], 0.075, brass)
+    cord(f'trim{k}', [valance(i / 32, 1.0) for i in range(33)], 0.055, trim)
+cord('front', [(-9.0 + 18.0 * i / 300, FRONT_Y - 0.12 * abs(math.sin(math.pi * (18.0 * i / 300) / WIDE)), FRONT_Z + 0.02 + 0.1 * abs(math.sin(math.pi * (18.0 * i / 300) / WIDE))) for i in range(301)], 0.085, trim)
 
 # bulbs in brass sockets on a slack wire under the valance
 bulb_cols = [(1.0, 0.66, 0.12), (1.0, 0.12, 0.5), (0.1, 0.68, 1.0)]
 wire = []
-for k in range(21):
-    x = -8.0 + k * 0.8
+for k in range(17):
+    x = -8.0 + k * 1.0
     z = 3.12 - 0.05 * (k % 2)
     wire.append((x, -1.45, z + 0.14))
-    cylinder((x, -1.45, z + 0.08), 0.075, 0.13, dark_brass)
+    cylinder((x, -1.45, z + 0.09), 0.095, 0.15, dark_brass)
     col = bulb_cols[k % 3] + (1.0,)
-    ball((x, -1.45, z - 0.08), 0.13, material(f'bulb{k}', col, roughness=0.2, emission=col, strength=1.0))
+    ball((x, -1.45, z - 0.09), 0.17, material(f'bulb{k}', col, roughness=0.2, emission=col, strength=1.0))
 cord('wire', wire, 0.022, dark_brass)
 
 # two turned posts
@@ -198,7 +199,7 @@ post = wooden('post', (0.07, 0.025, 0.01, 1.0), (0.2, 0.09, 0.035, 1.0))
 for x in (-6.75, 6.75):
     cylinder((x, -0.9, 0.0), 0.24, 8.4, post)
     for z, r in ((2.55, 0.34), (2.32, 0.29), (-2.35, 0.29), (-2.6, 0.34)):
-        cylinder((x, -0.9, z), r, 0.14, brass)
+        cylinder((x, -0.9, z), r, 0.14, trim)
     ball((x, -1.14, 0.1), 0.11, brass)
 
 # the counter: three planks, a brass rail on brackets and a lip, on a dark backing so the curtain does not show between them
@@ -207,7 +208,7 @@ planks = wooden('planks', (0.085, 0.03, 0.012, 1.0), (0.27, 0.125, 0.045, 1.0))
 box((0.0, -1.35, -3.02), (18.0, 0.9, 0.2), planks, 0.07)
 for k in range(3):
     box((0.0, -1.2 + 0.06 * (k % 2), -3.45 - 0.62 * k), (18.0, 0.5, 0.58), planks, 0.06)
-cylinder((0.0, -1.85, -2.82), 0.085, 18.0, brass, (0, math.radians(90), 0))
+cylinder((0.0, -1.85, -2.82), 0.1, 18.0, trim, (0, math.radians(90), 0))
 for x in (-6.0, -3.0, 0.0, 3.0, 6.0):
     cylinder((x, -1.72, -2.92), 0.055, 0.3, dark_brass, (math.radians(55), 0, 0))
     ball((x, -1.48, -3.45), 0.085, brass)

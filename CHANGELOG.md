@@ -2,6 +2,11 @@
 
 - Your chip history now goes back as far as it is kept: "Show 40 older moves" under the list, up to 200.
 
+## Art lane: a real carnival booth for Whack-a-Gem and High Striker (2026-12-24)
+
+- The stall behind Whack-a-Gem and High Striker (and the Whack lobby card) now has a sagging striped awning with a scalloped, gold-trimmed edge,
+  bulbs in brass sockets, a velvet curtain, two turned wooden posts and a plank counter with a brass rail, in place of flat color blocks.
+
 ## Features lane: mini-game pictures ready (2026-12-24)
 
 - Gems, slabs and cards are ready when a mini-game opens, so none appears blank in the middle of a round on a slow connection.
