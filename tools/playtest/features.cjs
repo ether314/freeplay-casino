@@ -4305,7 +4305,8 @@ const scenarios = {
         const list = [...document.querySelectorAll('.toast')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent.slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
         return list.length >= 2 && list;
       }, null, { timeout: 20000 }).then((h) => h.jsonValue(), () => []);
-      t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round));
+      const why = round.length >= 2 ? '' : await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); return JSON.stringify({ rounds: s.stats?.rounds, xp: s.xp, unlocked: Object.keys(s.achievements || {}), toasts: [...document.querySelectorAll('.toast')].map((e) => e.textContent.slice(0, 40)), roll: document.querySelector('.bet-line button')?.textContent, hash: location.hash, hidden: document.hidden }); });
+      t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round) + why);
       await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {});
       await page.evaluate(async () => {
         const ui = await import('/js/ui.js');

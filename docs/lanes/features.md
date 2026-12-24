@@ -268,6 +268,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **OPEN, intermittent: `toaststack` at 1280 (2026-12-24 02:4x).** In two full runs in a row no two pop-ups were up
+  together after the Dice round (`[]`, the second time within 20 s); it passes alone (6 of 6) and passed the next two
+  full runs. No app code had changed. The check now prints rounds, XP, unlocks and pop-ups when it fails: read those
+  before changing anything.
 - **Probes with nothing to fix (2026-12-24).** Pop-ups over the result card (one at a time, clear of the buttons), wider
   spacing with everything shown, Gem Pairs card names, the reset dialog's focus, and a round ending while hidden. Checks:
   `mgtoast`, `textspacingopen`, `cardnames`, `resetfocus`, `hiddenfinish`.
