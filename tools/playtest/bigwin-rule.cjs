@@ -73,7 +73,7 @@ function measure(pngPath, box) {
       const picTop = ir.top + parseFloat(cs.top) + ty, picH = parseFloat(cs.height);
       return { trimBottom: picTop + picH * 0.055, titleTop: tr.top, picTop, picH, w: tr.width, shown: cs.display !== 'none' };
     });
-    if (!tb || tb.w < 4) { failed.push(`${VW}px (no title: .bw-title or .bw-inner is not in the DOM)`); await context.close(); continue; }
+    if (!tb || tb.w < 4) { const msg = `${ROUTE} ${VW}px (no title: .bw-title or .bw-inner is not in the DOM)`; console.log(msg); failed.push(msg); await context.close(); continue; }
     if (!tb.shown) { console.log(`${ROUTE} ${VW}px: the ribbon is not drawn on this route (the slot plaque replaces it), so the title geometry does not apply here`); }
     else {
     const clear = tb.titleTop - tb.trimBottom;
