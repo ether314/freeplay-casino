@@ -71,13 +71,16 @@ function measure(pngPath, box) {
       const m = cs.transform.match(/matrix\(([^)]+)\)/);
       const ty = m ? parseFloat(m[1].split(',')[5]) : 0;
       const picTop = ir.top + parseFloat(cs.top) + ty, picH = parseFloat(cs.height);
-      return { trimBottom: picTop + picH * 0.055, titleTop: tr.top, picTop, picH, w: tr.width };
+      return { trimBottom: picTop + picH * 0.055, titleTop: tr.top, picTop, picH, w: tr.width, shown: cs.display !== 'none' };
     });
     if (!tb || tb.w < 4) { failed.push(`${VW}px (no title: .bw-title or .bw-inner is not in the DOM)`); await context.close(); continue; }
+    if (!tb.shown) { console.log(`${ROUTE} ${VW}px: the ribbon is not drawn on this route (the slot plaque replaces it), so the title geometry does not apply here`); }
+    else {
     const clear = tb.titleTop - tb.trimBottom;
     const titleLine = `${ROUTE} ${VW}px ribbon picture y ${tb.picTop.toFixed(1)} h ${tb.picH.toFixed(1)}: top trim ends ${tb.trimBottom.toFixed(1)}, title starts ${tb.titleTop.toFixed(1)}, clearance ${clear.toFixed(1)} css px`;
     console.log(titleLine);
     if (!(clear > 0)) failed.push(titleLine);
+    }
     const { gold, cream } = measure(pngPath, dev);
     const creamRows = cream.map((c, y) => (c > dev.w * 0.02 ? y : -1)).filter(y => y >= 0);
     // the digits' fill is cream; their brown 2 px stroke and dark shadow sit below the last cream row. Calibrated 2026-12-03 against a
