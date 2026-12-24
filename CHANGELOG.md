@@ -14,6 +14,10 @@ Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on s
 
 Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
 
+## Art lane: struck coins on Gem Rush's bet meter (2026-12-24)
+
+- The stack beside TOTAL BET is now one, three or five struck gold coins with reeded edges and the coin sign, not plain tan discs.
+
 ## Art lane: seed plaques for Bracket (2026-12-24)
 
 - Bracket's drawn seeds are porcelain plaques: gold for the top seed, blue for the second.
