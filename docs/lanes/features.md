@@ -90,12 +90,6 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Your numbers opened with a locked storage (private window that throws on write) says so once, at the top, not per
   press. Check: extend `fullstore` to the daily claims and the weekly buttons.
-- "Show all" buttons keep focus on themselves after the redraw they cause. Check: `showfocus`, all three.
-- The lobby's Chest and Bonus buttons say what they paid to a screen reader when pressed there. Check: `stripsaid`.
-- A mini-game left while its Start still says "Getting the pictures…" leaves no timer behind and opens cleanly the
-  next time. Check: `leaveearly`, with a held picture.
-- Arcade's records table at 320 px with 200% text keeps every cell readable without sideways scroll. Check:
-  `arcadebig`.
 
 
 
@@ -272,6 +266,13 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Arcade records at large text on a small phone (2026-12-24).** At 320 px and 200% text, Best printed over Plays, "This
+  week" and "Last five" were cut off, and "15 of 35 achievements" ran out of its card. Columns now drop to one as text
+  grows (three and two as before at normal size). `bigtext` had passed: it sees sideways scroll, not a spill inside a
+  box. Check: `arcadebig`, which measures each cell's letters against its box.
+- **Three more behaviors proved (2026-12-24).** "Show all" and "Show fewer" keep the keyboard's place (`showfocus`); the
+  lobby's Chest and Bonus say what they paid (`stripsaid`); a mini-game left before Start opened is clean next time
+  (`leaveearly`).
 - **Seen once, not reproduced (2026-12-24 ~11:30 UTC):** `cardsfit` reported that Quick Draw's round fetched
   `qd-domes.webp`, which the game preloads. It passed alone twice and the same half passed twice more. The check now
   prints each such request's starter and time; read those before changing anything.
