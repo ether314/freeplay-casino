@@ -3800,6 +3800,152 @@ const scenarios = {
     t.check('the round stays for the visit and the page says nothing is saved', best === scored && /not saving/.test(notice) && !/Not played/.test(row), JSON.stringify({ scored, best, notice: notice.slice(0, 40), row }));
   },
 
+  async fullclaims(t) {
+    // Storage full and claiming: each claim still counts for the visit, and the page says once that nothing is saved.
+    const W = await weekly();
+    const huge = { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], claimed: [] };
+    const page = await t.page({ seed: { week: huge } });
+    await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+    await open(page, t.base, '#/progress');
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.locator('.pg-chest-open').click();
+    await page.locator('[data-k="bonus"]').click();
+    for (const k of await page.locator('.pg-weekly-claim:enabled').evaluateAll((els) => els.map((e) => e.dataset.k))) await page.locator(`[data-k="${k}"]`).click();
+    await page.waitForTimeout(600);
+    const got = await page.evaluate(() => ({
+      notes: [...document.querySelectorAll('.view .pg-unsaved')].filter((e) => e.getClientRects().length).length,
+      offered: [...document.querySelectorAll('.pg-chest-open, [data-k="bonus"], .pg-weekly-claim')].filter((b) => !b.disabled).length,
+      toasts: [...document.querySelectorAll('.toast')].map((e) => e.textContent).filter((x) => /sav/i.test(x)).length,
+    }));
+    t.check('all five claims count, with one note and no repeats', got.notes === 1 && got.offered === 0 && got.toasts === 0 && errors.length === 0, JSON.stringify({ ...got, errors }));
+  },
+
+  async bigstart(t) {
+    // At 200% text on a small phone the score boxes and rules take a screen of their own: pressing Start must still leave
+    // the part you play with in view.
+    const parts = { whack: '.wg-hole', stack: '.st-board', memory: '.gp-card', reaction: '.qd-pad', catch: '.gc-basket', echo: '.ge-pad', strike: '.hs-gauge', lockpick: '.lp-digit', dig: '.gd-cell' };
+    const off = [];
+    for (const [id, sel] of Object.entries(parts)) {
+      const page = await t.page({ seed: {}, width: 320 });
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, t.base, '#/' + id);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      await page.waitForTimeout(400);
+      await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+      await page.waitForTimeout(900);
+      const seen = await page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); const top = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0; return { top: Math.round(r.top), bottom: Math.round(r.bottom), header: Math.round(top), view: innerHeight, shown: Math.round(Math.min(r.bottom, innerHeight) - Math.max(r.top, top)), tall: Math.round(r.height) }; }, sel);
+      if (seen.shown < Math.min(seen.tall, 60)) off.push([id, seen]);
+      await page.context().close();
+    }
+    t.check('the board is on screen once the round starts, in all nine', off.length === 0, JSON.stringify(off));
+  },
+
+  async spilldialogs(t) {
+    // The reset and break dialogs on the narrowest phone at 200% text: words in their boxes, every button can be
+    // brought on screen.
+    const read = (page) => page.evaluate(async () => {
+      const modal = document.querySelector('.modal');
+      if (!modal) return { none: true };
+      const box = modal.getBoundingClientRect();
+      const out = [];
+      const walk = document.createTreeWalker(modal, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.textContent.trim() || !n.parentElement.getClientRects().length) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        const over = Math.max(0, ...[...range.getClientRects()].map((r) => Math.max(r.right - box.right, box.left - r.left)));
+        if (over > 2) out.push(`${n.textContent.trim().slice(0, 20)} +${Math.round(over)}`);
+      }
+      const hidden = [...modal.querySelectorAll('button')].filter((b) => { b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return r.top < -2 || r.bottom > innerHeight + 2 || r.right > innerWidth + 2; }).map((b) => b.textContent);
+      return { out, hidden, buttons: modal.querySelectorAll('button').length };
+    });
+    const ok = (r) => !r.none && r.buttons > 0 && r.out.length === 0 && r.hidden.length === 0;
+    const big = (page) => page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const small = { width: 320, height: 568 };
+
+    const page = await t.page({ seed: { xp: 500 }, width: 320 });
+    await page.setViewportSize(small);
+    await open(page, t.base, '#/progress');
+    await big(page);
+    await page.locator('[data-k="reset"]').click();
+    await page.waitForSelector('.modal');
+    const reset = await read(page);
+    t.check('the reset dialog holds its words and buttons', ok(reset), JSON.stringify(reset));
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.modal', { state: 'detached' });
+
+    const shut = await t.page({ seed: { breakUntil: Date.now() + 86400000 }, width: 320 });
+    await shut.setViewportSize(small);
+    await open(shut, t.base, '#/');
+    await big(shut);
+    await shut.waitForSelector('.modal');
+    const lock = await read(shut);
+    t.check('and the break dialog', ok(lock), JSON.stringify(lock));
+  },
+
+  async bigsideways(t) {
+    // A phone held sideways with 200% text: every start card, and two result cards, keep all their words and buttons
+    // inside the stage (the stage cuts off what runs past it).
+    const read = (page) => page.evaluate(() => {
+      const stage = document.querySelector('.mg-stage').getBoundingClientRect();
+      const card = document.querySelector('.mg-overlay');
+      const cut = [...card.querySelectorAll('h3, p, button')].filter((e) => {
+        if (!e.getClientRects().length || e.closest('.sr-only')) return false;
+        e.scrollIntoView({ block: 'nearest' });
+        const r = e.getBoundingClientRect();
+        const s = document.querySelector('.mg-stage').getBoundingClientRect();
+        return r.top < s.top - 2 || r.bottom > s.bottom + 2 || r.left < s.left - 2 || r.right > s.right + 2;
+      }).map((e) => e.textContent.slice(0, 24));
+      return { cut, stage: Math.round(stage.height) };
+    });
+    const bad = [];
+    for (const id of ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig']) {
+      const page = await t.page({ seed: {} });
+      await page.setViewportSize({ width: 667, height: 375 });
+      await open(page, t.base, '#/' + id);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      await page.waitForTimeout(700);
+      const opening = await read(page);
+      if (opening.cut.length) bad.push([id, 'start', opening]);
+      if (id === 'strike' || id === 'lockpick') {
+        await start(page);
+        if (id === 'strike') for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+        else for (let i = 0; i < 10 && !(await page.locator('.lp-try').isDisabled()); i++) await page.locator('.lp-try').press('Enter');
+        await finished(page, 20000);
+        await page.waitForTimeout(700);
+        const ending = await read(page);
+        if (ending.cut.length) bad.push([id, 'result', ending]);
+      }
+      await page.context().close();
+    }
+    t.check('nothing on a card is cut off', bad.length === 0, JSON.stringify(bad));
+  },
+
+  async shapes(t) {
+    // At normal text the shapes hold across widths: the five ranks in one row from 360 px up (600 has a narrow card),
+    // and the score boxes label over value, sideways phones included.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    const wrapped = [];
+    for (const [w, ht] of [[360, 700], [390, 844], [768, 1024], [844, 390], [1024, 768], [1280, 800]]) {
+      await page.setViewportSize({ width: w, height: ht });
+      await page.waitForTimeout(200);
+      const rows = await page.locator('.pg-road li').evaluateAll((els) => new Set(els.map((e) => e.offsetTop)).size);
+      if (rows !== 1) wrapped.push([w, rows]);
+    }
+    t.check('the ranks sit in one row', wrapped.length === 0, JSON.stringify(wrapped));
+    await open(page, t.base, '#/memory');
+    const lying = [];
+    for (const [w, ht] of [[320, 640], [390, 844], [667, 375], [844, 390], [768, 1024], [1280, 800]]) {
+      await page.setViewportSize({ width: w, height: ht });
+      await page.waitForTimeout(200);
+      const way = await page.locator('.mg-stat:visible').first().evaluate((e) => getComputedStyle(e).flexDirection);
+      if (way !== 'column') lying.push([w, ht, way]);
+    }
+    t.check('the score boxes keep label over value', lying.length === 0, JSON.stringify(lying));
+  },
+
   async breakarcade(t) {
     // A break closes the whole floor: every free mini-game says so at Start and plays nothing. Your numbers stays open.
     const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });
