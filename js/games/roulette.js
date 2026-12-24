@@ -187,10 +187,21 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     const dur = reducedMotion() ? (wheel3d ? 300 : 250) : SPIN_MS;
     // two short effects: the launch, and the ball's drop as the wheel comes to rest (not if the player has left the screen)
     if (!reducedMotion()) sfx('wheel');
-    setTimeout(() => ball.isConnected && sfx('wheeldrop'), Math.max(0, dur - 350));
+    let droppedAt = 0;
+    const drop = () => {
+      if (droppedAt || !ball.isConnected) return;
+      droppedAt = performance.now();
+      sfx('wheeldrop');
+    };
+    setTimeout(drop, Math.max(0, dur - 350));
+    // the result's sound would cut the drop, so it waits for it, on a device too slow to have run the timer in time as well
+    const landed = async () => {
+      drop();
+      await sleep(Math.max(0, droppedAt + 350 - performance.now()));
+    };
     if (wheel3d) {
       await wheel3d.spinTo(idx, SPIN_MS);
-      return;
+      return landed();
     }
     // reset the ball to the outer track without animating
     ball.style.transition = 'none';
@@ -207,6 +218,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     orbit.style.transform = `rotate(${orbitAngle}deg)`;
     ball.style.top = '8.3%';
     await sleep(dur + 120);
+    await landed();
   }
 
   async function spin() {
