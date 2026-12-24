@@ -2,7 +2,8 @@
 // The rule is part of the ribbon picture: a gold band across the ribbon. When it runs through the amount's own digits, the amount
 // is cut across by the rule (recorded as a ui handoff in docs/lanes/cross-lane.md, four notes so far). This measures it in device pixels
 // at 2x and exits 1 while the rule crosses the amount, so it can be checked after a ui change.
-// Usage: [ROUTE=slotsboost] [STYLE=scratch.css] node tools/playtest/bigwin-rule.cjs [width ...]   (default 320 390 1280; height 844; route slots, or ROUTE; 2x)
+// Usage: [ROUTE=slotsboost] [STYLE=scratch.css] node tools/playtest/bigwin-rule.cjs [width ...]   (default 320 390 1280; height 844; route dice, or ROUTE; 2x)
+// The default route is dice: a slot's win card shows the plaque of css/slotwin.css and hides the ribbon, so a slot route never tests the ribbon's rule.
 // STYLE is a stylesheet injected into the page before the measure (a proposed fix, tried outside the repo).
 // It drives the same win as bigwin-shot.cjs (a 30 times payout), waits 1.2 s, then reads the screenshot's pixels in the browser.
 // Exit 0 when no rule row lies inside the amount's digits at any width; exit 1 and name each width that crosses.
@@ -22,7 +23,7 @@ const server = http.createServer((req, res) => {
 });
 const WIDTHS = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [320, 390, 1280];
 const HEIGHT = 844, DPR = 2;
-const ROUTE = process.env.ROUTE || 'slots';
+const ROUTE = process.env.ROUTE || 'dice';
 
 // the pixel reader is Python (Pillow, as the asset tools use): the screenshot and the amount's device box go to it as files
 function measure(pngPath, box) {
