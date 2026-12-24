@@ -3705,6 +3705,58 @@ const scenarios = {
     }
   },
 
+  async locales(t) {
+    // Dates and times in other languages and digits: they fit at 320 and nothing reads as broken.
+    const history = [{ t: Date.UTC(2026, 2, 2, 22, 45), k: 'bet', g: 'dice', a: 100, b: 9900 }, { t: Date.UTC(2026, 1, 20, 11), k: 'win', g: 'roulette', a: 250, b: 10150 }];
+    for (const locale of ['de-DE', 'ar-EG', 'ja-JP', 'fi-FI']) {
+      const page = await t.page({ locale, width: 320, seed: { history, achievements: { 'first-round': Date.UTC(2026, 1, 1) }, arcade: { best: { memory: 100 }, bestOn: { memory: '2026-02-20' }, plays: 1, counts: { memory: 1 } }, lastWeek: { start: '2026-02-23', rounds: 40, games: 3, xp: 120 } } });
+      await open(page, t.base, '#/progress');
+      await page.waitForTimeout(400);
+      const got = await clippedWords(page);
+      const junk = await page.evaluate(() => (document.querySelector('.view').innerText.match(/.{0,20}(Invalid Date|NaN|undefined).{0,20}/g) || []).slice(0, 3));
+      t.check(`${locale}: dates and times fit and read as dates`, got.bad.length === 0 && got.wide <= 0 && junk.length === 0, JSON.stringify({ ...got, junk }));
+      if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/loc-${locale}.png`, fullPage: true });
+      await page.context().close();
+    }
+  },
+
+  async redraw(t) {
+    // A full save: pressing a history filter redraws the page at once (47 to 96 ms at a quarter of the speed when it was
+    // written, 2026-12-24). Timed at full speed, best of six, so a busy machine does not fail it: this catches a slowdown
+    // of several times, not a few milliseconds.
+    const history = Array.from({ length: 200 }, (_, i) => ({ t: Date.UTC(2026, 2, 1) + i * 60000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 9000 + i }));
+    const page = await t.page({ seed: { xp: 5000, history, games: Object.fromEntries(['dice', 'slots', 'blackjack', 'roulette', 'crash', 'hilo'].map((g) => [g, { rounds: 50, wagered: 5000, won: 4000, biggest: 300 }])) } });
+    await open(page, t.base, '#/progress');
+    await page.waitForTimeout(600);
+    const ms = await page.evaluate(async () => {
+      const times = [];
+      for (const id of ['bet', 'win', 'claim', 'all', 'bet', 'all']) {
+        const t0 = performance.now();
+        document.querySelector(`[data-k="filter-${id}"]`).click();
+        document.body.offsetHeight; // the layout the press brings
+        times.push(performance.now() - t0);
+      }
+      return times.map(Math.round).sort((a, b) => a - b);
+    });
+    t.check('a filter press redraws in under 100 ms', ms[0] < 100, `${ms.join(', ')} ms`);
+  },
+
+  async fullstore(t) {
+    // Storage full: a round still counts for the visit, and the page says it is not being saved.
+    const page = await t.page({ seed: {} });
+    await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+    await finished(page, 15000);
+    const best = (await page.locator('.mg-best').textContent()) || '';
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-page');
+    const notice = ((await page.locator('.pg-unsaved').textContent().catch(() => '')) || '').trim();
+    const row = ((await page.locator('.pg-arcade tr[data-id="strike"]').textContent().catch(() => '')) || '').trim();
+    t.check('the best stays for the visit and the page says nothing is saved', !/^0\b/.test(best) && /not saving/.test(notice) && !/Not played/.test(row), JSON.stringify({ best, notice: notice.slice(0, 40), row }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -6081,7 +6133,7 @@ server.listen(0, '127.0.0.1', async () => {
           scratch,
           check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
           page: async (o = {}) => {
-            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, ...(o.zone ? { timezoneId: o.zone } : {}), isMobile: !!o.touch });
+            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, ...(o.zone ? { timezoneId: o.zone } : {}), ...(o.locale ? { locale: o.locale } : {}), isMobile: !!o.touch });
             contexts.push(ctx);
             if (o.seed || o.rawSeed) {
               await ctx.addInitScript(([k, s, raw]) => { // seed once, before the app loads; later loads keep what the app saved
