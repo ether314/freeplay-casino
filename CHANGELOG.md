@@ -1,3 +1,7 @@
+## Art lane: Card Pair deals drawn playing cards (2026-12-24)
+
+- Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
+
 ## Games lane: every pay on the screen (2026-12-24)
 
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
@@ -6,6 +10,10 @@
 ## Art lane: metal gears (2026-12-24)
 
 - Gear Train and its Boost turn rendered gold, silver and copper gears, struck like coins with a ring of beads and a dark hub for the tooth count.
+
+## Art lane: 5 MB of unused pictures removed (2026-12-24)
+
+- 414 old lobby card pictures that no screen showed are gone from the site. Nothing looks different.
 
 ## Art lane: gold bullion and silver coins (2026-12-23)
 
@@ -40,7 +48,7 @@
 
 ## Art lane: a real carnival booth for Whack-a-Gem and High Striker (2026-12-24)
 
-- The stall behind Whack-a-Gem and High Striker (and the Whack lobby card) now has a sagging striped awning with a scalloped, gold-trimmed edge,
+- The stall behind Whack-a-Gem and High Striker now has a sagging striped awning with a scalloped, gold-trimmed edge,
   bulbs in brass sockets, a velvet curtain, two turned wooden posts and a plank counter with a brass rail, in place of flat color blocks.
 
 ## Features lane: mini-game pictures ready (2026-12-24)
@@ -105,7 +113,7 @@
 ## Art lane: roulette bets are chips on the cloth (2026-12-24)
 
 - A bet on the roulette layout now shows as a rendered chip with its amount, in the color of the biggest chip it covers, instead of a gold tag.
-- The Gem Breaker lobby picture and backdrop are sharper on several screen sizes.
+- The Gem Breaker backdrop is a little sharper on standard-density screens. (Correction, 2026-12-24: its lobby card is a separate rendered cover and did not change.)
 
 ## Games lane: no zoom on quick taps (2026-12-24)
 

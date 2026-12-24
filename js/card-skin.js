@@ -23,6 +23,7 @@ const FACES = [
   ['.bac-card', '.bac-r', '.bac-s'],
   ['.card > .card-inner > .face', '.rk', '.st'],
   ['.bhd-card:not(.empty)', 'b', 'span'],
+  ['.cpd-die:not(.empty)', 'b', 'small'],   // Card Pair's five cards
 ];
 // a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
 const WHOLE = ['.lr-card', '.lr-community', '.pr-card[style*="width:76px"]', '.af-card', '.cr-card'];
@@ -99,7 +100,7 @@ const stagesLoaded = new Set();
 const FACE_SEL = FACES.map((f) => f[0]).concat(WHOLE).join(',');
 const BACK_SEL = BACKS.join(',');
 const ANY_SEL = FACE_SEL + ',' + BACK_SEL;
-const RANK = /^(10|[2-9AJQK])$/;
+const RANK = /^(10|[1-9AJQK])$/;
 const SUIT = /^[♠♥♦♣]/;
 
 let art = null; // the loaded drawing code
@@ -214,8 +215,9 @@ export function startCardSkin() {
     for (const m of list) {
       if (m.type === 'childList') {
         for (const n of m.addedNodes) if (n.nodeType === 1) queue(n);
-        // a card whose text was replaced (Let It Ride writes "K♥" into a card it already has)
-        if (m.target.nodeType === 1 && m.target.matches(FACE_SEL)) queue(m.target);
+        // a card whose text was replaced (Let It Ride writes "K♥" into a card it already has; Card Pair writes into the card's two children)
+        const card = m.target.nodeType === 1 && m.target.closest(FACE_SEL);
+        if (card) queue(card);
       }
     }
   }).observe(document.body, { childList: true, subtree: true });

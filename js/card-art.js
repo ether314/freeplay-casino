@@ -8,6 +8,7 @@ const RED = '#c8102e';
 const BLACK = '#17141c';
 const SUIT_COLOR = { '♠': BLACK, '♣': BLACK, '♥': RED, '♦': RED };
 const PIPS = {
+  1: [[0.5, 0.5]], // Card Pair's deck counts from 1: one large pip
   2: [[0.5, 0.0], [0.5, 1.0]],
   3: [[0.5, 0.0], [0.5, 0.5], [0.5, 1.0]],
   4: [[0, 0], [1, 0], [0, 1], [1, 1]],
@@ -119,7 +120,7 @@ export function cardFaceCanvas(rank, suit) {
       g.save();
       g.translate(x, y);
       if (py > 0.5) g.rotate(Math.PI);
-      suitPath(g, suit, 0, 0, 88);
+      suitPath(g, suit, 0, 0, n === 1 ? 190 : 88);
       g.restore();
     }
   } else if (rank === 'A') {

@@ -17725,3 +17725,13 @@ Puzzle and instant-game pieces only (session "1" has the table stages and dealer
 1. Dice faces on the face-picker buttons (facepick, two to five faces, double and triple pick): rendered dice, not text glyphs. Check: smoke those routes, a 390 px screenshot of each.
 2. Card backs and boxes still drawn flat (pickrank, picksuit, pickcolor, cardrun, acefirst, pickcard): the Blackjack table's card look. Check: the same.
 3. Survey every non-Boost route at 390 px for flat art left beside rendered art; add what is found here, or end the queue.
+
+## Table stages and dealer props (session "1")
+
+RESULT 2026-12-24: Card Pair's cards use js/card-art.js (rank 1 added) through js/card-skin.js, which now redraws when text is written into a card's children. Check: the card-skin, cardpair and letitride-result tests. Next: wooden box frames for Shut the Box and Yacht, then scan the table routes for flat pieces. Usage figures: not visible.
+## Table stages (the other art session)
+
+CORRECTION 2026-12-24: the lobby never shows the CSS tile pictures (`.art.art-<game>` image-set rules in css/scene.css, 19 games): js/slot-covers.js dresses all those games with rendered covers. A DOM scan of the five lobby tabs and those game screens found none of those classes. So the Breaker tile sharpness work, the dice and whack tile copies and tile-sweep results changed or proved nothing a player sees; only stage and canvas backdrops matter. Do not work on a tile picture without first finding it in the DOM.
+CLOSED 2026-12-24: the flat beam for Marble Race is not shown anywhere (rendered cover in the lobby, its own pegboard in the game).
+DONE 2026-12-24 (next line but one): remove the dead tile rules and the 414 images only they use (5.3 MB), with their ladder families, tile-sweep.cjs and the tile-sweep steps in art-checks.sh (check: the DOM scan still finds none; ref-check; art-checks --quick; audit). Then the dice tray and the booth may use brighter brass: both were muted only to pass tile-sweep.
+RESULT 2026-12-24: removed the 34 unrendered tile rules, 414 images (5.3 MB), 25 ladder families, the density report, tile-sweep.cjs and tile-box-copies.py. ref-check, art-checks --quick and the lobby DOM scan clean. The *-backdrop-webp.py wrappers for breaker, catch, draw, gemstack, marbles, mines, pegs, pusher, stack, swap and whack name families that did not exist before this either. The dice tray and Whack booth may now use brighter brass if wanted.
