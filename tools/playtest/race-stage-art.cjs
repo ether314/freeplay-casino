@@ -62,7 +62,9 @@ server.listen(0, '127.0.0.1', async () => {
             const h = parseFloat(style.height);
             // the band starts at the padding edge (border top + padding top + its negative top margin) and is as wide as the padding box
             const bandTop = track.getBoundingClientRect().top + parseFloat(tcs.borderTopWidth) + parseFloat(tcs.paddingTop) + parseFloat(style.marginTop);
-            const w = track.clientWidth + parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+            // a grid item's border box is its content box minus its margins (the margins are negative), so it is the padding box
+            const content = track.clientWidth - parseFloat(tcs.paddingLeft) - parseFloat(tcs.paddingRight);
+            const w = content - parseFloat(style.marginLeft) - parseFloat(style.marginRight);
             return { bandBottom: bandTop + h, laneTop: lane.top, width: w, inner: track.clientWidth };
           });
           if (geo.bandBottom > geo.laneTop + 0.5) failures.push(`${tag}: band (bottom ${geo.bandBottom.toFixed(1)}) overlaps the first lane (top ${geo.laneTop.toFixed(1)})`);
