@@ -1,3 +1,11 @@
+## Features lane: high-contrast mode (2026-12-24)
+
+- With Windows high contrast on, stars, progress bars and the chosen filter can be told apart again.
+
+## Features lane: clearer import errors (2026-12-24)
+
+- Choosing the wrong file in Import now says what is wrong in plain words, and that nothing changed.
+
 ## Games lane: big bets on small phones (2026-12-24)
 
 - With a six-figure bet, Dice and Boost Dice no longer scroll sideways on a narrow phone: the payout and profit figures shrink to fit.

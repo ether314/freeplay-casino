@@ -2112,3 +2112,16 @@ body .pg-page .arcade-stats p:empty { display: none; }
   body .pg-page .arcade-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body .pg-page .arcade-stats p { padding: 8px 9px; }
 }
+/* High-contrast (forced colors) mode drops our colors: stars then differ by shape, and bars keep a visible fill. */
+@media (forced-colors: active) {
+  .arcade-stars i:not(.on), .mg-star-row i:not(.on) { position: relative; visibility: hidden; }
+  .arcade-stars i:not(.on)::before, .mg-star-row i:not(.on)::before { content: '\2606'; position: absolute; left: 0; top: 0; visibility: visible; }
+  .pg-stars-0::after { content: '\2606\2606\2606'; }
+  .pg-stars-1::after { content: '\2606\2606'; }
+  .pg-stars-2::after { content: '\2606'; }
+  .pg-bar, .pg-meter, .mg-xp { border: 1px solid CanvasText; }
+  /* the chosen filter, the sort toggle and the level titles reached */
+  body .pg-page .pg-filter.on, body .pg-page .arcade-near[aria-pressed='true'], body .pg-page .pg-road li.reached { forced-color-adjust: none !important; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important; }
+  body .pg-page .pg-road li.reached * { color: HighlightText !important; }
+  .pg-bar i, .pg-meter i, .mg-xp i { forced-color-adjust: none !important; background: Highlight !important; } /* over the themed gradients */
+}

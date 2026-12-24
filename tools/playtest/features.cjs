@@ -3207,6 +3207,132 @@ const scenarios = {
     t.check('three idle seconds ask for few frames and there is no hidden particle layer', got.frames < 45 && got.dust === 0, JSON.stringify(got));
   },
 
+  async badimport(t) {
+    // A file that is not a progress export says why, in plain words, and the save is left exactly as it was.
+    const page = await t.page({ seed: { xp: 120, achievements: { 'first-round': 5 } }, width: 320 });
+    await open(page, t.base, '#/progress');
+    const saved = () => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); return JSON.stringify([s.xp, s.achievements, s.arcade?.best]); });
+    const before = await saved();
+    for (const [name, text, says] of [
+      ['notes.json', 'hello, not a save', /could not be read/],
+      ['other.json', '{"format":"something","xp":999999}', /not a Freeplay progress export/],
+      ['huge.json', `{"pad":"${'x'.repeat(1100000)}"}`, /too large/],
+    ]) {
+      await page.evaluate(() => document.querySelectorAll('.toast').forEach((e) => e.remove()));
+      await page.locator('input[aria-label="Import a progress file"]').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
+      await page.waitForSelector('.toast', { timeout: 5000 });
+      const said = await page.locator('.toast').first().textContent();
+      t.check(`${name}: says why and that nothing changed`, says.test(said) && /Nothing changed\./.test(said) && !/JSON/.test(said) && (await saved()) === before, said);
+    }
+  },
+
+  async textspacing(t) {
+    // WCAG 1.4.12: with wider letter, word, line and paragraph spacing at 320 px, no words are cut off or spill sideways.
+    const page = await t.page({ seed: { xp: 900, achievements: { 'first-round': 5 }, arcade: { best: { catch: 130, whack: 40, memory: 100, stack: 12 }, plays: 4, counts: { catch: 1, whack: 1, memory: 1, stack: 1 } }, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }] }, width: 320 });
+    const widen = () => page.addStyleTag({ content: '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }' });
+    const look = () => page.evaluate(() => {
+      const bad = [];
+      const scroller = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
+      for (const e of document.querySelectorAll('.view *')) {
+        if (e.closest('.sr-only, .sr, [aria-hidden="true"]') || !e.getClientRects().length) continue;
+        if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const cs = getComputedStyle(e);
+        const cut = (cs.overflowX !== 'visible' && !/(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 2);
+        const range = document.createRange(); range.selectNodeContents(e);
+        const out = !scroller(e) && [...range.getClientRects()].some((r) => r.right > innerWidth + 1 || r.left < -1);
+        if (cut || out) bad.push(`${e.className || e.tagName}: ${e.textContent.trim().slice(0, 30)}`);
+      }
+      return { bad: [...new Set(bad)].slice(0, 8), wide: document.documentElement.scrollWidth - innerWidth };
+    });
+    for (const route of ['progress', 'arcade', 'whack', 'stack', 'lockpick', 'memory', 'catch', 'strike', 'echo', 'reaction', 'dig']) {
+      await open(page, t.base, '#/' + route);
+      await widen();
+      await page.waitForTimeout(400);
+      const got = await look();
+      t.check(`${route}: nothing cut off with wider text spacing`, got.bad.length === 0 && got.wide <= 0, JSON.stringify(got));
+      if (process.env.SHOTS && (got.bad.length || got.wide > 0)) await page.screenshot({ path: `${process.env.SHOTS}/ts-${route}.png`, fullPage: true });
+    }
+  },
+
+  async forced(t) {
+    // High-contrast mode: an unearned star is an outline, an earned one stays solid, and a bar's fill still shows.
+    const page = await t.page({ seed: { xp: 900, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }], arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await page.emulateMedia({ forcedColors: 'active' });
+    await open(page, t.base, '#/arcade');
+    const stars = await page.locator('.arcade-stars').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('i')].map((i) => (getComputedStyle(i, '::before').content.includes('\u2606') && getComputedStyle(i).visibility === 'hidden' ? 'outline' : 'solid'))));
+    t.check('unearned stars are outlines and earned ones solid', stars.some((r) => r.join() === 'solid,solid,outline') && stars.some((r) => r.join() === 'outline,outline,outline'), JSON.stringify(stars.slice(0, 3)));
+    await open(page, t.base, '#/progress');
+    const bars = await page.evaluate(() => [...document.querySelectorAll('.pg-bar, .pg-meter')].filter((b) => b.getClientRects().length).map((b) => {
+      const fill = b.querySelector('i');
+      return { fill: getComputedStyle(fill).backgroundColor, page: getComputedStyle(document.body).backgroundColor, edge: getComputedStyle(b).borderTopWidth, tall: b.getBoundingClientRect().height };
+    }));
+    t.check('each bar has an edge and a fill unlike the page', bars.length >= 2 && bars.every((b) => b.fill !== b.page && b.fill !== 'rgba(0, 0, 0, 0)' && b.edge === '1px' && b.tall >= 3), JSON.stringify(bars.slice(0, 3)));
+    const differs = (on, off) => page.evaluate(([a, b]) => {
+      const bg = (sel) => { const e = document.querySelector(sel); return e ? getComputedStyle(e).backgroundColor : null; };
+      return { on: bg(a), off: bg(b) };
+    }, [on, off]);
+    const filter = await differs('.pg-filter[aria-pressed="true"]', '.pg-filter[aria-pressed="false"]');
+    const road = await differs('.pg-road li.reached', '.pg-road li:not(.reached)');
+    t.check('the chosen filter and the levels reached stand apart', filter.on !== filter.off && road.on !== road.off, JSON.stringify({ filter, road }));
+    const words = await page.locator('.pg-stars').first().evaluate((e) => getComputedStyle(e, '::after').content);
+    t.check('the table stars show the unearned ones as outlines', words.includes('\u2606'), words);
+    await open(page, t.base, '#/arcade');
+    const toggle = () => page.locator('.arcade-near').evaluate((e) => getComputedStyle(e).backgroundColor);
+    const before = await toggle();
+    await page.locator('.arcade-near').click();
+    await page.mouse.move(0, 0);
+    t.check('the sort toggle shows when it is on', (await toggle()) !== before, `${before} ${await toggle()}`);
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/forced-prog.png`, fullPage: true });
+  },
+
+  async keysonly(t) {
+    // A move by key alone in the four games the card checks drive by pointer or not at all: each one acts on it.
+    const begin = async (id, first) => {
+      const page = await t.page({ seed: {} });
+      if (first) await page.addInitScript(() => { Math.random = () => 0; });
+      await open(page, t.base, '#/' + id);
+      await page.locator('.mg-overlay button', { hasText: 'Start' }).press('Enter');
+      return page;
+    };
+    let page = await begin('echo', true);
+    await page.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 });
+    await page.locator('.ge-pad').first().press('Enter');
+    await page.waitForFunction(() => Number(document.querySelector('.mg-score').textContent.split(' ')[0]) > 0, null, { timeout: 4000 }).catch(() => {});
+    t.check('echo: Enter on the lit gem scores', !/^0\b/.test((await page.locator('.mg-score').textContent()) || '0'), await page.locator('.mg-score').textContent());
+    await page.context().close();
+
+    page = await begin('memory');
+    await page.waitForTimeout(START_GUARD);
+    await page.locator('.gp-card').first().focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(100);
+    const up = await page.locator('.gp-card.up, .gp-card.match').count();
+    t.check('memory: Enter, an arrow and Space turn two cards', up === 2, `${up} cards up`);
+    await page.context().close();
+
+    page = await begin('catch');
+    await page.waitForTimeout(START_GUARD);
+    const at = () => page.locator('.gc-basket').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41);
+    const from = await at();
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForTimeout(400);
+    await page.keyboard.up('ArrowLeft');
+    t.check('catch: the left arrow moves the basket left', (await at()) < from - 20, `${from} to ${await at()}`);
+    await page.context().close();
+
+    page = await begin('whack');
+    let scored = false;
+    for (let i = 0; i < 60 && !scored; i++) {
+      const hole = await page.evaluate(() => [...document.querySelectorAll('.wg-hole')].findIndex((h) => h.classList.contains('up') && !h.querySelector('.wg-item.bomb')));
+      if (hole >= 0) await page.locator('.wg-hole').nth(hole).press('Enter', { timeout: 1000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      scored = !/^0\b/.test((await page.locator('.mg-score').textContent()) || '0');
+    }
+    t.check('whack: Enter on a gem scores', scored, await page.locator('.mg-score').textContent());
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
