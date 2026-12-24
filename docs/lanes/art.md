@@ -17800,3 +17800,5 @@ QUEUE CLOSED 2026-12-24 (bold-lovelace): items 1 and 2 of "Asset queue (bold-lov
 TAKEN bold-lovelace (2026-12-24): items 1 and 2 (Video Poker's and the card rows' backs, the HELD plaque).
 
 DONE session 1: shoe and tray in the wide card rows (css/shoeskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): croupier chip stacks and rake on the roulette stage (wide screens).
