@@ -37,7 +37,11 @@ refused bet strands no money; Yacht's digit keys now ignore an open dialog. Queu
 (2) DONE: `leave-check.cjs --break`, 499 routes, 481 HELD and 18 NOBET (the free arcade games);
 (3) DONE: only Blackjack and Three Card Poker take a second stake; both now keep the hand when it is refused;
 (4) DONE: 320 px, nothing clipped; no widow on a game screen (whack, dig and lockpick have one each, logged for the features lane);
-(5) `audit.cjs contrast --dialogs` on the game routes: every Paytable passes.
+(5) DONE: 1452 dialogs, contrast clean.
+Next items: (6) DONE: a held Enter staked round after round (60 dice rounds from one press); blocked in `js/ui.js`, `money-edges.cjs` case 7;
+(7) DONE: `leave-check.cjs --double`, 249 routes the same or paid once, 18 NOBET; Crash can differ by a few hundredths (it pays by the moment), never twice;
+(8) console errors over long play: `leave-check.cjs --money` on every route again, no ERROR or WRONG; (9) `tap-gap.cjs` at 320 px on game screens;
+(10) `small-text.cjs --below 11` on game screens.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

@@ -4,6 +4,14 @@
 - The five-games weekly challenge names the mini-games you haven't tried this week.
 - Achievements unlocked today or yesterday say so.
 
+## Games lane: one press, one round (2026-12-23)
+
+- Holding Enter on a game's button no longer plays round after round. One press is one round, as it already was with Space and the slots.
+
+## Art lane: Keno's lobby picture is rendered balls (2026-12-23)
+
+- It was a screenshot of the number grid. It is now a brass tray of glossy numbered balls, with three still falling.
+
 ## Features lane: what you saved, what you beat (2026-12-23)
 
 - Exporting progress now says what went into the file.

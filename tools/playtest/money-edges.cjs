@@ -5,6 +5,7 @@
 //   4. Roulette: a spin that ends while a dialog is open leaves the focus in the dialog.
 //   5. Any dialog: a focus() call on a button behind it is sent back, and of two stacked dialogs the top one holds.
 //   6. Yacht: a digit key pressed after a click on a dialog's text (which leaves the focus on the page) holds no die behind it.
+//   7. Holding Enter on the main button plays one round, not one per key repeat.
 // Usage: node tools/playtest/money-edges.cjs   (run from the repo root; needs Playwright with Chromium; under a minute; exits 1 on a failure)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -118,6 +119,21 @@ server.listen(0, '127.0.0.1', async () => {
       await page.keyboard.press('1');
       const after = await page.evaluate(() => document.querySelector('.yht-die').getAttribute('aria-pressed'));
       check(held === 'false' && after === 'true' && !errors.length, `yacht: a digit holds no die behind a dialog (held ${held}, after closing ${after})`);
+      await context.close();
+    }
+    for (const [id, name] of [['dice', 'Roll'], ['keno', 'Play'], ['andarbahar', 'Deal']]) { // 7. one held press, one round
+      const { context, page, errors } = await open(id, { reduced: true });
+      if (id === 'keno') await page.getByRole('button', { name: 'Quick pick' }).click();
+      await page.getByRole('button', { name, exact: true }).focus();
+      for (let i = 0; i < 30; i++) { await page.keyboard.down('Enter'); await page.waitForTimeout(50); } // the repeats of one press
+      await page.keyboard.up('Enter');
+      await page.waitForTimeout(800);
+      const count = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).stats.rounds || 0);
+      const held = await count();
+      await page.getByRole('button', { name, exact: true }).press('Enter');
+      await page.waitForTimeout(800);
+      const again = await count();
+      check(held === 1 && again === 2 && !errors.length, `${id}: a held Enter plays one round (${held}), a new press another (${again})`);
       await context.close();
     }
   } catch (e) {

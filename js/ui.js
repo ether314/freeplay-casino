@@ -128,6 +128,12 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
 const liveRegion = h('div', { class: 'live-region', role: 'status', 'aria-live': 'polite' });
 document.body.append(liveRegion);
 
+// A browser clicks a focused button again and again while Enter is held, so one long press on Roll or Deal staked round after round
+// (60 rounds of dice in three seconds): auto play with none of its limits. One press is one click. Space already clicks only on release.
+document.addEventListener('keydown', (e) => {
+  if (e.repeat && e.key === 'Enter' && e.target?.closest?.('button, [role="button"]')) e.preventDefault();
+}, true);
+
 export function toast(msg) {
   const t = h('div', { class: 'toast', text: msg });
   // the column starts just under the header, whose height varies (two rows on a phone and an upright tablet, one on a desktop)
