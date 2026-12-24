@@ -10,6 +10,10 @@ Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now us
 
 - After a mini-game round, the next goal named is one you can earn in that game.
 
+## Art lane: wire between the coins (2026-12-24)
+
+- On Tree Height, Heap Swaps and Pairing Up the lines are round wire, silver, turning gold where lit.
+
 ## Games lane: Ring Echo fits a narrow phone (2026-12-24)
 
 On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.
