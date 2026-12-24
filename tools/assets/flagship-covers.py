@@ -46,7 +46,8 @@ CARD_COVERS = {
     "hilo": ("#1c8a6e", "10c 4d", "▲▼", ""), "bridgehands": ("#1e2c66", "Ks Qh Jd 10h 5c", "", "suits"),
 }
 PIECE_SCENES = ("starpair", "pairingup", "twobag", "edgewalk", "walk", "rps")  # solid pieces on a felt
-TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard") + PIECE_SCENES + tuple(CARD_COVERS)  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
+SIN_SCENES = ("pride", "greed", "wrath", "envy", "sloth", "gluttony", "lust")  # each machine's own symbol
+TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard") + PIECE_SCENES + SIN_SCENES + tuple(CARD_COVERS)  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
 SIZES = (200, 400, 600)
 ASPECT = 600 / 368
 ORDERS = (("diamond", "ruby", "crown", "seven", "emerald", "star", "amethyst", "bars"),
@@ -1300,11 +1301,489 @@ def scene_rps():
     GLINTS.extend([((2.3, 0.0, 0.32), 0.022, 230), ((2.0, 1.1, 0.25), 0.014, 200)])
 
 
+def sin_stage(inner, outer, ray, coins=True, aim=1.08):
+    """The sin covers' shared set: a sunburst in the machine's colour, a dark polished floor and a few coins at the sides."""
+    gold = material("gold", (1.0, 0.66, 0.14), 0.22, metal=1.0)
+    bright = material("bright", (1.0, 0.76, 0.26), 0.12, metal=1.0)
+    studio((0, 0, aim), 5.3, lens=80, pitch=12, dof=(0, -0.6, 1.0))
+    backdrop(3.4, inner, outer, ray, centre=(0, 1.2))
+    floor = material("floor", tuple(c * 0.12 for c in inner), 0.26)
+    floor.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
+    link(bpy.context.object, floor, smooth=False)
+    if coins:
+        master = coin_master(gold, bright, r=0.26)
+        for x, y, n in ((-2.1, -0.5, 4), (-1.7, -0.85, 2), (2.05, -0.55, 3), (1.6, -0.9, 1), (2.35, 0.15, 5), (-2.4, 0.3, 2)):
+            for i in range(n):
+                put_coin(master, Vector((x + rnd.uniform(-0.03, 0.03), y, 0.045 + i * 0.078)), euler(0, 0, rnd.uniform(0, 6.3)))
+        drop(master)
+    for loc, size, energy, colour, aim_z in (((-3.5, -4.0, 4.5), 2.5, 260, (1.0, 0.93, 0.82), 1.0), ((4.0, -3.0, 2.0), 2.0, 90, (0.8, 0.86, 1.0), 1.0), ((1.5, 2.5, 3.5), 1.5, 220, (1.0, 0.85, 0.6), 1.2)):
+        area(loc, size, energy, colour, (0, 0, aim_z)).data.shape = "DISK"
+    return gold, bright
+
+
+def tube(name, points, radii, mat, seg=24):
+    """A closed tube along `points`, as thick at each as `radii` says."""
+    verts, faces = [], []
+    n = len(points)
+    for i, p in enumerate(points):
+        tangent = (points[min(i + 1, n - 1)] - points[max(i - 1, 0)]).normalized()
+        side = tangent.orthogonal().normalized() if abs(tangent.y) > 0.9 else tangent.cross(Vector((0, 1, 0))).normalized()
+        up = tangent.cross(side).normalized()
+        for k in range(seg):
+            a = math.tau * k / seg
+            verts.append(p + (side * math.cos(a) + up * math.sin(a)) * radii[i])
+    for i in range(n - 1):
+        for k in range(seg):
+            j = (k + 1) % seg
+            faces.append((i * seg + k, i * seg + j, (i + 1) * seg + j, (i + 1) * seg + k))
+    faces.append(tuple(range(seg - 1, -1, -1)))
+    faces.append(tuple(range((n - 1) * seg, n * seg)))
+    return mesh(name, verts, faces, mat)
+
+
+def rounded(points, steps=8):
+    """A profile's points joined by a smooth curve, so a turned body has no flat bands."""
+    pts = [Vector((r, z, 0)) for r, z in points]
+    out = []
+    for i in range(len(pts) - 1):
+        a, b, c, d = pts[max(i - 1, 0)], pts[i], pts[i + 1], pts[min(i + 2, len(pts) - 1)]
+        for k in range(steps):
+            u = k / steps
+            p = 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u)
+            out.append((max(0.0, p.x), p.y))
+    out.append(points[-1])
+    return out
+
+
+def group(before, scale=1.0, loc=(0, 0, 0), rot=(0, 0, 0)):
+    """Moves everything made since `before` as one piece."""
+    hold = bpy.data.objects.new("group", None)
+    bpy.context.collection.objects.link(hold)
+    for ob in set(bpy.data.objects) - before - {hold}:
+        ob.parent = hold
+    hold.location, hold.rotation_euler, hold.scale = loc, rot, (scale, scale, scale)
+
+
+def scene_pride():
+    gold, bright = sin_stage((0.22, 0.09, 0.55), (0.012, 0.004, 0.04), (0.12, 0.07, 0.24))
+    glass = material("glass", (0.55, 0.66, 0.9), 0.04, metal=0.9)
+    nt = glass.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    coords, sep, ramp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeValToRGB")
+    add = nt.nodes.new("ShaderNodeVectorMath")
+    add.operation = "DOT_PRODUCT"
+    add.inputs[1].default_value = (0.45, 0.89, 0.0)
+    nt.links.new(coords.outputs["Object"], add.inputs[0])
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.0, (0.03, 0.05, 0.16, 1)
+    e[1].position, e[1].color = 1.0, (0.45, 0.62, 0.95, 1)
+    e2 = ramp.color_ramp.elements.new(0.62)
+    e2.color = (0.09, 0.14, 0.36, 1)
+    e3 = ramp.color_ramp.elements.new(0.68)
+    e3.color = (0.75, 0.85, 1.0, 1)  # the streak of light a polished glass shows
+    e4 = ramp.color_ramp.elements.new(0.75)
+    e4.color = (0.16, 0.24, 0.55, 1)
+    scale = nt.nodes.new("ShaderNodeMath")
+    scale.operation = "MULTIPLY_ADD"
+    scale.inputs[1].default_value = 0.42
+    scale.inputs[2].default_value = 0.5
+    nt.links.new(add.outputs["Value"], scale.inputs[0])
+    nt.links.new(scale.outputs[0], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = 0.8
+    before = set(bpy.data.objects)
+    cz = 1.72
+    disc = cylinder((0, 0, cz), 0.82, 0.09, glass, rot=(math.pi / 2, 0, 0), bevel=0.01)
+    disc.scale = (1, 1.14, 1)  # its own y is the world's height once turned
+    for r, minor, mat in ((0.9, 0.115, gold), (1.0, 0.045, bright)):
+        ob = ring((0, -0.03, cz), r, minor, mat, rot=(math.pi / 2, 0, 0))
+        ob.scale = (1, 1.12, 1)
+    for i in range(28):
+        a = math.tau * i / 28
+        sphere((1.07 * math.cos(a), -0.04, cz + 1.195 * math.sin(a)), 0.052, bright)
+    for x, z, r, col in ((0, cz - 1.1, 0.13, (0.7, 0.02, 0.08)), (-0.99, cz, 0.085, (0.04, 0.2, 0.9)), (0.99, cz, 0.085, (0.04, 0.2, 0.9))):
+        sphere((x, -0.17, z), r, stone(f"g{x}", col), (1, 0.6, 1))
+    handle = lathe("handle", [(0.0, 0.0), (0.17, 0.04), (0.2, 0.16), (0.11, 0.28), (0.13, 0.42), (0.085, 0.55), (0.16, 0.62), (0.1, 0.72), (0.0, 0.72)], gold)
+    handle.location = (0, 0, -0.02)
+    crown_z = cz + 1.12
+    lathe("band", [(0.34, 0.0), (0.4, 0.02), (0.39, 0.16), (0.33, 0.17)], gold).location = (0, -0.02, crown_z)
+    for k in range(5):
+        a = -math.pi / 2 + (k - 2) * 0.62
+        x, y = 0.37 * math.cos(a), 0.37 * math.sin(a) - 0.02
+        tube("spike", [Vector((x, y, crown_z + 0.13)), Vector((x * 1.12, y * 1.1, crown_z + 0.42 - abs(k - 2) * 0.05))], [0.085, 0.012], gold, seg=16)
+        sphere((x * 1.13, y * 1.11, crown_z + 0.45 - abs(k - 2) * 0.05), 0.045, bright)
+    sphere((0, -0.43, crown_z + 0.08), 0.075, stone("jewel", (0.75, 0.02, 0.09)), (1, 0.6, 1))
+    group(before, 0.8)
+    GLINTS.extend([((-0.6, -0.15, 2.0), 0.026, 240), ((0.8, -0.15, 0.88), 0.014, 200), ((0.04, -0.36, (crown_z + 0.45) * 0.8), 0.014, 190)])
+
+
+def scene_greed():
+    gold, bright = sin_stage((0.02, 0.3, 0.14), (0.001, 0.022, 0.012), (0.05, 0.15, 0.07), aim=0.94)
+    velvet = matt("velvet", (0.012, 0.12, 0.05), 0.95)
+    velvet.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.7
+    velvet.node_tree.nodes["Principled BSDF"].inputs["Sheen Tint"].default_value = (0.3, 0.9, 0.5, 1)
+    bag = lathe("bag", rounded([(0.0, 0.0), (0.85, 0.02), (1.14, 0.3), (1.17, 0.66), (0.95, 1.14), (0.56, 1.48), (0.36, 1.66), (0.44, 1.84), (0.68, 2.16), (0.6, 2.2), (0.3, 1.86), (0.0, 1.76)], 5), velvet, seg=144)
+    for v in bag.data.vertices:
+        a = math.atan2(v.co.y, v.co.x)
+        gather = math.exp(-((v.co.z - 1.68) / 0.55) ** 2)
+        k = 1 + 0.13 * gather * math.sin(11 * a) + 0.03 * math.sin(5 * a + v.co.z * 4)
+        v.co.x, v.co.y = v.co.x * k, v.co.y * k
+    bag.location = (0, 0.25, 0)
+    ring((0, 0.25, 1.66), 0.39, 0.055, gold)
+    cylinder((0, -0.9, 0.92), 0.36, 0.09, gold, rot=(math.pi / 2 - 0.08, 0, 0), bevel=0.02)
+    ring((0, -0.955, 0.924), 0.29, 0.024, bright, rot=(math.pi / 2 - 0.08, 0, 0))
+    ink = matt("ink", (0.09, 0.035, 0.002))  # the coin sign, made here: the font has no glyph for it
+    mark = lettering("B", (0, -0.962, 0.924), 0.38, ink)
+    mark.rotation_euler = (math.pi / 2 - 0.08, 0, 0)
+    for x in (-0.06, 0.04):
+        for z in (1.1, 0.748):
+            box((x, -0.962 - (z - 0.924) * 0.08, z), (0.046, 0.02, 0.1), ink, bevel=0.005)
+    master = coin_master(gold, bright, r=0.26)
+    for i in range(120):  # spilled out in a heap in front
+        x, y = rnd.gauss(0, 0.85), -1.15 + rnd.gauss(0, 0.2)
+        put_coin(master, Vector((x, y, 0.05 + max(0.0, 0.22 - abs(x) * 0.14) * rnd.random())), euler(rnd.uniform(-0.35, 0.35), rnd.uniform(-0.35, 0.35), rnd.uniform(0, 6.3)))
+    for i in range(14):
+        put_coin(master, Vector((rnd.uniform(-0.45, 0.45), 0.25 + rnd.uniform(-0.3, 0.3), 1.86 + rnd.uniform(0, 0.28))), euler(rnd.uniform(-1.0, 1.0), rnd.uniform(-1.0, 1.0), rnd.uniform(0, 6.3)))
+    drop(master)
+    GLINTS.extend([((-0.3, -1.0, 1.15), 0.020, 230), ((0.9, -1.2, 0.22), 0.018, 220), ((-1.2, -1.15, 0.18), 0.012, 200), ((0.2, 0.0, 2.2), 0.016, 210)])
+
+
+def scene_wrath():
+    sin_stage((0.13, 0.008, 0.004), (0.008, 0.0005, 0.0005), (0.055, 0.006, 0.002), coins=False)
+    bpy.context.scene.cycles.volume_step_rate = 0.35
+    fire = bpy.data.materials.new("fire")
+    fire.use_nodes = True
+    nt = fire.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    coords, sep = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ")
+
+    def op(kind, a, b=None, c=None):
+        node = nt.nodes.new("ShaderNodeMath")
+        node.operation = kind
+        for i, v in enumerate((a, b, c)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                node.inputs[i].default_value = v
+            else:
+                nt.links.new(v, node.inputs[i])
+        return node.outputs[0]
+
+    def turbulence(scale, stretch):
+        mapping, tex = nt.nodes.new("ShaderNodeMapping"), nt.nodes.new("ShaderNodeTexNoise")
+        mapping.inputs["Scale"].default_value = (1.0, 1.0, stretch)
+        nt.links.new(coords.outputs["Object"], mapping.inputs["Vector"])
+        nt.links.new(mapping.outputs["Vector"], tex.inputs["Vector"])
+        tex.inputs["Scale"].default_value = scale
+        tex.inputs["Detail"].default_value = 6.0
+        return op("SUBTRACT", tex.outputs["Fac"], 0.5)
+
+    nt.links.new(coords.outputs["Object"], sep.inputs[0])
+    height = op("MULTIPLY_ADD", sep.outputs["Z"], 0.5, 0.5)  # 0 at the foot, 1 at the top
+    x = op("ADD", sep.outputs["X"], op("MULTIPLY", turbulence(1.7, 0.5), op("MULTIPLY_ADD", height, 1.7, 0.2)))
+    radius = op("SQRT", op("ADD", op("POWER", x, 2.0), op("POWER", sep.outputs["Y"], 2.0)))
+    width = op("MULTIPLY", op("MULTIPLY", op("SQRT", op("MAXIMUM", height, 0.0)), op("SUBTRACT", 1.0, height)), 2.2)
+    body = op("MULTIPLY_ADD", op("SUBTRACT", width, radius), 1.7, 0.0)
+    body = op("ADD", body, op("MULTIPLY", turbulence(3.4, 0.4), op("MULTIPLY_ADD", height, 5.0, 1.6)))
+    body = op("MINIMUM", op("MAXIMUM", body, 0.0), 1.0)
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.05, (0.35, 0.004, 0.0, 1)
+    e[1].position, e[1].color = 1.0, (1.0, 0.55, 0.05, 1)
+    mid = ramp.color_ramp.elements.new(0.55)
+    mid.color = (1.0, 0.045, 0.0, 1)
+    hot = ramp.color_ramp.elements.new(0.86)
+    hot.color = (1.0, 0.22, 0.0, 1)
+    nt.links.new(body, ramp.inputs["Fac"])
+    emit = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(ramp.outputs["Color"], emit.inputs["Color"])
+    nt.links.new(op("MULTIPLY", op("POWER", body, 2.3), 2.0), emit.inputs["Strength"])
+    nt.links.new(emit.outputs[0], out.inputs["Volume"])
+    bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, 1.36))
+    domain = bpy.context.object
+    domain.scale = (1.45, 1.0, 1.3)
+    domain.data.materials.append(fire)
+    coal = matt("coal", (0.012, 0.009, 0.008), 0.7)
+    tree = coal.node_tree
+    bsdf = tree.nodes["Principled BSDF"]
+    uvw, cells, glow = tree.nodes.new("ShaderNodeTexCoord"), tree.nodes.new("ShaderNodeTexVoronoi"), tree.nodes.new("ShaderNodeValToRGB")
+    cells.feature = "DISTANCE_TO_EDGE"
+    cells.inputs["Scale"].default_value = 4.2
+    tree.links.new(uvw.outputs["Object"], cells.inputs["Vector"])
+    glow.color_ramp.elements[0].position, glow.color_ramp.elements[0].color = 0.0, (1.0, 0.3, 0.01, 1)
+    glow.color_ramp.elements[1].position, glow.color_ramp.elements[1].color = 0.085, (0.0, 0.0, 0.0, 1)
+    tree.links.new(cells.outputs["Distance"], glow.inputs["Fac"])
+    tree.links.new(glow.outputs["Color"], bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = 2.4
+    ember = material("ember", (1.0, 0.16, 0.005), 0.5, emit=1.8)
+    for i in range(46):
+        x, y = rnd.gauss(0, 0.62), rnd.gauss(-0.12, 0.3)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=rnd.uniform(0.13, 0.27), location=(x, y, 0.1 + max(0, 0.28 - abs(x) * 0.2) * rnd.random()))
+        ob = bpy.context.object
+        for v in ob.data.vertices:
+            v.co *= 1 + rnd.uniform(-0.16, 0.16)
+        link(ob, ember if i % 9 == 0 else coal, smooth=False)
+    for i in range(70):
+        sphere((rnd.gauss(0, 0.9), rnd.uniform(-0.5, 0.3), rnd.uniform(0.5, 2.8)), rnd.uniform(0.006, 0.022), ember)
+    area((0, -1.2, 0.9), 1.0, 40, (1.0, 0.4, 0.08), (0, 0, 0.3))
+    GLINTS.extend([((0.9, -0.3, 2.1), 0.012, 180)])
+
+
+def scene_envy():
+    gold, bright = sin_stage((0.08, 0.3, 0.02), (0.006, 0.025, 0.002), (0.07, 0.16, 0.02))
+    eye = material("eye", (0.8, 0.78, 0.66), 0.14, coat=1.0)
+    nt = eye.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    coords, sep = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(coords.outputs["Object"], sep.inputs[0])
+
+    def op(kind, a, b=None):
+        node = nt.nodes.new("ShaderNodeMath")
+        node.operation = kind
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                node.inputs[i].default_value = v
+            else:
+                nt.links.new(v, node.inputs[i])
+        return node.outputs[0]
+
+    def mix(fac, a, b):
+        node = nt.nodes.new("ShaderNodeMix")
+        node.data_type = "RGBA"
+        nt.links.new(fac, node.inputs["Factor"])
+        for slot, v in ((6, a), (7, b)):
+            if isinstance(v, tuple):
+                node.inputs[slot].default_value = (*v, 1)
+            else:
+                nt.links.new(v, node.inputs[slot])
+        return node.outputs[2]
+
+    x, z = sep.outputs["X"], sep.outputs["Z"]
+    front = op("LESS_THAN", sep.outputs["Y"], 0.0)
+    r = op("SQRT", op("ADD", op("POWER", x, 2.0), op("POWER", z, 2.0)))
+    angle = op("ARCTAN2", z, x)
+    streak = nt.nodes.new("ShaderNodeTexNoise")
+    streak.noise_dimensions = "1D"
+    streak.inputs["Scale"].default_value = 11.0
+    streak.inputs["Detail"].default_value = 4.0
+    nt.links.new(angle, streak.inputs["W"])
+    iris = nt.nodes.new("ShaderNodeValToRGB")
+    e = iris.color_ramp.elements
+    e[0].position, e[0].color = 0.33, (0.004, 0.09, 0.012, 1)
+    e[1].position, e[1].color = 0.72, (0.32, 0.8, 0.05, 1)
+    nt.links.new(streak.outputs["Fac"], iris.inputs["Fac"])
+    warm = mix(op("LESS_THAN", r, 0.3), iris.outputs["Color"], (0.75, 0.55, 0.02))
+    warm = mix(op("GREATER_THAN", r, 0.6), warm, (0.002, 0.02, 0.004))  # the dark rim of the iris
+    colour = mix(op("MULTIPLY", op("LESS_THAN", r, 0.66), front), (0.62, 0.6, 0.48), warm)
+    slit = op("ADD", op("POWER", op("DIVIDE", x, 0.1), 2.0), op("POWER", op("DIVIDE", z, 0.55), 2.0))
+    colour = mix(op("MULTIPLY", op("LESS_THAN", slit, 1.0), front), colour, (0.0, 0.0, 0.0))
+    nt.links.new(colour, bsdf.inputs["Base Color"])
+    nt.links.new(colour, bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = 0.14
+    before = set(bpy.data.objects)
+    cz = 1.42
+    verts, faces = [], []
+    nu, nv = 80, 48
+    for i in range(nu + 1):
+        t = i / nu * 2 - 1
+        for k in range(nv + 1):
+            v = k / nv * 2 - 1
+            front = -0.55 - 0.42 * (1 - t * t) + 0.1 - 0.34 * (1 - v * v) * math.sqrt(max(0.0, 1 - t * t))
+            verts.append(Vector((t * 1.72, front, v * 0.86 * max(0.0, 1 - t * t) ** 0.8)))
+    for i in range(nu):
+        for k in range(nv):
+            a = i * (nv + 1) + k
+            faces.append((a, a + nv + 1, a + nv + 2, a + 1))
+    mesh("white", verts, faces, eye).location = (0, 0, cz)
+    # lids: two gold arcs that close to a point at each side
+    for up in (1, -1):
+        pts, radii = [], []
+        for i in range(61):
+            t = i / 60 * 2 - 1
+            pts.append(Vector((t * 1.72, -0.55 - 0.42 * (1 - t * t), cz + up * 0.86 * (1 - t * t) ** 0.8)))
+            radii.append(0.035 + 0.1 * (1 - t * t) ** 0.5)
+        tube("lid", pts, radii, gold)
+    for side in (-1, 1):
+        sphere((side * 1.74, -0.55, cz), 0.13, stone(f"gem{side}", (0.02, 0.55, 0.12)), (1, 0.6, 1))
+    for i in range(7):
+        t = (i - 3) / 4.0
+        top = Vector((t * 1.72, -0.55 - 0.42 * (1 - t * t), cz + 0.86 * (1 - t * t) ** 0.8 + 0.08))
+        tube("lash", [top, top + Vector((t * 0.28, -0.08, 0.34 - abs(t) * 0.08))], [0.05, 0.008], bright, seg=12)
+    group(before, 0.9, (0, 0, cz * 0.1))
+    GLINTS.extend([((-0.29, -1.12, cz + 0.32), 0.030, 245), ((1.57, -0.6, cz + 0.05), 0.014, 200), ((-0.9, -0.8, cz + 0.65), 0.012, 180)])
+
+
+def scene_sloth():
+    sin_stage((0.015, 0.22, 0.24), (0.001, 0.018, 0.022), (0.02, 0.1, 0.11))
+    shell = material("shell", (0.55, 0.26, 0.04), 0.22, coat=1.0)
+    nt = shell.node_tree
+    uvw, wave, ramp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexWave"), nt.nodes.new("ShaderNodeValToRGB")
+    wave.wave_type = "RINGS"
+    wave.rings_direction = "Y"
+    wave.inputs["Scale"].default_value = 2.5
+    wave.inputs["Distortion"].default_value = 2.5
+    wave.inputs["Detail"].default_value = 3.0
+    nt.links.new(uvw.outputs["Object"], wave.inputs["Vector"])
+    ramp.color_ramp.elements[0].color = (0.11, 0.035, 0.004, 1)
+    ramp.color_ramp.elements[1].color = (0.82, 0.45, 0.08, 1)
+    nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    before = set(bpy.data.objects)
+    centre = Vector((0.42, 0.05, 1.32))
+    pts, radii = [], []
+    turns = 2.6
+    for i in range(241):
+        t = i / 240
+        a = -math.pi * 0.72 + (1 - t) * turns * math.tau
+        reach = 0.04 + 0.76 * t ** 1.55
+        pts.append(centre + Vector((math.cos(a) * reach, -0.24 * (1 - t) ** 1.2, math.sin(a) * reach)))
+        radii.append(0.035 + 0.43 * t ** 1.35)
+    tube("shell", pts, radii, shell, seg=48)
+    skin = material("skin", (0.3, 0.55, 0.14), 0.34, coat=0.6)
+    body = [Vector(v) for v in ((1.75, 0.05, 0.1), (1.2, -0.05, 0.22), (0.4, -0.1, 0.3), (-0.45, -0.15, 0.31), (-1.05, -0.2, 0.42), (-1.38, -0.25, 0.82), (-1.45, -0.28, 1.25))]
+    fine, thick = [], []
+    wide = (0.03, 0.16, 0.27, 0.3, 0.3, 0.27, 0.25)
+    for i in range(len(body) - 1):
+        a, b, c, d = body[max(i - 1, 0)], body[i], body[i + 1], body[min(i + 2, len(body) - 1)]
+        for k in range(12):
+            u = k / 12
+            fine.append(0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u))
+            thick.append(wide[i] + (wide[i + 1] - wide[i]) * u)
+    fine.append(body[-1])
+    thick.append(wide[-1])
+    tube("body", fine, thick, skin, seg=40)
+    sphere(body[-1], 0.27, skin)
+    for side, tip in ((-1, Vector((-1.85, -0.3, 2.05))), (1, Vector((-1.15, -0.36, 2.12)))):
+        tube("stalk", [body[-1] + Vector((side * 0.1, -0.04, 0.12)), (body[-1] + tip) / 2 + Vector((side * 0.02, 0, 0.1)), tip], [0.075, 0.06, 0.05], skin, seg=16)
+        sphere(tip, 0.165, material("eyewhite", (0.85, 0.85, 0.78), 0.12, coat=1.0))
+        sphere(tip + Vector((0.01, -0.14, -0.015)), 0.075, material("pupil", (0.004, 0.004, 0.006), 0.05, coat=1.0))
+    # half-closed lids and a small smile: this one is in no hurry
+    for side, tip in ((-1, Vector((-1.85, -0.3, 2.05))), (1, Vector((-1.15, -0.36, 2.12)))):
+        tube("lid", [tip + Vector((x, -0.14 + abs(x) * 0.3, 0.075 - x * x * 1.2)) for x in (-0.155, -0.08, 0.0, 0.08, 0.155)], [0.035] * 5, skin, seg=10)
+    tube("smile", [body[-1] + Vector((x, -0.26 + x * x * 0.8, -0.05 + x * x * 2.2)) for x in (-0.13, -0.065, 0.0, 0.065, 0.13)], [0.016] * 5, matt("mouth", (0.02, 0.05, 0.01)), seg=10)
+    group(before, 0.86, (0.16, 0, 0))
+    GLINTS.extend([((0.25, -0.43, 1.68), 0.024, 235), ((-1.47, -0.39, 1.85), 0.012, 200)])
+
+
+def scene_gluttony():
+    gold, bright = sin_stage((0.26, 0.04, 0.2), (0.02, 0.002, 0.018), (0.14, 0.04, 0.11))
+    skin = material("skin", (0.55, 0.006, 0.012), 0.24, coat=0.7)
+    nt = skin.node_tree
+    coords, noisy, ramp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeValToRGB")
+    stretch = nt.nodes.new("ShaderNodeMapping")
+    stretch.inputs["Scale"].default_value = (2.4, 2.4, 0.5)
+    nt.links.new(coords.outputs["Object"], stretch.inputs["Vector"])
+    nt.links.new(stretch.outputs["Vector"], noisy.inputs["Vector"])
+    noisy.inputs["Scale"].default_value = 2.2
+    noisy.inputs["Detail"].default_value = 9.0
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.34, (0.16, 0.0, 0.004, 1)
+    e[1].position, e[1].color = 0.74, (0.9, 0.2, 0.012, 1)
+    mid = ramp.color_ramp.elements.new(0.52)
+    mid.color = (0.62, 0.006, 0.012, 1)
+    nt.links.new(noisy.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    apple = lathe("apple", rounded([(0.0, 0.3), (0.16, 0.2), (0.42, 0.02), (0.72, 0.08), (0.98, 0.36), (1.13, 0.8), (1.16, 1.2), (1.06, 1.62), (0.84, 1.93), (0.55, 2.06), (0.28, 2.02), (0.1, 1.9), (0.0, 1.86)]), skin, seg=128)
+    for v in apple.data.vertices:  # the five soft ridges an apple has
+        a = math.atan2(v.co.y, v.co.x)
+        k = 1 + 0.028 * math.cos(5 * a) * (1.2 - v.co.z / 2.1)
+        v.co.x, v.co.y = v.co.x * k, v.co.y * k
+    apple.location = (0, 0.1, -0.02)
+    stem = material("stem", (0.09, 0.035, 0.008), 0.6)
+    tube("stem", [Vector((0.0, 0.1, 1.84)), Vector((0.03, 0.08, 2.18)), Vector((0.13, 0.04, 2.46)), Vector((0.27, 0.0, 2.62))], [0.05, 0.045, 0.045, 0.062], stem, seg=16)
+    leaf = material("leaf", (0.03, 0.3, 0.015), 0.3, coat=0.5)
+    verts, faces, vein = [], [], []
+    for i in range(21):
+        u = i / 20
+        half = 0.3 * math.sin(math.pi * u) ** 0.8
+        spine = Vector((0.06 + u * 1.0, 0.04 - u * 0.1, 2.2 + 0.32 * math.sin(u * 2.4) - 0.04 * u))
+        vein.append(spine + Vector((0, -0.012, 0.008)))
+        for k in range(5):
+            w = (k - 2) / 2
+            verts.append(spine + Vector((0, w * half * 0.55, w * half * 0.75 + abs(w) * half * 0.3)))
+    for i in range(20):
+        for k in range(4):
+            a = i * 5 + k
+            faces.append((a, a + 5, a + 6, a + 1))
+    mesh("leaf", verts, faces, leaf)
+    tube("vein", vein, [0.016] * len(vein), material("vein", (0.16, 0.45, 0.05), 0.4), seg=8)
+    GLINTS.extend([((-0.55, -0.9, 1.65), 0.030, 240), ((0.7, -0.8, 0.55), 0.012, 190)])
+
+
+def scene_lust():
+    sin_stage((0.36, 0.008, 0.07), (0.026, 0.001, 0.008), (0.17, 0.008, 0.05), aim=0.94)
+    petal = material("petal", (0.42, 0.0, 0.018), 0.42, sheen=0.2)
+    petal.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.25
+    before = set(bpy.data.objects)
+    count = 38
+    for i in range(count):
+        k = i / (count - 1)  # 0 at the heart, 1 at the outside
+        turn = i * 2.39996
+        length = 0.62 + 0.62 * k
+        half = 0.34 + 0.46 * k
+        tilt = 0.06 + 1.22 * k ** 1.7
+        foot = 0.04 + 0.2 * k
+        verts, faces = [], []
+        nu, nv = 14, 14
+        for iv in range(nv + 1):
+            v = iv / nv
+            lean = tilt * (0.55 + 0.6 * v)
+            out = foot + length * v * math.sin(lean) + 0.2 * math.sin(math.pi * v) * (0.5 + k)
+            up = length * v * math.cos(lean * 0.92) - 0.16 * k * v ** 4
+            width = half * math.sin(math.pi * min(1.0, 0.16 + v * 0.72)) ** 0.7
+            if v > 0.82:
+                width *= 1 - ((v - 0.82) / 0.18) ** 2 * 0.45
+            for iu in range(nu + 1):
+                u = iu / nu * 2 - 1
+                curl = (1 - u * u) * 0.0 - (u * u) * width * (0.62 - 0.45 * k)
+                wrap = u * width / max(0.16, out)
+                r = out + curl
+                lip = 0.07 * k * max(0.0, v - 0.7) / 0.3 * (1 - u * u * 0.5)
+                verts.append(Vector(((r + lip) * math.cos(turn + wrap), (r + lip) * math.sin(turn + wrap), up - lip * 0.6 + 0.018 * math.sin(u * 7 + i) * v * k)))
+        for iv in range(nv):
+            for iu in range(nu):
+                a = iv * (nu + 1) + iu
+                faces.append((a, a + 1, a + nu + 2, a + nu + 1))
+        ob = mesh("petal", verts, faces, petal)
+        solid = ob.modifiers.new("s", "SOLIDIFY")
+        solid.thickness = 0.016
+    leaf = material("leaf", (0.012, 0.16, 0.02), 0.4, coat=0.3)
+    for turn, reach in ((3.55, 1.75), (5.9, 1.7), (0.55, 1.5)):
+        verts, faces = [], []
+        axis = Vector((math.cos(turn), math.sin(turn), 0))
+        side = Vector((-axis.y, axis.x, 0))
+        for i in range(17):
+            u = i / 16
+            half = 0.36 * math.sin(math.pi * u) ** 0.8 * (1 + 0.07 * (i % 2))
+            spine = axis * (0.35 + u * reach) + Vector((0, 0, -0.06 + 0.1 * math.sin(u * math.pi)))
+            for k in range(5):
+                w = (k - 2) / 2
+                verts.append(spine + side * (w * half) + Vector((0, 0, abs(w) * half * 0.35)))
+        for i in range(16):
+            for k in range(4):
+                a = i * 5 + k
+                faces.append((a, a + 5, a + 6, a + 1))
+        mesh("leaf", verts, faces, leaf)
+    hold = bpy.data.objects.new("rose", None)
+    bpy.context.collection.objects.link(hold)
+    for ob in set(bpy.data.objects) - before - {hold}:
+        ob.parent = hold
+    hold.location = (0, -0.05, 0.78)
+    hold.rotation_euler = (math.radians(46), 0, 0)
+    hold.scale = (1.12, 1.12, 1.12)
+    GLINTS.extend([((0.85, -0.7, 1.85), 0.016, 200), ((-1.0, -0.6, 1.3), 0.010, 180)])
+
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 {"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash,
  "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard,
  "starpair": scene_starpair, "pairingup": scene_pairingup, "twobag": scene_twobag, "edgewalk": scene_edgewalk, "walk": scene_walk, "rps": scene_rps,
+ "pride": scene_pride, "greed": scene_greed, "wrath": scene_wrath, "envy": scene_envy, "sloth": scene_sloth, "gluttony": scene_gluttony, "lust": scene_lust,
  **{k: (lambda key=k: scene_hand(key)) for k in CARD_COVERS}}[SCENE]()
 bpy.context.view_layer.update()
 glints = []

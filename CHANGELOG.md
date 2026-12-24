@@ -6,6 +6,10 @@
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
 
+## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
+
+- The shapes are now rendered jewels in gold settings: ruby, sapphire, emerald, topaz, amethyst and aquamarine.
+
 ## Games lane: one board where there were stacked dark strips (2026-12-24)
 
 In about 30 games the pick buttons and the dice, coins or cards under them each sat on a dark strip of their own, with notched edges. They now share one board. Let It Ride and Edge Walk also center their note under the board.
@@ -25,6 +29,10 @@ On a desktop or tablet, the row where you pick a die face, a door, a hand or a h
 ## Art lane: rendered pieces on four tile games (2026-12-24)
 
 - Tile Flip, Scratch Six, Treasure Dig and Star Pair show a struck gold star, sun and blue-silver moon, the crown, emerald and coin, and an open treasure chest where they showed text characters.
+
+## Art lane: rendered lobby covers for the seven sin machines (2026-12-24)
+
+- Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed a small screenshot of their reels on the lobby card. Each now shows its own symbol as a solid piece among gold coins: a crowned mirror, a spilling coin bag, a fire over glowing coals, a jeweled eye, a snail, an apple and a rose.
 
 ## Art lane: six more rendered lobby covers (2026-12-24)
 
