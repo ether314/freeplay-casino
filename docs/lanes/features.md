@@ -261,6 +261,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Leaving games mid-round leaves nothing behind (2026-12-24).** All nine, three laps: elements, listeners and timers
+  stay flat. Guard: `navleak`. (The 60 frames a second seen on Arcade afterwards are the header's sound bars while music
+  plays, as designed.)
 - **Start waits for the skin stylesheet too (2026-12-24).** Under load, `strikeskin.css` was asked for as the round began,
   so the board could change its look mid-round. `frame.js` now waits for the game's skin (`SKINS`, the same file
   `js/card-skin.js` loads) and then for the pictures it names. **A new mini-game skin file goes in `SKINS`.** Check:
