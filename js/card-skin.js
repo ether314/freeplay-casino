@@ -55,6 +55,7 @@ const STAGES = [
   ['.rl-top', 'css/chipstackskin.css'], // the croupier's chip stacks on a wide roulette stage (css/chipstackskin.css)
   ['.tmt-board', 'css/tilematchskin.css'], // Tile Match's rendered tiles (css/tilematchskin.css)
   ['.dp-face', 'css/facepickskin.css'], // the face buttons as rendered dice (css/facepickskin.css)
+  ['.rsl-track', 'css/ropeslidesskin.css'], // Ropes and Slides' walnut squares and glass pawn (css/ropeslidesskin.css)
   ['.kn-screen', 'css/kenoblowerskin.css'], // the ball blower beside the Keno board on a wide screen (css/kenoblowerskin.css)
   ['.bg-card', 'css/bingocageskin.css'], // the brass bingo cage beside the card on a wide screen (css/bingocageskin.css)
   ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)

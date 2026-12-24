@@ -65,9 +65,9 @@ MIN_SAVE = 0.12
 MIN_BYTES = 12000
 # Copies the band models (tools/assets/reel-bands.py, lobby-centre-bands.py, logo-*-bands.py, the css face and tablet blocks) read as lossless
 # resamples of the master are left alone unless the copy IS the master's own size: there the reading is the same at every box (1:1 is the
-# worst, since a resize only averages the noise), so the 1:1 box plus the drawn boxes cover every density a band could pick it at. The
-# Gem Rush tile's srcset (js/lobby.js gemRushTile) is picked by the browser, not by a model, so its mid copies are listed here by name.
-ALSO = {"tile-gem-rush-462.webp", "tile-gem-rush-384.webp"}
+# worst, since a resize only averages the noise), so the 1:1 box plus the drawn boxes cover every density a band could pick it at. A copy
+# the browser picks from a srcset, not a model, can be listed here by name.
+ALSO = set()
 # The symbol copies between 128 and 336 px (queue 573 item 140): the pick is read from the file itself at every box the copy draws (the table's boxes, 1:1 and a grid
 # between), so the models' lossless assumption does not matter for the copy's own reading. Most of these copies are the ones a band picked because they read 41.5 to
 # 43 dB, which leaves no room: a copy is written only when its file still reads TARGET (43.0 dB) at every box, and 11 of 53 do. The halo and burst copies (win pictures) are left out.

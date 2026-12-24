@@ -1188,48 +1188,6 @@
   "path": "assets/symbols-3d/webp/star.webp",
   "reading": 44.6
  },
- "tile-gem-rush-462.webp": {
-  "boxes": [
-   332,
-   338,
-   348,
-   355,
-   362,
-   364,
-   381,
-   385,
-   397,
-   405,
-   413,
-   430,
-   446,
-   462
-  ],
-  "bytes": 90204,
-  "level": 60,
-  "master": "assets/machine/tile-gem-rush.png",
-  "path": "assets/machine/tile-gem-rush-462.webp",
-  "reading": 43.1
- },
- "tile-gem-rush.webp": {
-  "boxes": [
-   540,
-   550,
-   559,
-   569,
-   576,
-   578,
-   588,
-   598,
-   607,
-   617
-  ],
-  "bytes": 116824,
-  "level": 40,
-  "master": "assets/machine/tile-gem-rush.png",
-  "path": "assets/machine/tile-gem-rush.webp",
-  "reading": 46.3
- },
  "topaz-288.webp": {
   "boxes": [
    173,
