@@ -1401,3 +1401,4 @@ Format: `date | lane | files | item unblocked | commit`
 
 - 2026-12-24, features lane, for the art lane: each mini-game names its skin stylesheet's pictures in `preload(...)` (`js/minigames/<game>.js`) so Start can wait for them. A new picture in a `css/*skin.css` of a mini-game needs adding there; check `slowskins`.
 - 2026-12-24, art lane -> ui lane: js/lobby.js draws Gem Rush, Gem Rush 3D and Vault Rush tiles from rendered covers (flagCover), and css/scene.css loses the tile and big-win crest rules. Unblocks the art lane's flagship covers.
+- 2026-12-24, games lane -> ui lane: css/app.css loses the UI-O1168-1 rule that gave Cycle Count's title a whole row; the header's return now has its own row everywhere, so the rule only stacked it. Upright (320, 360, 390) and sideways measured.

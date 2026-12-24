@@ -29,7 +29,22 @@ def opt(name, default):
 
 
 SCENES = {"gemrush": "tile-gem-rush-cover", "gem3d": "tile-gem3d-cover", "vault": "tile-vault-cover"}
-TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard")  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
+# the card games' covers: (felt, the cards left to right as card-faces.cjs names them, the marks beside them, a special touch)
+CARD_COVERS = {
+    "twin": ("#b0441a", "7h 7c", "", ""), "redfive": ("#a01a1a", "3h 9d Qh 6d Ah", "", ""), "faces": ("#1f7a46", "Jc Qh Kd", "", ""),
+    "aces5": ("#2a2470", "As Ah 7c Kd 3s", "", ""), "thirteen": ("#0d6a66", "9d 4s", "", ""), "oddthree": ("#7a4a10", "7h 3c 5d", "", ""),
+    "samesuit": ("#1f6ab0", "4h Jh", "♥♥", ""), "over14": ("#9a3a14", "Ks 8h", "", ""), "topcard": ("#4a2a9a", "Kh", "▲▲", ""),
+    "pairparity": ("#1a7a46", "4s 8h", "", ""), "twinorsuit": ("#a82a6a", "3c Kc", "♣♣", ""), "doubleace": ("#9a2a2a", "As Ah", "", ""),
+    "flushthree": ("#7a1a4a", "4h 8h Qh", "♥♥", ""), "bothblack": ("#2a2f4a", "9s 5c", "♠♣", ""), "aceorking": ("#7a1a3a", "Ah Ks", "", ""),
+    "bothlow": ("#1a6a8a", "2c 5d", "▼▼", ""), "bothhigh": ("#8a3a14", "10d Ks", "▲▲", ""), "pickcard": ("#4a2a8a", "back back back back", "", "star"),
+    "cardrun": ("#16756a", "7s 8h 9c", "", ""), "acefirst": ("#8a2a2a", "Kd Ah back", "", ""), "pickrank": ("#2a7a2a", "Qd Qc", "", ""),
+    "picksuit": ("#6a2a8a", "5s Js", "♠♠", ""), "pickcolor": ("#aa2050", "3d 8h", "", ""), "cardpair": ("#1f8a55", "3s 3h 8d Jc 5s", "", ""),
+    "rising": ("#7a4a10", "3s 7h Qd", "▲▲", ""), "plus3": ("#0d6a60", "7d 8c 9s", "", ""), "luckyseven": ("#2a7a3a", "3s 4h", "77", ""),
+    "reddog": ("#b0294f", "Kh 7h Jc", "", ""), "fivecard": ("#1f8a55", "Ah 6h 2s 6s Jd", "", ""), "acehunt": ("#3a3470", "As", "AA", ""),
+    "samecolor": ("#2a5fb5", "Ah 6h", "", ""), "suithunt": ("#1f8a4d", "Kd", "♠♥♦♣", ""), "letitride": ("#1d7a46", "Ks Jh Jc", "", "ride"),
+    "hilo": ("#1c8a6e", "10c 4d", "▲▼", ""), "bridgehands": ("#1e2c66", "Ks Qh Jd 10h 5c", "", "suits"),
+}
+TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard") + tuple(CARD_COVERS)  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
 SIZES = (200, 400, 600)
 ASPECT = 600 / 368
 ORDERS = (("diamond", "ruby", "crown", "seven", "emerald", "star", "amethyst", "bars"),
@@ -1017,10 +1032,99 @@ def scene_threecard():
     GLINTS.extend([((-2.95, -0.35, 0.85), 0.012, 180), ((3.05, 0.05, 1.0), 0.012, 180)])
 
 
+def token(glyph, loc, size=0.62):
+    """A mark beside the cards: a green or red arrow, or an ivory disc with a suit or a letter on it, raised to face the camera."""
+    before = set(bpy.data.objects)
+    if glyph in "▲▼":
+        up = 1 if glyph == "▲" else -1
+        outline = [(0, 0.62), (0.52, 0.06), (0.22, 0.06), (0.22, -0.6), (-0.22, -0.6), (-0.22, 0.06), (-0.52, 0.06)]
+        outline = [(x * size * 1.4, y * up * size * 1.4) for x, y in (outline[::-1] if up == 1 else outline)]  # counterclockwise either way up
+        n = len(outline)
+        verts = [(x, y, 0.2) for x, y in outline] + [(x, y, 0.0) for x, y in outline]
+        faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
+        paint = material("arrow", (0.015, 0.42, 0.07) if up == 1 else (0.75, 0.012, 0.03), 0.6, emit=0.08)
+        paint.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.04
+        me = bpy.data.meshes.new("arrow")
+        me.from_pydata(verts, [], faces)
+        me.materials.append(paint)
+        ob = bpy.data.objects.new("arrow", me)
+        bpy.context.collection.objects.link(ob)
+        bev = ob.modifiers.new("b", "BEVEL")
+        bev.width = 0.05
+        bev.segments = 3
+    else:
+        ivory = material("ivory", (0.72, 0.68, 0.56), 0.6)
+        ivory.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.08
+        cylinder((0, 0, 0.07), size, 0.14, ivory, bevel=0.04)
+        ring((0, 0, 0.142), size * 0.82, size * 0.06, gold_print())
+        ink = (0.55, 0.004, 0.02) if glyph in "♥♦" else (0.012, 0.012, 0.016)
+        paint = material("ink", ink, 0.9)
+        paint.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0
+        lettering(glyph, (0, 0, 0.146), size * 1.2, paint)
+    hold = bpy.data.objects.new("token", None)
+    bpy.context.collection.objects.link(hold)
+    for ob in set(bpy.data.objects) - before - {hold}:
+        ob.parent = hold
+    hold.location = (loc[0], loc[1], loc[2] + 0.34)
+    hold.rotation_euler = (0.6, 0, 0)
+
+
+def scene_hand(key):
+    felt, hand, marks, touch = CARD_COVERS[key]
+    hand, pick = hand.split(), random.Random(key)
+    n = len(hand)
+    felt_table(felt)
+    gold = gold_print()
+    w, step, turn = {1: (1.9, 0, 0), 2: (1.66, 1.7, 0.09), 3: (1.45, 1.0, 0.22), 4: (1.22, 1.03, 0.11), 5: (1.14, 0.84, 0.12)}[n]
+    back_y = 0.35 if touch in ("suits", "ride") else 0.0
+    for i, face in enumerate(hand):
+        k = i - (n - 1) / 2
+        card(face, (k * step, back_y - 0.12 - k * k * 0.05, 0.03 + 0.05 * i), -k * turn, w=w, lift=0.5)
+    colours = ["red", "blue", "green", "violet", "black"]
+    pick.shuffle(colours)
+    tall = lambda: pick.randint(4, 10)
+    if touch == "ride":  # Let It Ride: two community cards face down and the three betting circles in front
+        for x in (-0.5, 0.5):
+            card("back", (x, 2.45, 0.01), x * 0.08, w=0.82)
+        for i, x in enumerate((-1.3, 0.0, 1.3)):
+            ring((x, -1.52, 0.004), 0.55, 0.026, gold)
+            chip_stacks(((colours[i], x, -1.52, 3),), radius=0.38)
+        chip_stacks(((colours[3], -3.0, 0.2, tall()), (colours[4], 3.0, 0.2, tall())))
+    elif touch == "suits":  # Bridge Hands: the suit tally in front of the five cards
+        for i, glyph in enumerate("♠♥♦♣"):
+            token(glyph, ((i - 1.5) * 1.12, -1.6, -0.2), size=0.42)
+        chip_stacks(((colours[0], -3.2, -0.5, tall()), (colours[1], 3.2, -0.5, tall()), (colours[2], -3.0, 0.9, tall()), (colours[3], 3.0, 0.9, tall())))
+    elif marks:
+        spots = ((-2.6, 0.35), (-2.45, -0.95), (2.6, 0.35), (2.45, -0.95)) if len(marks) == 4 else ((-2.55, -0.2), (2.55, -0.2))
+        for glyph, (x, y) in zip(marks, spots):
+            token(glyph, (x, y, 0.0), size=0.5 if len(marks) == 4 else 0.62)
+        chip_stacks(((colours[0], -3.05, 1.35, tall()), (colours[1], 3.05, 1.35, tall())))
+    else:
+        edge = 3.2 if n == 5 else 2.95
+        chip_stacks(((colours[0], -edge, -0.45, tall()), (colours[1], -edge + 0.5, 0.75, tall()), (colours[2], edge, -0.45, tall()), (colours[3], edge - 0.45, 0.8, tall())))
+    if touch == "star":
+        pts = [((0.46 if i % 2 == 0 else 0.2) * math.sin(i * math.pi / 5), (0.46 if i % 2 == 0 else 0.2) * math.cos(i * math.pi / 5)) for i in range(10)]
+        verts = [(x, y, 0.16) for x, y in pts] + [(x, y, 0.0) for x, y in pts]
+        faces = [tuple(range(9, -1, -1)), tuple(range(10, 20))] + [(i, (i + 1) % 10, (i + 1) % 10 + 10, i + 10) for i in range(10)]
+        me = bpy.data.meshes.new("star")
+        me.from_pydata(verts, [], faces)
+        me.materials.append(material("stargold", (1.0, 0.68, 0.12), 0.22, metal=1.0, emit=0.12))
+        ob = bpy.data.objects.new("star", me)
+        bpy.context.collection.objects.link(ob)
+        bev = ob.modifiers.new("b", "BEVEL")
+        bev.width = 0.04
+        ob.location = (-0.52, -0.75, 1.55)
+        ob.rotation_euler = (0.85, 0, 0)
+    table_light()
+    camera((0, -0.14 if touch == "ride" else 0.12, 0.55), 7.15 if n >= 5 or touch == "ride" else 6.9, 70, 43, dof=(0, -0.4, 0.8), fstop=0.4)
+    GLINTS.extend([((-2.95, -0.45, 1.0), 0.012, 180), ((2.95, -0.45, 1.0), 0.012, 180)])
+
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 {"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash,
- "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard}[SCENE]()
+ "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard,
+ **{k: (lambda key=k: scene_hand(key)) for k in CARD_COVERS}}[SCENE]()
 bpy.context.view_layer.update()
 glints = []
 for p, r, a in GLINTS:

@@ -1,7 +1,7 @@
-# Lobby covers for the card games that deal a hand or a pick (art lane, 2026-12-15): the rendered faces of js/card-art.js (tools/assets/card-faces.cjs writes them
-# all) set as the hand each game's rule asks for (two aces, a run of three, five reds, a flush) on the felt panel and sunburst of tools/assets/card-covers.py.
-# Where a game has no hand to show (Star Pair's tiles, Pairing Up's links) the picture is drawn. Writes assets/tables/cover-<id>.webp (510 by 312).
-#   node tools/assets/card-faces.cjs <dir> && python3 -I tools/assets/card-hands.py --src <dir> [--only twin,doubleace] [--sheet OUT.png]
+# Drawn lobby covers for the games whose picture is not a hand of cards (art lane, 2026-12-15): Star Pair's tiles, Pairing Up's links, Two Bag, Edge Walk,
+# Walk and Rock Paper Scissors, on the felt panel and sunburst of tools/assets/card-covers.py. Writes assets/tables/cover-<id>.webp (510 by 312). The card
+# hands are Blender renders (tools/assets/flagship-covers.py, CARD_COVERS).
+#   python3 -I tools/assets/card-hands.py [--only walk,rps] [--sheet OUT.png]
 import importlib.util
 import math
 import os
@@ -18,27 +18,8 @@ W, H = D.W, D.H
 OUT = CC.OUT
 
 argv = sys.argv[1:]
-SRC = argv[argv.index('--src') + 1] if '--src' in argv else None
-if not SRC:
-    sys.exit('usage: card-hands.py --src DIR [--only a,b] [--sheet OUT.png]   (DIR from tools/assets/card-faces.cjs)')
 
 FONT = next((f for f in CC.FONTS if os.path.exists(f)), None)
-
-SUITS = {'s': '♠', 'h': '♥', 'd': '♦', 'c': '♣'}
-ROUND = 28 / 512   # the corner radius of a face, as a share of its width (the games' own 5.5%)
-
-
-def face(name, height):
-    """One face (or 'back') at `height` px with its corners rounded."""
-    pic = Image.open(os.path.join(SRC, name + '.png')).convert('RGBA')
-    w = round(pic.width * height / pic.height)
-    pic = pic.resize((w, height), Image.LANCZOS)
-    r = max(4, round(ROUND * w))
-    mask = Image.new('L', (w * 4, height * 4), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 4 - 1, height * 4 - 1), r * 4, fill=255)
-    pic.putalpha(mask.resize((w, height), Image.LANCZOS))
-    return pic
-
 
 def star(size, fill=(255, 205, 70, 255), edge=(150, 90, 10, 255)):
     """A five-point star on a transparent square, drawn at 4x."""
@@ -63,32 +44,6 @@ def drop(im, pic, cx, cy, angle=0.0):
     sh.alpha_composite(blk, (pos[0] + 3, pos[1] + 11))
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)))
     im.alpha_composite(rot, pos)
-
-
-def marks(im, glyphs, cx, cy):
-    if not glyphs or not FONT:
-        return
-    font = ImageFont.truetype(FONT, 84)
-    lay = Image.new('RGBA', im.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    spots = [(cx - 190, cy - 50), (cx - 190, cy + 50), (cx + 190, cy - 50), (cx + 190, cy + 50)] if len(glyphs) == 4 else [(cx - 190, cy), (cx + 190, cy)]
-    for g, (x, y) in zip(glyphs, spots):
-        d.text((x, y), g, font=font, anchor='mm', fill=(255, 214, 120, 84))
-    im.alpha_composite(lay)
-
-
-def fan(im, names, cx, cy, ch, step, pitch, tilt_one=-5, star_over=None):
-    n = len(names)
-    mid = (n - 1) / 2
-    for i, nm in enumerate(names):
-        card = face(nm, ch)
-        ang = -(i - mid) * step if n > 1 else tilt_one
-        x = cx + (i - mid) * pitch * card.width
-        y = cy + (abs(i - mid) ** 1.7) * 7 - (n > 1) * 4
-        drop(im, card, x, y, ang)
-        if star_over == i:
-            st = star(86)
-            im.alpha_composite(st, (round(x - 43), round(y - ch / 2 - 52)))
 
 
 def tiles(im, cx, cy):
@@ -222,35 +177,8 @@ def rps(im, cx, cy):
 
 # id: (sunburst inner, outer, rays, felt light, felt dark, card height, fan step, pitch, [faces], faint marks, extra)
 HANDS = {
-    'twin':       ('#ff8a5c', '#3d1208', 26, '#b0441a', '#4a1604', 232, 7, 0.86, ['7h', '7c'], None, None),
-    'redfive':    ('#e03a3a', '#380808', 26, '#a01a1a', '#440808', 188, 8, 0.58, ['3h', '9d', 'Qh', '6d', 'Ah'], None, None),
-    'faces':      ('#d8aa2a', '#3a2804', 26, '#1f7a46', '#08331c', 212, 8, 0.80, ['Jc', 'Qh', 'Kd'], None, None),
-    'aces5':      ('#6a4ad8', '#140a38', 26, '#2a2470', '#0d0a26', 188, 8, 0.58, ['As', 'Ah', '7c', 'Kd', '3s'], None, None),
-    'thirteen':   ('#2aa8a0', '#032a28', 26, '#0d6a66', '#04302e', 232, 7, 0.86, ['9d', '4s'], None, None),
-    'oddthree':   ('#e8a020', '#3b2404', 26, '#7a4a10', '#2e1904', 212, 8, 0.80, ['7h', '3c', '5d'], None, None),
-    'samesuit':   ('#4cc2f0', '#06243a', 26, '#1f6ab0', '#0a2250', 232, 7, 0.86, ['4h', 'Jh'], ['♥', '♥'], None),
-    'over14':     ('#e05a2a', '#3a1204', 26, '#9a3a14', '#401604', 232, 7, 0.86, ['Ks', '8h'], None, None),
-    'topcard':    ('#8a5af0', '#1a0a42', 26, '#4a2a9a', '#1a0e3e', 262, 0, 0.0, ['Kh'], ['▲', '▲'], None),
-    'pairparity': ('#3ab86a', '#062a14', 26, '#1a7a46', '#08331c', 232, 7, 0.86, ['4s', '8h'], None, None),
-    'twinorsuit': ('#f07ab0', '#3a0a26', 26, '#a82a6a', '#44102c', 232, 7, 0.86, ['3c', 'Kc'], ['♣', '♣'], None),
-    'doubleace':  ('#f2c63a', '#3a2c04', 26, '#9a2a2a', '#3e0c0c', 244, 7, 0.78, ['As', 'Ah'], None, None),
-    'flushthree': ('#ff5a7a', '#3a0814', 26, '#7a1a4a', '#33081f', 212, 8, 0.80, ['4h', '8h', 'Qh'], ['♥', '♥'], None),
-    'bothblack':  ('#5a6ad0', '#0a0f2e', 26, '#2a2f4a', '#0d1020', 232, 7, 0.86, ['9s', '5c'], ['♠', '♣'], None),
-    'aceorking':  ('#d0a040', '#3a2a08', 26, '#7a1a3a', '#3a0c1c', 232, 7, 0.86, ['Ah', 'Ks'], None, None),
-    'bothlow':    ('#4ab0d8', '#062030', 26, '#1a6a8a', '#08303e', 232, 7, 0.86, ['2c', '5d'], ['▼', '▼'], None),
-    'bothhigh':   ('#f0803a', '#3a1604', 26, '#8a3a14', '#3e1806', 232, 7, 0.86, ['10d', 'Ks'], ['▲', '▲'], None),
-    'pickcard':   ('#9a5af0', '#1a0a3a', 26, '#4a2a8a', '#1a0e3a', 206, 8, 0.74, ['back', 'back', 'back', 'back'], None, ('star', 1)),
-    'cardrun':    ('#3ac0a8', '#042a24', 26, '#16756a', '#06302b', 212, 7, 0.80, ['7s', '8h', '9c'], None, None),
-    'acefirst':   ('#e84a4a', '#380a0a', 26, '#8a2a2a', '#3a0e0e', 212, 8, 0.80, ['Kd', 'Ah', 'back'], None, None),
     'starpair':   ('#f2c63a', '#3a2c04', 26, '#3a3a8a', '#12123a', 0, 0, 0, [], None, ('tiles',)),
-    'pickrank':   ('#60c040', '#0e2a06', 26, '#2a7a2a', '#0c340c', 232, 7, 0.86, ['Qd', 'Qc'], None, None),
-    'picksuit':   ('#c060e0', '#2a0a38', 26, '#6a2a8a', '#2a0e3a', 232, 7, 0.86, ['5s', 'Js'], ['♠', '♠'], None),
-    'pickcolor':  ('#e0306a', '#3a0a1e', 26, '#aa2050', '#44081f', 232, 7, 0.86, ['3d', '8h'], None, None),
     'pairingup':  ('#38a0f0', '#06203a', 26, '#1a5aa0', '#0a2250', 0, 0, 0, [], None, ('links',)),
-    'cardpair':   ('#58c890', '#06281a', 26, '#1f8a55', '#073120', 188, 8, 0.58, ['3s', '3h', '8d', 'Jc', '5s'], None, None),
-    'rising':     ('#f0a030', '#3a2204', 26, '#7a4a10', '#2e1904', 212, 8, 0.80, ['3s', '7h', 'Qd'], ['\u25b2', '\u25b2'], None),
-    'plus3':      ('#2ab0a0', '#032a26', 26, '#0d6a60', '#04302b', 212, 8, 0.80, ['7d', '8c', '9s'], None, None),
-    'luckyseven': ('#e8c030', '#3a2c04', 26, '#2a7a3a', '#0a3414', 232, 7, 0.86, ['3s', '4h'], ['7', '7'], None),
     'twobag':     ('#e8505a', '#3a0a10', 26, '#8a2a3a', '#3a0e18', 0, 0, 0, [], None, ('balls',)),
     'edgewalk':   ('#58a0e8', '#06203a', 26, '#1a4a8a', '#0a2250', 0, 0, 0, [], None, ('track',)),
     'walk':       ('#a0d048', '#1a2a04', 26, '#3a7a2a', '#0e340c', 0, 0, 0, [], None, ('walk',)),
@@ -269,15 +197,12 @@ def build(key):
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
     im.alpha_composite(panel, (px, py))
     cx, cy = W // 2, py + ph // 2 + 10
-    marks(im, glyphs, cx, cy)
-    if extra and extra[0] == 'tiles':
+    if extra[0] == 'tiles':
         tiles(im, cx, cy)
-    elif extra and extra[0] == 'links':
+    elif extra[0] == 'links':
         links(im, cx, cy)
-    elif extra and extra[0] in ('balls', 'track', 'walk', 'rps'):
-        {'balls': balls, 'track': track, 'walk': walk, 'rps': rps}[extra[0]](im, cx, cy)
     else:
-        fan(im, names, cx, cy, ch, step, pitch, star_over=extra[1] if extra and extra[0] == 'star' else None)
+        {'balls': balls, 'track': track, 'walk': walk, 'rps': rps}[extra[0]](im, cx, cy)
     return im.convert('RGB').resize((510, 312), Image.LANCZOS)
 
 

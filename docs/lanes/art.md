@@ -17872,7 +17872,6 @@ TAKEN bold-lovelace (2026-12-24): items 4 and 5 (the daily task pictures, Video 
 RESULT 2026-12-24 (bold-lovelace, round 3): item 4 shipped: tools/assets/task-icons.py, rules in css/chestskin.css (no change to js/features/).
 
 - RESULT galileo (2026-12-24): Baccarat, Dragon Tiger and Three Card covers are rendered tables (`flagship-covers.py` `card()`, `chip_stacks()`, `felt_table()`; faces from `card-faces.cjs` into `<out>/faces`). Note: the lobby badge covers the top left of a tile, so put no lettering there.
-- OPEN (art): the other card-table covers are still flat pictures (Bridge Hands a framed screenshot; Hi-Lo, Red Dog, Let It Ride a leather tray from `card-hands.py`). Render them the same way. Check: tiles seen in the lobby, `ref-check.cjs`, `art-checks.sh --quick`, smoke.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Hi-Lo, Red Dog, Let It Ride and Bridge Hands, with their Boosts (tools/assets/flagship-covers.py).
 
@@ -17896,6 +17895,31 @@ TAKEN session 1 (2026-12-24): Pick a Suit's four suit buttons as rendered porcel
 
 TAKEN bold-lovelace (2026-12-24): round 4 items 1 and 2.
 
+RESULT 2026-12-24 (bold-lovelace, round 4): item 2 shipped: css/lampskin.css (loaded by js/card-skin.js) lights `.*-band.on` and `.sbx-pay/.yht-pay.hit`; all nine tests pass.
+
 DONE session 1: Pick a Suit's tiles (tools/assets/suit-tiles.py, css/suittileskin.css; check: stage-skin --only felt). suit-tiles.py's pip() builds any suit as a solid for later pieces.
 
 TAKEN session 1 (2026-12-24): the Pick a Rank and Pick a Color buttons (porcelain tiles, lacquer plaques). Next after that: Bracket's flat cards, then a fresh flat scan.
+
+RESULT 2026-12-24 (bold-lovelace, round 4): item 1 shipped: the three boards' edges are silver and gold wire (a highlight line from js/gloss-skin.js, colors in css/glossskin.css). Round 4's queue is done.
+
+DONE session 1: Pick a Rank's tiles and Pick a Color's plaques (tools/assets/rank-tiles.py, css/ranktileskin.css). suit-tiles.py's stage() and slab() make any further tile or plaque.
+
+TAKEN session 1 (2026-12-24): Bracket's eight seed plaques.
+
+## Asset queue (bold-lovelace, round 5, 2026-12-24)
+
+1. TAKEN bold-lovelace: Gem Rush's TOTAL BET stack as struck coins. Check: master-check.py, bet-cell-box.cjs, bet-stack-boxes.py, gem-rush-machine.cjs.
+RESULT: shipped. tools/assets/bet-stack.py rewrites every assets/machine/coin-stack* (names and sizes unchanged); gemrush-stack.py and gemrush-stack-tiers.py are superseded, do not re-run them or the coin-stack-*-lossless.py cuts over it. All four checks exit 0. The files went from 246 KB to 538 KB over 39 copies (the reeding is real detail); a view loads one copy per bet tier.
+
+DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcardskin.css).
+
+TAKEN session 1 (2026-12-24): the Calm/Wild risk toggles on every game that has them (rendered lacquer plaques).
+2. TAKEN bold-lovelace: Gem Pairs' stage is bare velvet: lay the rendered coins, bar and gems round the card grid. Check: backdrop-ladders.py --check, screenshots at 390 and 1280.
+RESULT: shipped. tools/assets/pairs-stage-tray.py writes its own master (assets/pairs/bg-pairs-stage-2400.png); the pairs-stage ladder reads that. Slightly out of focus on purpose: sharp pieces cost 3x the bytes at the 42 dB floor. Seven copies, 276 KB in all (15 to 63 KB each); --check exits 0.
+
+TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-covers.py and card-hands.py (not tiles, links, balls, track, walk, rps).
+- RESULT galileo (2026-12-24): all 35 card-hand covers are rendered tables (`flagship-covers.py` `CARD_COVERS`: felt, cards, marks, touch). A new hand is one line there, then `card-faces.cjs <out>/faces`, a blender run per id and `--finish`. `card-covers.cjs` is gone; `card-hands.py` draws only the six non-card pictures. Matt marks: a glossy one under the key light reads washed out on the left.
+
+
+TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).

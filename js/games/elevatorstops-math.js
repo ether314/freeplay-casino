@@ -1,4 +1,4 @@
-// Elevator Stops: six riders get into a lift at the lobby and each presses the button for one of eight floors at random (8^6 = 262,144 equally likely button lists). The lift stops once at
+// Elevator Stops: six riders get into an elevator at the lobby and each presses the button for one of eight floors at random (8^6 = 262,144 equally likely button lists). The elevator stops once at
 // every floor that was pressed. The number of different floors it stops at, 1 to 6, pays: 8 / 1,736 / 30,240 / 109,200 / 100,800 / 20,160 lists (the 8 are all six riders choosing the same floor).
 // Pays are multiples of the stake (stake back inside), exact over all lists (tools/simulate-elevatorstops.mjs). Pure functions only, so the simulator runs the same code as the game.
 export const RIDERS = 6;
@@ -16,7 +16,7 @@ export const WILD_PAYS = [0, 657.28, 20, 2, 0, 1, 2.5];
 /** The Boost's Wild table: the same +559.08, +3 and +0.2 on 1, 2 and 3 stops, for an exact 102.0000%. */
 export const BOOST_WILD_PAYS = [0, 1216.36, 23, 2.2, 0, 1, 2.5];
 
-/** The floors a lift stops at (0 to 7, lowest first) for a list of six pressed floors. */
+/** The floors an elevator stops at (0 to 7, lowest first) for a list of six pressed floors. */
 export const stopsOf = (floors) => [...new Set(floors)].sort((a, b) => a - b);
 export const countOf = (floors) => stopsOf(floors).length;
 

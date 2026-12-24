@@ -1,4 +1,4 @@
-// Elevator Stops: six riders get into a lift and each presses one of eight floors at random, one rider at a time. The lift then rides up and stops once at every floor that was pressed. The
+// Elevator Stops: six riders get into an elevator and each presses one of eight floors at random, one rider at a time. The elevator then rides up and stops once at every floor that was pressed. The
 // number of different stops pays; everyone going to the same floor is a 1-in-32,768 jackpot. Return 96.0000%, exact over all 262,144 button lists (tools/simulate-elevatorstops.mjs). Shared with
 // the player-favored Boost (js/games/elevatorstops-boost.js). The player picks Calm or Wild: two pay tables, same return.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
@@ -20,7 +20,7 @@ export function mount(root, ctx) {
   return mountLift(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Elevator Stops', pct: 96 });
 }
 
-/** Shared by Elevator Stops (96%) and its Boost (102%): the same lift, bigger pays for the fewest stops. */
+/** Shared by Elevator Stops (96%) and its Boost (102%): the same elevator, bigger pays for the fewest stops. */
 export function mountLift(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
   const RISK_KEY = 'freeplay.elevatorstops.risk.v1';
@@ -37,8 +37,8 @@ export function mountLift(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const riders = Array.from({ length: RIDERS }, (_, i) => h('div', { class: 'elv-rider', 'data-i': String(i), 'aria-hidden': 'true', text: `Rider ${i + 1}` }));
   const status = h('div', { class: 'elv-status', 'aria-hidden': 'true', text: 'Stops: –' });
   const counter = h('div', { class: 'elv-count', 'aria-hidden': 'true', text: 'Different floors: –' });
-  const board = h('div', { class: 'elv-board', role: 'img', 'aria-label': 'A lift and eight floors, no buttons pressed yet' }, h('div', { class: 'elv-shaft' }, floorsEl), h('div', { class: 'elv-riders' }, riders), status, counter);
-  const message = h('div', { class: 'dice-message', text: 'Set your stake, then press six buttons. The different floors the lift stops at pay.' });
+  const board = h('div', { class: 'elv-board', role: 'img', 'aria-label': 'An elevator and eight floors, no buttons pressed yet' }, h('div', { class: 'elv-shaft' }, floorsEl), h('div', { class: 'elv-riders' }, riders), status, counter);
+  const message = h('div', { class: 'dice-message', text: 'Set your stake, then press six buttons. The different floors the elevator stops at pay.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
@@ -136,12 +136,12 @@ export function mountLift(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     board.dataset.floors = list.map((f) => f + 1).join('');
     board.dataset.stops = stops.map((f) => f + 1).join(',');
     board.dataset.count = String(k);
-    board.setAttribute('aria-label', `Riders pressed floors ${list.map((f) => f + 1).join(', ')}. The lift stops at ${stops.map((f) => f + 1).join(', ')}: ${k} different floor${k === 1 ? '' : 's'}.`);
+    board.setAttribute('aria-label', `Riders pressed floors ${list.map((f) => f + 1).join(', ')}. The elevator stops at ${stops.map((f) => f + 1).join(', ')}: ${k} different floor${k === 1 ? '' : 's'}.`);
     status.textContent = `Stopped at ${k} floor${k === 1 ? '' : 's'}`;
     counter.textContent = `Different floors: ${k}`;
     const band = k;
     const pay = pays[band];
-    const line = k === 1 ? 'Everyone goes to the same floor' : `The lift stops at ${k} different floors`;
+    const line = k === 1 ? 'Everyone goes to the same floor' : `The elevator stops at ${k} different floors`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
       sfx('click');
@@ -169,15 +169,15 @@ export function mountLift(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
-        h('p', { class: 'muted', text: 'Six riders get into a lift and each presses the button for one of eight floors with equal chance: all 262,144 lists of buttons are equally likely. The lift stops once at every floor that was pressed. The number of different floors it stops at pays, as a multiple of your stake with the stake back inside it. All six riders pressing the same floor is the rare result.' }),
+        h('p', { class: 'muted', text: 'Six riders get into an elevator and each presses the button for one of eight floors with equal chance: all 262,144 lists of buttons are equally likely. The elevator stops once at every floor that was pressed. The number of different floors it stops at pays, as a multiple of your stake with the stake back inside it. All six riders pressing the same floor is the rare result.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Different floors' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Lists' }))), h('tbody', {}, rows)),
-        h('p', { class: 'muted small', text: 'Calm and Wild have the same return; Wild pays nothing when the lift makes 4 stops.' }),
+        h('p', { class: 'muted small', text: 'Calm and Wild have the same return; Wild pays nothing when the elevator makes 4 stops.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 262,144 equally likely lists. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
-  const hintText = () => `Six riders press one of eight floors each; the number of different floors the lift stops at pays. ${risk === 'wild' ? 'Wild: 4 stops pay nothing, 1 stop pays ' + fmtX(tables()[1]) + '.' : 'Calm: 4 stops pay ' + fmtX(tables()[4]) + ', 1 stop pays ' + fmtX(tables()[1]) + '.'} A ${pct}% return either way; Space deals.`;
+  const hintText = () => `Six riders press one of eight floors each; the number of different floors the elevator stops at pays. ${risk === 'wild' ? 'Wild: 4 stops pay nothing, 1 stop pays ' + fmtX(tables()[1]) + '.' : 'Calm: 4 stops pay ' + fmtX(tables()[4]) + ', 1 stop pays ' + fmtX(tables()[1]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
