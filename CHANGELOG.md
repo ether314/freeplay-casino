@@ -1,3 +1,7 @@
+## Features lane: a shorter Your numbers (2026-12-24)
+
+- Daily totals show the last seven days, with a button for the rest.
+
 ## Features lane: a restored export keeps today's progress (2026-12-24)
 
 - A progress file now carries today's table-challenge count and your last mini-game.

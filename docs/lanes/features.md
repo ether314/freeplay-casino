@@ -88,17 +88,10 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-
-
-
-
-
-
-
-
-
-
-
+- On a phone, Your numbers is still long: Mini-game totals is nine tall cards. Two to a row at 390 px if every line
+  still fits. Check: `careergrid`, with the longest lines each game can print, at 320 and 390.
+- The Today card on Your numbers leads with four long explanations. Once a claim is done, its small print can go. Check:
+  `todayshort`.
 
 ## Decisions
 
@@ -271,6 +264,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Daily totals fold to a week (2026-12-24).** With a well-used profile, Your numbers on a phone was 7,900 px, 27 of them
+  rows of daily totals above the chip history. Seven days show, newest first, with "Show all N days". Check: `dayfold`.
+  Looked at and left: Mini-game totals pictures (lazy-loaded, not missing), console and requests during a round of each
+  mini-game (nothing), frame-rate dependence (all timing is from elapsed time).
 - **A restored file reads the same (2026-12-24).** Exporting and loading into a fresh browser lost two things: today's
   table-round count (7 of 10 became 0 of 10) and the lobby's Continue game. Both are now in the file; the count is taken
   only on the day it was made. Checks: `filesame`, `turned` (phone turned mid-round, all nine fine). Midnight, double
