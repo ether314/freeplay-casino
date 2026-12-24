@@ -499,6 +499,34 @@ server.listen(0, async () => {
   }
   ok('frogpond: the frog and pads');
 
+  // The flip games' tiles are renders (css/fliptileskin.css): a jeweled back face down, with the "?" out of sight
+  for (const [route, sel, file] of [['tileflip', '.tf-tile', 'flip-tiles'], ['pairflip', '.pfl-tile', 'flip-back'], ['starpair', 'button.sp-tile', 'flip-back']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/fliptileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/fliptileskin.css did not load`));
+    const got = await page.evaluate(([s, f]) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${f}.webp`) || getComputedStyle(e.firstElementChild || e).fontSize !== '0px').length, [sel, file]);
+    if (got) fail(`${route}: ${got} face-down tiles are not the render`);
+    await page.waitForTimeout(300);
+    if (page.hits[`/assets/pieces/${file}.webp`] !== 200) fail(`${route}: ${file}.webp came back ${page.hits[`/assets/pieces/${file}.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('tileflip, pairflip, starpair: the tile backs');
+
+  // The dice and coin games' bet choices are lacquer plaques (css/pickplaqueskin.css); the chosen one keeps the game's gold
+  {
+    const page = await open('topdie', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pickplaqueskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('topdie: css/pickplaqueskin.css did not load'));
+    const src = () => page.evaluate(() => [...document.querySelectorAll('.td-pick')].map((e) => (getComputedStyle(e).borderImageSource.includes('choice-violet') ? 'v' : '-')).join(''));
+    const idle = await src();
+    if (idle.length < 6 || idle.includes('-')) fail(`topdie: the idle plaques read ${idle}`);
+    await page.locator('.td-pick').nth(2).click();
+    const got = await src();
+    if (got[2] !== '-' || got.split('-').length !== 2) fail(`topdie: with one chosen they read ${got}`);
+    if (page.errs.length) fail(`topdie: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('topdie: the pick plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

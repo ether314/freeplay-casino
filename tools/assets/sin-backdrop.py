@@ -1,273 +1,218 @@
-# Sin backdrops (art lane, manager decision 2026-12-09: game backdrops, one per ship; the seven bg-sin-* stages).
-# One script renders any of the seven: pride, greed, wrath, envy, sloth, gluttony, lust. Each has its own wall gradient,
-# a halo at the bottom centre (the stage sits "center bottom"), and one abstract motif in its own colour: pride rays,
-# greed discs, wrath flames, envy twin glows, sloth bands, gluttony rings, lust bloom. No figures, no creatures.
-# Landscape 3 by 2 at 1200 by 800 (2400 by 1600 with hd), straight on and orthographic. Cycles, no lamps, no denoising.
-# Deterministic (seeded).
+# The seven sin machines' stages (art lane, 2026-12-24, the owner: "use blender to make the assets hyper realistic for the casino"): a theater set in the
+# sin's color. A sunburst wall, velvet drapes and a fringed valance, and the machine's own symbol (tools/assets/sins-symbols.py) on a gilded pedestal at
+# each side. The middle stays calm: the reels, the win line's text and the controls sit on it. A wide window shows the whole set; a phone shows the middle.
 #
-# Run from the repo root:  blender -b --python tools/assets/sin-backdrop.py -- wrath assets/sin-backdrops/bg-sin-wrath-1200.png
-#                          blender -b --python tools/assets/sin-backdrop.py -- wrath assets/sin-backdrops/bg-sin-wrath-2400.png hd
+# Run from the repo root:  blender -b -P tools/assets/sin-backdrop.py -- wrath assets/sin-backdrops/bg-sin-wrath-2400.png hd [--samples 48]
+# (without `hd`: 1200 by 800). Then clean the render's grain, as this Blender has no denoiser (without it the copies need quality 100, ten times the bytes):
+#   python3 -I tools/assets/sin-backdrop.py --clean assets/sin-backdrops/bg-sin-wrath-2400.png
+# and then python3 tools/assets/sin-backdrop-webp.py --write for the widths css/scene.css asks for.
+import importlib.util
 import math
 import os
 import random
 import sys
 
+
+
+def clean(path, radius=4, strength=0.036, soften=1.8):
+    """A guided filter (flat areas are averaged; edges, where the picture varies more than the grain, are kept), then a slight
+    softness, as a camera focused on the machine would give its backdrop. Plain Python with Pillow and numpy."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    def mean(a):
+        pad = np.pad(a, ((radius + 1, radius), (radius + 1, radius)), mode="edge")
+        sums = pad.cumsum(0).cumsum(1)
+        k = 2 * radius + 1
+        return (sums[k:, k:] - sums[:-k, k:] - sums[k:, :-k] + sums[:-k, :-k]) / (k * k)
+
+    pixels = np.asarray(Image.open(path).convert("RGB"), dtype=np.float64) / 255
+    guide = pixels @ np.array([0.299, 0.587, 0.114])
+    mean_g = mean(guide)
+    var = mean(guide * guide) - mean_g * mean_g
+    out = np.empty_like(pixels)
+    for c in range(3):
+        channel = pixels[..., c]
+        mean_c = mean(channel)
+        a = (mean(guide * channel) - mean_g * mean_c) / (var + strength * strength)
+        out[..., c] = mean(a) * guide + mean(mean_c - a * mean_g)
+    picture = Image.fromarray(np.clip(out * 255 + 0.5, 0, 255).astype(np.uint8))
+    picture.filter(ImageFilter.GaussianBlur(soften * picture.width / 2400)).save(path, optimize=True)
+
+
+if "--clean" in sys.argv:
+    clean(sys.argv[sys.argv.index("--clean") + 1])
+    sys.exit(0)
+
 import bpy
+from mathutils import Vector
 
-argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-HD = 'hd' in argv
-args = [a for a in argv if a != 'hd']
-NAME = args[0] if args else 'pride'
-OUT = os.path.abspath(args[1] if len(args) > 1 else f'assets/sin-backdrops/bg-sin-{NAME}-1200.png')
-W, H = (2400, 1600) if HD else (1200, 800)
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+HERE = os.path.dirname(os.path.abspath(__file__))
+SAMPLES = int(argv[argv.index("--samples") + 1]) if "--samples" in argv else 48
+words = [a for i, a in enumerate(argv) if a not in ("hd", "--samples") and (i == 0 or argv[i - 1] != "--samples")]
+NAME = words[0] if words else "pride"
+OUT = os.path.abspath(words[1] if len(words) > 1 else f"assets/sin-backdrops/bg-sin-{NAME}-1200.png")
+W, H = (2400, 1600) if "hd" in argv else (1200, 800)
 
-# name: (wall bottom, wall top, halo colour, accent colour, motif)
+
+def load(name, file):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, file))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+S = load("sin_symbols", "sins-symbols.py")
+F = S.F  # the covers' helpers, already in symbol mode
+rnd = random.Random(11)
+
+# name: (the wall's middle, its edges, its rays, the velvet)
 PALETTE = {
-    'pride':   ((0.07, 0.04, 0.12), (0.14, 0.10, 0.34), (0.45, 0.32, 0.10), (1.00, 0.82, 0.35), 'rays'),
-    'greed':   ((0.01, 0.04, 0.02), (0.04, 0.16, 0.09), (0.12, 0.50, 0.28), (0.45, 1.00, 0.60), 'discs'),
-    'wrath':   ((0.04, 0.01, 0.01), (0.16, 0.04, 0.02), (0.80, 0.24, 0.06), (1.00, 0.55, 0.15), 'flames'),
-    'envy':    ((0.01, 0.03, 0.01), (0.07, 0.18, 0.04), (0.22, 0.52, 0.14), (0.60, 1.00, 0.35), 'twin'),
-    'sloth':   ((0.01, 0.03, 0.03), (0.06, 0.17, 0.18), (0.16, 0.38, 0.38), (0.45, 0.95, 0.90), 'bands'),
-    'gluttony': ((0.04, 0.01, 0.03), (0.18, 0.08, 0.24), (0.42, 0.11, 0.34), (0.95, 0.45, 0.75), 'rings'),
-    'lust':    ((0.04, 0.01, 0.02), (0.15, 0.02, 0.07), (0.58, 0.10, 0.24), (1.00, 0.35, 0.55), 'bloom'),
+    "pride": ((0.16, 0.07, 0.4), (0.008, 0.003, 0.03), (0.07, 0.04, 0.15), (0.075, 0.018, 0.24)),
+    "greed": ((0.016, 0.2, 0.095), (0.001, 0.014, 0.008), (0.025, 0.085, 0.04), (0.004, 0.095, 0.035)),
+    "wrath": ((0.26, 0.035, 0.008), (0.018, 0.001, 0.001), (0.11, 0.022, 0.004), (0.19, 0.008, 0.004)),
+    "envy": ((0.055, 0.19, 0.015), (0.004, 0.016, 0.002), (0.04, 0.09, 0.012), (0.035, 0.1, 0.006)),
+    "sloth": ((0.012, 0.15, 0.17), (0.001, 0.012, 0.016), (0.012, 0.062, 0.07), (0.003, 0.07, 0.09)),
+    "gluttony": ((0.19, 0.035, 0.15), (0.014, 0.002, 0.012), (0.09, 0.028, 0.072), (0.14, 0.01, 0.085)),
+    "lust": ((0.26, 0.008, 0.055), (0.018, 0.001, 0.006), (0.105, 0.006, 0.032), (0.17, 0.002, 0.018)),
 }
-WALL_B, WALL_T, HALO, ACCENT, MOTIF = PALETTE[NAME]
+INNER, OUTER, RAY, VELVET = PALETTE[NAME]
+FLOOR = -3.4
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
+
+def sheet(name, columns, rows, point, mat, thickness=0.02):
+    """A surface from a function of (u, v) in 0..1."""
+    verts = [Vector(point(i / columns, k / rows)) for i in range(columns + 1) for k in range(rows + 1)]
+    faces = [(i * (rows + 1) + k, (i + 1) * (rows + 1) + k, (i + 1) * (rows + 1) + k + 1, i * (rows + 1) + k + 1) for i in range(columns) for k in range(rows)]
+    ob = F.mesh(name, verts, faces, mat)
+    if thickness:
+        solid = ob.modifiers.new("s", "SOLIDIFY")
+        solid.thickness = thickness
+    return ob
+
+
+def pieces_of(before):
+    return [ob for ob in set(bpy.data.objects) - before]
+
+
+def stand(x, top, scale):
+    """The machine's symbol, built by its own scene and set down on a pedestal."""
+    before = set(bpy.data.objects)
+    camera, world = bpy.context.scene.camera, bpy.context.scene.world
+    F.rnd.seed(7)
+    if NAME == "wrath":
+        S.wrath()
+    else:
+        getattr(F, "scene_" + NAME)()
+    bpy.context.scene.camera, bpy.context.scene.world = camera, world
+    for ob in pieces_of(before):
+        if ob.type in ("LIGHT", "CAMERA"):
+            bpy.data.objects.remove(ob, do_unlink=True)
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    low, left, right = 1e9, 1e9, -1e9
+    for ob in pieces_of(before):
+        if ob.type != "MESH":  # measured on the mesh itself: a tilted piece's box reaches below it and would leave it floating
+            continue
+        shaped = ob.evaluated_get(graph)
+        data = shaped.to_mesh()
+        for v in data.vertices:
+            p = ob.matrix_world @ v.co
+            low, left, right = min(low, p.z), min(left, p.x), max(right, p.x)
+        shaped.to_mesh_clear()
+    scale = min(scale, 2.0 / max(0.01, right - left))
+    hold = bpy.data.objects.new("on-pedestal", None)
+    bpy.context.collection.objects.link(hold)
+    for ob in pieces_of(before):
+        if ob is not hold and ob.parent is None:
+            ob.parent = hold
+    hold.scale = (scale, scale, scale)
+    hold.location = (x - (left + right) / 2 * scale, 0.1, top - low * scale)
+
+
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o, do_unlink=True)
+F.SAMPLES, F.WIDTH = SAMPLES, W
+F.studio((0, 0, 0), 12.0, lens=70, pitch=5)
 scene = bpy.context.scene
-scene.render.engine = 'CYCLES'
-scene.cycles.samples = 48
-scene.cycles.use_denoising = False  # this Blender build has no OpenImageDenoiser
-scene.render.resolution_x = W
-scene.render.resolution_y = H
-scene.render.resolution_percentage = 100
-scene.render.image_settings.file_format = 'PNG'
-scene.render.image_settings.color_mode = 'RGB'
-scene.view_settings.view_transform = 'Standard'
-world = bpy.data.worlds.new('world')
-scene.world = world
-world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.01, 0.01, 0.02, 1.0)
-world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.2
+scene.render.resolution_x, scene.render.resolution_y = W, H
+scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.42
+F.backdrop(3.2, tuple(c * 0.85 for c in INNER), OUTER, tuple(c * 0.6 for c in RAY), centre=(0, 0.5), rays=28)
+
+gold = F.material("gold", (1.0, 0.64, 0.13), 0.26, metal=1.0)
+bright = F.material("bright", (1.0, 0.76, 0.28), 0.14, metal=1.0)
+velvet = F.material("velvet", VELVET, 0.86, sheen=0.55)
+velvet.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.2
+floor = F.material("floor", tuple(c * 0.05 for c in INNER), 0.14)
+floor.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22
+bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, FLOOR))
+F.link(bpy.context.object, floor, smooth=False)
+
+for side in (-1, 1):
+    def drape(u, v, side=side):
+        z = FLOOR + v * 7.9
+        gathered = math.exp(-((z + 0.9) / 1.25) ** 2)  # drawn back by the tie
+        inner = 4.75 + 1.0 * gathered - 0.25 * max(0.0, z - 1.5) / 3.0
+        x = inner + (7.4 - inner) * u
+        fold = (0.34 - 0.14 * gathered) * math.sin(u * 31 + 0.6 * math.sin(z * 0.9)) + 0.05 * math.sin(u * 77 + z * 2.0)
+        return (side * x, 1.7 + fold, z)
+
+    sheet("drape", 150, 60, drape, velvet)
+    F.tube("tie", [Vector((side * (5.75 + 1.7 * k / 20), 1.28, -0.9 - 0.16 * math.sin(math.pi * k / 20))) for k in range(21)], [0.075] * 21, gold, seg=16)
+    F.sphere((side * 5.73, 1.24, -0.9), 0.17, bright)
+    F.tube("tassel", [Vector((side * 5.73, 1.22, -0.98)), Vector((side * 5.73, 1.2, -1.25)), Vector((side * 5.73, 1.2, -1.62))], [0.055, 0.1, 0.16], gold, seg=20)
 
 
-def halo_disc(name, colour, strength, radius, loc):
-    """A soft round glow: a flat plane whose emission fades to transparent at its edge (spherical gradient as the mix factor)."""
-    colour = (*colour, 1.0) if len(colour) == 3 else colour
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    nd = nt.nodes
-    nd.clear()
-    out = nd.new('ShaderNodeOutputMaterial')
-    texc = nd.new('ShaderNodeTexCoord')
-    grad = nd.new('ShaderNodeTexGradient')
-    grad.gradient_type = 'SPHERICAL'
-    trans = nd.new('ShaderNodeBsdfTransparent')
-    em = nd.new('ShaderNodeEmission')
-    em.inputs['Color'].default_value = colour
-    em.inputs['Strength'].default_value = strength
-    fade = nd.new('ShaderNodeMapRange')  # the gradient is 0.5 at the plane's edge (transparent) and 1 at the centre (full)
-    fade.clamp = True
-    fade.inputs['From Min'].default_value = 0.5
-    fade.inputs['From Max'].default_value = 1.0
-    fade.inputs['To Min'].default_value = 0.0
-    fade.inputs['To Max'].default_value = 1.0
-    mix = nd.new('ShaderNodeMixShader')
-    nt.links.new(texc.outputs['Object'], grad.inputs['Vector'])  # object space: the plane is centred on zero, so the gradient is round
-    nt.links.new(grad.outputs['Fac'], fade.inputs['Value'])
-    nt.links.new(fade.outputs['Result'], mix.inputs['Fac'])
-    nt.links.new(trans.outputs['BSDF'], mix.inputs[1])
-    nt.links.new(em.outputs['Emission'], mix.inputs[2])
-    nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
-    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=(math.radians(90), 0, 0))
-    p = bpy.context.active_object
-    p.scale = (radius * 2, radius * 2, 1.0)
-    p.data.materials.append(m)
+def scallop(u):
+    x = -7.4 + 14.8 * u
+    return x, 3.28 - 0.36 * abs(math.sin(x * 1.25))
 
 
-def ray_mat(name, colour, strength):
-    """An emission that is bright at a ray's base and dim at its tip: Object Z runs -0.5 (base) to 0.5 (tip) on a unit cube."""
-    colour = (*colour, 1.0) if len(colour) == 3 else colour
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    nd = nt.nodes
-    nd.clear()
-    out = nd.new('ShaderNodeOutputMaterial')
-    tc = nd.new('ShaderNodeTexCoord')
-    sep = nd.new('ShaderNodeSeparateXYZ')
-    mr = nd.new('ShaderNodeMapRange')
-    mr.clamp = True
-    mr.inputs['From Min'].default_value = -0.5
-    mr.inputs['From Max'].default_value = 0.5
-    mr.inputs['To Min'].default_value = 0.0
-    mr.inputs['To Max'].default_value = 1.0
-    ramp = nd.new('ShaderNodeValToRGB')
-    rc = ramp.color_ramp
-    rc.elements[0].position = 0.0
-    rc.elements[0].color = (*colour[:3], 1.0)
-    rc.elements[1].position = 1.0
-    rc.elements[1].color = (colour[0] * 0.12, colour[1] * 0.12, colour[2] * 0.12, 1.0)
-    em = nd.new('ShaderNodeEmission')
-    em.inputs['Strength'].default_value = strength
-    nt.links.new(tc.outputs['Object'], sep.inputs['Vector'])
-    nt.links.new(sep.outputs['Z'], mr.inputs['Value'])
-    nt.links.new(mr.outputs['Result'], ramp.inputs['Fac'])
-    nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
-    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
-    return m
+def valance(u, v):
+    x, low = scallop(u)
+    return (x, 1.0 + 0.17 * math.sin(u * 118) * (1 - v * 0.5), low + v * (4.9 - low))
 
 
-def band_mat(name, colour, strength):
-    """An emission that is brightest in the middle of a band and dark at both ends: Object X runs -0.5 to 0.5 on a unit cube."""
-    colour = (*colour, 1.0) if len(colour) == 3 else colour
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    nd = nt.nodes
-    nd.clear()
-    out = nd.new('ShaderNodeOutputMaterial')
-    tc = nd.new('ShaderNodeTexCoord')
-    sep = nd.new('ShaderNodeSeparateXYZ')
-    mr = nd.new('ShaderNodeMapRange')
-    mr.clamp = True
-    mr.inputs['From Min'].default_value = -0.5
-    mr.inputs['From Max'].default_value = 0.5
-    mr.inputs['To Min'].default_value = 0.0
-    mr.inputs['To Max'].default_value = 1.0
-    ramp = nd.new('ShaderNodeValToRGB')
-    rc = ramp.color_ramp
-    rc.elements[0].position = 0.0
-    rc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-    rc.elements[1].position = 1.0
-    rc.elements[1].color = (0.0, 0.0, 0.0, 1.0)
-    rc.elements.new(0.5).color = (*colour[:3], 1.0)
-    em = nd.new('ShaderNodeEmission')
-    em.inputs['Strength'].default_value = strength
-    nt.links.new(tc.outputs['Object'], sep.inputs['Vector'])
-    nt.links.new(sep.outputs['X'], mr.inputs['Value'])
-    nt.links.new(mr.outputs['Result'], ramp.inputs['Fac'])
-    nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
-    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
-    return m
+sheet("valance", 420, 12, valance, velvet)
+F.tube("braid", [Vector((scallop(i / 280)[0], 0.8, scallop(i / 280)[1] + 0.03)) for i in range(281)], [0.05] * 281, gold, seg=12)
+for i in range(190):  # the fringe
+    x, z = scallop((i + 0.5) / 190)
+    F.tube("fringe", [Vector((x, 0.8, z)), Vector((x, 0.8, z - 0.2))], [0.018, 0.026], gold, seg=8)
 
+for side in (-1, 1):
+    x = side * 4.95
+    profile = [(0.0, 0.0), (0.82, 0.0), (0.84, 0.16), (0.62, 0.24), (0.52, 0.42), (0.47, 1.34), (0.56, 1.46), (0.78, 1.56), (0.8, 1.72), (0.0, 1.72)]
+    body = F.lathe("pedestal", profile, F.material("marble", tuple(min(1.0, c * 0.35 + 0.012) for c in VELVET), 0.16, coat=0.8), seg=96)
+    body.location = (x, 0.1, FLOOR)
+    for z, r in ((0.16, 0.83), (0.42, 0.53), (1.34, 0.49), (1.72, 0.8)):
+        F.ring((x, 0.1, FLOOR + z), r, 0.045, gold)
+    for k in range(14):  # flutes
+        a = -math.pi / 2 + (k - 6.5) * 0.23
+        F.tube("flute", [Vector((x + 0.515 * math.cos(a), 0.1 + 0.515 * math.sin(a), FLOOR + 0.48)), Vector((x + 0.468 * math.cos(a), 0.1 + 0.468 * math.sin(a), FLOOR + 1.3))], [0.022, 0.02], gold, seg=8)
+    stand(x, FLOOR + 1.76, 0.82)
 
-def emit_mat(name, colour, strength):
-    colour = (*colour, 1.0) if len(colour) == 3 else colour
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    p = m.node_tree.nodes['Principled BSDF']
-    p.inputs['Base Color'].default_value = colour
-    p.inputs['Emission Color'].default_value = colour
-    p.inputs['Emission Strength'].default_value = strength
-    return m
+master = F.coin_master(gold, bright, r=0.24)
+for side in (-1, 1):
+    for x, y, n in ((3.85, -0.6, 4), (4.15, -0.95, 2), (5.95, -0.5, 3), (5.6, -0.95, 1), (3.5, -0.3, 1)):
+        for i in range(n):
+            F.put_coin(master, Vector((side * x + rnd.uniform(-0.03, 0.03), y, FLOOR + 0.045 + i * 0.078)), F.euler(0, 0, rnd.uniform(0, 6.3)))
+F.drop(master)
 
+spark = F.material("spark", tuple(min(1.0, c * 3 + 0.25) for c in RAY), 0.4, emit=1.6)
+for i in range(90):  # motes in the air, mostly to the sides
+    x = rnd.choice((-1, 1)) * rnd.uniform(2.6, 5.9)
+    F.sphere((x, rnd.uniform(2.3, 3.0), rnd.uniform(-1.8, 3.0)), rnd.uniform(0.006, 0.026), spark)
 
-# the wall (a vertical ramp from the bottom colour to the top colour) plus a halo at the bottom centre (a spherical
-# gradient, centred at 50 per cent across and 30 per cent up), added together by an Add shader
-wall = bpy.data.materials.new('wall')
-wall.use_nodes = True
-nt = wall.node_tree
-nd = nt.nodes
-nd.clear()
-out = nd.new('ShaderNodeOutputMaterial')
-texc = nd.new('ShaderNodeTexCoord')
-sep = nd.new('ShaderNodeSeparateXYZ')
-vramp = nd.new('ShaderNodeValToRGB')
-vc = vramp.color_ramp
-vc.elements[0].position = 0.0
-vc.elements[0].color = (*WALL_B, 1.0)
-vc.elements[1].position = 1.0
-vc.elements[1].color = (*WALL_T, 1.0)
-wallemit = nd.new('ShaderNodeEmission')
-wallemit.inputs['Strength'].default_value = 1.0
-mapping = nd.new('ShaderNodeMapping')
-mapping.inputs['Location'].default_value = (-0.5, -0.3, 0.0)
-halo = nd.new('ShaderNodeTexGradient')
-halo.gradient_type = 'SPHERICAL'
-hramp = nd.new('ShaderNodeValToRGB')
-hc = hramp.color_ramp
-hc.elements[0].position = 0.0
-hc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-hc.elements[1].position = 1.0
-hc.elements[1].color = (*HALO, 1.0)
-hc.elements.new(0.4).color = (0.0, 0.0, 0.0, 1.0)
-halemit = nd.new('ShaderNodeEmission')
-halemit.inputs['Strength'].default_value = 0.8
-add = nd.new('ShaderNodeAddShader')
-nt.links.new(texc.outputs['Generated'], sep.inputs['Vector'])
-nt.links.new(sep.outputs['Y'], vramp.inputs['Fac'])
-nt.links.new(vramp.outputs['Color'], wallemit.inputs['Color'])
-nt.links.new(texc.outputs['Generated'], mapping.inputs['Vector'])
-nt.links.new(mapping.outputs['Vector'], halo.inputs['Vector'])
-nt.links.new(halo.outputs['Fac'], hramp.inputs['Fac'])
-nt.links.new(hramp.outputs['Color'], halemit.inputs['Color'])
-nt.links.new(wallemit.outputs['Emission'], add.inputs[0])
-nt.links.new(halemit.outputs['Emission'], add.inputs[1])
-nt.links.new(add.outputs['Shader'], out.inputs['Surface'])
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 6.0, 0), rotation=(math.radians(90), 0, 0))
-wp = bpy.context.active_object
-wp.scale = (12.0, 8.0, 1.0)
-wp.data.materials.append(wall)
+for side in (-1, 1):
+    F.area((side * 2.2, -4.0, 1.8), 1.6, 190, (1.0, 0.92, 0.8), (side * 5.4, 1.4, -1.2)).data.shape = "DISK"
+    F.area((side * 6.8, -1.2, 3.4), 1.2, 130, (1.0, 0.84, 0.6), (side * 4.9, 0.2, -1.4)).data.shape = "DISK"
+F.area((0, -5.0, 6.0), 4.0, 140, (0.92, 0.92, 1.0), (0, 1.0, 0)).data.shape = "DISK"
 
-rng = random.Random(11)
-acc = emit_mat('accent', ACCENT, 0.3)
-
-if MOTIF == 'rays':
-    # pride: rays fanning up from the bottom centre, each a thin bar pivoting at the base
-    base = (0.0, 4.8, -4.6)
-    for i in range(21):
-        ang = math.radians(-70 + i * 140 / 20)
-        L = 7.0
-        cx = base[0] + math.sin(ang) * L / 2
-        cz = base[2] + math.cos(ang) * L / 2
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(cx, base[1], cz))
-        r = bpy.context.active_object
-        r.scale = (0.05, 0.02, L / 2)
-        r.rotation_euler = (0.0, ang, 0.0)  # Ry(ang) maps local +Z to (sin ang, cos ang): the bar points along its midpoint's direction
-        r.data.materials.append(ray_mat('ray', ACCENT, 0.9 + 0.2 * (i % 3)))
-elif MOTIF == 'discs':
-    # greed: two soft coin-like glows low in the frame (no cylinder geometry: the old discs read as faceted)
-    halo_disc('greed_outer', ACCENT, 0.35, 2.9, (0.0, 4.9, -2.6))
-    halo_disc('greed_inner', ACCENT, 0.7, 1.5, (0.0, 4.8, -2.0))
-elif MOTIF == 'flames':
-    # wrath: nine flame tongues, cones standing on the bottom edge, of varied height
-    for i in range(9):
-        x = -4.6 + i * 1.15 + rng.uniform(-0.3, 0.3)
-        h = rng.uniform(2.6, 4.6)
-        r0 = rng.uniform(0.55, 0.9)
-        bpy.ops.mesh.primitive_cone_add(radius1=r0, radius2=0.0, depth=h, location=(x, 4.8, -4.2 + h / 2), vertices=16)
-        bpy.context.active_object.data.materials.append(emit_mat('flame', ACCENT, 0.16))
-elif MOTIF == 'twin':
-    # envy: two soft glows side by side, mirrored about the centre (soft halo planes, as greed and lust)
-    for sx in (-3.3, 3.3):
-        halo_disc('twin', ACCENT, 0.5, 1.7, (sx, 4.9, -1.2))
-elif MOTIF == 'bands':
-    # sloth: slow horizontal bands across the frame, thin and far apart; each is brightest mid-length and fades at its ends (a gradient, not an animation)
-    for z in (-3.4, -2.2, -1.0, 0.2, 1.4, 2.6):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(0.0, 4.6, z))
-        b = bpy.context.active_object
-        b.scale = (7.0, 0.05, 0.035)
-        b.data.materials.append(band_mat('band', ACCENT, 0.5))
-elif MOTIF == 'rings':
-    # gluttony: concentric rings around the bottom centre, facing the camera
-    for rad, minor in [(3.2, 0.06), (2.4, 0.05), (1.6, 0.05), (0.9, 0.04)]:
-        bpy.ops.mesh.primitive_torus_add(major_radius=rad, minor_radius=minor, location=(0.0, 4.8, -3.0), rotation=(math.radians(90), 0, 0))
-        bpy.context.active_object.data.materials.append(emit_mat('ring', ACCENT, 0.35))
-elif MOTIF == 'bloom':
-    # lust: two nested soft glows that brighten towards the centre
-    halo_disc('lust_outer', ACCENT, 0.3, 3.4, (0.0, 4.9, -2.6))
-    halo_disc('lust_inner', ACCENT, 0.6, 1.6, (0.0, 4.8, -2.2))
-
-# the camera: straight on and orthographic, the frame 3 by 2 (ortho scale is the width)
-bpy.ops.object.camera_add(location=(0.0, -20.0, 0.0), rotation=(math.radians(90), 0.0, 0.0))
-cam = bpy.context.active_object
-cam.data.type = 'ORTHO'
-cam.data.ortho_scale = 12.0
-scene.camera = cam
-
+scene.cycles.samples = SAMPLES
+scene.cycles.filter_width = 1.4
+scene.render.image_settings.color_mode = "RGB"
+scene.render.film_transparent = False
 scene.render.filepath = OUT
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
 bpy.ops.render.render(write_still=True)
-print('wrote', OUT)
+print("wrote", OUT)
