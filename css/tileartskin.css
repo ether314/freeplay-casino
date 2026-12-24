@@ -1,4 +1,4 @@
-/* The pieces on Tile Flip, Scratch Six, Treasure Dig and Star Pair as renders, in place of text characters (art lane, tools/assets/stars.py and the
+/* The pieces on Tile Flip, Scratch Six, Treasure Dig, Star Pair, Bit Flip and Lattice Walk as renders, in place of text characters (art lane, tools/assets/stars.py and the
    slot symbols). The characters stay in the page for screen readers and tests, drawn at size 0. The games' own classes say what each tile shows.
    Forced-colors mode keeps the characters. */
 @media (forced-colors: none) {
@@ -19,6 +19,14 @@
   html body .tdg-cell.hit b { display: block; width: 100%; height: 54px; font-size: 0; background: url(../assets/chest/chest-open.webp) center / auto 126% no-repeat; }
 
   html body .sp-tile[data-face='star'] { font-size: 0 !important; background: url(../assets/pieces/sym-star.webp) center / 76% auto no-repeat, #fff8e6 !important; }
+
+  /* Bit Flip: each bit is a lamp */
+  html body .bf-cell { border-color: transparent; font-size: 0; background: url(../assets/pieces/lamp-off.webp) center / calc(100% + 4px) calc(100% + 4px) no-repeat; }
+  html body .bf-cell.on { border-color: transparent; background: url(../assets/pieces/lamp-lit.webp) center / calc(100% + 4px) calc(100% + 4px) no-repeat; }
+  html body .bf-cell::after { display: none; }
+
+  /* Lattice Walk: the winning stones carry the struck star */
+  html body .lwk-cell.scoring b { display: block; width: 84%; aspect-ratio: 1; font-size: 0; background: url(../assets/pieces/sym-star.webp) center / contain no-repeat; }
 }
 @media (orientation: landscape) and (max-height: 430px) {
   html body .scx-cell:not(.covered)[class*=' s'] b { width: 36px; height: 36px; }
