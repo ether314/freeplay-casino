@@ -2,6 +2,12 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: rendered covers for Gem Rush, Gem Rush 3D and Vault Rush (2026-12-24)
+
+- The three flagship slots have full 3D covers in the lobby: a crown on a hoard of gold coins and cut stones, a slot window with three real reel
+  drums, and a vault door standing open on stacked gold bars. Their Boosts wear the same pictures.
+- The small winged crest in the corner of the Gem Rush tiles is gone, and about 1.2 MB of pictures nothing draws any more were removed.
+
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.

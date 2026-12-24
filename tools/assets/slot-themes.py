@@ -413,9 +413,7 @@ body:has({every}) {{
     content: '';
     position: absolute;
     left: 50%;
-    top: auto;
     bottom: 100%;
-    transform: none; /* css/scene.css's older crest for Gem Rush moves this same ornament with a transform: the two added up and laid it over the title */
     width: min(330px, 84vw);
     aspect-ratio: 330 / 118;
     translate: -50% 4px;
