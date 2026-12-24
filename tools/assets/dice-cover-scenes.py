@@ -65,11 +65,11 @@ def sicbo(K):
     for v, x, y, yaw in ((4, -1.2, 0.0, 18), (5, 0.15, -0.65, -8), (6, 1.25, 0.25, -24)):
         K.die(v, x, y, 1.3, yaw, z=1.08)
     glass = K.clear_glass()
-    R = 1.75
+    R = 1.6
     dome = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in range(0, 91, 6)]
-    G.lathe(dome + [(0.001, R - 0.03)], glass, (3.25, 1.3, 0.75), (0, 40, 0))
-    G.ring(R, 0.08, G.gold(0.18), (3.25, 1.3, 0.75), (0, 40, 0))
-    G.sphere(0.26, G.gold(0.14), (3.25 + R * 0.66, 1.3, 0.75 + R * 0.79))
+    G.lathe(dome + [(0.001, R - 0.03)], glass, (3.05, 1.2, 0.6), (0, 40, 0))
+    G.ring(R, 0.08, G.gold(0.18), (3.05, 1.2, 0.6), (0, 40, 0))
+    G.sphere(0.26, G.gold(0.14), (3.05 + R * 0.66, 1.2, 0.6 + R * 0.79))
     K.chips(-3.6, -0.2, 6, "#1650c8")
     K.chips(-3.0, 0.9, 3, "#108040")
 
@@ -153,7 +153,6 @@ def dicerace(K):
     K.line(-4.4, 3.3, -0.05, "#ffe070", 1.2)
     K.die(5, 1.2, -0.85, 1.5, 15, "green")
     K.die(2, -1.7, 0.85, 1.5, -15, "red")
-    K.trail([(-3.9, -0.95, 0.5), (-2.3, -0.9, 0.6), (0.2, -0.85, 0.7)], 0.13)
     K.flag(2.95, 0.6, 3.1, 0.4)
 
 
@@ -184,11 +183,12 @@ def coupondice(K):
 
 def diceduel(K):
     """Two cups face to face: your red dice against the house's ivory."""
-    K.cup(-3.5, 0.9, "#7a1010", 1.15, 58, -12)
-    K.cup(3.5, 0.9, "#14141a", 1.15, -58, 12)
-    for v, x, y, yaw, c in ((6, -2.35, -0.75, 22, "red"), (5, -1.15, 0.45, -8, "red"), (3, 1.15, 0.45, 12, "ivory"), (4, 2.35, -0.75, -20, "ivory")):
-        K.die(v, x, y, 1.35, yaw, c)
-    K.plaque("VS", 0, 0.9, 1.5, 1.15, "#ffd04a")
+    K.cup(-3.6, 1.6, "#7a1010", 1.1, 52, -12)
+    K.cup(3.6, 1.6, "#14141a", 1.1, -52, 12)
+    for v, x, y, yaw, c in ((6, -3.0, -0.75, 22, "red"), (5, -1.65, 0.0, -8, "red"), (3, 1.65, 0.0, 12, "ivory"), (4, 3.0, -0.75, -20, "ivory")):
+        K.die(v, x, y, 1.3, yaw, c)
+    K.G.cyl(0.55, 0.9, K.G.walnut(), (0, 0.7, 0.45), round_=0.08)
+    K.plaque("VS", 0, 0.7, 1.7, 1.35, "#ffd04a", z=0.9)
 
 
 def sumtoten(K):

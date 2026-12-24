@@ -536,7 +536,15 @@ class Kit:
     def trail(self, points, r=0.09, color="#ffc040", strength=1.3):
         """A streak of light behind a piece in the air."""
         G = self.G
-        o = G.tube(points, r, self.glow_mat(color, strength))
+        m = self.glow_mat(color, strength)
+        nt = m.node_tree
+        em = nt.nodes["Material Output"].inputs["Surface"].links[0].from_node
+        through, mix = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader")
+        mix.inputs["Fac"].default_value = 0.4  # a streak of light, not a rod
+        nt.links.new(through.outputs[0], mix.inputs[1])
+        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        o = G.tube(points, r, m)
         o.data.use_fill_caps = True
         sp = o.data.splines[0].bezier_points
         for i, p in enumerate(sp):
