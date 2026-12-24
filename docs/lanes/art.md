@@ -17836,3 +17836,4 @@ DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin
 
 TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
 RESULT 2026-12-24 (galileo): the two Gem Rush checks FOUND open are green (gem-rush-machine 356, gem-rush-tile-crest 2). 16 of the 18 were superseded designs (light Paytable, slot win worlds, a fixed-height win strip, three links per game); their assertions now say what the pages do today. Two were real: an older css/scene.css transform on `.bw.gem-tier .bw-inner::after` added to css/slotwin.css's ornament and laid it over the title, and its reduced-motion rule lost on specificity. Both fixed in tools/assets/slot-themes.py; the check fails on the old sheet.
+TAKEN galileo (2026-12-24): rendered lobby covers for the three flagship slots, Gem Rush, Gem Rush 3D and Vault Rush, with their Boosts (tools/assets/flagship-covers.py).
