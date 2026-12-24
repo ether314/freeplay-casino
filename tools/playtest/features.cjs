@@ -4165,6 +4165,17 @@ const scenarios = {
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { id: e.dataset.id || e.tagName, seen: r.top >= 0 && r.bottom <= innerHeight }; });
     t.check('focus is on the card of the game just left, on screen', got.id === 'dig' && got.seen, JSON.stringify(got));
+    // clear of the edges, so its focus ring is whole (also with no entrance animation to leave a margin)
+    const still = await t.page({ seed: {}, width: 390 });
+    await still.emulateMedia({ reducedMotion: 'reduce' });
+    await open(still, t.base, '#/arcade');
+    await still.locator('a.arcade-card[href="#/dig"]').click();
+    await still.waitForSelector('.mg-back');
+    await still.locator('.mg-back').click();
+    await still.waitForSelector('.arcade-page');
+    await still.waitForTimeout(300);
+    const edge = await still.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { top: Math.round(r.top), under: Math.round(innerHeight - r.bottom) }; });
+    t.check('and clear of the bottom edge, with room for the ring', edge.under >= 8 && edge.top >= 0, JSON.stringify(edge));
   },
 
   async slowskins(t) {
