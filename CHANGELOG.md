@@ -1,3 +1,11 @@
+## Games lane: Horse Race keeps its finish; Baccarat's Road uncovered (2026-12-24)
+
+Horse Race (and Boost) put every horse back on the start line the moment it named the winner. They now stay where they finished, the winning lane lit, until the next race. In Baccarat (and Boost) the table's rail covered half of the Road's beads on every screen size; the Road now sits below it, and "pays 0.95 to 1" fits on one line on a phone.
+
+## Games lane: Cycle Count's header on a phone (2026-12-24)
+
+Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on separate lines on a phone, pushing the board down. They now share one row, like every other game.
+
 ## Games lane: American spelling (2026-12-24)
 
 Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
@@ -5,6 +13,10 @@ Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now us
 ## Art lane: struck coins on Gem Rush's bet meter (2026-12-24)
 
 - The stack beside TOTAL BET is now one, three or five struck gold coins with reeded edges and the coin sign, not plain tan discs.
+
+## Art lane: seed plaques for Bracket (2026-12-24)
+
+- Bracket's drawn seeds are porcelain plaques: gold for the top seed, blue for the second.
 
 ## Features lane: "Next" goals match the game you played (2026-12-24)
 

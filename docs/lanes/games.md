@@ -82,7 +82,11 @@ sideways once the ring had turned (fixed in `css/ringecho.css`: the ring clips i
 (32) DONE, changed: `--money` already plays many rounds in one page, so this checked the odds counts in every Paytable instead: the 160
 columns that split one set of outcomes add up to it (10 more are separate bets, which need not).
 (33) DONE: what the player reads is American spelling (every screen, label and Paytable scanned; five games changed).
-Next: (34) headers that stack on a 390 px phone (Cycle Count puts title and Paytable on their own lines): one row where the words fit.
+(34) DONE: of 490 game headers at 390 px only Cycle Count and its Boost stacked onto four lines; an old rule in `css/app.css` did it
+(removed, cross-lane note). Both now match the rest.
+(35) DONE, from looking at result screens: Horse Race erased its own finish (every horse back at the start as the winner was named); it now
+stays until the next race. Baccarat's table rail covered the Road beads; fixed in `css/baccarat.css`. Audit clean, fold check 0.
+Next: (36) look at the result screen of every other game family for a picture that disagrees with its result line.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

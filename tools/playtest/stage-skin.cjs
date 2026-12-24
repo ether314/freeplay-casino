@@ -409,6 +409,22 @@ server.listen(0, async () => {
   }
   ok('pickrank, pickcolor: the tiles and plaques');
 
+  // Bracket's drawn slots are the seed plaques (css/seedcardskin.css): gilt for seed 1, blue for seed 2
+  {
+    const page = await open('bracket', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/seedcardskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('bracket: css/seedcardskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.br-slot:not(.empty)').length === 8, null, { timeout: 9000 }).catch(() => fail('bracket: the eight slots were not drawn'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.br-slot:not(.empty)')].filter((e) => { const s = getComputedStyle(e); const want = e.dataset.seed === '1' ? '50%' : e.dataset.seed === '2' ? '100%' : '0px'; return !s.backgroundImage.includes('pieces/seed-cards.webp') || s.backgroundPositionX !== want; }).length);
+    if (bad) fail(`bracket: ${bad} slots show the wrong plaque`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/seed-cards.webp'] !== 200) fail(`bracket: assets/pieces/seed-cards.webp came back ${page.hits['/assets/pieces/seed-cards.webp']}`);
+    if (page.errs.length) fail(`bracket: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('bracket: the seed plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
