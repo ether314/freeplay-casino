@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { STEPS, PICKS, PAY, endOf, returnFor } from './walk-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
@@ -34,6 +35,8 @@ export function mountWalk(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = 0; // 0 = no end chosen yet
   const offSpace = onSpace(() => walk());
 
@@ -94,18 +97,20 @@ export function mountWalk(root, ctx, { pay, title, subtitle, note }) {
       t.textContent = '?';
     });
     const steps = Array.from({ length: STEPS }, () => randInt(2) === 1); // true = +1
+    const end = endOf(steps);
+    const won = end === chosen;
+    const ret = returnFor(stake, won, pay, chosen);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < STEPS; i++) {
       if (!reducedMotion()) await sleep(STEP_MS / 2);
+      if (dead) return;
       tiles[i].setAttribute('style', steps[i] ? UP : DOWN);
       tiles[i].textContent = steps[i] ? '+1' : '-1';
       sfx('flip');
     }
-    const end = endOf(steps);
     endEl.textContent = `Ends at ${signed(end)}`;
-    const won = end === chosen;
-    const ret = returnFor(stake, won, pay, chosen);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const path = steps.map((s) => (s ? '+1' : '-1')).join(', ');
     if (!won) {
       sfx('lose');
@@ -144,6 +149,8 @@ export function mountWalk(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
+      owed.close();
       offSpace();
     },
   };

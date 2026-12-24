@@ -112,6 +112,12 @@ function recentText(list) {
   return `${[...list].reverse().join(' · ')} (avg ${avg})`;
 }
 
+/** The same in words, for a screen reader: the order is said, and the dots are not read out. */
+function recentSaid(list) {
+  const avg = Math.round(list.reduce((a, b) => a + b, 0) / list.length);
+  return `Newest first: ${[...list].reverse().join(', ')}. Average ${avg}.`;
+}
+
 /** The next arcade achievement, with its fraction when it counts something: "Next in the arcade: Quick hands, 0 of 30 points." */
 function arcadeNextText(st) {
   const next = nextInGroup(st.achievements || {}, 'Arcade');
@@ -168,17 +174,17 @@ export function mount(root) {
   // Bests add up: the points-scoring bests summed (slabs are left out). Nothing when no such game has a best.
   const bestSum = ARCADE_GAMES.filter((g) => g.unit === 'points' && st.arcade.best[g.id] != null).reduce((sum, g) => sum + st.arcade.best[g.id], 0);
   const bestsText = bestSum > 0 ? `Bests add up to ${bestSum.toLocaleString('en-US')} points.` : '';
-  const totalsText = totalPlays === 0 ? 'No plays yet.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
+  const totalsText = totalPlays === 0 ? 'No plays yet. Pick any card and have a go.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
   const byId = {};
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
       h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') })),
-      h('td', { class: 'num', 'data-label': 'Best' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null, PERFECT_SCORE[g.id] && best != null ? h('div', { class: 'muted small arcade-share', text: `${best} of ${PERFECT_SCORE[g.id]} (${Math.round((best / PERFECT_SCORE[g.id]) * 100)}%)` }) : null),
-      h('td', { class: 'num', 'data-label': 'Plays' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First play: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null),
+      h('td', { class: 'num', 'data-label': 'Best' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] && best == null ? h('div', { class: 'muted small arcade-perfect', text: `Perfect: ${PERFECT_SCORE[g.id]}` }) : null, PERFECT_SCORE[g.id] && best != null ? h('div', { class: 'muted small arcade-share', text: `${Math.round((best / PERFECT_SCORE[g.id]) * 100)}% of ${PERFECT_SCORE[g.id]}` }) : null),
+      h('td', { class: 'num', 'data-label': 'Plays' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null),
       h('td', { class: 'num arcade-week', 'data-label': 'This week', text: st.week?.plays?.[g.id] > 0 ? String(st.week.plays[g.id]) : '—' }),
       h('td', { class: 'num pg-recent', 'data-label': 'Last five' }, (st.arcade.recent?.[g.id] || []).length
-        ? h('a', { href: '#/' + g.id, text: recentText(st.arcade.recent[g.id]) }) // the scores link to the game's own screen
+        ? h('a', { href: '#/' + g.id, 'aria-label': recentSaid(st.arcade.recent[g.id]), text: recentText(st.arcade.recent[g.id]) }) // the scores link to the game's own screen
         : recentText([])));
     byId[g.id] = tr;
     return tr;
@@ -222,7 +228,7 @@ export function mount(root) {
     const best = s.arcade.best[id];
     const next = nextStarAt(id, best);
     const standing = best == null ? '' : ` Your best is ${best}: ${next === null ? 'all three stars.' : `next star at ${next}.`}`;
-    pickText.textContent = `Today's pick: ${ARCADE_GAMES.find((g) => g.id === id).name}. ${s.pickDay === day ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}${standing}`;
+    pickText.textContent = `Today's pick: ${ARCADE_GAMES.find((g) => g.id === id).name}. ${s.pickDay === day ? 'Bonus claimed today. A new pick comes at midnight.' : `Play it today for +${PICK_XP} XP, once.`}${standing}`;
     pickPlay.href = '#/' + id;
     picksCount.textContent = `${s.stats.picks || 0} ${(s.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.`;
     playedToday.textContent = gamesTodayLine(s.arcade.lastPlayed, day);
@@ -250,8 +256,8 @@ export function mount(root) {
   // The This week heading carries the week's total plays: "This week (4)".
   const weekTotal = Object.values(st.week?.plays || {}).reduce((sum, n) => sum + (n || 0), 0);
   const plainLabel = { name: 'Game', best: 'Best', plays: 'Plays', week: `This week (${weekTotal})` };
-  const headCell = (key, label, cls) => h('th', { class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
-  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), headCell('week', plainLabel.week, 'num'), h('th', { class: 'num', text: 'Last five' })));
+  const headCell = (key, label, cls) => h('th', { scope: 'col', class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
+  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), headCell('week', plainLabel.week, 'num'), h('th', { scope: 'col', class: 'num', text: 'Last five' })));
 
   // Sorting: the chosen column and direction are kept in the store, so they survive a reload.
   // Clicking the same column again reverses it; a new column starts from the highest first.
@@ -265,7 +271,8 @@ export function mount(root) {
       const on = th.dataset.sort === sort.key;
       th.setAttribute('aria-sort', on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
       const label = plainLabel[th.dataset.sort];
-      th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
+      // the arrow is for the eye: aria-sort tells a screen reader the direction, and the button keeps the column's name
+      th.querySelector('button').replaceChildren(...(on ? [`${label} `, h('span', { 'aria-hidden': 'true', text: sort.dir === 'asc' ? '▲' : '▼' })] : [label]));
     });
   }
   // Default order: clears the sort and puts the rows back in list order.

@@ -134,10 +134,12 @@ export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
     if (busy || phase !== 'decide') return;
     busy = true;
     paint();
-    let played = play;
+    const played = play;
     if (play && !store.placeBet(ante)) {
-      toast('Not enough crypto tokens to play.');
-      played = false;
+      // no wallet for it (spent elsewhere, or a break started): the hand stays open, and folding is the player's choice
+      busy = false;
+      paint();
+      return toast('The play bet was not taken. Fold, or try again later.');
     }
     phase = 'done';
     const bonus = anteBonus(hand.player);

@@ -1,5 +1,5 @@
 // European roulette (single zero). Straight-up pays 35:1, dozens/columns 2:1, even-money 1:1.
-import { h, s, fmt, sleep, toast, reducedMotion, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleep, toast, reducedMotion, CURRENCY, isModalOpen } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { createWheel3D } from '../wheel3d.js';
 import { webglAvailable } from '../three-kit.js';
@@ -44,7 +44,7 @@ function buildWheel() {
   return svg;
 }
 
-const BASE_NOTE = 'Zero beats every outside bet · The house edge is 2.7% on every bet, always';
+const BASE_NOTE = 'A single number pays 35:1, dozens and columns 2:1, the even bets 1:1 · Zero beats every outside bet · The house edge is 2.7% on every bet, always';
 
 export function mount(root, ctx) {
   return mountRoulette(root, ctx, { totals: BASE_TOTALS, title: 'European Roulette', subtitle: 'Single zero · 35:1', note: BASE_NOTE });
@@ -82,7 +82,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
       .catch((err) => console.error('3D wheel failed', err));
   }
   const resultEl = h('div', { class: 'rl-result', text: '—' });
-  const msgEl = h('div', { class: 'rl-msg', text: 'Place your chips, then spin.' });
+  const msgEl = h('div', { class: 'rl-msg', role: 'status', text: 'Place your chips, then spin.' }); // a screen reader hears the number and the result
   const historyEl = h('div', { class: 'rl-history', role: 'group', 'aria-label': 'Recent results' }); // UI-V98-1 (cross-lane change for the games lane): the history strip is named
   const totalEl = h('span', { class: 'bet-amount', text: '0', 'aria-live': 'polite' }); // UI-V418-1 (cross-lane change for the games lane): the total is announced once per change, as dice's bet is (UI-V9-1)
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
@@ -127,6 +127,8 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
       const amt = bets.get(key) || 0;
       stack.hidden = !amt;
       stack.textContent = CURRENCY + amt / 100;
+      stack.dataset.chip = String(CHIPS.filter((v) => v <= amt).pop() || CHIPS[0]); // the biggest chip the bet covers picks the marker's color (css/roulettestage.css)
+      stack.classList.toggle('long', stack.textContent.length > 3);
     }
     totalEl.textContent = fmt(total());
     spinBtn.disabled = busy || total() === 0;
@@ -249,17 +251,17 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     resultEl.removeAttribute('aria-busy');
     addHistory(n);
     const profit = ret - stake;
-    msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : profit > 0 ? `${n} ${colorOf(n)}. You win ${fmt(ret)}.` : `${n} ${colorOf(n)}. You get ${fmt(ret)} back.`;
+    msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : profit > 0 ? `${n} ${colorOf(n)}. You win ${fmt(profit)}.` : `${n} ${colorOf(n)}. You get ${fmt(ret)} back.`;
     if (ret >= stake * 10) {
       coinShower(120);
-      winBanner('BIG WIN', ret);
+      winBanner('BIG WIN', profit);
     }
     bets.clear();
     placedLog.length = 0;
     busy = false;
     refresh();
     // UI-L243-1: Repeat last is the next keyboard step after a round; focus it when the spin took focus away
-    if (hadFocus && !rebetBtn.disabled) rebetBtn.focus({ preventScroll: true });
+    if (hadFocus && !rebetBtn.disabled && !isModalOpen()) rebetBtn.focus({ preventScroll: true });
   }
 
   root.append(

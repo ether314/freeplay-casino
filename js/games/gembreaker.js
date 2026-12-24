@@ -21,6 +21,11 @@ const BRICK_TOP = 96;
 const STEP = 1000 / 60;
 const LIVES = 3;
 const COLORS = ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b58cff'];
+// the bricks are rendered stones side by side in the order of COLORS, and the paddle a gold rod (art lane, tools/assets/gem-bars.py); the drawn ones stay until the pictures are in
+const BARS = new Image();
+BARS.src = 'assets/pieces/gem-bars.webp';
+const ROD = new Image();
+ROD.src = 'assets/pieces/gem-paddle.webp';
 const BRICK_SCORE = [50, 40, 30, 20, 10]; // the top row is worth most
 
 export function mount(root) {
@@ -274,6 +279,10 @@ export function mount(root) {
 
     // bricks
     for (const b of bricks) {
+      if (BARS.complete && BARS.naturalWidth) {
+        g.drawImage(BARS, b.row * 120, 0, 120, 56, b.cx - b.bw / 2, b.cy - BRICK_H / 2, b.bw, BRICK_H);
+        continue;
+      }
       const c = COLORS[b.row];
       const grad = g.createLinearGradient(0, b.cy - BRICK_H / 2, 0, b.cy + BRICK_H / 2);
       grad.addColorStop(0, c);
@@ -290,8 +299,11 @@ export function mount(root) {
     pg.addColorStop(0, '#fff3b0');
     pg.addColorStop(1, '#b8780a');
     g.fillStyle = pg;
-    rrect(paddle.position.x - PAD_W / 2, PAD_Y - PAD_H / 2, PAD_W, PAD_H, 7);
-    g.fill();
+    if (ROD.complete && ROD.naturalWidth) g.drawImage(ROD, paddle.position.x - PAD_W / 2, PAD_Y - PAD_H / 2, PAD_W, PAD_H);
+    else {
+      rrect(paddle.position.x - PAD_W / 2, PAD_Y - PAD_H / 2, PAD_W, PAD_H, 7);
+      g.fill();
+    }
 
     // ball, with a soft glow
     g.save();

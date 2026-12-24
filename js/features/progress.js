@@ -10,6 +10,8 @@ import { dailyPickId, PICK_XP } from './pick.js';
 import { bestNote } from './arcade.js';
 import { starsFor } from './medals.js';
 
+const IMPORT_MAX_BYTES = 1024 * 1024; // a real export is well under 100 KB
+
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
@@ -17,6 +19,7 @@ const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 // The game that earns each arcade achievement, so the "Next" line can offer a way to go and play it.
 const PLAYS_AT = { 'whack-30': 'whack', 'whack-100': 'whack', 'stack-10': 'stack', 'stack-25': 'stack', 'match-100': 'memory', 'memory-120': 'memory', 'reaction-500': 'reaction', 'catch-150': 'catch', 'strike-150': 'strike', 'echo-204': 'echo', 'dig-90': 'dig', 'lockpick-80': 'lockpick' };
 const HISTORY_SHOWN = 8; // history rows shown until "Show all"
+const HISTORY_PAGE = 40; // rows "Show all" opens, and how many each "Show older" adds
 const count = (n, one, many = one + 's') => `${n || 0} ${(n || 0) === 1 ? one : many}`;
 // The lifetime counters of each mini-game, each on its own line. A line at zero stays in the page but hidden.
 const CAREER = {
@@ -83,12 +86,33 @@ const shareDone = (st) => (a) => {
   return p && p.value * 2 >= p.goal ? p.value / p.goal : 0;
 };
 
+// The day an older best was set ("yesterday", "Feb 20"), for under it in the bests table. Today's has its own mark.
+const setOn = (day) => {
+  if (!day || day === store.today()) return null;
+  const said = dayName(new Date(`${day}T12:00:00`));
+  return said === 'Yesterday' ? 'yesterday' : said;
+};
+
+// When an achievement was unlocked: "today", "yesterday", else the full date (they can be years old).
+const unlockedOn = (when) => {
+  const day = new Date(when);
+  const said = dayName(day);
+  return said === 'Today' || said === 'Yesterday' ? said.toLowerCase() : day.toLocaleDateString();
+};
+
+/** "Today", "Yesterday", or the date ("Dec 3"), by the calendar day. */
+export function dayName(date, now = new Date()) {
+  if (date.toDateString() === now.toDateString()) return 'Today';
+  if (date.toDateString() === new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).toDateString()) return 'Yesterday';
+  return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
 export function dailyTotals(history) {
   const byDay = new Map();
   for (const e of history) {
     const d = new Date(e.t);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const row = byDay.get(key) || { key, label: d.toLocaleDateString([], { month: 'short', day: 'numeric' }), wagered: 0, won: 0, topups: 0 };
+    const row = byDay.get(key) || { key, label: dayName(d), wagered: 0, won: 0, topups: 0 };
     if (e.k === 'bet') row.wagered += e.a;
     else if (e.k === 'win') row.won += e.a;
     else if (e.k === 'claim') row.topups += e.a;
@@ -147,12 +171,20 @@ export function resetText(day) {
 
 function achievementsWeekXpLine(unlocked) {
   const xp = achievementXpSince(unlocked, weekStart());
-  return xp ? `${xp} XP from achievements this week.` : '';
+  // when all of it came this week, the total beside it has already said the number
+  return xp && xp !== achievementXp(unlocked) ? `${xp} XP from achievements this week.` : '';
 }
 
 function achievementsWeekLine(unlocked) {
   const n = achievementsSince(unlocked, weekStart());
   return n ? `${n} unlocked this week.` : '';
+}
+
+/** The Monday of the week before this one. By calendar days: 7 × 24 hours is a week off by an hour after a clock change. */
+function lastWeekStart() {
+  const d = new Date();
+  d.setDate(d.getDate() - 7);
+  return weekStart(d);
 }
 
 function daysLeftLabel(n) {
@@ -179,6 +211,10 @@ function weeklySection() {
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week\u00a0· ${c.xp} XP` }),
       meter(Math.min(p.value, p.goal), p.goal, c.text),
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
+      // once some are played and more are needed, the ones still untried this week
+      c.key === 'games' && !p.done && (store.getState().week.games || []).length
+        ? h('span', { class: 'muted small pg-week-left', text: `Still to try: ${ARCADE_IDS.filter((id) => !store.getState().week.games.includes(id)).map((id) => GAME_NAMES[id]).join(', ')}` })
+        : null,
       button);
   });
   const w = store.getState().week;
@@ -189,7 +225,7 @@ function weeklySection() {
   const past = store.getState().lastWeek;
   const count = (n, what) => `${n.toLocaleString('en-US')} ${n === 1 ? what : what + 's'}`;
   const lastLine = past
-    ? h('p', { class: 'pg-last-week small', text: `${past.start === weekStart(new Date(Date.now() - 7 * 864e5)) ? 'Last week' : 'Your last week here'}: ${count(past.rounds, 'table round')}, ${count(past.games, 'mini-game')}, ${past.xp} XP from challenges.` })
+    ? h('p', { class: 'pg-last-week small', text: `${past.start === lastWeekStart() ? 'Last week' : 'Your last week here'}: ${count(past.rounds, 'table round')}, ${count(past.games, 'mini-game')}, ${past.xp} XP from challenges.` })
     : null;
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
@@ -199,6 +235,13 @@ function weeklySection() {
     h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
     h('ul', { class: 'pg-weekly-list' }, rows),
     h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, lastLine, resetLine));
+}
+
+/** What a claimed daily bonus says: its XP, and from the second time how many have been claimed. A count, not a streak:
+ *  missing days changes nothing. */
+export function bonusSaid(xp) {
+  const n = store.getState().stats.bonuses || 0;
+  return `+${xp} XP daily bonus${n > 1 ? `\u00a0· ${n.toLocaleString('en-US')} claimed on record` : ''}`;
 }
 
 /** What a chest just opened says: its XP, and from the second of a week which chest it was. */
@@ -231,7 +274,7 @@ export function balanceLine(history) {
 /** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
 function dayTable(days) {
   if (!days.length) return null;
-  const head = h('tr', {}, h('th', { text: 'Day' }), h('th', { class: 'num', text: 'Wagered' }), h('th', { class: 'num', text: 'Won' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Tokens added' }));
+  const head = h('tr', {}, h('th', { scope: 'col', text: 'Day' }), h('th', { scope: 'col', class: 'num', text: 'Wagered' }), h('th', { scope: 'col', class: 'num', text: 'Won' }), h('th', { scope: 'col', class: 'num', text: 'Net' }), h('th', { scope: 'col', class: 'num', text: 'Tokens added' }));
   const rows = days.map((d) => {
     const cls = 'num ' + (d.net > 0 ? 'up' : d.net < 0 ? 'down' : '');
     return h('tr', {}, h('td', { text: d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
@@ -396,7 +439,7 @@ export function rewardStrip() {
   // One entry per reward that is claimed here: what it says, when it is ready, how to take it, and the toast after.
   const rewards = [
     { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => chestSaid(xp) },
-    { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => `+${xp} XP daily bonus` },
+    { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => bonusSaid(xp) },
     { cls: 'pg-strip-challenge', what: 'Challenge', value: `+${store.CHALLENGE_XP} XP`, label: `Challenge +${store.CHALLENGE_XP} XP: claim today\u2019s challenge`, ready: () => store.challenge().ready, take: () => store.claimChallenge(), said: (xp) => `+${xp} XP for today's challenge` },
   ];
   const take = (r) => {
@@ -429,32 +472,40 @@ export function rewardStrip() {
   // With none of the week's three waiting to be claimed, how many are done: nothing to press, only where the week stands.
   const goals = h('a', { class: 'pg-strip-link pg-strip-goals', href: '#/progress', onclick: () => sfx('click') });
   const claims = h('div', { class: 'pg-strip-claims' }, rewards.map((r) => r.el), weekly);
+  const notSaved = h('p', { class: 'pg-unsaved', hidden: true, text: 'This browser is not saving: progress ends when you reload or close the page.' });
+  // Both taken: say when they are back, so the row does not just go quiet.
+  const later = h('p', { class: 'pg-strip-later muted small', text: 'Chest and bonus open again at midnight.' });
   const el = h(
     'section',
     { class: 'pg-strip', 'aria-label': 'Rewards' },
+    notSaved,
     h('div', { class: 'pg-strip-level' }, name, bar),
     h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade'), goals),
     claims,
+    later,
   );
   function render() {
     const st = store.getState();
     const lb = levelBar(st.xp);
+    notSaved.hidden = !store.isUnsaved();
     name.textContent = `Level ${lb.level}\u00a0· ${levelTitle(lb.level)}`;
     fill.style.width = lb.pct + '%';
     bar.setAttribute('aria-label', `XP toward level ${lb.level + 1}`);
     bar.setAttribute('aria-valuemax', lb.need);
     bar.setAttribute('aria-valuenow', lb.now);
+    bar.setAttribute('aria-valuetext', `${lb.need - lb.now} XP to level ${lb.level + 1}`); // a bare percentage says little
     for (const r of rewards) r.el.hidden = !r.ready();
     const ready = readyWeekly(st.week);
     weekly.hidden = !ready;
     const set = challengesFor(st.week.start || weekStart());
     const done = set.filter((c) => store.weeklyProgress(c).done).length;
     goals.hidden = !!ready || !done;
-    goals.textContent = `Week ${done} of ${set.length}`;
+    goals.textContent = `Weekly ${done} of ${set.length}`;
     goals.setAttribute('aria-label', `${done} of ${set.length} weekly challenges done this week`);
     weeklyCount.textContent = `${ready} ready`;
     weekly.setAttribute('aria-label', `Weekly ${ready} ready: claim on the Progress page`);
     claims.hidden = !ready && rewards.every((r) => r.el.hidden);
+    later.hidden = store.canOpenChest() || store.canClaimDailyBonus();
   }
   const off = store.subscribe(render);
   render();
@@ -468,6 +519,8 @@ export function mount(root, ctx) {
   // What the player has chosen on this page outlives its re-renders: the history filter, the two achievement boxes and
   // the two "Show all" lists.
   let filter = 'all'; // chip history filter: all | bet | win | claim
+  let listed = HISTORY_PAGE; // how far back the list reaches
+  let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
   let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
   let allAchievements = false;
   let allHistory = false;
@@ -481,11 +534,13 @@ export function mount(root, ctx) {
     const done = [!bonusOpen, !chestOpen, c.done, st.pickDay === day].filter(Boolean).length;
     const pickId = dailyPickId(day);
     const chestsOpened = st.stats.chests || 0;
+    const left = [chestOpen && 'the chest', bonusOpen && 'the bonus', !c.done && 'the table challenge', st.pickDay !== day && 'the arcade pick'].filter(Boolean);
     return h(
       'div',
       { class: 'pg-daily pg-today', 'data-card': '' },
       h('h2', { class: 'pg-eyebrow', text: 'TODAY' }),
       h('p', { class: 'pg-today-count', text: `${done} of 4 done` }),
+      h('p', { class: 'pg-today-left muted small', text: left.length ? `Still open: ${left.join(', ')}.` : 'All done for today. Everything opens again tomorrow.' }),
       h(
         'div',
         { class: 'pg-row pg-chest', 'data-card': '' },
@@ -509,7 +564,8 @@ export function mount(root, ctx) {
           h('span', { class: 'pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('span', { class: 'pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('span', { class: 'pg-chest-xp', text: chestsOpened || st.stats.chestXp ? chestXpText(st.stats.chestXp || 0, chestsOpened) : '' }),
-          st.stats.chestBest ? h('span', { class: 'pg-chest-best', text: `The biggest held ${st.stats.chestBest} XP.` }) : null,
+          // kept from 2026-12-23: left out while the average of all chests is above it, as an older one was bigger
+          st.stats.chestBest && st.stats.chestBest * Math.max(1, chestsOpened) >= (st.stats.chestXp || 0) ? h('span', { class: 'pg-chest-best', text: `Biggest on record: ${st.stats.chestBest} XP.` }) : null,
         ),
       ),
       h(
@@ -524,7 +580,7 @@ export function mount(root, ctx) {
           disabled: !bonusOpen,
           onclick: () => {
             const xp = store.claimDailyBonus();
-            if (xp) toast(`+${xp} XP daily bonus`);
+            if (xp) toast(bonusSaid(xp));
           },
         }),
         h('p', { class: 'muted small', text: 'The daily bonus is XP. Your balance still tops up once a day, as before.' }),
@@ -603,7 +659,7 @@ export function mount(root, ctx) {
         medal(a, !!when),
         h('strong', { text: a.name }),
         h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
-        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()}\u00a0· +${a.xp} XP` : p ? `Locked\u00a0· ${p.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP` }),
+        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${unlockedOn(when)}\u00a0· +${a.xp} XP` : p ? `Locked\u00a0· ${p.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP` }),
         p ? meter(p.value, p.goal, a.name) : null,
       );
     });
@@ -652,7 +708,7 @@ export function mount(root, ctx) {
         { class: 'pg-recent' },
         h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
         recent.length
-          ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${new Date(when).toLocaleDateString()}` }))))
+          ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${unlockedOn(when)}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
       near.length ? h('h3', { class: 'pg-h4', text: 'Almost there' }) : null,
@@ -691,10 +747,12 @@ export function mount(root, ctx) {
 
   function render() {
     const st = store.getState();
-    const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
+    const matching = store.getHistory().filter((e) => filter === 'all' || e.k === filter);
+    const history = matching.slice(0, listed);
+    const older = Math.min(HISTORY_PAGE, matching.length - history.length); // rows one more press would add
     const days = dailyTotals(store.getHistory());
     const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
-      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'data-k': 'filter-' + id, 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
+      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'data-k': 'filter-' + id, 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; listed = HISTORY_PAGE; render(); } }),
     );
 
     const rows = history.map((e, i) => {
@@ -704,7 +762,7 @@ export function mount(root, ctx) {
       return h(
         'tr',
         { hidden: !allHistory && i >= HISTORY_SHOWN },
-        h('td', { class: 'small muted', text: time.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }),
+        h('td', { class: 'small muted', text: `${dayName(time)}, ${time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` }),
         h('td', { text: KIND[e.k] || e.k }),
         h('td', { text: game }),
         h('td', { class: 'num ' + (signed > 0 ? 'up' : signed < 0 ? 'down' : ''), text: fmtSigned(signed) }),
@@ -714,7 +772,11 @@ export function mount(root, ctx) {
 
     const quiet = h('input', { type: 'checkbox', 'data-k': 'quiet', checked: !!st.settings.quietToasts, onchange: (e) => store.setSetting('quietToasts', e.target.checked) });
     // The ten most played games, with lifetime totals for each.
-    const gameRows = store.getGameStats().slice(0, 10).map((g) => {
+    const figure = { rounds: (g) => g.rounds, net: (g) => g.won - g.wagered, biggest: (g) => g.biggest }[gameSort];
+    // the ten highest by the chosen figure (the list arrives most played first, which settles ties)
+    const sortHead = (key, label) => h('th', { scope: 'col', class: 'num', 'aria-sort': gameSort === key ? 'descending' : 'none' },
+      h('button', { class: 'arcade-sort', 'data-k': 'games-' + key, onclick: () => { gameSort = key; render(); } }, label, gameSort === key ? h('span', { 'aria-hidden': 'true', text: ' ▼' }) : null));
+    const gameRows = store.getGameStats().sort((a, b) => figure(b) - figure(a)).slice(0, 10).map((g) => {
       const net = g.won - g.wagered;
       return h(
         'tr',
@@ -759,13 +821,16 @@ export function mount(root, ctx) {
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
       h('header', { class: 'pg-head' }, h('h1', { text: 'Your numbers' /* UI-W426-2 (cross-lane, features lane): the page opens with its H1; styling kept in minigames.css */ }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
+      store.isUnsaved()
+        ? h('p', { class: 'pg-unsaved', text: 'This browser is not saving your progress, so it lasts only until you reload or close the page. Blocked site data or full storage can do this. Export progress, under Settings, keeps a copy.' })
+        : '',
       jump,
       h('div', { class: 'pg-top' }, today, levelBox(st)),
       weeklySection(),
       ...trophies(st, heads.trophies).filter(Boolean),
       heads.games,
       gameRows.length
-        ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
+        ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Game' }), sortHead('rounds', 'Rounds'), sortHead('net', 'Net'), sortHead('biggest', 'Biggest win'))), h('tbody', {}, gameRows)))
         : h('p', { class: 'muted', text: 'No rounds yet. The games you play most will be listed here.' }),
       h('h2', { class: 'pg-h3', text: `Arcade bests\u00a0· ${st.arcade.plays} plays` }),
       h(
@@ -774,16 +839,16 @@ export function mount(root, ctx) {
         h(
           'table',
           { class: 'pg-table' },
-          h('thead', {}, h('tr', {}, h('th', { text: 'Mini-game' }), h('th', { text: 'Best' }), h('th', { class: 'num', text: 'Plays' }))),
+          h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Mini-game' }), h('th', { scope: 'col', text: 'Best' }), h('th', { scope: 'col', class: 'num', text: 'Plays' }))),
           h(
             'tbody',
             {},
             ARCADE_IDS.map((id) => {
               const best = st.arcade.best[id];
-              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', {}, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
+              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', { 'data-set': (best != null && setOn(st.arcade.bestOn?.[id])) || null }, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
                 // drawn by the stylesheet, so the cell's text stays the best alone
                 best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` }),
-                st.arcade.bestOn?.[id] === store.today() ? h('span', { class: 'pg-today', role: 'img', 'aria-label': 'New best today' }) : null), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+                st.arcade.bestOn?.[id] === store.today() ? h('span', { class: 'pg-new-today', role: 'img', 'aria-label': 'New best today' }) : null), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),
@@ -791,14 +856,20 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
       ...career(st).filter(Boolean),
       heads.history,
-      h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept; the newest 40 are listed, newest first.` : 'Your bets and wins will be listed here.' }),
+      h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept, listed newest first.` : 'Your bets and wins will be listed here.' }),
       balanceLine([...store.getHistory()]) || '',
       dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
-        ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
+        ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'When' }), h('th', { scope: 'col', text: 'Move' }), h('th', { scope: 'col', text: 'Where' }), h('th', { scope: 'col', text: 'Amount' }), h('th', { scope: 'col', text: 'Balance after' }))), h('tbody', {}, rows)))
         : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
-      history.length > HISTORY_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-history', 'aria-expanded': String(allHistory), text: allHistory ? 'Show fewer' : `Show all ${history.length} moves`, onclick: () => { allHistory = !allHistory; render(); } }) : '',
+      history.length > HISTORY_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-history', 'aria-expanded': String(allHistory), text: allHistory ? 'Show fewer' : matching.length > history.length ? `Show the newest ${history.length}` : `Show all ${history.length} moves`, onclick: () => { allHistory = !allHistory; if (!allHistory) listed = HISTORY_PAGE; render(); } }) : '',
+      allHistory && older > 0 ? h('button', { class: 'btn btn-ghost pg-more pg-older', 'data-k': 'older-history', text: `Show ${older} older moves`, onclick: () => {
+        listed += HISTORY_PAGE;
+        render();
+        // the last press removes this button: focus moves to the one beside it rather than to the top of the page
+        if (!root.querySelector('.pg-older')) root.querySelector('[data-k="all-history"]')?.focus();
+      } }) : '',
       heads.settings,
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
       h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
@@ -829,14 +900,17 @@ export function mount(root, ctx) {
   }
 
   function exportProgressFile() {
-    const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
+    const saved = store.exportProgress();
+    const blob = new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = h('a', { href: url, download: `freeplay-progress-${store.today()}.json` });
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('Progress saved to a file');
+    // what the file holds, so a player knows it is the save they meant to keep
+    const count = (n, one) => `${n.toLocaleString('en-US')} ${n === 1 ? one : one + 's'}`;
+    toast(`Progress saved to a file: ${saved.xp.toLocaleString('en-US')} XP, ${count(Object.keys(saved.achievements).length, 'achievement')}, ${count(Object.keys(saved.arcade.best).length, 'mini-game best')}`);
   }
 
   async function importProgressFile(e) {
@@ -844,15 +918,18 @@ export function mount(root, ctx) {
     const file = input.files && input.files[0];
     input.value = '';
     if (!file) return;
+    const refused = (why) => toast(`${why} Nothing changed.`);
+    // an export holds a few hundred short records: a big file is something else, and reading it all could freeze the tab
+    if (file.size > IMPORT_MAX_BYTES) return refused('That file is too large to be a Freeplay progress file.');
     let raw;
     try {
       raw = JSON.parse(await file.text());
     } catch {
-      toast('That file is not valid JSON.');
-      return;
+      return refused('That file could not be read. Choose a file saved with Export.');
     }
     const r = store.importProgress(raw);
-    toast(r.ok ? `Progress restored: ${r.xp} XP, ${r.achievements} achievements` : r.reason);
+    if (!r.ok) return refused(r.reason);
+    toast(`Progress restored: ${r.xp} XP, ${r.achievements} achievements`);
   }
 
   async function confirmReset() {

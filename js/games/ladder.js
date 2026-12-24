@@ -17,7 +17,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
   const { store } = ctx;
   const HOLD_PER_1000 = Math.round(p * 1000);
   // A multiplier to the cent, as a cash-out pays it: 0.96 / 0.8^3 is 1.8749999..., which toFixed alone shows as 1.87, but a stake of 1 pays 1.88.
-  const multLabel = (k) => (Math.round(multiplierAt(k, target, p) * 100 + 1e-9) / 100).toFixed(2);
+  const multLabel = (k) => (Math.floor(multiplierAt(k, target, p) * 100 + 1e-9) / 100).toFixed(2); // rounded down: never more than is paid
   let bet = 500;
   let busy = false;
   let climbing = null; // { stake, rungs } while a climb is live

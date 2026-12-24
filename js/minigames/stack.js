@@ -2,7 +2,7 @@
 // A perfect drop keeps its full width. Miss the tower completely and it ends. Points and XP only.
 import * as store from '../store.js';
 import { h, isModalOpen } from '../ui.js';
-import { frame, newBestHeading } from './frame.js';
+import { frame, newBestHeading, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'stack';
@@ -18,12 +18,12 @@ export const slabSpeed = (score) => Math.min(420, 140 + score * 9);
 export const perfectWindow = (speed) => Math.max(PERFECT_PX, speed / 120);
 
 export function mount(root, ctx) {
+  preload(['gold', 'pink', 'cyan'].map((c) => `assets/stack/slab-${c}.webp`));
   const fr = frame({
     title: 'Stack Tower',
     timeLabel: 'Perfect',
-    rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends.',
+    rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends. Switch away and the round waits for you.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
 
   const tower = h('div', { class: 'st-tower' });
@@ -167,7 +167,8 @@ export function mount(root, ctx) {
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'The tower fell';
     fr.later(() => {
       const run = longRow > 1 ? ` Longest perfect run: ${longRow} in a row.` : '';
-      fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.${run}`, [
+      const top = score ? ` The top slab was ${Math.max(1, Math.round((blocks.at(-1).width / BASE_W) * 100))}% as wide as the base.` : '';
+      fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.${top}${run}`, [
         { label: 'Try again', primary: true, onClick: start },
         { label: 'Lobby', onClick: () => (location.hash = '#/') },
       ]);
@@ -191,6 +192,13 @@ export function mount(root, ctx) {
     tower.append(base);
     place(base, (STAGE_W - BASE_W) / 2, BASE_W, 0);
     blocks.push({ el: base, left: (STAGE_W - BASE_W) / 2, width: BASE_W });
+    // a line at the top of the best tower, so there is something to climb past
+    const best = store.getState().arcade.best[ID] ?? 0;
+    if (best > 0) {
+      const line = h('span', { class: 'st-best', 'aria-hidden': 'true' }, h('b', { text: `Best ${best}` }));
+      line.style.bottom = (best + 1) * BLOCK_H + 'px';
+      tower.append(line);
+    }
     score = 0;
     perfects = 0;
     inRow = 0;

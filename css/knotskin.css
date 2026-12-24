@@ -1,0 +1,17 @@
+/* Rope Knots (art lane, 2026-12-23): each numbered end is a coil of dyed rope with its number on a brass-rimmed tag (assets/pieces/coil-1.webp to
+   coil-7.webp), and a tied pair shows an overhand knot in hemp (rope-knot.webp); tools/assets/game-pieces.py. js/card-skin.js loads this sheet
+   when the row of ends appears; the game's markup is unchanged. */
+html body .rkn-board .rkn-rope { height: 40px; border: 0; border-radius: 0; box-shadow: none; font-size: 13px; background: center / contain no-repeat; }
+html body .rkn-board .rkn-rope[data-rope='1'] { background-image: url('../assets/pieces/coil-1.webp'); }
+html body .rkn-board .rkn-rope[data-rope='2'] { background-image: url('../assets/pieces/coil-2.webp'); }
+html body .rkn-board .rkn-rope[data-rope='3'] { background-image: url('../assets/pieces/coil-3.webp'); }
+html body .rkn-board .rkn-rope[data-rope='4'] { background-image: url('../assets/pieces/coil-4.webp'); }
+html body .rkn-board .rkn-rope[data-rope='5'] { background-image: url('../assets/pieces/coil-5.webp'); }
+html body .rkn-board .rkn-rope[data-rope='6'] { background-image: url('../assets/pieces/coil-6.webp'); }
+html body .rkn-board .rkn-rope[data-rope='7'] { background-image: url('../assets/pieces/coil-7.webp'); }
+html body .rkn-board .rkn-knot.tied { min-height: 28px; background-image: url('../assets/pieces/rope-knot.webp'); background-repeat: no-repeat; background-position: 6px center; background-size: auto 22px; }
+@media (orientation: landscape) and (max-height: 430px) {
+  html body .rkn-board .rkn-rope { height: 30px; font-size: 11px; }
+  html body .rkn-board .rkn-knot.tied { min-height: 24px; background-size: auto 16px; background-position: 3px center; }
+}
+html body .rkn-board .rkn-rope::after { content: none; }  /* the coil is its own render: no flat gloss bar over it (css/glossskin.css) */

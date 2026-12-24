@@ -1,4 +1,4 @@
-// The Penalty Shootout keeper: a toy goalkeeper in a pink kit with big yellow gloves, rendered in Blender (tools/assets/penalty-keeper.py) in two poses, the ready stance and a
+// The Penalty Shootout keeper: a goalkeeper in a pink jersey with white gloves, rendered in Blender (tools/assets/penalty-keeper.py) in two poses, the ready stance and a
 // full-length dive toward the left of the picture. The dive to the right is the same picture mirrored. The game sets --dive on its .pen-keeper element (-1 left, 0 stay, 1 right),
 // and each picture's opacity follows it, so the keeper steps from the stance into the dive as css/penaltyskin.css fades them; nothing is tilted any more.
 //

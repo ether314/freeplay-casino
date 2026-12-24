@@ -33,7 +33,16 @@ const lazy = (url) => ({
   mount(root, ctx) {
     let inst = null;
     let gone = false;
-    import(url).then((m) => { if (!gone) inst = m.mount(root, ctx); });
+    // a dropped connection left the screen blank; a reload also clears the browser's memory of the failed file
+    import(url).then((m) => { if (!gone) inst = m.mount(root, ctx); }, () => {
+      if (gone) return;
+      root.replaceChildren(h('section', { class: 'game load-failed' },
+        h('h1', { tabindex: '-1', text: 'This game did not load' }),
+        h('p', { text: 'Check your connection and try again. Nothing was staked.' }),
+        h('div', { class: 'bet-line' },
+          h('button', { class: 'btn btn-primary big', type: 'button', text: 'Try again', onclick: () => location.reload() }),
+          h('a', { class: 'btn btn-ghost', href: '#/', text: 'Back to the lobby' }))));
+    });
     return { unmount() { gone = true; inst?.unmount?.(); } };
   },
 });
@@ -1224,11 +1233,16 @@ function soundControl() {
     audio.setSoundOn(!audio.soundOn());
     toast(audio.soundOn() ? 'Sound on' : 'Sound off (press M to turn it back on)');
   });
+  let frames = 0;
+  let unseen = false; // the bars are not on screen (hidden on a phone, or sound off)
   (function animate() {
-    const lv = audio.getLevel();
+    if (frames++ % 30 === 0) unseen = !bars[0].getClientRects().length;
+    const lv = unseen ? 0 : audio.getLevel();
     const t = performance.now();
     bars.forEach((b, i) => b.style.setProperty('--h', (0.2 + lv * (0.55 + 0.45 * Math.sin(t / (170 + i * 60) + i * 2))).toFixed(2)));
-    requestAnimationFrame(animate);
+    // in silence, look again in a tenth of a second rather than at every frame
+    if (lv > 0) requestAnimationFrame(animate);
+    else { frames = 0; setTimeout(animate, unseen ? 400 : 100); }
   })();
   return wrap;
 }
@@ -1241,7 +1255,7 @@ app.append(
     'header',
     { class: 'topbar' },
     h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/ui/mark.svg', alt: '', width: '40', height: '40', draggable: 'false' }), h('span', { class: 'brand-name' }, ...[...'Freeplay'].map((c, i) => h('span', { class: 'bl bl' + i, text: c })))), // light theme, 2026-12-13 (cross-lane change for the art lane): the coin mark and one colour per letter; the name still reads "Freeplay"
-    h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), h('span', { class: 'sr-only', text: 'Balance ' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)), // UI-V68-1 (cross-lane change for the features lane: the balance pill has a spoken name; one line)
+    h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/bullion/coin-gold.webp', alt: '', draggable: 'false' }), h('span', { class: 'sr-only', text: 'Balance ' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)), // UI-V68-1 (cross-lane change for the features lane: the balance pill has a spoken name; one line)
     soundControl(),
     h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
   ),

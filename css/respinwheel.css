@@ -11,6 +11,16 @@
 .rsw-lab { fill: #fffdf6; font-family: var(--display); font-size: 13px; pointer-events: none; }
 .rsw-cell.lit + .rsw-lab, .rsw-cell.final + .rsw-lab { fill: #1b1230; }
 .rsw-hub { fill: #1b1230; stroke: #fffdf6; stroke-width: 2; }
+/* with the rendered face in: the wedges are only lights, the brass rim goes round and its cap takes the hub's place */
+.rsw-rim { display: none; pointer-events: none; }
+.rsw-svg.has-art { overflow: visible; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5)); }
+.rsw-svg.has-art .rsw-rim { display: inline; }
+.rsw-svg.has-art .rsw-hub { display: none; }
+.rsw-svg.has-art .rsw-cell { fill: transparent; stroke: none; }
+.rsw-svg.has-art .rsw-cell.lit { fill: rgba(255, 210, 92, 0.85); }
+.rsw-svg.has-art .rsw-cell.final { fill: rgba(255, 244, 196, 0.92); stroke: #fff3c4; stroke-width: 2; }
+.rsw-svg.has-art .rsw-lab { paint-order: stroke; stroke: rgba(12, 6, 30, 0.75); stroke-width: 2.5px; }
+.rsw-svg.has-art .rsw-cell.lit + .rsw-lab, .rsw-svg.has-art .rsw-cell.final + .rsw-lab { stroke: none; }
 .rsw-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
 .rsw-risk { display: flex; gap: 8px; justify-content: center; }
 .rsw-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }

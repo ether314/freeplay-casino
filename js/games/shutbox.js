@@ -1,7 +1,7 @@
 // Shut the Box: after each roll, close open tiles that add up to it; the game ends when nothing does, and a low total left open pays. The stake is taken
 // at Play and the dice are drawn as the game goes. A player who leaves mid-game has it finished by the plain rule (close the largest tile that fits), so
 // the stake is never lost. Rules and pays are in shutbox-math.js; tools/simulate-shutbox.mjs solves the return.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleep, toast, reducedMotion, onSpace, isModalOpen } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -23,7 +23,7 @@ export function mount(root, ctx) {
     pays: PAYS,
     title: 'Shut the Box',
     subtitle: 'Roll and shut · 96% return with best play',
-    note: 'Nine tiles stand open. After each roll, close open tiles that add up to it: two dice, or one once the open tiles add to 6 or less. The game ends when nothing fits. Shutting the whole box pays 5.5× your stake, finishing with 1 to 4 left open pays 2.5×, and 5 to 7 pays 0.75× (stake included). With best play the return is 96.00%; always closing the largest tile returns 93.20%. If you leave mid-game, it is finished by that largest-tile rule.',
+    note: 'Nine tiles stand open. After each roll, close open tiles that add up to it: two dice, or one once the open tiles add to 6 or less. The game ends when nothing fits. Shutting the whole box pays 5.5× your stake, finishing with 1 to 4 left open pays 2.5×, and 5 to 7 pays 0.75× (stake included). With best play the return is 96.00%; always closing the largest tile returns 93.20%. If you leave mid-game, it is finished by that largest-tile\u00a0rule.',
   });
 }
 
@@ -167,7 +167,7 @@ export function mountShutBox(root, ctx, { pays, title, subtitle, note }) {
       return b;
     }));
     markBest();
-    pickGrid.firstChild.focus({ preventScroll: true });
+    if (!isModalOpen()) pickGrid.firstChild.focus({ preventScroll: true }); // an open dialog (the reality check) keeps the keys
   }
 
   function take(sub, at, settled) {
@@ -213,7 +213,7 @@ export function mountShutBox(root, ctx, { pays, title, subtitle, note }) {
       }
     }
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
-    playBtn.focus({ preventScroll: true });
+    if (!isModalOpen()) playBtn.focus({ preventScroll: true });
   }
 
   paintBox();

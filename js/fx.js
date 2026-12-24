@@ -11,6 +11,8 @@ export function startAmbient() {
   ambientOn = true;
   const canvas = h('canvas', { class: 'ambient', 'aria-hidden': 'true' });
   document.body.prepend(canvas);
+  // the light theme hides this layer (css/theme.css): nothing to paint, so no loop runs behind every screen
+  if (getComputedStyle(canvas).display === 'none') return canvas.remove();
   const g = canvas.getContext('2d');
   let w = 0;
   let ht = 0;
@@ -75,15 +77,26 @@ export function burst(layer, x, y, n = 10) {
   }
 }
 
-// ---- coin fountain from both bottom corners, drawn with the real coin art ----
-const coinImg = new Image();
-coinImg.src = 'assets/symbols/coin.svg';
+// ---- coin fountain from both bottom corners: gold coins, silver coins and gold bars (art lane renders, tools/assets/bullion.py) ----
+const picture = (src) => {
+  const img = new Image();
+  img.src = src;
+  return img;
+};
+const coinImg = picture('assets/bullion/coin-gold.webp'); // the header's coin too, so it is already loaded
+// the silver coin, the bar and the banner's hoard are only for wins: fetched at the first bet, not with the page
+let winArt = null;
+function loadWinArt() {
+  winArt ||= { silver: picture('assets/bullion/coin-silver.webp'), bar: picture('assets/bullion/bar.webp'), hoard: picture('assets/bullion/hoard.webp') };
+  return winArt;
+}
+const ready = (img) => img.complete && img.naturalWidth > 0;
 
 let lastBigAt = 0; // when a coin shower or big-win banner last played, from a game or from the watcher below
 // a teal copy of the gold coin, drawn once: a win of stars alone showers teal coins (round-forty-six PC)
 let coinTealPic = null;
 function tealCoinPic() {
-  if (!coinTealPic && coinImg.complete && coinImg.naturalWidth) {
+  if (!coinTealPic && ready(coinImg)) {
     const c = document.createElement('canvas');
     c.width = coinImg.naturalWidth;
     c.height = coinImg.naturalHeight;
@@ -104,6 +117,9 @@ export function coinShower(count = 110, tint = null) {
   canvas.height = innerHeight;
   document.body.append(canvas);
   const g = canvas.getContext('2d');
+  const { silver, bar: ingot } = loadWinArt();
+  // taken in turn by each coin of the shower: four gold, two silver, one bar (an odd length, so every kind flies from both corners)
+  const mix = [coinImg, silver, coinImg, ingot, coinImg, silver, coinImg];
   const coins = Array.from({ length: count }, (_, i) => {
     const left = i % 2 === 0;
     return {
@@ -117,6 +133,7 @@ export function coinShower(count = 110, tint = null) {
       spin: Math.random() * 6.28,
       vs: 0.1 + Math.random() * 0.18,
       delay: Math.random() * 500,
+      pic: mix[i % mix.length],
     };
   });
   const t0 = performance.now();
@@ -140,12 +157,16 @@ export function coinShower(count = 110, tint = null) {
       g.save();
       g.translate(c.x, c.y);
       g.rotate(c.rot);
-      g.scale(Math.max(0.14, Math.abs(Math.cos(c.spin))), 1);
-      const pic = tint === 'star' ? tealCoinPic() : null;
-      if (pic) g.drawImage(pic, -c.size / 2, -c.size / 2, c.size, c.size);
-      else if (coinImg.complete && coinImg.naturalWidth) g.drawImage(coinImg, -c.size / 2, -c.size / 2, c.size, c.size);
-      else {
-        g.fillStyle = tint === 'star' ? '#78f0ff' : '#f7c948';
+      const teal = tint === 'star'; // a win of stars alone: teal coins only, no silver and no bars
+      const bar = !teal && c.pic === ingot;
+      if (!bar) g.scale(Math.max(0.14, Math.abs(Math.cos(c.spin))), 1); // a coin turns over as it flies; a bar only tumbles
+      const pic = teal ? tealCoinPic() : ready(c.pic) ? c.pic : null;
+      if (pic) {
+        const w = bar ? c.size * 1.8 : c.size; // the bar's picture is three by two
+        const tall = bar ? c.size * 1.2 : c.size;
+        g.drawImage(pic, -w / 2, -tall / 2, w, tall);
+      } else {
+        g.fillStyle = teal ? '#78f0ff' : c.pic === silver ? '#cfd6e2' : '#f7c948';
         g.beginPath();
         g.arc(0, 0, c.size / 2.4, 0, 6.283);
         g.fill();
@@ -255,7 +276,7 @@ export function winBanner(title, amount, tone = null, sub = null) {
     el.classList.add('out');
     setTimeout(() => el.remove(), 500);
   };
-  const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
+  const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
   if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
   if (!reducedMotion()) {
@@ -316,8 +337,11 @@ export function chipBurst(el, n = 10) {
   document.body.append(layer);
   const x = r.left + r.width / 2;
   const y = r.top + r.height / 2;
+  const { silver, bar } = loadWinArt();
   for (let i = 0; i < n; i++) {
-    const c = h('img', { class: 'fx-chip', src: 'assets/symbols/coin.svg', alt: '' });
+    // mostly gold coins, every third one silver, and one small bar in the middle of the throw
+    const kind = i === 4 ? bar : i % 3 === 1 ? silver : coinImg;
+    const c = h('img', { class: kind === bar ? 'fx-chip bar' : 'fx-chip', src: kind.src, alt: '' });
     const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.5; // most of the coins go up first
     const d = 70 + Math.random() * 90;
     c.style.left = x + 'px';
@@ -343,6 +367,7 @@ export function spinning(el, on) {
 let seen = getSession();
 let glowQueued = false;
 subscribe(() => {
+  if (!winArt && getSession().wagered > seen.wagered) loadWinArt(); // a first stake is down: have the win art ready before the round ends
   if (glowQueued || getSession().rounds === seen.rounds) return;
   glowQueued = true;
   setTimeout(() => {
@@ -399,6 +424,7 @@ new MutationObserver((records) => {
   }
   for (const r of records) {
     if (r.type !== 'attributes' || !r.target.classList?.contains('mg-overlay')) continue;
+    if (r.target.dataset.peek !== undefined) continue; // frame.peek(): the card only steps aside
     if (r.target.hidden) {
       mgRunning = true; // the start overlay went away: a round is running
       mgLast = parseInt(sc.textContent, 10) || 0;

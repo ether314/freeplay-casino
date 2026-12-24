@@ -159,74 +159,87 @@ def render(path):
     print("wrote", path)
 
 
-def wicker():
-    """Gold-brown wicker: horizontal bands of stagger-laid strands, drawn on the angle round the basket and the height (so the weave wraps), as bump and as color."""
-    m = new_mat("wicker")
-    nt = m.node_tree
+DEPTH = 0.178
+
+
+def radius_at(t):
+    """The bowl's side: from the foot (t = 0) it bellies out fast and stands almost upright at the rim (t = 1)."""
+    return 0.31 + 0.168 * math.sin(t * math.pi / 2) ** 0.8
+
+
+def cord(points, thick, mat, closed=False):
+    cu = bpy.data.curves.new("cord", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = thick
+    cu.bevel_resolution = 4
+    cu.use_fill_caps = True
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(points) - 1)
+    for p, co in zip(sp.points, points):
+        p.co = (*co, 1)
+    sp.use_cyclic_u = closed
+    ob = bpy.data.objects.new("cord", cu)
+    bpy.context.collection.objects.link(ob)
+    cu.materials.append(mat)
+    return ob
+
+
+def straw(name, color):
+    m = glossy(name, color, 0.34)
     b = principled(m)
-    b.inputs["Roughness"].default_value = 0.55
-    b.inputs["Specular IOR Level"].default_value = 0.3
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    ang = nt.nodes.new("ShaderNodeMath")
-    ang.operation = "ARCTAN2"
-    mulA = nt.nodes.new("ShaderNodeMath")
-    mulA.operation = "MULTIPLY"
-    mulA.inputs[1].default_value = 0.8
-    mulZ = nt.nodes.new("ShaderNodeMath")
-    mulZ.operation = "MULTIPLY"
-    mulZ.inputs[1].default_value = 3.2
-    comb = nt.nodes.new("ShaderNodeCombineXYZ")
-    brick = nt.nodes.new("ShaderNodeTexBrick")
-    brick.inputs["Scale"].default_value = 3.0
-    brick.inputs["Mortar Size"].default_value = 0.14
-    brick.inputs["Mortar Smooth"].default_value = 0.5
-    brick.inputs["Bias"].default_value = 0.0
-    brick.inputs["Brick Width"].default_value = 0.5
-    brick.inputs["Row Height"].default_value = 0.25
-    brick.inputs["Color1"].default_value = (0.78, 0.5, 0.12, 1)
-    brick.inputs["Color2"].default_value = (0.95, 0.68, 0.22, 1)
-    brick.inputs["Mortar"].default_value = (0.09, 0.035, 0.008, 1)
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 1.0
-    bump.inputs["Distance"].default_value = 0.02
-    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
-    nt.links.new(sep.outputs["Y"], ang.inputs[0])
-    nt.links.new(sep.outputs["X"], ang.inputs[1])
-    nt.links.new(ang.outputs["Value"], mulA.inputs[0])
-    nt.links.new(sep.outputs["Z"], mulZ.inputs[0])
-    nt.links.new(mulA.outputs["Value"], comb.inputs["X"])
-    nt.links.new(mulZ.outputs["Value"], comb.inputs["Y"])
-    nt.links.new(comb.outputs["Vector"], brick.inputs["Vector"])
-    nt.links.new(brick.outputs["Color"], b.inputs["Base Color"])
-    nt.links.new(brick.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Coat Weight"].default_value = 0.6
+    noise_bump(m, 40.0, 0.25)
     return m
 
 
 def basket():
-    bpy.ops.mesh.primitive_cone_add(vertices=128, radius1=0.36, radius2=0.485, depth=0.14, end_fill_type="NOTHING", location=(0, 0, 0.07))
-    body = bpy.context.object
-    body.data.materials.append(wicker())
+    """A woven bowl, strand by strand: upright stakes, and weavers that pass outside one stake and inside the next, each row the other way round."""
+    stake_mat = straw("stake", (0.24, 0.09, 0.01))
+    weavers = [straw(f"straw{i}", c) for i, c in enumerate(((0.74, 0.36, 0.035), (0.5, 0.22, 0.015), (0.86, 0.48, 0.07)))]
+    stakes, rows = 26, 7
+    for k in range(stakes):
+        a = 2 * math.pi * (k + 0.5) / stakes
+        cord([(radius_at(t / 16) * math.cos(a), radius_at(t / 16) * math.sin(a), DEPTH * t / 16) for t in range(17)], 0.0085, stake_mat)
+    for row in range(rows):
+        t = (row + 0.5) / rows
+        r, z = radius_at(t), DEPTH * t
+        pts = []
+        for n in range(stakes * 12):
+            a = 2 * math.pi * n / (stakes * 12)
+            out = 0.013 * math.cos(a * stakes / 2 + row * math.pi)
+            pts.append(((r + out) * math.cos(a), (r + out) * math.sin(a), z))
+        cord(pts, 0.0118, weavers[row % 3], closed=True)
+    # the floor and a dark lining just inside the stakes, so the inside reads deep and not see-through
+    bpy.ops.mesh.primitive_circle_add(radius=0.3, fill_type="NGON", vertices=96, location=(0, 0, 0.012))
+    bpy.context.object.data.materials.append(glossy("inside", (0.05, 0.022, 0.006), 0.8))
+    n, rings = 128, 12  # the lining sits on the stakes' line, so the strands that pass inside them show against it
+    verts = [((radius_at(j / rings) - 0.003) * math.cos(2 * math.pi * i / n), (radius_at(j / rings) - 0.003) * math.sin(2 * math.pi * i / n), DEPTH * j / rings) for j in range(rings + 1) for i in range(n)]
+    faces = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(rings) for i in range(n)]
+    me = bpy.data.meshes.new("lining")
+    me.from_pydata(verts, [], faces)
+    lm = new_mat("lining")
+    principled(lm).inputs["Base Color"].default_value = (0.05, 0.02, 0.003, 1)
+    principled(lm).inputs["Roughness"].default_value = 0.9
+    principled(lm).inputs["Specular IOR Level"].default_value = 0.1
+    me.materials.append(lm)
+    bpy.context.collection.objects.link(bpy.data.objects.new("lining", me))
+    # the rim: two gold cords twisted together, and a plain gold foot
+    for phase in (0.0, math.pi):
+        pts = []
+        for n in range(720):
+            a = 2 * math.pi * n / 720
+            tw = a * 30 + phase
+            r = 0.478 + 0.0095 * math.cos(tw)
+            pts.append((r * math.cos(a), r * math.sin(a), DEPTH + 0.0095 * math.sin(tw)))
+        cord(pts, 0.0125, gold(1.05), closed=True)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.312, minor_radius=0.018, major_segments=128, minor_segments=16, location=(0, 0, 0.004))
+    t = bpy.context.object
+    t.data.materials.append(gold(1.05))
     bpy.ops.object.shade_smooth()
-    sol = body.modifiers.new("solid", "SOLIDIFY")
-    sol.thickness = 0.012
-    bpy.context.view_layer.objects.active = body
-    bpy.ops.object.modifier_apply(modifier="solid")
-    # the floor, so the inside reads dark and not see-through
-    bpy.ops.mesh.primitive_circle_add(radius=0.34, fill_type="NGON", vertices=96, location=(0, 0, 0.012))
-    fl = bpy.context.object
-    fl.data.materials.append(glossy("inside", (0.03, 0.015, 0.006), 0.8))
-    # the rim: a gold torus, and a thinner one at the foot
-    for z, r, mr in ((0.142, 0.488, 0.02), (0.003, 0.362, 0.014)):
-        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=mr, major_segments=128, minor_segments=16, location=(0, 0, z))
-        t = bpy.context.object
-        t.data.materials.append(gold(1.05))
-        bpy.ops.object.shade_smooth()
 
 
 fresh()
 basket()
-lights(0.3)
-camera_tilt(83, 0.086)   # seen 7 degrees above the front; the shift puts the basket (not its foot) in the middle of the 74 by 22 frame
+lights(0.42)
+camera_tilt(81, DEPTH / 2 * math.sin(math.radians(81)))   # seen 9 degrees above the front, centred on the middle of the bowl
 render(os.path.join(OUT, "basket.png"))

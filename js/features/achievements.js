@@ -164,7 +164,7 @@ export function startAchievements() {
     if (now > level) {
       level = now;
       // The toast also says how much XP the next level needs: "Level 3 · Regular. 75 XP to level 4."
-      if (!remote && !store.getState().settings.quietToasts) toast(`Level ${now} · ${levelTitle(now)}. ${store.xpForLevel(now + 1) - store.getState().xp} XP to level ${now + 1}.`);
+      if (!remote && !store.getState().settings.quietToasts) toast(`Level ${now} · ${levelTitle(now)}${levelTitle(now) !== levelTitle(now - 1) ? ', your new title' : ''}. ${store.xpForLevel(now + 1) - store.getState().xp} XP to level ${now + 1}.`);
     }
   });
 }

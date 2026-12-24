@@ -175,3 +175,20 @@ html body .sb-felt .sb-dice::after { z-index: 2; background-image: url('../asset
   @media (max-width: 340px) { html body .craps-felt::after { top: 68px; left: 2px; width: 34px; height: 34px; } } /* the dice stay 96 px there: the puck goes to the rail */
 }
 @keyframes puckTurn { 0% { transform: translateY(-14px) scaleY(0.1); } 60% { transform: translateY(-4px) scaleY(1.08); } 100% { transform: none; } }
+
+/* ---- Baccarat's and Dragon Tiger's bets, printed on the cloth (art lane, 2026-12-23): cream-lined boxes on the woven felt, each side's name in its color.
+   The picked box keeps its own fill. The strip's padding adds 12 px of height to Dragon Tiger and 4 px to Baccarat. ---- */
+html body .game.baccarat .bac-zones, html body .game.dragontiger .dice-modes {
+  box-sizing: border-box; padding: 6px; border-radius: 14px;
+  background: radial-gradient(ellipse 80% 90% at 50% 40%, rgba(255, 246, 196, 0.08), rgba(255, 246, 196, 0) 70%), var(--felt-fibers) 0 0 / 128px 128px repeat, radial-gradient(ellipse at 50% 30%, #0e6a45, #094a30 58%, #04281c);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow: inset 0 0 0 1px rgba(10, 4, 2, 0.7), 0 0 0 1px rgba(255, 214, 120, 0.45), 0 8px 16px rgba(20, 8, 0, 0.35);
+}
+html body .game.baccarat .bac-zones .bac-zone, html body .game.dragontiger .dice-modes .dice-mode { border-radius: 6px; }
+/* Baccarat's boxes give back 8 of the strip's 12 px, so Deal stays on a 390 by 844 screen */
+html body .game.baccarat .bac-zones .bac-zone { padding-top: 4px; padding-bottom: 4px; }
+html body .game.baccarat .bac-zones .bac-zone:not(.on), html body .game.dragontiger .dice-modes .dice-mode:not(.on) { border: 1.5px solid rgba(247, 232, 186, 0.78); background: rgba(0, 0, 0, 0.16); }
+html body .game.baccarat .bac-zones .bac-player:not(.on) .bac-zone-name { color: #b4d2ff; }
+html body .game.baccarat .bac-zones .bac-banker:not(.on) .bac-zone-name { color: #ffbcc3; }
+html body .game.baccarat .bac-zones .bac-tie:not(.on) .bac-zone-name { color: #b0f2cd; }
+html body .game.baccarat .bac-zones .bac-zone:not(.on) .bac-zone-odds { color: #f4ead0; }

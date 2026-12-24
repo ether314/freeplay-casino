@@ -1355,9 +1355,9 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 @media (max-width: 340px) { body .wheel-table th:last-child { letter-spacing: 0.02em; font-size: 12px; white-space: normal; } }
 /* UI-W203-1: at 390 px the Lucky Wheel's bet line wrapped, so Spin sat on a second row 110 px wide and its chips were 60 px. On phones up to 560 px the chips are 44 px (the tap floor) and the bet line stays on one row. */
 @media (max-width: 560px) { .game.wheel-game .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
-@media (min-width: 341px) and (max-width: 560px) { .game.wheel-game .bet-line { flex-wrap: nowrap; gap: 4px; } .game.wheel-game .bet-line > .btn-primary { padding-left: 12px; padding-right: 12px; } .game.wheel-game .dice-bet-tools .btn { padding: 8px 6px; } }
+@media (min-width: 341px) and (max-width: 560px) { .game.wheel-game .bet-line { flex-wrap: wrap; gap: 4px; } .game.wheel-game .bet-line > .btn-primary { padding-left: 12px; padding-right: 12px; } .game.wheel-game .dice-bet-tools .btn { padding: 8px 6px; } }
 /* UI-W204-1: at 320 px the Lucky Wheel's bet line wrapped Spin onto a second row, so Spin's bottom was 932. Up to 340 px the bet line stays on one row: the BET caption is hidden (the amount still reads as the bet) and the tool and Spin padding are a step tighter. */
-@media (max-width: 340px) { .game.wheel-game .bet-line { flex-wrap: nowrap; gap: 4px; } .game.wheel-game .bet-line > .label { display: none; } .game.wheel-game .bet-line > .btn-primary { padding-left: 10px; padding-right: 10px; } .game.wheel-game .dice-bet-tools .btn { padding: 8px 4px; } }
+@media (max-width: 340px) { .game.wheel-game .bet-line { flex-wrap: wrap; gap: 4px; } .game.wheel-game .bet-line > .label { display: none; } .game.wheel-game .bet-line > .btn-primary { padding-left: 10px; padding-right: 10px; } .game.wheel-game .dice-bet-tools .btn { padding: 8px 4px; } }
 /* UI-W204-5: the Lucky Wheel's bet panel (chips and the bet line with Spin) sits under the pays table at phones, so Spin was below the first screen at 390. On phones up to 560 px the panel sticks to the bottom edge while the wheel and the table are read, as Roulette's does (UI-W196-1). The background is opaque: a see-through top edge let the pays table's "1%" show between the chips, and the full audit's contrast check failed on it at 390 px (laps 954). Phones only. */
 @media (max-width: 560px) {
   .game.wheel-game .bj-panel { position: sticky; bottom: 0; z-index: 6; margin-top: 8px; padding: 10px 10px 12px; background: rgba(20, 10, 40, 0.97); box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
@@ -3303,3 +3303,17 @@ body .game > .dice-message:not(:where([data-isle] *)) { padding: 6px 14px; borde
 body .game.coinpusher > .dice-message { margin-bottom: 4px; }
 /* UI-1962-1: the START and END tags on the Cheapest Route board were 9 px dark text at 0.75 opacity on the dark board, so a player could not read them. They are light and 11 px now; the tags stay aria-hidden. */
 body .game.cheapestroute .cr-tag, body .game.cheapestroutes .cr-tag { color: #f3e8cf; opacity: 0.9; font-size: 11px; }
+
+/* Quick taps on Deal or Roll are play, not a request to zoom (iOS Safari zooms on a double tap otherwise); pinch zoom still works.
+   :where() keeps this weaker than any rule that asks for more, such as the arcade pads' touch-action: none. */
+:where(.game, .modal) button { touch-action: manipulation; }
+
+/* A game whose code did not arrive (js/main.js, lazy): the message and its two ways on, centered. */
+.load-failed { text-align: center; }
+
+/* Lucky Five's pay table (js/games/lucky5.js): one row per symbol, under the Spin button. */
+.game:is(.lucky5, .lucky5boost) > table { width: 100%; max-width: 360px; margin: 12px auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: center; }
+.game:is(.lucky5, .lucky5boost) > table caption { padding-bottom: 4px; font-weight: 800; font-size: 14px; }
+.game:is(.lucky5, .lucky5boost) > table thead th { font-size: 12px; }
+.game:is(.lucky5, .lucky5boost) > table th, .game:is(.lucky5, .lucky5boost) > table td { padding: 3px 4px; border-bottom: 1px solid rgba(120, 90, 150, .18); }
+.game:is(.lucky5, .lucky5boost) > table tbody th img { display: block; margin: 0 auto; width: 28px !important; height: 28px !important; }

@@ -23,6 +23,7 @@ COLORS = {
     "dartaim": ("#c0303a", "#30060a"), "frogpond": ("#5bb83a", "#0d2a08"), "sealedbid": ("#8a3a5a", "#2a0a18"), "lottery": ("#3a5ad0", "#0a1240"),
     # the race and the free-play games
     "horses": ("#2e9a4a", "#06240f"), "gemstack": ("#5a4ac8", "#120c38"), "gembreaker": ("#8a3ab8", "#220a34"), "reaction": ("#6a52c8", "#160c3a"),
+    "plinko": ("#19c3d6", "#032a33"), "keno": ("#c9822a", "#2e1502"), "mines": ("#1f9e58", "#043018"), "wheel": ("#c4971c", "#2c1d02"),
     "catch": ("#3a5ab8", "#0c1238"), "stack": ("#b0508a", "#2a0c2c"), "whack": ("#7a4ac0", "#1a0c34"), "memory": ("#b0405a", "#2c0a16"),
 }
 
@@ -468,17 +469,23 @@ def s_latticewalk():
     sphere(0.3, lacquer("#12a88a", 0.05), at(0, 0, 0.7))
 
 
-def s_urndraw():
-    studio(17, 8.0, (0, 0, 1.75))
+def urn_with_balls(y0=0.6):
+    """The glass urn on its brass foot with the game's six balls in it (three red, two blue, one gold); y0 is where it stands."""
     glass = mat("#eef6ff", 0.015, trans=1.0, ior=1.3)
     prof = [(0.0, 0.62), (0.9, 0.66), (1.55, 1.1), (1.8, 1.9), (1.66, 2.65), (1.25, 3.15), (1.15, 3.3), (1.4, 3.55),
             (1.34, 3.56), (1.08, 3.32), (1.18, 3.12), (1.58, 2.62), (1.72, 1.9), (1.48, 1.14), (0.88, 0.72), (0.0, 0.7)]
-    lathe(prof, glass, (0, 0.6, 0))
-    lathe([(0.0, 0.0), (1.25, 0.0), (1.3, 0.12), (0.75, 0.3), (0.55, 0.5), (0.95, 0.64), (0.0, 0.66)], brass(), (0, 0.6, 0))
-    ring(1.4, 0.07, brass(), (0, 0.6, 3.56))
+    lathe(prof, glass, (0, y0, 0))
+    lathe([(0.0, 0.0), (1.25, 0.0), (1.3, 0.12), (0.75, 0.3), (0.55, 0.5), (0.95, 0.64), (0.0, 0.66)], brass(), (0, y0, 0))
+    ring(1.4, 0.07, brass(), (0, y0, 3.56))
     red, blue, au = lacquer("#d01020", 0.04), lacquer("#1546d8", 0.04), gold(0.14)
-    for x, y, z, m in [(-0.72, 0.4, 1.34, red), (0.04, 0.0, 1.2, au), (0.74, 0.5, 1.36, blue), (-0.4, 1.1, 1.52, blue), (0.5, 1.2, 1.55, red), (0.05, 0.55, 2.02, red)]:
-        sphere(0.45, m, (x, y, z))
+    for x, y, z, m in [(-0.72, -0.2, 1.34, red), (0.04, -0.6, 1.2, au), (0.74, -0.1, 1.36, blue), (-0.4, 0.5, 1.52, blue), (0.5, 0.6, 1.55, red), (0.05, -0.05, 2.02, red)]:
+        sphere(0.45, m, (x, y0 + y, z))
+    return red, blue, au
+
+
+def s_urndraw():
+    studio(17, 8.0, (0, 0, 1.75))
+    red, blue, au = urn_with_balls()
     for x, m in [(-2.35, red), (0.0, au), (2.35, blue)]:
         sphere(0.55, m, (x, -1.45 if x == 0 else -0.9, 0.55))
 
@@ -741,7 +748,8 @@ def s_bracketpick():
     for i, y in enumerate(ys):
         m = gold(0.22) if i == 1 else maple()
         box((1.7, 0.72, 0.3), m, (-3.1, y, 0.37), round_=0.1)
-        sphere(0.17, lacquer(["#d41420", "#1c50d0", "#10904a", "#7a3ab8"][i], 0.08), (-3.55, y, 0.56))
+        # the game's four entrants, top to bottom as its bracket lists them: Ruby, Sky, Moss, Sun
+        brilliant((RUBY_SHADES, DIAMOND_SHADES, EMERALD_SHADES, GOLD_SHADES)[i], (-3.55, y, 0.93), (-24, 0, 16), 0.34)
 
     def rail(pts):
         tube([(x, y, 0.3) for x, y in pts], 0.065, b, smooth=False)
@@ -761,18 +769,99 @@ def s_bracketpick():
         tube([(3.05 + sx * 0.82, 0, 2.15), (3.05 + sx * 1.35, 0, 2.0), (3.05 + sx * 1.22, 0, 1.45), (3.05 + sx * 0.66, 0, 1.35)], 0.075, g)
 
 
+def _eye(x, z, y, r=0.09):
+    sphere(r, lacquer("#0b0806", 0.03), (x, y, z))
+    sphere(r * 0.34, mat("#ffffff", 0.3, emit=2.2), (x + r * 0.3, y - r, z + r * 0.34))
+
+
+def run_turtle():
+    """Track Pick's turtle: a little lacquered figure heading along +x, standing near z = 0."""
+    skin = lacquer("#6fbf4a", 0.2)
+    shell, scute, rim = lacquer("#2f7a2c", 0.12), lacquer("#8a6a1e", 0.14), lacquer("#d9b84a", 0.18)
+    for x, y in ((-0.75, 0.35), (0.55, 0.35), (-0.62, -0.45), (0.68, -0.45)):
+        sphere(0.3, skin, (x, y, 0.3), (1.0, 0.9, 1.1))
+    sphere(1.0, shell, (-0.1, 0, 0.72), (1.18, 0.85, 0.86))
+    sphere(1.0, rim, (-0.1, 0, 0.58), (1.27, 0.92, 0.2))
+    for x, z, r in ((-0.12, 1.38, 0.3), (-0.72, 1.1, 0.25), (0.5, 1.1, 0.25), (-0.42, 0.78, 0.21), (0.2, 0.8, 0.22), (0.8, 0.76, 0.16), (-0.98, 0.74, 0.16)):
+        depth = 0.85 * math.sqrt(max(0.0, 1 - ((x + 0.1) / 1.18) ** 2 - ((z - 0.72) / 0.86) ** 2))
+        sphere(r, scute, (x, -depth + 0.03, z), (1.0, 0.3, 0.8))
+    sphere(0.3, skin, (1.18, -0.1, 0.72), (1.3, 0.9, 0.85))
+    sphere(0.44, skin, (1.52, -0.1, 0.98), (1.05, 0.9, 0.95))
+    _eye(1.68, 1.12, -0.5, 0.11)
+    tube([(1.62, -0.5, 0.86), (1.78, -0.45, 0.83), (1.94, -0.36, 0.88)], 0.02, mat("#1d4015", 0.5), smooth=True)
+    sphere(0.22, skin, (-1.4, 0, 0.56), (1.3, 0.7, 0.6))
+
+
+def run_fox():
+    """Track Pick's fox: a little lacquered figure heading along +x, standing near z = 0."""
+    fur, white, dark = lacquer("#e8701a", 0.24), lacquer("#fff6ea", 0.26), lacquer("#2c1a12", 0.22)
+    for x, lean, y in ((-0.7, -34, 0.25), (0.45, 30, 0.25), (-0.55, 22, -0.3), (0.62, -24, -0.3)):
+        a = math.radians(lean)
+        tube([(x, y, 0.85), (x + math.sin(a) * 0.62, y, 0.85 - math.cos(a) * 0.62)], 0.11, dark, smooth=False)
+    sphere(0.56, fur, (-0.05, 0, 0.98), (1.5, 0.8, 0.86))
+    sphere(0.36, white, (0.45, -0.22, 0.84), (1.15, 0.8, 0.9))
+    sphere(0.34, fur, (-1.18, 0.05, 1.3), (1.5, 0.75, 0.78), (0, 34, 0))
+    sphere(0.21, white, (-1.6, 0.0, 1.6), (1.35, 0.75, 0.8), (0, 38, 0))
+    sphere(0.44, fur, (0.98, -0.1, 1.42), (1.0, 0.85, 0.95))
+    sphere(0.24, white, (1.16, -0.34, 1.24), (1.35, 0.8, 0.75))
+    sphere(0.2, fur, (1.36, -0.2, 1.38), (1.7, 0.75, 0.7), (0, 12, 0))
+    sphere(0.09, dark, (1.72, -0.28, 1.36))
+    for x, y, tip in ((0.7, 0.1, -0.12), (1.08, -0.3, 0.06)):
+        prism([(-0.21, 0.0), (0.21, 0.0), (tip, 0.6)], 0.14, fur, (x, y, 1.72), (90, 0, 0), round_=0.04)
+        prism([(-0.1, 0.06), (0.1, 0.06), (tip * 0.75, 0.38)], 0.04, dark, (x, y - 0.1, 1.72), (90, 0, 0), round_=0.01)
+    _eye(1.14, 1.54, -0.5, 0.085)
+
+
+def run_falcon():
+    """Track Pick's falcon: a little lacquered figure heading along +x, standing near z = 0."""
+    back, wing, bar = lacquer("#a47c5c", 0.2), lacquer("#80604a", 0.18), lacquer("#d8b48a", 0.2)
+    breast, beak, hook = lacquer("#f2e2c4", 0.26), lacquer("#f2b21e", 0.14), lacquer("#3a3038", 0.16)
+    prism([(-1.0, 0.06), (-1.85, 0.3), (-1.92, -0.04), (-1.82, -0.34), (-0.95, -0.22)], 0.22, wing, (0, 0.05, 0.9), (90, 0, 0), round_=0.05)
+    far = [(0.35, 0.0), (0.0, 0.75), (-0.72, 1.28), (-0.62, 0.55), (-0.45, 0.0)]
+    prism(far, 0.1, back, (0.22, 0.55, 1.1), (90, 0, 0), round_=0.03)
+    sphere(0.56, back, (-0.1, 0, 0.92), (1.65, 0.75, 0.82), (0, -10, 0))
+    sphere(0.42, breast, (0.28, -0.2, 0.82), (1.45, 0.8, 0.82), (0, -12, 0))
+    for x, z in ((0.1, 0.72), (0.34, 0.66), (0.55, 0.8), (0.3, 0.88)):
+        sphere(0.035, wing, (x, -0.55, z), (1.6, 0.5, 0.8))
+    sphere(0.4, back, (0.9, -0.1, 1.38))
+    sphere(0.27, breast, (1.02, -0.3, 1.26), (1.0, 0.8, 0.9))
+    sphere(0.12, hook, (0.98, -0.45, 1.22), (0.6, 0.6, 1.7), (0, 20, 0))  # the falcon's dark moustache
+    prism([(0.0, 0.17), (0.3, 0.1), (0.46, -0.1), (0.36, -0.12), (0.26, -0.04), (0.0, -0.1)], 0.16, beak, (1.2, -0.12, 1.4), (90, 0, 0), round_=0.04)
+    prism([(0.3, 0.09), (0.46, -0.1), (0.36, -0.12)], 0.18, hook, (1.2, -0.13, 1.4), (90, 0, 0), round_=0.01)
+    _eye(1.06, 1.48, -0.46, 0.095)
+    near = [(0.42, 0.0), (0.28, 0.55), (-0.2, 1.12), (-1.12, 1.55), (-0.98, 1.16), (-1.2, 1.0), (-0.92, 0.78), (-1.06, 0.55), (-0.68, 0.34), (-0.6, -0.06), (0.0, -0.22)]
+    prism(near, 0.12, wing, (0.02, -0.5, 1.02), (90, 0, 0), round_=0.04)
+    for a, b in (((0.0, 0.3), (-0.88, 1.34)), ((-0.1, 0.12), (-0.94, 0.86)), ((-0.14, -0.04), (-0.82, 0.44))):
+        tube([(a[0] + 0.02, -0.59, a[1] + 1.02), (b[0] + 0.02, -0.59, b[1] + 1.02)], 0.032, bar, smooth=False)
+    for x in (0.05, 0.4):
+        tube([(x, -0.3, 0.5), (x - 0.12, -0.3, 0.3), (x + 0.1, -0.35, 0.22)], 0.05, beak, smooth=False)
+
+
+def grouped(build, loc, scale=1.0, rot=(0, 0, 0)):
+    """Builds a figure at the origin, then stands all of it at loc, scaled and turned as one."""
+    before = set(bpy.context.scene.collection.all_objects)
+    build()
+    hub = bpy.data.objects.new("hub", None)
+    bpy.context.scene.collection.objects.link(hub)
+    for o in bpy.context.scene.collection.all_objects:
+        if o not in before and o is not hub and o.parent is None:
+            o.parent = hub
+    return place(hub, loc, rot, (scale, scale, scale))
+
+
 def s_trackpick():
     studio(46, 10.0, (0, -0.1, 0.2))
     bed, rail = maple(), walnut()
     reach = (0.3, 0.55, 0.82)
-    colors = ("#7a3ae0", "#e01436")
     for i, f in enumerate(reach):
         y = 1.6 - i * 1.6
         box((8.4, 1.05, 0.2), bed, (0, y, 0.1), round_=0.04)
         for s in (-1, 1):
             box((8.4, 0.2, 0.42), rail, (0, y + s * 0.62, 0.21), round_=0.09)
         x = -3.7 + f * 6.6
-        sphere(0.46, gold(0.12) if i == 2 else lacquer(colors[i], 0.04), (x, y, 0.66))
+        # the turtle on the far lane, the fox in the middle, the falcon nearest; each figure's feet on the bed
+        build, size, lift = ((run_turtle, 0.66, 0.2), (run_fox, 0.68, 0.04), (run_falcon, 0.72, 0.62))[i]  # (the falcon is in the air)
+        grouped(build, (x, y, lift), size)
         cyl(0.24, 0.04, brass(), (-3.75, y, 0.22))
     black, white = lacquer("#121216", 0.25), lacquer("#f4f2ee", 0.25)
     for k in range(18):
@@ -836,35 +925,41 @@ def s_presswin():
     die(5, 1.55, ivory(), lacquer("#181418", 0.2), (2.6, -0.1, 0.79), 28)
 
 
-def wheel_prop(x, n, color, color2):
+def wheel_prop(x, n, shades):
     R = 1.85
     zc = 2.55
     holder = link(bpy.data.objects.new("wheel", None))
     for k in range(n):
-        a0, a1 = 90 - 360 / n * k, 90 - 360 / n * (k + 1)
+        a0, a1 = 90 + 180 / n - 360 / n * k, 90 - 180 / n - 360 / n * k  # sector k centered k steps clockwise from the pointer
         pts = [(0, 0)] + [(R * math.cos(math.radians(a0 + (a1 - a0) * j / 24)), R * math.sin(math.radians(a0 + (a1 - a0) * j / 24))) for j in range(25)]
-        m = gold(0.24) if k == 0 else lacquer(color if k % 2 else color2, 0.14)
-        prism(pts, 0.24, m, round_=0.01).parent = holder
+        prism(pts, 0.24, lacquer(shades[k % len(shades)], 0.14), round_=0.01).parent = holder
+        a = math.radians(90 - 360 / n * k)  # the game's numbers, upright along each sector (tools/assets/game-pieces.py wheel)
+        text(str(k + 1), 0.62, mat("#fffaf0", 0.3, emit=0.35), (R * 0.62 * math.cos(a), R * 0.62 * math.sin(a), 0.265), (0, 0, -360 / n * k), depth=0.012).parent = holder
     b = brass()
     ring(R + 0.06, 0.14, b, (0, 0, 0.14)).parent = holder
     for k in range(n * 4):
         a = 2 * math.pi * k / (n * 4)
         sphere(0.07, steel(0.15), (R * 0.93 * math.cos(a), R * 0.93 * math.sin(a), 0.27)).parent = holder
+    on, dim = mat("#fff2c0", 0.3, emit=3.0), mat("#ffc454", 0.3, emit=0.9)  # the rim lamps the game's own wheels carry
+    for k in range(20):
+        a = 2 * math.pi * (k + 0.5) / 20
+        sphere(0.085, on if k % 2 == 0 else dim, ((R + 0.06) * math.cos(a), (R + 0.06) * math.sin(a), 0.3)).parent = holder
     sphere(0.34, b, (0, 0, 0.24), (1, 1, 0.8)).parent = holder
     for k in range(n):
-        a = math.radians(90 - 360 / n * k)
+        a = math.radians(90 + 180 / n - 360 / n * k)
         tube([(0, 0, 0.25), (R * math.cos(a), R * math.sin(a), 0.25)], 0.035, b, smooth=False).parent = holder
     holder.location = (x, 0, zc)
     holder.rotation_euler = (math.radians(90), 0, 0)
     cyl(0.16, zc, b, (x, 0.25, zc / 2))
     lathe([(0.0, 0), (1.0, 0), (1.05, 0.14), (0.6, 0.26), (0.0, 0.3)], walnut(), (x, 0.25, 0))
-    prism([(-0.24, 0.34), (0.24, 0.34), (0.0, -0.2)], 0.16, lacquer("#f4f0e8"), (x, -0.3, zc + R + 0.03), (90, 0, 0), round_=0.03)
+    prism([(-0.24, 0.34), (0.24, 0.34), (0.0, -0.22)], 0.16, gold(0.16), (x, -0.3, zc + R + 0.03), (90, 0, 0), round_=0.04)
+    sphere(0.12, lacquer("#d8102c", 0.05), (x, -0.48, zc + R + 0.22))
 
 
 def s_twinwheels():
     studio(8, 9.7, (0, 0, 2.4))
-    wheel_prop(-2.25, 3, "#d81e28", "#90101c")
-    wheel_prop(2.25, 4, "#1c60e0", "#0c2c80")
+    wheel_prop(-2.25, 3, ["#d2222c", "#9c1220", "#ee4a3c"])
+    wheel_prop(2.25, 4, ["#2460d8", "#12389a", "#3c86f0", "#1a4cb8"])
 
 
 def s_scratchsix():
@@ -1115,6 +1210,54 @@ def octagon(w, h, c):
     return [(-w / 2 + c, -h / 2), (w / 2 - c, -h / 2), (w / 2, -h / 2 + c), (w / 2, h / 2 - c), (w / 2 - c, h / 2), (-w / 2 + c, h / 2), (-w / 2, h / 2 - c), (-w / 2, -h / 2 + c)]
 
 
+def brilliant(shades, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
+    """A brilliant cut: table on top, point below, every facet flat and tinted from shades ((color, glow), the table's first) so each flashes alone.
+    At scale 1 it is 2.04 wide, its table 0.48 above the girdle and its point 1.12 below."""
+    mats = [mat(c, 0.04, metal=0.85, coat=1.0, emit=e) for c, e in shades]
+    n = 8
+
+    def circle(r, z, shift):
+        return [(r * math.cos(2 * math.pi * (i + shift) / n), r * math.sin(2 * math.pi * (i + shift) / n), z) for i in range(n)]
+
+    levels = [circle(0.56, 0.48, 0.5), circle(0.83, 0.27, 0.0), circle(1.02, 0.0, 0.5), circle(1.02, -0.08, 0.5), circle(0.56, -0.62, 0.0)]
+    verts = [v for level in levels for v in level] + [(0, 0, -1.12)]
+    faces = [tuple(range(n))]
+    for lv in range(len(levels) - 1):
+        a, b = lv * n, (lv + 1) * n
+        for i in range(n):
+            j = (i + 1) % n
+            if lv == 2:  # the girdle's thin band
+                faces.append((a + i, a + j, b + j, b + i))
+                continue
+            k = i if lv == 1 else j  # the vertex below that sits between a + i and a + j
+            faces.append((a + i, a + j, b + k))
+            faces.append((a + i, b + k, b + (k - 1) % n))
+    apex = len(verts) - 1
+    last = (len(levels) - 1) * n
+    faces.extend((last + i, last + (i + 1) % n, apex) for i in range(n))
+    me = bpy.data.meshes.new("brilliant")
+    me.from_pydata(verts, [], faces)
+    for m in mats:
+        me.materials.append(m)
+    for i, poly in enumerate(me.polygons):
+        poly.material_index = 0 if i == 0 else 1 + (i * 7 + i // 3) % (len(mats) - 1)
+        poly.use_smooth = False
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("brilliant", me)
+    bpy.context.collection.objects.link(o)
+    return place(o, loc, rot, (scale, scale, scale))
+
+
+DIAMOND_SHADES = (("#eaf8ff", 0.45), ("#bfe6ff", 0.3), ("#5fb8ff", 0.35), ("#ffffff", 0.9), ("#8fd0ff", 0.12), ("#3c8fe0", 0.25))
+RUBY_SHADES = (("#ffd0d8", 0.35), ("#ff6a7a", 0.25), ("#e0102a", 0.35), ("#ffeef0", 0.7), ("#ff3450", 0.12), ("#a40020", 0.2))
+EMERALD_SHADES = (("#d8ffe2", 0.35), ("#6fe890", 0.25), ("#0ea848", 0.35), ("#f0fff4", 0.7), ("#2ec862", 0.12), ("#067030", 0.2))
+GOLD_SHADES = (("#fff4c4", 0.45), ("#ffd04a", 0.3), ("#f09a10", 0.3), ("#fffbe8", 0.9), ("#ffc02a", 0.12), ("#c8760a", 0.2))
+
+
 def stone(r, color, loc, rot=(0, 0, 0), squash=(1, 1, 1)):
     m = mat(color, 0.02, coat=1.0, trans=0.35, ior=1.7, emit=0.1, spec=0.9)
     bm = bmesh.new()
@@ -1133,6 +1276,54 @@ def s_gemstack():
         prism(star_points(r, r * 0.22, 4), 0.04, mat("#fff6d0", 0.3, emit=3.0), (x, -0.4, z), (90, 0, 0), round_=0)
 
 
+def step_cut(loc, w, h, color):
+    """The game's own brick (tools/assets/gem-bars.py): a long emerald cut facing the camera in a gold bezel, `w` by `h`, every facet its own tone."""
+    base = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    pale = lambda t: "#" + "".join("%02x" % int(c + (255 - c) * t) for c in base)
+    deep = lambda t: "#" + "".join("%02x" % int(c * t) for c in base)
+    mats = [mat(c, 0.04, metal=0.6, coat=1.0, emit=e) for c, e in
+            ((pale(0.6), 0.5), (color, 0.22), (deep(0.7), 0.1), (pale(0.25), 0.34), (deep(0.5), 0.05), (deep(0.85), 0.16), (pale(0.85), 0.8))]
+    hw, hh = w / 2, h / 2
+
+    def clipped(wx, hz, c, y):
+        return [(-wx + c, y, -hz), (wx - c, y, -hz), (wx, y, -hz + c), (wx, y, hz - c), (wx - c, y, hz), (-wx + c, y, hz), (-wx, y, hz - c), (-wx, y, -hz + c)]
+
+    steps = ((0.0, 0.0), (0.2, -0.17), (0.38, -0.25), (0.53, -0.28))  # inward and forward, as shares of the half height
+    verts = [v for inset, out in steps for v in clipped(hw - inset * hh, hh - inset * hh, max(0.05, hh * (0.4 - inset * 0.3)), out * hh)]
+    by_row = ((4, 2, 5, 3, 0, 6, 3, 1), (2, 4, 1, 0, 3, 0, 5, 2), (5, 2, 3, 3, 1, 3, 1, 4))
+    faces, idx = [], []
+    for r in range(3):
+        for i in range(8):
+            j = (i + 1) % 8
+            faces.append((r * 8 + i, r * 8 + j, (r + 1) * 8 + j, (r + 1) * 8 + i))
+            idx.append(by_row[r][i])
+    tw, th, zt = hw - 0.53 * hh, hh * 0.47, -0.28 * hh
+    n, start = 3, len(verts)
+    xs = [-tw + 2 * tw * i / n for i in range(n + 1)]
+    verts += [(x, zt, -th) for x in xs] + [(x, zt, th) for x in xs] + [((xs[i] + xs[i + 1]) / 2, zt, 0.0) for i in range(n)]
+    for i in range(n):
+        bl, br, tl, tr, m = start + i, start + i + 1, start + n + 1 + i, start + n + 2 + i, start + 2 * (n + 1) + i
+        faces += [(bl, br, m), (br, tr, m), (tr, tl, m), (tl, bl, m)]
+        idx += [(5, 1)[i % 2], (2, 4)[i % 2], (3, 0)[i % 2], (1, 3)[i % 2]]
+    me = bpy.data.meshes.new("stepcut")
+    me.from_pydata(verts, [], faces)
+    for m in mats:
+        me.materials.append(m)
+    for poly, k in zip(me.polygons, idx):
+        poly.material_index = k
+        poly.use_smooth = False
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("stepcut", me)
+    bpy.context.collection.objects.link(o)
+    place(o, loc, (0, 0, 0), (1, 1, 1))
+    rim = clipped(hw + 0.035, hh + 0.035, hh * 0.4 + 0.018, 0.0)
+    tube([(loc[0] + x, loc[1] - 0.01, loc[2] + z) for x, _, z in rim], 0.036, gold(0.16), cyclic=True, smooth=False)
+
+
 def s_gembreaker():
     studio(12, 8.8, (0, 0, 2.2))
     colors = ("#e82038", "#f4b414", "#14b050")
@@ -1142,7 +1333,7 @@ def s_gembreaker():
             if (r, c) in gaps:
                 continue
             x, z = (c - 2) * 1.28, 3.95 - r * 0.6
-            box((1.16, 0.55, 0.48), lacquer(colors[r], 0.07), (x, 0.3, z), round_=0.12)
+            step_cut((x, 0.1, z), 1.16, 0.52, colors[r])
     rnd = random.Random(4)
     for _ in range(9):  # the brick just hit, in pieces
         box((rnd.uniform(0.1, 0.24),) * 3, lacquer("#f4b414", 0.1), (2.56 + rnd.uniform(-0.5, 0.45), rnd.uniform(-0.2, 0.3), 2.75 + rnd.uniform(-0.45, 0.35)),
@@ -1152,7 +1343,8 @@ def s_gembreaker():
         sphere(0.2 - k * 0.07, mat("#ffffff", 0.3, emit=1.2), (1.7 - dx * 1.2, -0.05, 1.9 - dz * 1.1))
     cyl(0.24, 2.2, gold(0.18), (0.4, -0.1, 0.45), (0, 90, 0), round_=0.08)
     for s in (-1, 1):
-        cyl(0.27, 0.34, lacquer("#e82038", 0.1), (0.4 + s * 1.22, -0.1, 0.45), (0, 90, 0), round_=0.12)
+        cyl(0.27, 0.34, gold(0.12), (0.4 + s * 1.22, -0.1, 0.45), (0, 90, 0), round_=0.12)
+        stone(0.15, "#e82038", (0.4 + s * 1.22, -0.36, 0.45))
 
 
 def s_reaction():
@@ -1168,19 +1360,47 @@ def s_reaction():
         sphere(0.085, mat("#ffe070", 0.2, emit=2.5 if i % 2 else 0.3), (1.99 * math.cos(a), 1.99 * math.sin(a), 0.36))
 
 
+def woven_bowl():
+    """The game's own basket (tools/assets/catch-pieces.py), at the scene's size: stakes, weavers passing outside one and inside the next, and a twisted gold rim."""
+    depth, stakes, rows = 1.3, 26, 7
+
+    def rad(t):
+        return 1.5 + 0.78 * math.sin(t * math.pi / 2) ** 0.8
+
+    stake = mat("#8a5410", 0.4, coat=0.6)
+    straws = [mat(c, 0.34, coat=0.6) for c in ("#dc9c2e", "#bc7c16", "#eab446")]
+    for k in range(stakes):
+        a = 2 * math.pi * (k + 0.5) / stakes
+        tube([(rad(t / 12) * math.cos(a), rad(t / 12) * math.sin(a), depth * t / 12) for t in range(13)], 0.045, stake, smooth=False)
+    for row in range(rows):
+        t = (row + 0.5) / rows
+        pts = []
+        for n in range(stakes * 10):
+            a = 2 * math.pi * n / (stakes * 10)
+            r = rad(t) + 0.062 * math.cos(a * stakes / 2 + row * math.pi)
+            pts.append((r * math.cos(a), r * math.sin(a), depth * t))
+        tube(pts, 0.083, straws[row % 3], cyclic=True, smooth=False)
+    lathe([(0.0, 0.06)] + [(rad(j / 8) - 0.02, max(0.06, depth * j / 8)) for j in range(9)], mat("#4a2606", 0.9, spec=0.1))
+    for phase in (0.0, math.pi):
+        pts = []
+        for n in range(720):
+            a = 2 * math.pi * n / 720
+            tw = a * 30 + phase
+            r = 2.28 + 0.052 * math.cos(tw)
+            pts.append((r * math.cos(a), r * math.sin(a), depth + 0.052 * math.sin(tw)))
+        tube(pts, 0.07, gold(0.24), cyclic=True, smooth=False)
+
+
 def s_catch():
     studio(16, 8.6, (0, 0, 2.05))
-    lathe([(0.0, 0.0), (1.25, 0.0), (1.9, 0.45), (2.25, 1.2), (2.34, 1.34), (2.16, 1.36), (1.8, 0.62), (1.18, 0.18), (0.0, 0.18)], gold(0.24))
-    ring(2.25, 0.11, brass(), (0, 0, 1.33))
-    for z, r in ((0.45, 1.93), (0.85, 2.12)):
-        ring(r, 0.05, brass(), (0, 0, z))
+    woven_bowl()
     rnd = random.Random(8)
-    for x, y in ((-1.1, 0.0), (0.0, -0.5), (1.1, 0.1), (-0.4, 0.6), (0.6, 0.6), (-0.6, -0.4)):
-        stone(0.55, "#0cb060", (x, y, 0.95 + rnd.uniform(0, 0.25)), (rnd.uniform(0, 90), rnd.uniform(0, 90), 0), (1, 1, 0.85))
-    for x, z, r in ((-1.55, 3.0, 0.5), (0.35, 3.5, 0.5), (1.75, 2.6, 0.42)):
-        stone(r, "#0cc068", (x, 0, z), (rnd.uniform(0, 90), rnd.uniform(0, 90), 20))
+    for x, y in ((-0.6, 0.65), (0.65, 0.6), (-1.15, -0.05), (1.15, 0.05), (0.0, -0.5)):  # the diamonds already caught, heaped
+        brilliant(DIAMOND_SHADES, (x, y, 1.2 + rnd.uniform(0, 0.18)), (rnd.uniform(-44, -16), rnd.uniform(-24, 24), rnd.uniform(0, 45)), 0.62)
+    for x, z, r, shades in ((-1.55, 3.0, 0.58, DIAMOND_SHADES), (0.35, 3.45, 0.62, GOLD_SHADES), (1.75, 2.65, 0.5, DIAMOND_SHADES)):  # and three still falling
+        brilliant(shades, (x, 0, z), (-12, rnd.uniform(-16, 16), rnd.uniform(0, 45)), r)
         for dx in (-0.22, 0.2):
-            tube([(x + dx, 0.2, z + r + 0.15), (x + dx, 0.2, z + r + 0.7)], 0.022, mat("#cfffe4", 0.4, emit=1.0), smooth=False)
+            tube([(x + dx, 0.2, z + r * 0.6 + 0.15), (x + dx, 0.2, z + r * 0.6 + 0.7)], 0.022, mat("#dff2ff", 0.4, emit=1.0), smooth=False)
 
 
 def s_stack():
@@ -1208,16 +1428,10 @@ def s_whack():
     for x, y in spots:
         cyl(0.92, 0.03, hole, (x, y, 0.505), round_=0).scale = (1, 0.8, 1)
         ring(0.93, 0.085, brass(), (x, y, 0.52)).scale = (1, 0.8, 1)
-    x, y = spots[3]
-    fur = textured(mat("#8a5630", 0.75, spec=0.25), 40, 0.5, ("#7a4a28", "#9c6a40"))
-    lathe([(0.0, 1.9), (0.3, 1.84), (0.52, 1.66), (0.64, 1.35), (0.68, 0.9), (0.72, 0.4), (0.0, 0.4)], fur, (x, y, 0.1), angle=60)
-    sphere(0.3, mat("#e8c49a", 0.7), (x, y - 0.55, 1.45), (1.2, 0.7, 0.85))
-    sphere(0.14, lacquer("#f06a80", 0.15), (x, y - 0.76, 1.6))
-    for s in (-1, 1):
-        sphere(0.1, lacquer("#0a0806", 0.02), (x + s * 0.24, y - 0.6, 1.84))
-        sphere(0.13, fur, (x + s * 0.5, y - 0.1, 1.85))
-        box((0.1, 0.05, 0.17), ivory(), (x + s * 0.058, y - 0.73, 1.29), round_=0.02)
-        sphere(0.17, mat("#e8a890", 0.6), (x + s * 0.55, y - 0.6, 0.62), (1.1, 1.0, 0.65))
+    # the gems that pop up: a diamond standing out of the front right hole, a smaller gold one just rising from the front left
+    # (tipped away from the camera so each shows its profile, not just its table)
+    brilliant(DIAMOND_SHADES, (spots[3][0], spots[3][1], 1.56), (-26, 8, 12), 0.86)
+    brilliant(GOLD_SHADES, (spots[2][0], spots[2][1], 1.04), (-28, -10, -14), 0.66)
     # the mallet, raised
     wood = maple()
     tube([(-0.2, -0.3, 1.5), (-2.4, -0.9, 2.5)], 0.14, wood, smooth=False)
@@ -1259,6 +1473,131 @@ def s_memory():
         p.use_smooth = False
     for x, y, r in ((-0.85, 1.0, 0.2), (0.9, -0.55, 0.15)):
         prism(star_points(r, r * 0.22, 4), 0.02, mat("#fff6d0", 0.3, emit=3.0), (x, y, 0.45), round_=0)
+
+
+def s_plinko():
+    """The Plinko board as an object: a navy lacquered panel in a gold rim, chrome studs, three red balls on their way down and enamel buckets, red at the
+    edges to yellow in the middle as the game's own row is."""
+    studio(12, 8.9, (0, 0, 2.4))
+    box((6.5, 0.36, 4.55), lacquer("#0e1c3c", 0.22), (0, 0.25, 2.42), round_=0.2)
+    tube([(x, 0.02, 2.42 + y) for x, y in rounded_rect(6.5, 4.55, 0.24)], 0.085, gold(0.16), cyclic=True, smooth=False)
+    chrome = steel(0.08)
+    dx, dz, top = 0.52, 0.385, 4.22
+    for r in range(8):
+        n = 3 + r
+        for i in range(n):
+            sphere(0.092, chrome, ((i - (n - 1) / 2) * dx, -0.02, top - r * dz))
+    heat = ("#f0143c", "#ff4a1e", "#ff7a14", "#ffa40c", "#ffc80a", "#ffe21a")
+    for i in range(11):
+        box((0.5, 0.34, 0.42), lacquer(heat[5 - abs(i - 5)], 0.12), ((i - 5) * 0.545, -0.06, 0.66), round_=0.11)
+    red = lacquer("#e80f36", 0.08)
+    trail = mat("#ff5a72", 0.5, emit=1.1)
+    # (where each ball is, and the way it came)
+    for x, z, fx, fz in ((0.02, 4.5, 0.0, 1.0), (0.82, 2.85, -0.7, 0.72), (-1.35, 1.17, 0.45, 0.9)):
+        sphere(0.215, red, (x, -0.32, z))
+        for k, rad in enumerate((0.07, 0.05, 0.032)):
+            d = 0.34 + k * 0.17
+            if z + fz * d < 4.66:
+                sphere(rad, trail, (x + fx * d, -0.3, z + fz * d))
+
+
+def numbered_ball(n, color, loc, r=0.56, roll=0.0):
+    """A lottery ball: lacquer, a white patch facing the camera and the number on it."""
+    sphere(r, lacquer(color, 0.08), loc)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=64, radius=r * 1.006)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < r * 0.82], context="VERTS")   # a cap about the pole: a clean round edge
+    cap = obj_from_bm(bm, "patch", mat("#fbf7ec", 0.25, coat=0.6))
+    cap.location = loc
+    cap.rotation_euler = Vector((0, -1, 0.12)).normalized().to_track_quat("Z", "Y").to_euler()
+    x, y, z = loc
+    text(str(n), r * 0.62, mat("#10081c", 0.4), (x, y - r * 1.03, z + r * 0.125), (90, roll, 0), depth=0.004)
+
+
+def s_keno():
+    """Keno's draw as objects: numbered balls heaped in a brass tray with three still falling, in the game's own ball colors."""
+    studio(14, 8.8, (0, 0, 1.98))
+    lathe([(0.0, 0.0), (2.55, 0.05), (3.1, 0.42), (3.3, 0.72), (3.16, 0.8), (2.92, 0.55), (2.45, 0.26), (0.0, 0.2)], brass(), (0, 0, 0))
+    ring(3.24, 0.085, gold(0.14), (0, 0, 0.79))
+    red, purple, green, cream, blue = "#d8142e", "#6a2ad0", "#118a4a", "#e9dcc0", "#1d55c8"
+    for n, c, x, y, z, roll in (
+        (7, cream, -2.05, 0.1, 0.85, -12), (23, red, -1.0, -0.75, 0.8, 8), (41, cream, 0.12, -1.05, 0.79, -4), (68, purple, 1.22, -0.72, 0.8, 10), (12, green, 2.18, 0.15, 0.86, -8),
+        (55, green, -1.35, 0.55, 1.5, 6), (3, blue, -0.2, 0.1, 1.55, -10), (80, red, 1.05, 0.5, 1.52, 4),
+        (17, purple, -1.75, -0.1, 3.2, 16), (34, red, 0.28, -0.2, 3.62, -9), (61, green, 1.95, 0.0, 2.75, 13),
+    ):
+        numbered_ball(n, c, (x, y, z), 0.6, roll)
+    streak = mat("#fff0c8", 0.4, emit=1.2)
+    for x, z in ((-1.75, 3.2), (0.28, 3.62), (1.95, 2.75)):
+        for dx in (-0.24, 0.24):
+            tube([(x + dx, 0.2, z + 0.62), (x + dx, 0.2, z + 0.92)], 0.02, streak, smooth=False)
+
+
+def s_mines():
+    """The Mines grid as an object: violet tiles in gold frames on a dark tray, emeralds standing in the opened ones and one mine with its fuse lit."""
+    studio(46, 7.9, (0, -0.15, 0.3))
+    box((5.55, 5.55, 0.24), lacquer("#1a0d34", 0.25), (0, 0, 0.12), round_=0.2)
+    tube([(x, y, 0.25) for x, y in rounded_rect(5.55, 5.55, 0.24)], 0.07, gold(0.16), cyclic=True, smooth=False)
+    violet, pit, frame = lacquer("#6c3fd8", 0.12), mat("#06351f", 0.5, coat=0.4), gold(0.22)
+    greens = (("#c8ffe0", 0.3), ("#3fe08a", 0.28), ("#0f9a52", 0.35), ("#ffffff", 0.6), ("#6cf0a8", 0.14), ("#077a40", 0.25))
+    gems, mine = {(2, 4), (1, 3), (3, 3), (2, 1), (0, 1)}, (3, 1)
+    for i in range(5):
+        for j in range(5):
+            x, y = (i - 2) * 1.04, (j - 2) * 1.04
+            shut = (i, j) not in gems and (i, j) != mine
+            box((0.9, 0.9, 0.34 if shut else 0.08), violet if shut else pit, (x, y, 0.41 if shut else 0.27), round_=0.13 if shut else 0.03)
+            tube([(x + a, y + b, 0.3) for a, b in rounded_rect(0.95, 0.95, 0.14)], 0.032, frame, cyclic=True, smooth=False)
+    for i, j in gems:
+        brilliant(greens, ((i - 2) * 1.04, (j - 2) * 1.04, 0.74), (-34, 0, 12 * (i - j)), 0.5)
+    x, y = (mine[0] - 2) * 1.04, (mine[1] - 2) * 1.04
+    sphere(0.43, mat("#15141c", 0.3, metal=0.75), (x, y, 0.72))
+    cyl(0.15, 0.17, brass(), (x, y - 0.02, 1.16), round_=0.03)
+    tube([(x, y - 0.02, 1.22), (x + 0.12, y - 0.04, 1.46), (x + 0.36, y - 0.08, 1.52)], 0.032, mat("#d8b878", 0.8), smooth=True)
+    spark = mat("#ffd23a", 0.3, emit=4.0)
+    prism(star_points(0.24, 0.07, 8), 0.02, spark, (x + 0.38, y - 0.1, 1.54), (60, 0, 0), round_=0)
+    sphere(0.075, mat("#fff6d0", 0.3, emit=5.0), (x + 0.38, y - 0.12, 1.55))
+
+
+def s_wheel():
+    """Lucky Wheel as the object it is: the five slices at the game's real odds (js/games/wheel.js SEGMENTS, turned so the pointer rests on 2.2x), a brass rim with lamps and pins, on a walnut stand."""
+    studio(9, 9.9, (0, 0, 3.12))
+    R, zc = 2.4, 3.05
+    holder = link(bpy.data.objects.new("wheel", None))
+    b, g = brass(), gold(0.16)
+
+    def at(r, deg, z=0.0):  # deg runs clockwise from the top, as the game draws it
+        return (r * math.sin(math.radians(deg)), r * math.cos(math.radians(deg)), z)
+
+    start = -324.0
+    for chance, label, color in ((45, "0×", "#2a1648"), (40, "1.25×", "#129a66"), (10, "2.2×", "#6c2fd8"), (4, "4.5×", "#e8930c"), (1, "12×", "#f0368a")):
+        span = chance * 3.6
+        steps = max(2, int(span / 3))
+        pts = [(0, 0)] + [at(R, start + span * j / steps)[:2] for j in range(steps + 1)]
+        prism(pts, 0.24, lacquer(color, 0.14), round_=0.008).parent = holder
+        tube([(0, 0, 0.25), at(R, start, 0.25)], 0.026, g, smooth=False).parent = holder
+        mid = start + span / 2
+        if chance >= 4:
+            turn = (90 - mid + 180) % 360 - 180
+            turn = turn + 180 if turn > 90 else turn + 180 if turn < -90 else turn
+            if chance == 10:
+                turn = 0.0
+            r, size = (1.45, 0.62) if chance >= 40 else (1.66, 0.4) if chance == 10 else (1.72, 0.27)
+            text(label, size, mat("#fff6da", 0.35, emit=0.25), at(r, mid, 0.265), (0, 0, turn), depth=0.012).parent = holder
+        start += span
+    ring(R + 0.12, 0.19, b, (0, 0, 0.16)).parent = holder
+    ring(R - 0.04, 0.035, g, (0, 0, 0.27)).parent = holder
+    on, dim = mat("#fff2c0", 0.3, emit=3.2), mat("#ffc454", 0.3, emit=0.9)
+    for k in range(24):
+        sphere(0.072, on if k % 2 == 0 else dim, at(R + 0.12, k * 15 + 7.5, 0.36)).parent = holder
+        sphere(0.04, steel(0.12), at(R - 0.17, k * 15, 0.31)).parent = holder
+    lathe([(0.0, 0.22), (0.56, 0.24), (0.56, 0.32), (0.42, 0.38), (0.3, 0.36), (0.22, 0.5), (0.1, 0.58), (0.0, 0.6)], g, (0, 0, 0)).parent = holder
+    ring(0.46, 0.05, b, (0, 0, 0.36)).parent = holder
+    holder.location = (0, 0, zc)
+    holder.rotation_euler = (math.radians(90), 0, 0)
+    box((0.5, 0.3, zc), walnut(), (0, 0.3, zc / 2), round_=0.08)
+    lathe([(0.0, 0), (1.55, 0), (1.62, 0.16), (1.2, 0.3), (0.55, 0.42), (0.0, 0.45)], walnut(), (0, 0.2, 0))
+    ring(1.42, 0.05, b, (0, 0.2, 0.22))
+    prism([(-0.3, 0.42), (0.3, 0.42), (0.0, -0.3)], 0.14, g, (0, -0.42, zc + R + 0.08), (90, 0, 0), round_=0.04)
+    sphere(0.14, lacquer("#d8102c", 0.05), (0, -0.6, zc + R + 0.3))
 
 
 def main():

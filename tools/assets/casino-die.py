@@ -4,7 +4,8 @@
 # Art lane, 2026-12-14, the owner's goal "use the same skills like blender or gimp to make the dice games way more hyper realistic", and
 # 2026-12-22 ("make the assets hyper realistic ... roulette wheel, dice").
 #
-#   blender -b -P tools/assets/casino-die.py -- --out DIR [--size 384] [--samples 64] [--color red|ivory|green|all] [--set rest|tumble|all] [--only 3]
+#   blender -b -P tools/assets/casino-die.py -- --out DIR [--size 384] [--samples 64] [--color red|ivory|green|all] [--set rest|tumble|face|all] [--only 3]
+#   (--set face, with --color ivory: the top-down faces for the play screens; "all" does not include it)
 #
 # Pictures (PNG, transparent background, the shadow baked in by a shadow-catcher plane):
 #   rest-<color>-<value>-<variant>.png   the die resting on felt, <value> up, three-quarter view; <variant> is the turn of the die on the felt (0..2),
@@ -43,6 +44,7 @@ os.makedirs(OUT, exist_ok=True)
 HALF = 1.0  # the cube is 2 units on a side (19 mm, so 1 unit is 9.5 mm)
 PIP_R = 0.215  # a 4 mm pip
 PIP_DEPTH = 0.12  # the dimple: how far the sphere's centre sits above the face
+EDGE = 0.17 if opt("--set", "all") == "face" else 0.06  # the edges: rounder on the top-down faces, where the light on them is the only depth
 P = 0.52
 PIPS = {
     1: [(0, 0)],
@@ -127,7 +129,7 @@ def build_die(color):
     cube = bpy.context.object
     cube.name = "die"
     bev = cube.modifiers.new("bevel", "BEVEL")
-    bev.width = 0.06
+    bev.width = EDGE
     bev.segments = 4
     bev.limit_method = "ANGLE"
     bpy.ops.object.modifier_apply(modifier="bevel")
@@ -343,6 +345,35 @@ def main():
                     parent.location = (0, 0, HALF)
                     render(os.path.join(OUT, f"rest-{color}-{value}-{variant}.png"))
                     print("rendered", color, value, variant, flush=True)
+        if "face" in SETS:
+            # straight down on the resting die, so only the value on top shows: the die boxes and the face pickers of the play screens
+            # (assets/dice/face-N, js/dice-faces.js). No ground shadow; the overhead light's square mirror image is kept off the top face.
+            cam = sc.camera
+            cam.location = (0, 0, 2 * HALF + 4.93)  # a perspective lens, so the reflections shift across the face; the sides stay out of sight
+            cam.rotation_euler = Euler((0, 0, 0))
+            sc.view_settings.exposure = 0.3
+            skin = cube.data.materials[0].node_tree.nodes["Principled BSDF"]  # a little satin, so the glow has no hard edge
+            skin.inputs["Roughness"].default_value, skin.inputs["Coat Roughness"].default_value = 0.2, 0.22
+            sheen = bpy.data.lights.new("sheen", "AREA")  # the soft glow the top face mirrors, up and to the left
+            sheen.size, sheen.energy, sheen.color = 2.2, 28, (1.0, 0.97, 0.92)
+            sheen.shape = "DISK"
+            lamp = bpy.data.objects.new("sheen", sheen)
+            bpy.context.collection.objects.link(lamp)
+            lamp.location = (-1.25, 1.25, 8.5)
+            lamp.rotation_euler = (Vector((0, 0, 2.0)) - lamp.location).to_track_quat("-Z", "Y").to_euler()
+            bpy.data.objects["catcher"].hide_render = True
+            for name in ("top", "key", "fill"):  # their mirror images are hard shapes on a face seen straight on
+                bpy.data.objects[name].visible_glossy = False
+            for value in range(1, 7):
+                if ONLY and value != ONLY:
+                    continue
+                cube.rotation_euler = UP[value]
+                paint.rotation_euler = UP[value]
+                paint.location = (0, 0, -0.055)  # the paint sits below the face, so each pip shows the wall of its dimple
+                parent.rotation_euler = Euler((0, 0, 0))
+                parent.location = (0, 0, HALF)
+                render(os.path.join(OUT, f"face-{value}.png"))
+                print("rendered face", color, value, flush=True)
         if "tumble" in SETS:
             aim(sc, "tumble")
             rnd = random.Random(7)

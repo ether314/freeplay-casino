@@ -66,3 +66,30 @@ html body .game.roulette .rt-grid {
     0 0 0 3px rgba(217, 178, 90, 0.55),
     0 20px 40px rgba(40, 16, 0, 0.35);
 }
+
+/* The layout is printed on the cloth, not laid over it as buttons (art lane, 2026-12-23): the weave shows through the red, black and green paint, and the
+   lines are the cream of a printed layout with squarer corners. Colors and corners only: no size moves. */
+html body .game.roulette .rt-grid .spot { border-color: rgba(247, 232, 186, 0.78); border-radius: 3px; }
+html body .game.roulette .rt-grid .spot:is(.red, .black, .green) { background: var(--felt-fibers, url('../assets/felt-fibers.webp')) 0 0 / 128px 128px repeat, var(--paint); background-blend-mode: overlay, normal; }
+html body .game.roulette .rt-grid .spot.red { --paint: linear-gradient(180deg, #cf2a3a, #a8192b); }
+html body .game.roulette .rt-grid .spot.black { --paint: linear-gradient(180deg, #221f2a, #100e16); }
+html body .game.roulette .rt-grid .spot.green { --paint: linear-gradient(180deg, #075c31, #054826); }
+
+/* A bet on the layout is a chip, not a gold tag (art lane, 2026-12-24): the same rendered chip as the buttons below, in the color of the biggest one the bet
+   covers (js/games/roulette.js sets data-chip), lying flat with its edge showing. */
+html body .game.roulette .rt-grid .spot .stack { right: 0; bottom: 0; width: 27px; height: 27px; min-width: 0; padding: 0; border: 0; border-radius: 50%; writing-mode: horizontal-tb; transform: none; color: #fff; font-size: 10.5px; letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px #000, 0 0 3px rgba(0, 0, 0, 0.85); background: url('../assets/chips/chip-c100.webp') center / 100% 100% no-repeat; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), 0 4px 7px rgba(0, 0, 0, 0.5); }
+html body .game.roulette .rt-grid .spot .stack[hidden] { display: none; }
+html body .game.roulette .rt-grid .spot .stack[data-chip='500'] { background-image: url('../assets/chips/chip-c500.webp'); }
+html body .game.roulette .rt-grid .spot .stack[data-chip='1000'] { background-image: url('../assets/chips/chip-c1000.webp'); }
+html body .game.roulette .rt-grid .spot .stack[data-chip='5000'] { background-image: url('../assets/chips/chip-c5000.webp'); }
+html body .game.roulette .rt-grid .spot .stack.long { font-size: 9px; }
+@media (max-width: 560px) { /* css/app.css turns the three dozen labels upside down here; their chips stay upright */
+  html body .game.roulette .rt-grid .spot:nth-child(n + 41):nth-child(-n + 43) .stack { transform: rotate(180deg); }
+}
+
+/* The dolly (art lane, 2026-12-23): the croupier's glass marker, rendered (assets/pieces/dolly.webp, tools/assets/game-pieces.py), stands on the
+   winning number until the next spin. It stands at the top left, clear of the figure and of the chip stack at the bottom right. */
+.spot.hit[data-key^='n:']::after { content: ''; position: absolute; left: 0; top: -10px; width: 23px; height: 35px; background: url('../assets/pieces/dolly.webp') center / contain no-repeat; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.55)); pointer-events: none; animation: dolly-set 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes dolly-set { from { transform: translateY(-22px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .spot.hit[data-key^='n:']::after { animation: none; } }

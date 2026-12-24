@@ -3,7 +3,7 @@
 // A wrong tap ends the game. Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading } from './frame.js';
+import { frame, bestLabel, newBestHeading, numberKeys } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'echo';
@@ -30,11 +30,15 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Echo',
     timeLabel: 'Round',
-    rules: 'Watch the gems light up, then tap them back in the same order. Each round adds one gem. Every gem you get right scores its round number. A wrong tap ends the game; eight rounds finish it. With the keyboard, Tab to a gem and press Enter.',
+    rules: 'Watch the gems light up, then tap them back in the same order. Each round adds one gem. Every gem you get right scores its round number. A wrong tap ends the game; eight rounds finish it. With the keyboard, keys 1 to 4 play the gems, or Tab to a gem and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
+  // the best with the longest run it holds, on a line of its own, as Lockpick names its guesses
+  const showBest = (n) => {
+    const run = longestRun(n);
+    fr.best.replaceChildren(bestLabel(n, PERFECT), ...(run ? [' ', h('small', { text: `(${run} ${run === 1 ? 'gem' : 'gems'})` })] : []));
+  };
+  showBest(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = `1 of ${ROUNDS}`;
   fr.score.textContent = `0 of ${PERFECT}`;
 
@@ -65,8 +69,12 @@ export function mount(root, ctx) {
     status.textContent = `Round ${round} of ${ROUNDS}: watch`;
     fr.time.textContent = `${round} of ${ROUNDS}`;
     fr.score.textContent = `${score} of ${PERFECT}`;
+    fr.say(sequenceText());
     later(() => showFrom(0), LEAD_MS);
   }
+
+  // The sequence in words, for a screen reader: the lights and notes alone do not name a gem.
+  const sequenceText = () => `Round ${round}: ${seq.map((i) => COLOURS[i]).join(', ')}.`;
 
   function showFrom(i) {
     if (phase !== 'show') return;
@@ -77,6 +85,7 @@ export function mount(root, ctx) {
       return;
     }
     pads[seq[i]].classList.add('on');
+    cue.note(seq[i]);
     later(() => {
       pads[seq[i]].classList.remove('on');
       later(() => showFrom(i + 1), GAP_MS);
@@ -106,7 +115,7 @@ export function mount(root, ctx) {
       return end(false, i);
     }
     score += round;
-    cue.tap();
+    cue.note(i);
     fr.score.textContent = `${score} of ${PERFECT}`;
     pos += 1;
     if (pos === seq.length) {
@@ -127,6 +136,7 @@ export function mount(root, ctx) {
     pads.forEach((p) => p.classList.remove('on', 'answer', 'wrong'));
     const said = status.textContent;
     status.textContent = 'The sequence, once more.';
+    fr.say(sequenceText());
     const step = (i) => {
       if (i >= seq.length) {
         marks.forEach((m, k) => m.length && pads[k].classList.add(...m));
@@ -134,6 +144,7 @@ export function mount(root, ctx) {
         return back();
       }
       pads[seq[i]].classList.add('on');
+      cue.note(seq[i]);
       later(() => {
         pads[seq[i]].classList.remove('on');
         later(() => step(i + 1), i + 1 < seq.length ? GAP_MS : LEAD_MS);
@@ -157,7 +168,7 @@ export function mount(root, ctx) {
     if (score === PERFECT) store.addLifetime('perfects', 1); // lifetime perfect games
     cue.finish(won);
     if (r.newBest && score > 0) cue.best();
-    fr.best.textContent = bestLabel(r.best, PERFECT);
+    showBest(r.best);
     status.textContent = won ? 'All eight rounds cleared.' : `Wrong gem in round ${round}.`;
     const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? newBestHeading(r, score) : 'Game over';
     const run = longestRun(r.best);
@@ -185,11 +196,14 @@ export function mount(root, ctx) {
     startRound();
   }
 
-  fr.show('Gem Echo', 'Watch the gems light up, then tap them back in the same order. Each round adds one gem.', [{ label: 'Start', primary: true, onClick: start }]);
+  const held = longestRun(store.getState().arcade.best[ID] || 0);
+  fr.show('Gem Echo', 'Watch the gems light up, then tap them back in the same order. Each round adds one gem.' + (held ? ` Your longest run: ${held} ${held === 1 ? 'gem' : 'gems'}.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
+  const dropKeys = numberKeys(COLOURS.length, press);
   return {
     unmount() {
       phase = 'done';
+      dropKeys();
       fr.dispose();
     },
   };

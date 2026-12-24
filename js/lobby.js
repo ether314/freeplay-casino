@@ -506,7 +506,8 @@ export function mount(root, ctx) {
   // The tile pictures are drawn for a tile about 306 px wide. The denser grid (light theme, 2026-12-13) scales each picture to its tile:
   // one number for the whole grid, since every tile in it has the same width (css/theme.css reads --art-zoom).
   const fitArt = () => { const w = tiles.querySelector('.tile')?.clientWidth; if (w) tiles.style.setProperty('--art-zoom', Math.min(1, w / 306).toFixed(3)); };
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { fitArt(); requestAnimationFrame(fitEnterPills); }).observe(tiles);
+  const tilesSize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { fitArt(); requestAnimationFrame(fitEnterPills); }) : null;
+  tilesSize?.observe(tiles);
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
     const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}${badgeOf(g) === 'NEW' ? ' new' : ''}`.toLowerCase().includes(query)));
@@ -639,7 +640,7 @@ export function mount(root, ctx) {
       'div',
       { class: 'fb-slide fb-hello' },
       h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: 'FREE TO PLAY · JUST FOR FUN' }), h('h1', { class: 'fb-title', text: 'Welcome to Freeplay!' }), h('p', { class: 'fb-blurb', text: `${games.length} games, free tokens every day, and nothing to buy.` }), h('button', { class: 'fb-cta', type: 'button', text: 'Browse the games', onclick: toGames })),
-      h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('span', { class: 'fb-coin fb-coin1' }), h('span', { class: 'fb-coin fb-coin2' }), h('span', { class: 'fb-star fb-star1' }), h('span', { class: 'fb-star fb-star2' }), mascot('fb-mascot')),
+      h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('span', { class: 'fb-coin fb-coin1' }), h('span', { class: 'fb-coin fb-coin2' }), h('span', { class: 'fb-star fb-star1' }), h('span', { class: 'fb-star fb-star2' }), mascot('fb-mascot'), h('img', { class: 'fb-stacks', src: 'assets/bullion/stacks.webp', alt: '', draggable: 'false' })),
     ),
     ...featuredGames.map((g, i) =>
       h(
@@ -799,6 +800,12 @@ export function mount(root, ctx) {
       window.removeEventListener('scroll', rememberY);
       clearInterval(slideTimer);
       bannerSeen?.disconnect();
+      // everything that would hold this visit's page in memory after it is left (about 7,400 elements a visit otherwise)
+      shortLandscape.removeEventListener?.('change', placeProgress);
+      document.removeEventListener('keydown', slashKey);
+      for (const ev of ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel']) window.removeEventListener(ev, wakeSlides);
+      artIO?.disconnect();
+      tilesSize?.disconnect();
       offClaim();
       progress.dispose();
       rewards.dispose();

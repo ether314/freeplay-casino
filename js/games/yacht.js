@@ -1,7 +1,7 @@
 // Yacht: five dice and three rolls. After the first and second roll, tap the dice to hold them and roll the rest; the final dice pay their best hand.
 // The stake is taken at the first roll. Each roll's dice are drawn before they tumble, and a player who leaves mid-turn is paid for the dice as they
 // lie, so the stake is never lost. Rules, pays and the solver are in yacht-math.js; tools/simulate-yacht.mjs checks the return.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleep, toast, reducedMotion, onSpace, isModalOpen } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -190,7 +190,7 @@ export function mountYacht(root, ctx, { pays, title, subtitle, note }) {
   // the number keys hold a die
   const onKey = (e) => {
     const i = '12345'.indexOf(e.key);
-    if (i < 0 || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, select, textarea, dialog, .modal')) return;
+    if (i < 0 || e.ctrlKey || e.metaKey || e.altKey || isModalOpen() || e.target.closest?.('input, select, textarea')) return;
     hold(i);
   };
   document.addEventListener('keydown', onKey);

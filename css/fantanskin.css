@@ -1,0 +1,9 @@
+/* Fan-Tan (art lane, 2026-12-23): the heap is porcelain buttons (assets/pieces/bead-a.webp, bead-b.webp), covered by an upturned brass cup
+   (cup.webp), with the croupier's bamboo wand (wand.webp) resting on the cloth; tools/assets/game-pieces.py. js/card-skin.js loads this sheet when
+   the tray appears; the game's markup and its counting are unchanged. */
+html body .ftn-tray .ftn-bead { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; border-radius: 50%; background: url('../assets/pieces/bead-a.webp') center / 100% 100% no-repeat; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55); }
+html body .ftn-tray .ftn-bead:nth-child(3n + 1) { background-image: url('../assets/pieces/bead-b.webp'); }
+html body .ftn-tray .ftn-bead.left { width: 30px; height: 30px; margin: -15px 0 0 -15px; box-shadow: 0 0 0 3px #ffd447, 0 4px 8px rgba(0, 0, 0, 0.55); }
+html body .ftn-tray .ftn-bowl { border: 0; border-radius: 0; box-shadow: none; background: url('../assets/pieces/cup.webp') center / contain no-repeat; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5)); }
+html body .ftn-tray .ftn-bowl::after { content: none; }  /* the knob is part of the render */
+html body .ftn-tray::after { content: ''; position: absolute; left: 4px; bottom: 6px; width: 45%; max-width: 170px; aspect-ratio: 408 / 36; background: url('../assets/pieces/wand.webp') center / contain no-repeat; transform: rotate(-7deg); transform-origin: left bottom; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5)); pointer-events: none; z-index: 1; }
