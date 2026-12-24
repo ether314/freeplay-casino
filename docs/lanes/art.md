@@ -18051,7 +18051,6 @@ DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/secto
 - RESULT galileo (2026-12-24): Ring Echo's face dressed (`css/dialskin.css`); playtest, contrast on both ring games, ref-check and art gate pass.
   The two open items above it in the last survey were already done: the Gem Stack and Breaker skies were re-rendered on 2026-12-23, and the pusher reads well with coins on it.
   A second survey with 54 puzzle boards dealt found them all rendered except the mirrors below.
-- OPEN (art): Mirror Maze's mirrors are flat white strokes; render a silvered strip in a brass frame. Check: a dealt board at 390 px, art-checks, its playtest.
 
 TAKEN galileo (2026-12-24): Pretty Girls win copies and the explorer's hat.
 
@@ -18066,7 +18065,7 @@ DONE session 1: the step pills (css/lampskin.css).
 
 - RESULT galileo (2026-12-24): Pretty Girls win copies (`girls-symbols.py --win`, 54 files, fetched only on a win) and the explorer's hat. Reels 30/30, forced win at 390 and 1280 clean.
   A winning cell pulses to about 140 device px on a phone: the 144 copy reads 37.7 to 38.9 dB there (bar 39, the sins' 128 reads 37.8 to 41.8), 42 dB at 121 px.
-- OPEN (art): the scatter star's medallion has tiny flat glint stars that read as specks at 64 px; drop or enlarge them (`girls-symbols.py`, `star`). Check: the sheet at 64 px.
 - OPEN (art): Ring Echo's Boost and calm faces share plain ivory and gold wedges; render a felt or enamel wedge texture for the ring (`css/dialskin.css`). Check: contrast audit on both routes, a spin at 390 px.
 
 TAKEN galileo (2026-12-24): Mirror Maze's mirrors and the girls' scatter glints.
+- RESULT galileo (2026-12-24): the scatter's four specks are two readable glints. Mirror Maze's mirrors were already rendered (261ea1ec5, another session), so that item was dropped.
