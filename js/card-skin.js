@@ -47,7 +47,7 @@ let winStarted = false;
 const SYM_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board'; // the small slots' reels, whose symbols are modeled per world (js/sym-skin.js)
 let symStarted = false;
 const STAGES = [
-  ['.felt, .hl-row', 'css/feltskin.css'],
+  ['.felt, .hl-row, .lr-table', 'css/feltskin.css'],
   ['.rl-top', 'css/roulettestage.css'],
   ['.kn-board', 'css/kenoballs.css'],
   ['.wheel-game', 'css/wheelstage.css'],
@@ -60,7 +60,7 @@ const STAGES = [
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
   ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)
-  ['.pickthree .ck-num, .pickthreeboost .ck-num', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
+  ['.pickthree .ck-num, .pickthreeboost .ck-num, .lottery .lt-draw', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
   ['.tgw-track', 'css/tugskin.css'], // Tug of War: a rendered rope and flag (css/tugskin.css)
   ['.rg-ring', 'css/dialskin.css'], // Ring Echo and Compass Pick: the Money Wheel's rendered brass rim (css/dialskin.css)
   ['.cp2-compass', 'css/dialskin.css'],

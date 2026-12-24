@@ -49,7 +49,7 @@ const server = http.createServer((req, res) => {
 });
 
 const FELT_GAMES = ['baccarat', 'craps', 'dice', 'hilo', 'dragontiger', 'threecard', 'sicbo'];
-const ROW_GAMES = ['twin', 'fivecard', 'aces5', 'reddog', 'suithunt'];
+const ROW_GAMES = ['twin', 'fivecard', 'aces5', 'reddog', 'suithunt', 'letitride', 'letitrideboost'];
 // route, the reel box and the cell of its stage, the theme it wears
 const SMALL = [
   ['triple', '.tr-reels', '.tr-reel', 'vegas'], ['nudge', '.tr-reels', '.tr-reel', 'neon'], ['wildtriple', '.ww-reels', '.ww-reel', 'royal'],
@@ -123,7 +123,7 @@ server.listen(0, async () => {
     const loaded = await sheets(page);
     if (!loaded.includes('feltskin')) fail(`${route}: css/feltskin.css was not loaded (${loaded.join(',') || 'none'})`);
     const r = await page.evaluate(() => {
-      const el = document.querySelector('.felt') || document.querySelector('.hl-row');
+      const el = document.querySelector('.felt') || document.querySelector('.hl-row, .lr-table');
       if (!el) return null;
       const s = getComputedStyle(el);
       return { cls: el.className, img: s.backgroundImage, rail: s.borderImageSource };

@@ -3,3 +3,13 @@
 html body :is(.pickthree, .pickthreeboost) .ck-picks .ck-num { background: url('../assets/pieces/lotto-white.webp') center / contain no-repeat !important; border: 0 !important; box-shadow: none !important; color: #1b1230 !important; text-shadow: none !important; }
 html body :is(.pickthree, .pickthreeboost) .ck-picks .ck-num.on { background-image: url('../assets/pieces/lotto-gold.webp') !important; filter: drop-shadow(0 0 7px rgba(255, 196, 50, 0.95)); }
 html body :is(.pickthree, .pickthreeboost) .ck-dice .ck-die { background: url('../assets/pieces/lotto-red.webp') center / contain no-repeat !important; border: 0 !important; border-radius: 50% !important; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4) !important; color: #1b1230 !important; font-size: 27px !important; font-weight: 800; text-shadow: none !important; }
+
+/* Lucky Numbers (2026-12-24): the six picks and the six drawn balls are the same rendered balls, ivory when drawn, gold when picked or matched. The
+   numbers sit on the ivory disc, so they stay dark on both. The renders carry their own shine, so the flat gloss overlay is off. */
+html body .game.lottery .lt-ball,
+html body .game.lottery .lt-pick.set { border: 0; border-radius: 50%; background: url('../assets/pieces/lotto-white.webp') center / contain no-repeat; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); color: #1b1230; text-shadow: none; font-weight: 800; }
+html body .game.lottery .lt-pick.set,
+html body .game.lottery .lt-ball.hit { background-image: url('../assets/pieces/lotto-gold.webp'); }
+html body .game.lottery .lt-ball.hit { box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 226, 138, 0.85); }
+html body .game.lottery .lt-ball::after { content: none; }
+html body .game.lottery .lt-ball { font-size: 17px; }

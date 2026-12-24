@@ -1,3 +1,12 @@
+## Art lane: Let It Ride on a felt table (2026-12-24)
+
+- Let It Ride's cards lie on the green felt inside the padded leather rail.
+
+## Art lane: Lucky Numbers draws real balls (2026-12-24)
+
+- Lucky Numbers' six picks and six drawn balls are the rendered lottery balls, ivory when drawn and gold when picked or matched, in place of flat
+  shaded circles.
+
 ## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
 
 - Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
@@ -12,9 +21,18 @@
 - Hint Shop's plain box is now a rendered leather dice cup with a gold coin on its front; a bought hint sits beside it, and the reveal lifts
   the cup off the die. On a phone held sideways the cup no longer disappears once a hint is bought.
 
+## Art lane: Let It Ride is played on a table (2026-12-24)
+
+- Let It Ride and Let It Ride Boost deal onto green felt with a wooden rail, the pay rule printed on the cloth and a box around the two community cards,
+  in place of a plain dark panel.
+
 ## Art lane: Card Pair deals drawn playing cards (2026-12-24)
 
 - Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
+
+## Art lane: a crystal cave behind Gem Catch (2026-12-24)
+
+- Gem Catch is played in a crystal cave: rock walls, stalactites, a stone floor and glowing crystals, in place of two flat light beams.
 
 ## Games lane: every pay on the screen (2026-12-24)
 

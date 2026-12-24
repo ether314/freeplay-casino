@@ -35,7 +35,7 @@ html body .felt {
 }
 
 /* ---- The card games that draw their cards on a purple slab: the slab becomes the same felt, in the same rail ---- */
-html body .hl-row:not(.felt .hl-row) {
+html body :is(.hl-row:not(.felt .hl-row), .lr-table) {
   background:
     radial-gradient(ellipse 70% 120% at 50% 0%, rgba(255, 246, 196, 0.07), rgba(255, 246, 196, 0) 72%),
     radial-gradient(ellipse 90% 100% at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.46) 100%),
@@ -69,7 +69,7 @@ html body .felt:not(.is3d) {
 /* Craps' rail carries the back wall too: rows of rubber pyramids where the dice are thrown. At these sizes the wall ends above the
    pass line legend and the dice. */
 html body .felt.craps-felt:not(.is3d) { border-image: url('../assets/table/rail-craps.webp') 192 / 36px / 10px round; }
-html body .hl-row:not(.felt .hl-row) {
+html body :is(.hl-row:not(.felt .hl-row), .lr-table) {
   border-image: url('../assets/table/rail.webp') 192 / 22px / 9px round; /* thinner than the felt's: a card nearly fills this slab, and the nearest title is 10 px above it */
   box-shadow:
     inset 0 12px 22px rgba(0, 0, 0, 0.42),
@@ -78,8 +78,12 @@ html body .hl-row:not(.felt .hl-row) {
 @media (max-width: 480px) {
   html body .felt:not(.is3d) { border-image-width: 34px; border-image-outset: 8px; }
   html body .felt.craps-felt:not(.is3d) { border-image-width: 30px; border-image-outset: 8px; }
-  html body .hl-row:not(.felt .hl-row) { border-image-width: 22px; }
+  html body :is(.hl-row:not(.felt .hl-row), .lr-table) { border-image-width: 22px; }
 }
+
+/* Let It Ride's two card groups lie on one cloth (2026-12-24): the padding keeps the rail off the cards, the margin keeps it off the line above */
+html body .lr-table { padding: 16px 12px; margin: 10px 0 14px !important; }
+@media (orientation: landscape) and (max-height: 430px) { html body .lr-table { padding: 6px 8px; margin: 2px 0 6px !important; } }
 
 /* The spot a card lands on: a shallow dish pressed into the felt instead of a second green picture */
 html body .hl-slot:not(.felt .hl-slot) {
@@ -90,7 +94,7 @@ html body .hl-slot:not(.felt .hl-slot) {
 /* A phone held sideways has almost no height: the rows sit 2 px from their neighbors, so the rail's outer rings would run behind the text below */
 @media (orientation: landscape) and (max-height: 430px) {
   html body .felt:not(.is3d), html body .felt.craps-felt:not(.is3d) { border-image-width: 28px; border-image-outset: 4px; }
-  html body .hl-row:not(.felt .hl-row) {
+  html body :is(.hl-row:not(.felt .hl-row), .lr-table) {
     border-image-width: 16px;
     border-image-outset: 2px;
     box-shadow:
@@ -192,3 +196,22 @@ html body .game.baccarat .bac-zones .bac-player:not(.on) .bac-zone-name { color:
 html body .game.baccarat .bac-zones .bac-banker:not(.on) .bac-zone-name { color: #ffbcc3; }
 html body .game.baccarat .bac-zones .bac-tie:not(.on) .bac-zone-name { color: #b0f2cd; }
 html body .game.baccarat .bac-zones .bac-zone:not(.on) .bac-zone-odds { color: #f4ead0; }
+
+/* ---- Let It Ride's table (2026-12-24). Its cards lay in a plain dark box; they now lie on the shared cloth and wooden rail (`.felt`), with the pay rule
+   printed above them (both versions pay from a pair of tens) and a printed box around the two community cards. The inline flex row on .lr-table stays. */
+html body .lr-felt { padding: 26px 12px 14px !important; border-width: 8px; border-radius: 24px; gap: 14px !important; margin-left: auto !important; margin-right: auto !important; width: 100%; box-sizing: border-box; }
+html body .lr-felt::before { content: 'TENS OR BETTER PAY'; top: 7px; bottom: auto; font-size: 11px; color: rgba(255, 226, 138, 0.68); }
+html body .lr-felt .lr-community-row { outline: 1px solid rgba(255, 226, 138, 0.6); outline-offset: 2px; border-radius: 6px; } /* an outline takes no room, so five cards still fit one row */
+html body .game:is(.letitride, .letitrideboost) .lr-choices { width: min(100%, 780px); margin-left: auto !important; margin-right: auto !important; }
+@media (min-width: 900px) and (min-height: 700px) { html body .lr-felt :is(.lr-card, .lr-community) { zoom: 1.3; } }
+@media (max-width: 480px) {
+  html body .lr-felt { padding: 24px 6px 8px !important; border-width: 6px; gap: 6px !important; }
+  html body .lr-felt :is(.lr-hand, .lr-community-row) { gap: 4px !important; }
+  html body .lr-felt::before { top: 6px; font-size: 10px; letter-spacing: 0.24em; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  /* a phone held sideways: a slim rail and no printed line, so Deal stays on the screen (tools/ui/landscape-check.cjs) */
+  html body .lr-felt { padding: 3px 6px !important; border-width: 3px; border-radius: 14px; margin-top: 0 !important; margin-bottom: 0 !important; box-shadow: 0 0 0 1px #2a1608; }
+  html body .lr-felt::before { content: none; }
+  html body .lr-felt :is(.lr-card, .lr-community) { zoom: 0.78; }
+}
