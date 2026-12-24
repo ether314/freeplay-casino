@@ -10,11 +10,15 @@
 
 /* tier choice: a small pack, the name, the stake and the chase */
 .pr-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 460px; }
-.pr-tier { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 60px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; text-align: center; }
+/* the tiers wear the lacquer plaques of the other game choices (assets/pieces/choice-violet.webp, the same 128 px nine-slice as
+   choice-gilt.webp): violet in a gold rim while waiting, the chosen one gold (aria-checked) with dark ink */
+.pr-tier { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 60px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line); background: none; border-color: transparent; box-shadow: none; border-image: url('../assets/pieces/choice-violet.webp') 36 fill / 11px / 0 stretch; color: #fffdf6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); font: inherit; text-align: center; }
 .pr-tier b { font-family: var(--display); letter-spacing: 0.06em; font-size: 15px; }
-.pr-tier .pr-price { font-weight: 800; color: var(--gold2); font-size: 14px; }
-.pr-tier .pr-chase { font-size: 11px; line-height: 1.15; color: var(--muted); }
-.pr-tier[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.16); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.45); }
+.pr-tier .pr-price { font-weight: 800; color: #ffd77a; font-size: 14px; }
+.pr-tier .pr-chase { font-size: 11px; line-height: 1.15; color: #efe6ff; }
+.pr-tier[aria-checked='true'] { border-image-source: url('../assets/pieces/choice-gilt.webp'); color: #3a2000; text-shadow: 0 1px 0 #fff3c4; box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.45); }
+.pr-tier[aria-checked='true'] .pr-price { color: #5a3500; }
+.pr-tier[aria-checked='true'] .pr-chase { color: #3a2000; }
 .pr-tier:disabled { opacity: 0.6; }
 
 /* the stage holds either the sealed pack or the card in hand, with a light show over it */
