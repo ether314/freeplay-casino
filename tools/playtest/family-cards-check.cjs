@@ -84,6 +84,8 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.family !== 'cards') fail(`${id} at ${width}px: main.view says family ${r.family}, expected cards`);
         if (id === 'baccarat' && (!r.felt || r.felt.includes('/families/'))) fail(`${id} at ${width}px: the game's own cloth was replaced by a family picture: ${String(r.felt).slice(0, 120)}`);
         if (id === 'baccarat' && !r.trim.includes('inset')) fail(`${id} at ${width}px: the family's gold trim is missing on the felt: ${String(r.trim).slice(0, 120)}`);
+        if (id === 'baccarat' && !r.trim.includes('rgba(30, 10, 40, 0.55)')) fail(`${id} at ${width}px: the felt's drop shadow was replaced by the family trim: ${String(r.trim).slice(0, 160)}`);
+        if (id === 'baccarat' && !r.trim.includes('rgba(0, 0, 0, 0.42)')) fail(`${id} at ${width}px: the felt's inset vignette was replaced by the family trim: ${String(r.trim).slice(0, 160)}`);
         if (id === 'blackjack' && r.picture) fail(`${id} at ${width}px: the 3D table took a family picture: ${String(r.picture).slice(0, 120)}`);
         if (!r.back.includes('cards/back.webp')) fail(`${id} at ${width}px: a card back is not the family's back: ${r.back}`);
         if (r.sheenName !== 'none') fail(`${id} at ${width}px: the win sheen runs with no win (animation ${r.sheenName})`);

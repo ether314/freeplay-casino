@@ -5,10 +5,17 @@
    motion switches it off. */
 
 /* The trim: a gold hairline just inside the flat felt's rail. A box-shadow, so no game's picture is replaced (families-check.cjs keeps every
-   game's own art). The table cloth itself stays the game's: a family cloth over a flat felt would replace that art, which the family rules
+   game's own art). The trim is added to the felt's own shadow list (css/feltskin.css, `html body .felt:not(.is3d)`, which outranks app.css's
+   `.felt` shadow), so the depth shadow and the inset vignette stay; this rule has higher specificity, so it must repeat them. The table cloth
+   itself stays the game's: a family cloth over a flat felt would replace that art, which the family rules
    forbid, so it waits for a decision on those rules. The 3D Blackjack table is a picture and keeps its own. */
 html body [data-family='cards'] .felt:not(.is3d) {
-  box-shadow: inset 0 0 0 2px rgb(var(--fam-rgb) / 0.22), inset 0 0 0 6px rgb(0 0 0 / 0.16);
+  box-shadow:
+    inset 0 0 0 2px rgb(var(--fam-rgb) / 0.22),
+    inset 0 0 0 6px rgb(0 0 0 / 0.16),
+    inset 0 16px 28px rgba(0, 0, 0, 0.42),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.26),
+    0 26px 32px -10px rgba(30, 10, 40, 0.55);
 }
 
 /* The card back: the family's own (emerald, a gold frame, a medallion). card-skin.js sets the back as a custom property; this takes over the picture. */
