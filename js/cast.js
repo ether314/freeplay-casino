@@ -93,16 +93,16 @@ export const CAST = [
   },
   {
     id: 'spade', name: 'Spade', kind: 'mascot', role: 'mascot', body: 'card',
-    look: 'a white playing card with a black club and a cheerful face',
+    look: 'a white playing card with a black spade and a cheerful face',
     alt: {
-      idle: 'Spade, the playing-card mascot with a black club on its corner, smiling at rest.',
+      idle: 'Spade, the playing-card mascot with a black spade on its corner, smiling at rest.',
       win: 'Spade, the card mascot, arms raised and beaming after a winning deal.',
       lose: 'Spade, the card mascot, looking glum after a lost hand.',
     },
   },
   {
     id: 'stacks', name: 'Stacks', kind: 'mascot', role: 'mascot', body: 'chips',
-    look: 'a tall stack of red, green, gold and black chips with a happy face',
+    look: 'a tall stack of red, green, gold and black chips with a happy face on an ivory disc',
     alt: {
       idle: 'Stacks, the chip-stack mascot, smiling at rest.',
       win: 'Stacks, the chip-stack mascot, arms raised with a wide open grin.',

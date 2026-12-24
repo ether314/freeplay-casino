@@ -26,7 +26,7 @@ CAST = [
     dict(id="marisol", name="Marisol", kind="person", role="dealer", presents="woman", age=34, tone=6, body="average",
          hair="#1c1410", style="curly", outfit="#17625c", wear="vest", accent="#e2b04a", tie="bow", eye="#2a1a10"),
     dict(id="tomas", name="Tomas", kind="person", role="dealer", presents="man", age=56, tone=2, body="broad",
-         hair="#b9b6b2", style="short", outfit="#1d1d22", wear="vest", accent="#f4f1ea", tie="tie", eye="#3a4a5a"),
+         hair="#8f8b87", style="short", outfit="#1d1d22", wear="vest", accent="#f4f1ea", tie="tie", eye="#3a4a5a"),
     dict(id="ayesha", name="Ayesha", kind="person", role="host", presents="woman", age=42, tone=8, body="slim",
          hair="#120c09", style="bun", outfit="#9b1d2e", wear="jacket", accent="#f4efe4", tie="none", eye="#1a120c"),
     dict(id="kenji", name="Kenji", kind="person", role="dealer", presents="man", age=29, tone=4, body="slim",
@@ -36,11 +36,11 @@ CAST = [
     dict(id="olu", name="Olu", kind="person", role="dealer", presents="man", age=38, tone=9, body="broad",
          hair="#0a0807", style="shaved", outfit="#6e1f3a", wear="vest", accent="#e2b04a", tie="bow", eye="#1c120c"),
     dict(id="helena", name="Helena", kind="person", role="dealer", presents="woman", age=63, tone=1, body="average",
-         hair="#d9d4cf", style="bun", outfit="#5a2a6e", wear="jacket", accent="#f4f1ea", tie="none", eye="#4a5a6a"),
+         hair="#aeabb0", style="bun", outfit="#5a2a6e", wear="jacket", accent="#f4f1ea", tie="none", eye="#4a5a6a"),
     dict(id="quinn", name="Quinn", kind="person", role="host", presents="androgynous", age=27, tone=3, body="slim",
          hair="#5a3a22", style="short", outfit="#2e2e36", wear="jacket", accent="#f0c040", tie="tie", eye="#3a2a1a"),
     dict(id="rollo", name="Rollo", kind="mascot", role="mascot", body="die", outfit="#fbf6ea", accent="#d7263d", eye="#1a1a1a"),
-    dict(id="spade", name="Spade", kind="mascot", role="mascot", body="card", outfit="#ffffff", accent="#1f2a44", eye="#1a1a1a"),
+    dict(id="spade", name="Spade", kind="mascot", role="mascot", body="card", outfit="#f1ece0", accent="#1f2a44", eye="#1a1a1a"),
     dict(id="stacks", name="Stacks", kind="mascot", role="mascot", body="chips", outfit="#c8102e", accent="#d4a537", eye="#1a1a1a"),
 ]
 
@@ -186,6 +186,46 @@ def smile(cx, y, z, half, bend, m, parent):
     return tube(pts, 0.016, m, parent)
 
 
+def prism(outline, y, depth, m, parent=None):
+    # a flat shape facing the camera: the (x, z) outline, `depth` thick about y
+    n = len(outline)
+    verts = [(x, y + side * depth / 2, z) for side in (-1, 1) for x, z in outline]
+    faces = [list(range(n)), list(range(2 * n - 1, n - 1, -1))]
+    faces += [[i, i + n, (i + 1) % n + n, (i + 1) % n] for i in range(n)]
+    me = bpy.data.meshes.new("prism")
+    me.from_pydata(verts, [], faces)
+    ob = bpy.data.objects.new("prism", me)
+    bpy.context.collection.objects.link(ob)
+    attach(ob, m, parent)
+    for p in me.polygons:
+        p.use_smooth = False
+    return ob
+
+
+def grin(cx, y, z, half, lift, drop, m, teeth_m, parent):
+    # one open mouth: an upturned top lip over a round bottom, with a strip of teeth under the top lip
+    ts = [-1 + 2 * i / 20 for i in range(21)]
+    top = [(cx + t * half, z + lift * t * t) for t in ts]
+    low = [(cx + t * half, z + lift * t * t - drop * math.sqrt(1 - t * t)) for t in ts[1:-1]]
+    prism(top + low[::-1], y, 0.03, m, parent)
+    tt = [t * 0.72 for t in ts]
+    upper = [(cx + t * half, z + lift * t * t - 0.004) for t in tt]
+    prism(upper + [(x, zz - drop * 0.27) for x, zz in upper[::-1]], y - 0.018, 0.012, teeth_m, parent)
+
+
+def spade(cx, y, cz, size, m):
+    # a playing-card spade, about 2.1 * size wide and 2.1 * size high: an upside-down heart curve on a flared stem
+    k = size / 15
+    outline = []
+    for i in range(48):
+        t = 2 * math.pi * i / 48
+        hx = 16 * math.sin(t) ** 3
+        hy = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        outline.append((cx + k * hx, cz - k * hy))
+    prism(outline, y, 0.03, m)
+    prism([(cx - k * 2, cz - k * 3), (cx + k * 2, cz - k * 3), (cx + k * 7, cz - k * 17), (cx - k * 7, cz - k * 17)], y, 0.03, m)
+
+
 def pivot(z):
     bpy.ops.object.empty_add(type="PLAIN_AXES", location=(0, 0, z))
     ob = bpy.context.active_object
@@ -207,6 +247,7 @@ def person(s, pose):
     ink = mat("#1a1412", 0.4)
     white = mat("#ffffff", 0.3)
     iris = mat(s["eye"], 0.3)
+    brows = mat(shade(s["hair"], 0.6), 0.55)
     # torso and uniform
     cube((0, 0, 0.66), (0.8 * W, 0.34, 0.62), shirt, bevel=0.13)
     if s["wear"] == "vest":
@@ -217,7 +258,7 @@ def person(s, pose):
         cube((0, -0.2, 0.8), (0.14, 0.03, 0.3), shirt)
         for sx in (-1, 1):
             lapel = cube((0.1 * sx, -0.21, 0.82), (0.08, 0.04, 0.36), dark_outfit)
-            lapel.rotation_euler.z = 0.35 * sx
+            lapel.rotation_euler.y = 0.2 * sx
         sleeve = outfit
     if s["tie"] == "bow":
         ball((-0.07, -0.25, 0.95), (0.07, 0.035, 0.05), trim)
@@ -237,15 +278,18 @@ def person(s, pose):
         ball((0.32 * sx, 0, 1.52), (0.06, 0.07, 0.09), skin, piv)
         ball((0.13 * sx, -0.335, 1.6), (0.065, 0.035, 0.05), white, piv)
         ball((0.13 * sx, -0.357, 1.6), (0.032, 0.02, 0.032), iris, piv)
-        cube((0.13 * sx, -0.33, 1.69), (0.14, 0.03, 0.03), hair, piv).rotation_euler.z = sx * p["brow"]
+        # tilted about the view axis: a positive brow lifts the inner ends
+        cube((0.13 * sx, -0.345, 1.675), (0.14, 0.03, 0.03), brows, piv).rotation_euler.y = sx * p["brow"]
         ball((0.2 * sx, -0.3, 1.45), (0.05, 0.03, 0.04), blush, piv)
     ball((0, -0.36, 1.5), (0.045, 0.05, 0.06), mat(shade(tone, 0.9), 0.5), piv)
     if p["open"]:
-        ball((0, -0.335, 1.33), (0.1, 0.03, 0.065), ink, piv)
-    smile(0, -0.335, 1.37 if not p["open"] else 1.4, 0.12, p["smile"], ink, piv)
+        grin(0, -0.335, 1.365, 0.12, 0.035, 0.1, ink, white, piv)
+    else:
+        # on the deepest tones a dark line is lost, so the closed mouth is drawn in a lip color
+        smile(0, -0.335, 1.37, 0.12, p["smile"], mat("#c9786c", 0.45) if s["tone"] >= 8 else ink, piv)
     style = s["style"]
     cap_m = skin if style == "shaved" else hair
-    ball((0, 0.02, 1.72), (0.345, 0.39, 0.3), cap_m, piv)
+    ball((0, 0.05, 1.75), (0.345, 0.39, 0.29), cap_m, piv)
     if style == "bun":
         ball((0, 0.24, 2.0), (0.14, 0.14, 0.14), hair, piv)
     elif style == "bob":
@@ -257,7 +301,7 @@ def person(s, pose):
     elif style == "curly":
         for k in range(9):
             a = k * 2 * math.pi / 9
-            ball((0.27 * math.cos(a), 0.02 + 0.27 * math.sin(a), 1.8), (0.14, 0.14, 0.14), hair, piv)
+            ball((0.27 * math.cos(a), 0.02 + 0.27 * math.sin(a), 1.83), (0.14, 0.14, 0.14), hair, piv)
     piv.rotation_euler.x = p["head"]
     return piv
 
@@ -270,35 +314,40 @@ def mascot(s, pose):
     accent = mat(s["accent"], 0.35)
     if s["body"] == "die":
         cube((0, 0, 1.2), (0.92, 0.92, 0.92), body, bevel=0.17)
-        face_y, cz, ew, fz = -0.47, 1.22, 0.2, 1.22
+        face_y, cz, ew = -0.47, 1.22, 0.2
         for k in range(2):  # two red pips on the front, as a die shows them
-            ball((-0.2 + 0.4 * k, -0.47, 0.98), (0.05, 0.03, 0.05), accent)
+            ball((-0.2 + 0.4 * k, -0.47, 0.9), (0.05, 0.03, 0.05), accent)
         arm_m, arm_base, shoulder_z = body, 1.05, 1.05
         half_w = 0.46
     elif s["body"] == "card":
         cube((0, 0, 1.2), (0.92, 0.06, 1.36), body, bevel=0.03)
-        for k, (px, pz) in enumerate(((-0.3, 1.85), (-0.2, 1.74), (-0.4, 1.74), (-0.3, 1.66))):
-            ball((px, -0.08, pz), (0.07, 0.04, 0.07), ink)
-        face_y, cz, ew, fz = -0.08, 1.2, 0.2, 1.2
+        cube((0, 0.01, 1.2), (0.97, 0.05, 1.41), accent, bevel=0.02)  # a navy edge, so the card shows on a white page
+        spade(-0.23, -0.045, 1.65, 0.16, ink)
+        face_y, cz, ew = -0.08, 1.2, 0.2
         arm_m, arm_base, shoulder_z = white, 1.0, 1.0
         half_w = 0.47
-    else:  # chips: a stack of five, the face on the top one
+    else:  # chips: a stack of five, the face on an ivory disc with a gold rim across the upper ones
         for i, c in enumerate(("#c8102e", "#1f7a4a", "#d4a537", "#1a1a1a", "#c8102e")):
             cylinder((0, 0, 0.35 + 0.2 * i), 0.5, 0.2, mat(c, 0.3))
-        face_y, cz, ew, fz = -0.52, 1.16, 0.18, 1.16
+        for radius, y, hexcol in ((0.35, -0.49, s["accent"]), (0.32, -0.5, "#fbf6ea")):
+            cylinder((0, y, 0.9), radius, 0.06, mat(hexcol, 0.4)).rotation_euler.x = math.pi / 2
+        face_y, cz, ew = -0.53, 0.93, 0.18
         arm_m, arm_base, shoulder_z = white, 0.8, 0.8
         half_w = 0.5
     for side in (-1, 1):
         limb((side * half_w, 0, shoulder_z), p["arm"], side, 0.8, 0.09, arm_m, white)
     piv = pivot(1.1)
     for sx in (-1, 1):
+        # an ink rim so the white of the eye shows on a white body, then the pupil and its glint, each in front of the last
+        ball((ew * sx, face_y - 0.008, cz + 0.06), (0.084, 0.03, 0.099), ink, piv)
         ball((ew * sx, face_y - 0.02, cz + 0.06), (0.07, 0.035, 0.085), white, piv)
-        ball((ew * sx, face_y - 0.02, cz + 0.06), (0.045, 0.03, 0.06), ink, piv)
-        ball((ew * sx + 0.012, face_y - 0.05, cz + 0.08), (0.015, 0.01, 0.015), white, piv)
+        ball((ew * sx, face_y - 0.05, cz + 0.05), (0.042, 0.02, 0.054), ink, piv)
+        ball((ew * sx + 0.014, face_y - 0.072, cz + 0.072), (0.015, 0.01, 0.015), white, piv)
         ball((ew * sx * 1.5, face_y - 0.02, cz - 0.1), (0.05, 0.03, 0.035), mat("#f08a7a", 0.6), piv)
     if p["open"]:
-        ball((0, face_y - 0.02, cz - 0.14), (0.12, 0.03, 0.07), ink, piv)
-    smile(0, face_y - 0.02, cz - 0.06, 0.22, p["smile"] * 1.6, ink, piv)
+        grin(0, face_y - 0.02, cz - 0.09, 0.15, 0.04, 0.11, ink, white, piv)
+    else:
+        smile(0, face_y - 0.02, cz - 0.11, 0.16, p["smile"] * 1.6, ink, piv)
     return piv  # a mascot's face does not tilt: the body stays upright
 
 
@@ -318,11 +367,11 @@ def stage():
     world.use_nodes = True
     bg = world.node_tree.nodes["Background"]
     bg.inputs[0].default_value = (1.0, 1.0, 1.0, 1.0)
-    bg.inputs[1].default_value = 0.7
+    bg.inputs[1].default_value = 0.45
     for name, rot, energy, color in (
-        ("key", (math.radians(55), 0, math.radians(-25)), 4.5, (1.0, 0.96, 0.9)),
-        ("fill", (math.radians(25), 0, math.radians(150)), 1.8, (0.85, 0.9, 1.0)),
-        ("rim", (math.radians(-25), 0, math.radians(20)), 2.5, (1.0, 0.98, 0.95)),
+        ("key", (math.radians(55), 0, math.radians(-25)), 2.4, (1.0, 0.96, 0.9)),
+        ("fill", (math.radians(25), 0, math.radians(150)), 0.9, (0.85, 0.9, 1.0)),
+        ("rim", (math.radians(-25), 0, math.radians(20)), 1.2, (1.0, 0.98, 0.95)),
     ):
         ld = bpy.data.lights.new(name, "SUN")
         ld.energy = energy
@@ -343,6 +392,7 @@ def render_all(out_dir):
     sc.render.resolution_x = width
     sc.render.resolution_y = width
     sc.render.film_transparent = True
+    sc.view_settings.view_transform = "Standard"
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
     for spec in CAST:
