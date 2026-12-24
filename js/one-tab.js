@@ -54,6 +54,11 @@ export function oneTab({ silence, granted }) {
           holds = false;
           release = null;
           silence(() => {});
+        } else if (pending === req) {
+          // the lock was refused outright (a framed or locked-down page): there is nothing to hold, so play
+          clearTimeout(req.timer);
+          pending = null;
+          take();
         }
       });
   }
