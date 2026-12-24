@@ -7,8 +7,9 @@
 // Usage: node tools/check-args.mjs   (exit 1 on a finding)
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'); // a URL's pathname keeps %20 and, on Windows, a slash before the drive
 const list = (dir, re) => fs.readdirSync(path.join(root, dir)).filter((f) => re.test(f)).map((f) => `${dir}/${f}`);
 const files = [...list('js/games', /\.js$/), ...list('tools', /^simulate-.*\.mjs$/)];
 const src = new Map(files.map((f) => [f, fs.readFileSync(path.join(root, f), 'utf8').replace(/^[ \t]*\/\/.*$/gm, '')]));

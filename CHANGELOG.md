@@ -1,6 +1,35 @@
+## Features lane: small phones and large text (2026-12-24)
+
+- On the narrowest phones, the daily rows on Your numbers are easier to read.
+- With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
+
+## Features lane: Arcade records at large text (2026-12-24)
+
+- With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.
+
+## Art lane: brass keys on Combo Lock's dials (2026-12-24)
+
+- The up and down buttons are rendered brass keys with faceted gold arrows.
+
+## Features lane: a result is said once (2026-12-24)
+
+- Screen readers no longer hear a mini-game result's heading twice.
+
 ## Features lane: buttons stay put on a slow connection (2026-12-24)
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
+
+## Art lane: enamel discs for Horse Race's picks (2026-12-24)
+
+- The six pick buttons are rendered enamel discs in brass bezels, in each horse's colour; the one you back shows its whole face.
+
+## Art lane: lacquer plaques for the mode toggles (2026-12-24)
+
+- Heads or Tails, Roll under or over, the mines count, Over or Under and the suit buttons are violet lacquer plaques; the chosen one stays gold, and Mines' starting count wears a gold ring.
+
+## Art lane: Pretty Girls in 3D (2026-12-24)
+
+- The heroines on the Pretty Girls reels and lobby tile were flat drawings. Each is now a rendered collectible bust, with her own hat or gear, in a gold-rimmed medallion of her color; the scatter is a faceted gold star.
 
 ## Art lane: Video Poker's cards stay on the felt (2026-12-24)
 

@@ -1926,7 +1926,7 @@ body .view .pg-page .btn.btn-danger:hover {
   }
   .view .pg-arcade tbody tr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(max(5em, (100% - 17px) / 3), 100%), 1fr)); /* three, and fewer at large text */
     gap: 2px 8px;
     padding: 8px 10px;
     border-top: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
@@ -1945,6 +1945,9 @@ body .view .pg-page .btn.btn-danger:hover {
   }
   body .view .pg-arcade tbody tr td:is(:first-child, .pg-recent) {
     grid-column: 1 / -1;
+  }
+  body .view .pg-arcade tbody tr td.num {
+    white-space: normal; /* over `.pg-page .pg-table td.num`, which keeps the wide table's figures on one line */
   }
   .view .pg-arcade tbody td[data-label]::before {
     content: attr(data-label);
@@ -2129,7 +2132,7 @@ body .pg-page .arcade-stats { gap: 8px; align-items: stretch; }
 body .pg-page .arcade-stats p { margin: 0; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--card-line, rgba(90, 60, 170, 0.16)); box-shadow: var(--card-shadow, 0 2px 0 rgba(90, 60, 170, 0.08)); display: flex; align-items: center; color: var(--ink, #2a1656); }
 body .pg-page .arcade-stats p:empty { display: none; }
 @media (max-width: 699px) {
-  body .pg-page .arcade-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .pg-page .arcade-stats { grid-template-columns: repeat(auto-fit, minmax(min(max(8em, (100% - 9px) / 2), 100%), 1fr)); } /* two on a phone, one at large text */
   body .pg-page .arcade-stats p { padding: 8px 9px; }
 }
 /* High-contrast (forced colors) mode drops our colors: stars then differ by shape, and bars keep a visible fill. */
@@ -2151,3 +2154,30 @@ body .pg-page .arcade-stats p:empty { display: none; }
 
 /* on a wide screen a paragraph stops before the column's edge: a line of 75 characters is as long as reads comfortably */
 body .pg-page p:not(.pg-totop), body .arcade-page p { max-width: 75ch; }
+
+/* ---- Narrow cards and large text (features lane, 2026-12-24) ----
+   Fixed column counts squeezed the Today rows to five words a line at 320 px, and at 200% text ran words out of their
+   boxes. Each count below is what it was at normal size, and drops as the text grows. */
+.pg-daily { container-type: inline-size; }
+@container (max-width: 17.5rem) {
+  html body .pg-daily .pg-row > :is(h3, h3 + p) { grid-column: 1 / -1; }
+  html body .pg-daily .pg-row > :is(button, a.pg-play) { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-block: 4px; }
+  html body .pg-daily .pg-row > :not(h3, h3 + p, button, a.pg-play) { order: 1; } /* the button under the status, the small print after it */
+}
+.pg-road { grid-template-columns: repeat(auto-fit, minmax(min(max(4rem, (100% - 13px) / 5), 100%), 1fr)); }
+@media (max-width: 359px) {
+  .pg-road { grid-template-columns: repeat(auto-fit, minmax(min(max(4rem, (100% - 7px) / 3), 100%), 1fr)); }
+}
+@media (max-width: 560px) {
+  body .pg-page .pg-achs { grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr)); }
+}
+/* large text stacks the three score boxes: each then reads as one line, so the board is not pushed a screen down */
+.mg-hud { container-type: inline-size; }
+@container (max-width: 15rem) {
+  body .mg .mg-hud .mg-stat:not(:has(> .mg-time:empty)) { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 8px; padding-inline: 10px; }
+  body .mg .mg-hud .mg-stat strong { align-self: auto; }
+}
+@media (max-width: 480px) {
+  body .mg .mg-hud { grid-template-columns: repeat(auto-fit, minmax(min(max(4rem, (100% - 17px) / 3), 100%), 1fr)); }
+  body .arcade-page .arcade-cards { grid-template-columns: repeat(auto-fit, minmax(min(max(7.5rem, (100% - 11px) / 2), 100%), 1fr)); }
+}

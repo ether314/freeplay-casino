@@ -552,6 +552,49 @@ server.listen(0, async () => {
   }
   ok('geartrain, roombooking: the result tabs');
 
+  // The mode toggles are lacquer plaques, and one reads as chosen from the first paint (css/pickplaqueskin.css)
+  for (const route of ['coinflip', 'mines']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pickplaqueskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/pickplaqueskin.css did not load`));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.dice-mode')].map((e) => { const s = getComputedStyle(e); return [e.getAttribute('aria-pressed'), s.borderImageSource.includes('choice-violet'), e.classList.contains('on') ? s.backgroundImage.includes('gradient') : s.boxShadow.includes('255, 210, 74')]; }));
+    if (got.filter((g) => g[0] === 'true' && g[2]).length !== 1) fail(`${route}: the chosen toggle does not read as chosen (${JSON.stringify(got)})`);
+    if (got.some((g) => g[0] !== 'true' && (!g[1] || g[2]))) fail(`${route}: an unchosen toggle is flat or reads as chosen`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('coinflip, mines: the mode toggles');
+
+  // Horse Race's picks are enamel discs, one colour each, and the picked one shows its whole face (css/horsepickskin.css)
+  {
+    const page = await open('horses', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/horsepickskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('horses: css/horsepickskin.css did not load'));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.hr-pick')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('horse-picks'), s.backgroundPosition, e.classList.contains('on'), Math.abs(e.offsetWidth - e.offsetHeight)]; }));
+    if (got.length !== 6 || got.some((g) => !g[0] || g[3] > 1)) fail(`horses: a pick is flat or not round (${JSON.stringify(got)})`);
+    if (new Set(got.map((g) => g[1])).size !== 6) fail('horses: two picks share a disc');
+    if (got.filter((g) => g[2] && g[1].endsWith('100%')).length !== 1) fail('horses: the picked disc does not show its face');
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/horse-picks.webp'] !== 200) fail(`horses: horse-picks.webp came back ${page.hits['/assets/pieces/horse-picks.webp']}`);
+    if (page.errs.length) fail(`horses: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('horses: the pick discs');
+
+  // Combo Lock's dial buttons are brass keys, an up and a down (css/combokeyskin.css), and they still turn the dials
+  {
+    const page = await open('combolock', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/combokeyskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('combolock: css/combokeyskin.css did not load'));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.clk-step')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('combo-keys'), s.backgroundPositionX, e.dataset.d]; }));
+    if (got.length !== 6 || got.some((g) => !g[0] || parseInt(g[1], 10) !== (g[2] === '1' ? 0 : 100))) fail(`combolock: a dial button shows the wrong key (${JSON.stringify(got)})`);
+    const before = await page.textContent('.clk-digit');
+    await page.click('.clk-step[data-i="0"][data-d="1"]');
+    if ((await page.textContent('.clk-digit')) === before) fail('combolock: the up key did not turn the dial');
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/combo-keys.webp'] !== 200) fail(`combolock: combo-keys.webp came back ${page.hits['/assets/pieces/combo-keys.webp']}`);
+    if (page.errs.length) fail(`combolock: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('combolock: the brass dial keys');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

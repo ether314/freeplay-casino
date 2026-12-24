@@ -1,0 +1,9 @@
+/* Horse Race's picks are enamel discs in brass bezels (art lane, 2026-12-24; assets/pieces/horse-picks.webp, tools/assets/horse-picks.py): black
+   lacquer with a ring of the horse's colour, and the whole face in it once picked. Loaded on demand by js/card-skin.js. */
+html body .game .hr-pick { height: auto; aspect-ratio: 1; padding: 0; border: 0; box-shadow: none; background: url('../assets/pieces/horse-picks.webp') 0 0 / 600% 200% no-repeat; color: #fffdf6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); }
+html body .game .hr-pick.on { background-position-y: 100%; border-radius: 50%; box-shadow: 0 0 14px var(--c); color: #1b1230; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
+html body .game .hr-pick[style*='#ffd24a'] { background-position-x: 20%; }
+html body .game .hr-pick[style*='#22d283'] { background-position-x: 40%; }
+html body .game .hr-pick[style*='#7be8ff'] { background-position-x: 60%; }
+html body .game .hr-pick[style*='#b07aff'] { background-position-x: 80%; }
+html body .game .hr-pick[style*='#ff9ac8'] { background-position-x: 100%; }
