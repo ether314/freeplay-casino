@@ -2,6 +2,11 @@
 
 - Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
 
+## Art lane: roulette bets are chips on the cloth (2026-12-24)
+
+- A bet on the roulette layout now shows as a rendered chip with its amount, in the color of the biggest chip it covers, instead of a gold tag.
+- The Gem Breaker lobby picture and backdrop are sharper on several screen sizes.
+
 ## Games lane: no zoom on quick taps (2026-12-24)
 
 - Tapping Deal or Roll quickly on an iPhone no longer zooms the page. Pinch to zoom still works.

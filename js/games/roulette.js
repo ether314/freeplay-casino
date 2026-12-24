@@ -127,6 +127,8 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
       const amt = bets.get(key) || 0;
       stack.hidden = !amt;
       stack.textContent = CURRENCY + amt / 100;
+      stack.dataset.chip = String(CHIPS.filter((v) => v <= amt).pop() || CHIPS[0]); // the biggest chip the bet covers picks the marker's color (css/roulettestage.css)
+      stack.classList.toggle('long', stack.textContent.length > 3);
     }
     totalEl.textContent = fmt(total());
     spinBtn.disabled = busy || total() === 0;
