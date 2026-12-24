@@ -17754,3 +17754,5 @@ RESULT 2026-12-24 (bold-lovelace): shipped Let It Ride's community cards, metal 
 
 TAKEN bold-lovelace (2026-12-24): the daily chest (.pg-chest, .pg-chest-fx) and the level rank coins on the progress page (not .pg-medal).
 DONE session 1: the achievement medals (tools/assets/pg-medals.py, css/medalskin.css; check: stage-skin --only felt). Next for session 1: flat pieces away from the progress page (the chest and rank coins are bold-lovelace's).
+
+TAKEN session 1 (2026-12-24): the card shoe and discard tray on the felt card games (.felt on wide screens).
