@@ -2,9 +2,17 @@
 
 - Your filters and sorting on Your numbers are still set when you come back from a game.
 
+## Games lane: tidier picker rows on wide screens (2026-12-24)
+
+On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
+
 ## Games lane: Elevator Stops says elevator (2026-12-24)
 
 Elevator Stops and its Boost called the elevator a "lift" in their messages and rules.
+
+## Art lane: eleven lobby photos retaken (2026-12-24)
+
+- The lobby cards of Color Runs, Double Pick, Triple Pick, Pick Three, Echo, Exactly Two, Heap Swaps, Tree Height, Lockpick, High Striker and Vault Key showed the boards as they looked before their newer art. They are photographed again.
 
 ## Art lane: coins in the chip history (2026-12-24)
 
