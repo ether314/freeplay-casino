@@ -268,7 +268,9 @@ server.listen(0, async () => {
   // The croupier's chips sit at the end of a wide roulette stage, and not on a phone (css/chipstackskin.css)
   for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
     const page = await open('roulette', w, h);
-    await page.waitForFunction(() => document.querySelector('link[href="css/chipstackskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('roulette: css/chipstackskin.css did not load'));
+    // the sheet is added when the croupier's stage is drawn, which on a loaded sandbox can take longer than the page's 1.8 s settle
+    await page.waitForSelector('.rl-top', { timeout: 15000 }).catch(() => {});
+    await page.waitForFunction(() => document.querySelector('link[href="css/chipstackskin.css"]')?.sheet, null, { timeout: 15000 }).catch(() => fail('roulette: css/chipstackskin.css did not load'));
     const has = await page.evaluate(() => getComputedStyle(document.querySelector('.rl-top'), '::after').backgroundImage.includes('table/chip-stacks.webp'));
     if (has !== want) fail(`roulette at ${w}: the chip stacks are ${has ? 'shown' : 'missing'}`);
     if (want) {
