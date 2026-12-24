@@ -284,6 +284,9 @@ class Kit:
 
     # ---- coins
     def _coin_parts(self, kind):
+        if "warm" not in self.cache:  # a standing coin mirrors what is in front of it: a warm card there, or the gold takes the felt's color
+            self.softbox((0, -8, 2.0), 13.0, 4.5, 1.1, "#ffdc9a")
+            self.cache["warm"] = True
         if kind not in self.cache:
             holder = self.C.build_coin(kind)
             parts = list(holder.children)
