@@ -42,6 +42,11 @@
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
 
+## Art lane: Sunny the coin is modeled in 3D (2026-12-24)
+
+- The mascot in the lobby banner, the daily-tokens card and the header is now a rendered gold coin with a reeded edge, glossy eyes and white gloves,
+  the same character as before.
+
 ## Art lane: a brass bingo cage (2026-12-24)
 
 - On a wide screen, a rendered brass ball cage on a walnut base stands beside the Bingo card.
@@ -74,6 +79,7 @@
 ## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
 
 - On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+- The other card games that deal along a wide felt row (Red Dog, Five Card, Ace Hunt and more) have the same shoe and tray.
 
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 

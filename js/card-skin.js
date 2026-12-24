@@ -55,7 +55,7 @@ const STAGES = [
   ['.kn-screen', 'css/kenoblowerskin.css'], // the ball blower beside the Keno board on a wide screen (css/kenoblowerskin.css)
   ['.bg-card', 'css/bingocageskin.css'], // the brass bingo cage beside the card on a wide screen (css/bingocageskin.css)
   ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)
-  ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
+  ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt, .hl-row', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
