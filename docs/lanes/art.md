@@ -18093,3 +18093,5 @@ Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-t
 TAKEN galileo (2026-12-24): rendered brass spokes and pins on the Lucky Wheel face (js/wheelart.js, assets/wheel/spoke.webp).
 - RESULT galileo (2026-12-24): Lucky Wheel spokes (`assets/wheel/spoke.webp`, 1.6 KB, turned in `js/wheelart.js` from the odds table). The four wheel playtests and contrast pass.
 - OPEN (art): a full `tools/assets/sprite-ratio.cjs` run prints 16 new out-of-band rows (it exits 1); find them, then fix each or park it with its reason. Check: it exits 0.
+
+TAKEN galileo (2026-12-24): the out-of-band rows of sprite-ratio.cjs.
