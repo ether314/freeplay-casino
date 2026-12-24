@@ -2,6 +2,10 @@
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
 
+## Art lane: lacquer plaques for the option buttons (2026-12-24)
+
+- The choices in Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick and Twin Wheels are lacquer plaques in gold rims, green for a win.
+
 ## Games lane: one board where there were stacked dark strips (2026-12-24)
 
 In about 30 games the pick buttons and the dice, coins or cards under them each sat on a dark strip of their own, with notched edges. They now share one board. Let It Ride and Edge Walk also center their note under the board.

@@ -17952,3 +17952,4 @@ TAKEN session 1 (2026-12-24): the dice-face and total buttons of the face-count 
 DONE session 1: the number buttons (rank-tiles.py's pick-squares, css/numbtnskin.css). Chuck-a-Luck's printed felt boxes are left as they are (decided: they are the felt layout).
 
 TAKEN session 1 (2026-12-24): the purple option buttons (Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick, Twin Wheels) as lacquer plaques. Next: Frog Pond's lily pads.
+DONE session 1: the option buttons (rank-tiles.py's nine(), css/choiceskin.css). For any further button: add its class to that sheet and to card-skin's selector.

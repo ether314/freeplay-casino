@@ -2,7 +2,7 @@
 # gilt square tile that the rank is printed on, and wide lacquer plaques (black and red) under the color's name. css/ranktileskin.css.
 #
 #   blender -b --python tools/assets/rank-tiles.py -- [--samples 128] [--out assets/pieces]
-# Writes pick-squares.webp (256 x 128: black, gilt; the number buttons, css/numbtnskin.css), toggle-plaques.webp (512 x 112: black, gilt; the Calm/Wild toggles, css/riskskin.css), seed-cards.webp (288 x 128: ivory, gilt, blue; Bracket's slots, css/seedcardskin.css), rank-tiles.webp (256 x 128: ivory, gilt) and color-plaques.webp (512 x 112: black, red), transparent.
+# Writes choice-{violet,green,iron,gilt}.webp (128 x 128 each, css/choiceskin.css), pick-squares.webp (256 x 128: black, gilt; the number buttons, css/numbtnskin.css), toggle-plaques.webp (512 x 112: black, gilt; the Calm/Wild toggles, css/riskskin.css), seed-cards.webp (288 x 128: ivory, gilt, blue; Bracket's slots, css/seedcardskin.css), rank-tiles.webp (256 x 128: ivory, gilt) and color-plaques.webp (512 x 112: black, red), transparent.
 import importlib.util
 import os
 import subprocess
@@ -18,7 +18,7 @@ spec.loader.exec_module(T)
 def face(kind):
     if kind == 'gilt':
         return T.mat('gilt-face', '#ffd368', 0.34, 0.75, 0.6)
-    color = {'ivory': '#f6eedc', 'black': '#1b1826', 'red': '#b30f1d', 'blue': '#76b6ff'}[kind]
+    color = {'ivory': '#f6eedc', 'black': '#1b1826', 'red': '#b30f1d', 'blue': '#76b6ff', 'violet': '#3c2878', 'green': '#35b56e', 'iron': '#37323f'}[kind]
     return T.mat(kind, color, 0.16, 0.0, 1.0)
 
 
@@ -55,9 +55,22 @@ def sheet(name, cells, shape):
     print('WROTE', dst, os.path.getsize(dst))
 
 
+def nine(name, kind):
+    """One square plaque of its own, for CSS border-image: the corners stay round at any button size."""
+    png = os.path.join(os.environ.get('TMPDIR', '/tmp'), name + '.png')
+    render(kind, 'square', png)
+    dst = os.path.join(T.OUT, name + '.webp')
+    finish = ('import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).convert("RGBa").resize((128, 128), Image.LANCZOS).convert("RGBA")\n'
+              'im.save(sys.argv[2], "WEBP", quality=90, alpha_quality=95, method=6)\n')
+    subprocess.check_call(['/usr/bin/python3', '-I', '-c', finish, png, dst])
+    print('WROTE', dst, os.path.getsize(dst))
+
+
 os.makedirs(T.OUT, exist_ok=True)
 sheet('rank-tiles', ('ivory', 'gilt'), 'square')
 sheet('color-plaques', ('black', 'red'), 'wide')
 sheet('seed-cards', ('ivory', 'gilt', 'blue'), 'card')
 sheet('toggle-plaques', ('black', 'gilt'), 'wide')
 sheet('pick-squares', ('black', 'gilt'), 'square')
+for kind in ('violet', 'green', 'iron', 'gilt'):
+    nine('choice-' + kind, kind)
