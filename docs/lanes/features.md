@@ -88,8 +88,8 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Your numbers opened with a locked storage (private window that throws on write) says so once, at the top, not per
-  press. Check: extend `fullstore` to the daily claims and the weekly buttons.
+- Unlock notices at 200% text never sit over Start or Play again. Check: `toastbig`.
+
 
 
 
@@ -266,6 +266,13 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Ranks back in one row (2026-12-24).** The first large-text rules split the five ranks over two rows at 390 and 768 px
+  and laid the score boxes sideways on a phone held sideways. Both fixed the same hour; `shapes` measures them across
+  widths. Lesson: a new layout rule is measured at every width, not only where it was wanted.
+- **Large text, more places (2026-12-24).** Start puts the board on screen in all nine (`bigstart`), the reset and break
+  dialogs hold their words (`spilldialogs`), and no card is cut sideways (`bigsideways`). All already worked.
+- **A browser that refuses to save, while claiming (2026-12-24).** Chest, bonus and weekly claims all count for the visit,
+  with one note on the page and no errors (`fullclaims`). Already worked.
 - **Narrow cards and large text (2026-12-24).** At 320 px the Today rows squeezed a sentence to five words a line beside
   its button: the button now goes under the status. At 200% text, headings, achievement names, a level rank, an Arcade
   card name and the mini-game score boxes ran out of their boxes: the column counts now drop as text grows, and stacked

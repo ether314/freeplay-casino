@@ -27,6 +27,10 @@ After a round started with Enter, focus is back on Deal or Buy card. Before, it 
 
 - The up and down buttons are rendered brass keys with faceted gold arrows.
 
+## Art lane: Ring Echo's wheel looks like a wheel (2026-12-24)
+
+- The turning face was twelve plain color wedges. It now has brass dividers with a pin at each, a shade toward the rim and the Lucky Wheel's rendered crystal over it.
+
 ## Features lane: a result is said once (2026-12-24)
 
 - Screen readers no longer hear a mini-game result's heading twice.
