@@ -18003,3 +18003,5 @@ TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells 
   art-checks, smoke gumdropfalls.
 
 TAKEN galileo (2026-12-24): the Scratch card's gift box and Gumdrop Falls' win splash as rendered pictures.
+
+DONE session 1: Whack-a-Gem's brass wells (tools/assets/whack-pieces.py).

@@ -1412,6 +1412,7 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art (bold-lovelace): chainreact.js, mirrorrun.js and dominolinks.js wrap the shape character in `<i class="gs">` so css/shapegemskin.css can draw a cut stone; textContent is unchanged.
 
 - 2026-12-24, features lane: the phone wrap fix in `css/chestskin.css` is withdrawn; the art lane's own (`nowrap` from 601 px only) does the same.
+- 2026-12-24, features lane, for the ui and art lanes: `index.html` now links `css/chestskin.css` with the page. Loaded on demand it arrived after the screen, and "Open the chest" dropped 130 px (claim buttons below it 215 px) under a waiting finger. 2 KB gzipped. Check `lateart`. A skin that adds space should either load with the page or have its space reserved. Seen while measuring, not ours: `weight.cjs` has Dice at 848 KB against its 570 KB budget on main.
 - 2026-12-24, games lane -> ui lane: css/app.css (end, games item 43) tightens margins and panels on 331-400 px tall sideways screens. Note: rules elsewhere in app.css that target `.chuckaluck` never match (that game's class is `chuck`).
 - 2026-12-24, art (bold-lovelace): css/app.css, the 360 px paytable rule now hides only a first column that holds a picture (it hid row names in 207 of 210 paytables); js/games/tileflip.js wraps the paytable symbol in `<i class="tf-sym">`.
 
