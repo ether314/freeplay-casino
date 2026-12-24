@@ -39,6 +39,8 @@
 //                before the deal (so it is announced) holds new words about the result afterwards (HEARD; QUIET when none does; CHATTY when a region gets more than 12 changes in the round)
 //   --focus      instead of leaving, start a round with Enter on the main button and check the keyboard is still in the game when the
 //                round ends (KEPT; DROPPED when focus has fallen back to the page)
+//   --space      where the screen's text promises a Space key ("Space deals"), play one round, then press Space from the page and check
+//                the next one starts (DEALS; DEAF when it does not; NOCLAIM where no key is promised)
 //   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
@@ -590,6 +592,29 @@ async function focusCheck(browser, base, id) {
   } finally { await ctx.close(); }
 }
 
+// --space: a hint that says "Space deals" has to be true.
+async function spaceCheck(browser, base, id) {
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  try {
+    const claim = await page.evaluate(() => (document.querySelector('main .game')?.innerText.match(/\bSpace( key)? (to )?(deals?|spins?|rolls?|flips?|rips?|launch\w*|plays?|draws?|walks?|drops?|starts?)\b|\bwith Space\b|\(Space\)/i) || [null])[0]);
+    if (!claim) return { id, verdict: 'NOCLAIM' };
+    if (!(await placeStake(page, id, 1))) return { id, verdict: 'NOBET' };
+    for (let n = 0; n < 40; n++) {
+      await sleep(30);
+      const r = await step(page, n < 3 ? null : 99, 12000, false);
+      if (r.done) break;
+      if (r.timeout) return { id, verdict: 'UNFINISHED' };
+    }
+    await sleep(900);
+    await page.evaluate(() => { window.__w0 = window.__lc.wagered(); document.activeElement?.blur(); });
+    await page.keyboard.press('Space');
+    let started = await until(page, () => window.__lc.wagered() > window.__w0, 2000, 20);
+    if (!started) { await page.keyboard.press('Space'); started = await until(page, () => window.__lc.wagered() > window.__w0, 2000, 20); } // "Rip another" first sets out the next pack
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    return started ? { id, verdict: 'DEALS' } : { id, verdict: 'DEAF', note: `says "${claim}"` };
+  } finally { await ctx.close(); }
+}
+
 async function moneyCheck(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
@@ -720,6 +745,7 @@ async function check(browser, base, id) {
   }
   if (opt.announce) return announceCheck(browser, base, id);
   if (opt.focus) return focusCheck(browser, base, id);
+  if (opt.space) return spaceCheck(browser, base, id);
   if (opt.money) return moneyCheck(browser, base, id);
   if (opt.listed) return listedCheck(browser, base, id);
   if (opt.break) return breakCheck(browser, base, id);
@@ -814,6 +840,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || tally.CHATTY || tally.DROPPED || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || tally.CHATTY || tally.DROPPED || tally.DEAF || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });
