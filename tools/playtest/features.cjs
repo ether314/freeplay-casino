@@ -3866,6 +3866,7 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const shown = (sel) => page.locator(sel).isVisible();
     t.check('no "Clear recent scores" with no scores, no "Default order" before a sort', !(await shown('.arcade-clear')) && !(await shown('.arcade-default')));
+    await page.locator('.arcade-fold').click(); // the table, with its sorting, is folded on a phone
     await page.locator('.arcade-sort[data-key="best"]').click();
     t.check('a sort brings "Default order"', await shown('.arcade-default'));
     await page.locator('.arcade-default').click();
@@ -3986,6 +3987,27 @@ const scenarios = {
     t.check('the file brings the XP and best back', (await xp()) === had && /Progress restored/.test(first) && (await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade.best.strike)) === 140, first);
     const again = await bring();
     t.check('the same file again says there was nothing new', /Nothing new in that file/.test(again), again);
+  },
+
+  async arcadefold(t) {
+    // On a phone the table waits under a button and the page is much shorter; on a desktop it is simply there.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40 }, plays: 1, counts: { whack: 1 } } }, width: 390 });
+    await open(page, t.base, '#/arcade');
+    const tall = () => page.evaluate(() => document.documentElement.scrollHeight);
+    const rows = () => page.locator('.pg-arcade tbody tr').first().isVisible();
+    const fold = page.locator('.arcade-fold');
+    const short = await tall();
+    t.check('the table is folded and the page is short', !(await rows()) && (await fold.getAttribute('aria-expanded')) === 'false' && short < 3000, `${short} px`);
+    await fold.click();
+    t.check('the button opens it', (await rows()) && (await fold.getAttribute('aria-expanded')) === 'true' && /^Hide/.test(await fold.textContent()), `${short} then ${await tall()} px`);
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-weekly');
+    await page.evaluate(() => { location.hash = '#/arcade'; });
+    await page.waitForSelector('.arcade-fold');
+    t.check('and it is still open on coming back', await rows());
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await fold.evaluate((b) => b.click()); // closed again, out of sight at this width
+    t.check('on a desktop there is no button and the table is there', !(await fold.isVisible()) && (await rows()));
   },
 
   async echolead(t) {

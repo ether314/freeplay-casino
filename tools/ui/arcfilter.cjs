@@ -26,6 +26,7 @@ const TOTAL = 9;
     }, SEED);
     await pg.reload({ waitUntil: 'load' });
     await pg.waitForTimeout(500);
+    if (await pg.locator('.arcade-fold').isVisible()) await pg.locator('.arcade-fold').click(); // a phone folds the table
     const box = pg.locator('input.arcade-unplayed');
     const visible = () => pg.locator('.pg-page tr[data-id]').evaluateAll((rs) => rs.filter((r) => !r.hidden && r.offsetParent !== null).length);
     const countLine = () => pg.locator('.arcade-count').innerText();
@@ -45,6 +46,7 @@ const TOTAL = 9;
     // The filter is a per-visit choice: a reload is expected to show it unticked again (UI-V22-2).
     await box.check(); await pg.waitForTimeout(100);
     await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(500);
+    if (await pg.locator('.arcade-fold').isVisible()) await pg.locator('.arcade-fold').click();
     const afterReload = await pg.locator('input.arcade-unplayed').isChecked();
     console.log(`${width}px after reload, checkbox ticked:`, afterReload);
     if (afterReload) fail(`${width}px: the checkbox should not survive a reload (decision: per-visit filter)`);
