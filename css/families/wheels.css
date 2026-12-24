@@ -1,0 +1,26 @@
+/* The wheel family's own pictures (tools/assets/family_wheels.py, assets/families/wheels/): the table backdrop of every wheel game, a brass
+   stand under the Lucky Wheel's stage, and a gold spoke burst behind a big win while a wheel game is open. Loaded after css/families.css,
+   so its backdrop token wins for the wheels family only. Nothing here moves a box, sets an animation or a transition, or changes a size:
+   the stand is a background layer on the stage panel, and the burst replaces the ray picture of the big-win banner (css/app.css, .bw-rays),
+   which keeps its own turning. The Lucky Wheel's face, rim and pointer stay as css/wheelstage.css and assets/wheel/ have them. */
+
+[data-family='wheels'] { --fam-backdrop: url('../../assets/families/wheels/backdrop.webp'); }
+
+/* the stand: a brass dish under the wheel, painted as the bottom layer (the stage picture covers the panel, so it sits on top of it, below
+   the vignette and the warm sheen, and the message line is drawn over it) */
+main.view[data-family='wheels'] .wheel-game .wheel-screen {
+  background-image:
+    url('../../assets/families/wheels/stand.webp'),
+    radial-gradient(ellipse 90% 80% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(8, 3, 0, 0.55) 100%),
+    linear-gradient(180deg, rgba(255, 226, 170, 0.07), rgba(255, 226, 170, 0) 38%),
+    url('../../assets/roulette/stage.webp');
+  background-size: min(46%, 300px) auto, 100% 100%, 100% 100%, cover;
+  background-position: 50% 100%, 0 0, 0 0, 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* the win moment: while a wheel game is open, the big-win banner's rays are the family's rendered gold burst (the banner is appended to
+   body, so the game's family is read from main.view) */
+html body:has(main.view[data-family='wheels']) .bw .bw-rays {
+  background: url('../../assets/families/wheels/burst.webp') 50% 50% / 100% 100% no-repeat;
+}
