@@ -9,4 +9,4 @@ export const BOOST_PAY = { 4: 4.4, 5: 7.4 };
 export const redCount = (hand) => hand.filter((c) => Math.floor(c / 13) === 1 || Math.floor(c / 13) === 2).length;
 
 /** Units returned for a stake and a red count. Whole cents for whole-dollar stakes. */
-export const returnFor = (stake, k) => (PAY[k] ? Math.round(stake * (1 + PAY[k])) : 0);
+export const returnFor = (stake, k, pay = PAY) => (pay[k] ? Math.round(stake * (1 + pay[k])) : 0);

@@ -25,6 +25,7 @@ for (let a = 0; a < 52; a++)
       for (let d = c + 1; d < 52; d++)
         for (let e = d + 1; e < 52; e++) {
           const k = redCount([a, b, c, d, e]);
-          boost += BOOST_PAY[k] ? Math.round(100 * (1 + BOOST_PAY[k])) : 0;
+          boost += returnFor(100, k, BOOST_PAY); // the game's own function: a copy of the formula here once hid a bug in it
         }
 console.log(`Red Five Boost return: ${((boost / 100 / hands) * 100).toFixed(4)}%  (pays ${JSON.stringify(BOOST_PAY)})`);
+if (boost / 100 / hands < 1.02 || back / 100 / hands > 0.961) process.exit(1);

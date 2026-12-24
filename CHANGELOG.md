@@ -1,3 +1,8 @@
+## Games lane: Red Five Boost now pays what it says (2026-12-24)
+
+- **Fixed a pay bug.** Red Five Boost showed 4.4 to 1 for four red cards but paid 4 to 1, so it returned 96% instead of its stated 102%. It now pays 4.4 to 1. Rounds already played are not adjusted.
+- Hi-Lo, Roulette and Blackjack say what their ordinary wins pay.
+
 ## Games lane: pays you can read (2026-12-24)
 
 - Lucky Five and Lucky Five Boost now show their pay table: they paid without ever saying what.

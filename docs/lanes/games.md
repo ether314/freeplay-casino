@@ -50,7 +50,10 @@ error (a planted leak is found). (15) DONE: every game's result is in a live reg
 (16) DONE: a game whose file fails to load showed a blank screen; it now says so with Try again (`money-edges.cjs` case 8).
 (17) DONE: `leave-check --listed` compares each pay with the numbers on screen. Found: Mines, Hi-Lo and Ladder rounded the shown multiple up (now
 down); Lucky Five had no pay table (added); Dragon Tiger did not state its win pay. The rest of the UNLISTED rows are sums of lines or cascades.
-Decision: round the text down, never change a payout. Next: (18) every staked game states what it pays before the first bet (a check, not a look).
+Decision: round the text down, never change a payout. Next: (18) DONE: `--listed` says UNSTATED for a staked game with no pay on screen (fixed Hi-Lo, Roulette, Blackjack; none left).
+(19) DONE: **money bug** found by (18)'s run: Red Five Boost paid the base table (`returnFor` took no table), 96% not 102%. Its proof had its own
+copy of the formula. Rule: a proof calls the game's pay function, never a copy. Next: (20) sample many paying rounds of every boost for pays its
+screen does not list, and point every proof with its own formula at the game's function; (21) Let It Ride shows no pay table.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
