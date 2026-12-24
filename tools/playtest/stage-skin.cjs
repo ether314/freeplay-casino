@@ -378,6 +378,21 @@ server.listen(0, async () => {
   }
   ok('bucketpick: the pails');
 
+  // Pick a Suit's four buttons are the porcelain tile renders (css/suittileskin.css); the chosen one is gilt
+  {
+    const page = await open('picksuit', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/suittileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('picksuit: css/suittileskin.css did not load'));
+    await page.locator('.pr-rank').nth(1).click();
+    const state = await page.evaluate(() => [...document.querySelectorAll('.pr-rank')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('pieces/suit-tiles.webp'), s.backgroundPositionX, s.backgroundPositionY]; }));
+    const want = [['0px', '0px'], ['33.3333%', '100%'], ['66.6667%', '0px'], ['100%', '0px']];
+    if (state.length !== 4 || state.some(([img, x, y], i) => !img || x !== want[i][0] || y !== want[i][1])) fail(`picksuit: tiles read ${JSON.stringify(state)}`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/suit-tiles.webp'] !== 200) fail(`picksuit: assets/pieces/suit-tiles.webp came back ${page.hits['/assets/pieces/suit-tiles.webp']}`);
+    if (page.errs.length) fail(`picksuit: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('picksuit: the suit tiles');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

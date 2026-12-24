@@ -1,0 +1,16 @@
+/* The payout box that has just come in reads as a lamp lit behind the glass, like Video Poker's line (css/vpheldskin.css): a warm core, a halo and three
+   slow pulses, in place of the games' flat gold block. Loaded by js/card-skin.js when one of these boxes appears. */
+html body .game :is(.cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band).on,
+html body .game :is(.sbx-pay, .yht-pay).hit {
+  background: radial-gradient(ellipse 85% 95% at 50% 42%, #fffbe0 0%, #ffe56a 42%, #ffc41f 72%, #e89400 100%);
+  border-color: #fff0a8;
+  color: #2a1400;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(140, 70, 0, 0.45), 0 0 12px 3px rgba(255, 190, 30, 0.75);
+  position: relative;
+  z-index: 1;
+  animation: pay-lamp 0.9s ease-in-out 3;
+}
+html body .game :is(.sbx-pay, .yht-pay).hit :is(b, span), html body .game :is(.cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band).on :is(b, span) { color: #2a1400; }
+@keyframes pay-lamp { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.2) drop-shadow(0 0 8px rgba(255, 214, 80, 0.9)); } }
+@media (prefers-reduced-motion: reduce) { html body .game :is(.cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band).on, html body .game :is(.sbx-pay, .yht-pay).hit { animation: none; } }

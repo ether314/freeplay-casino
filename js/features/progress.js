@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, reducedMotion, toast } from '../ui.js';
 import { sfx } from '../audio.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts, PLAYS_AT } from './achievements.js';
 import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { LEVEL_TITLES, levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
@@ -16,8 +16,6 @@ const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pa
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
-// The game that earns each arcade achievement, so the "Next" line can offer a way to go and play it.
-const PLAYS_AT = { 'whack-30': 'whack', 'whack-100': 'whack', 'stack-10': 'stack', 'stack-25': 'stack', 'match-100': 'memory', 'memory-120': 'memory', 'reaction-500': 'reaction', 'catch-150': 'catch', 'strike-150': 'strike', 'echo-204': 'echo', 'dig-90': 'dig', 'lockpick-80': 'lockpick' };
 const HISTORY_SHOWN = 8; // history rows shown until "Show all"
 const HISTORY_PAGE = 40; // rows "Show all" opens, and how many each "Show older" adds
 const count = (n, one, many = one + 's') => `${n || 0} ${(n || 0) === 1 ? one : many}`;

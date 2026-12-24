@@ -17895,3 +17895,9 @@ TAKEN session 1 (2026-12-24): Pick a Suit's four suit buttons as rendered porcel
 2. Winning rows on the other pay tables: find the flat-block ones and light them as Video Poker's is. Check: screenshots at 390 px, the games' tests.
 
 TAKEN bold-lovelace (2026-12-24): round 4 items 1 and 2.
+
+RESULT 2026-12-24 (bold-lovelace, round 4): item 2 shipped: css/lampskin.css (loaded by js/card-skin.js) lights `.*-band.on` and `.sbx-pay/.yht-pay.hit`; all nine tests pass.
+
+DONE session 1: Pick a Suit's tiles (tools/assets/suit-tiles.py, css/suittileskin.css; check: stage-skin --only felt). suit-tiles.py's pip() builds any suit as a solid for later pieces.
+
+TAKEN session 1 (2026-12-24): the Pick a Rank and Pick a Color buttons (porcelain tiles, lacquer plaques). Next after that: Bracket's flat cards, then a fresh flat scan.
