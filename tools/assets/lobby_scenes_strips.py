@@ -246,7 +246,7 @@ def multiplierduo(G):
     """The prize card times the multiplier card."""
     G.studio(14, 9.4, (0, 0, 2.3))
     pad(G, 9.1, 3.0, "#141460")
-    for x, label, color, turn in ((-2.55, "×4", "#ffc83a", -7), (2.55, "×3", "#fff6e0", 7)):
+    for x, label, color, turn in ((-2.55, "×2.4", "#ffc83a", -7), (2.55, "×10", "#fff6e0", 7)):
         G.box((3.0, 0.35, 3.9), G.gold(0.2), (x, 0.08, 2.35), (0, turn, 0), round_=0.3)
         tile(G, label, (x, -0.1, 2.35), 2.7, 3.6, color, rot=(0, turn, 0), thick=0.3, size=1.55)
     cross = G.lacquer("#ff3458", 0.08)
