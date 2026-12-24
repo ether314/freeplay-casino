@@ -7,9 +7,18 @@
 - With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.
 - In the weekly challenge, each mini-game still to try is a link to it.
 
+## Art lane: the stickman's stick and dice bowl on the craps table (2026-12-24)
+
+- On a wide screen, a rattan stick and a walnut bowl of spare red dice lie on the craps felt.
+
 ## Features lane: back to the top (2026-12-24)
 
 - "Your numbers" has a "Back to the top" button at its foot.
+
+## Art lane: a glass ball blower for Keno (2026-12-24)
+
+- On a wide screen, a rendered ball blower (glass globe, chrome and black lacquer) stands beside the Keno board.
+- Keno's status line no longer paints over the Play button on desktop.
 
 ## Features lane: achievements that lead somewhere (2026-12-24)
 

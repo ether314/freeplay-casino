@@ -1,0 +1,9 @@
+/* The ball blower beside the Keno board on a wide screen (art lane, 2026-12-24; assets/pieces/keno-blower.webp, tools/assets/keno-blower.py).
+   It is decoration on a pseudo-element: it takes no room and catches no taps, and a phone never downloads it. Loaded on demand by js/card-skin.js. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  html body .game .kn-screen { position: relative; }
+  html body .game .kn-screen::before {
+    content: ''; position: absolute; right: calc(100% + 28px); bottom: 0; width: clamp(210px, 19vw, 300px); aspect-ratio: 440 / 580; pointer-events: none;
+    background: url('../assets/pieces/keno-blower.webp') center bottom / contain no-repeat;
+  }
+}

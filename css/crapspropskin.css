@@ -1,0 +1,11 @@
+/* The stickman's stick and the bowl of spare dice on the craps felt (art lane, 2026-12-24; assets/table/craps-stick.webp and craps-bowl.webp,
+   tools/assets/craps-props.py). Only where the cloth has empty sides: a wide screen. The felt's own pseudo-elements carry the printed pass line and
+   the puck, so these sit on the dice and history rows' and are placed against the felt. Loaded on demand by js/card-skin.js. */
+@media (min-width: 1240px) and (min-height: 600px) {
+  html body .game .craps-felt { position: relative; }
+  html body .game .craps-felt .craps-step { position: relative; z-index: 1; } /* a long history reads over the stick, never under it */
+  html body .game .craps-felt .craps-dice::before,
+  html body .game .craps-felt .craps-log::before { content: ''; position: absolute; pointer-events: none; background: center / contain no-repeat; }
+  html body .game .craps-felt .craps-dice::before { right: 6px; top: 22px; width: 150px; height: 110px; background-image: url('../assets/table/craps-bowl.webp'); }
+  html body .game .craps-felt .craps-log::before { left: 0; bottom: -4px; width: 172px; height: 74px; background-image: url('../assets/table/craps-stick.webp'); }
+}

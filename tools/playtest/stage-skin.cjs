@@ -224,6 +224,38 @@ server.listen(0, async () => {
   }
   ok('bingo: the brass cage');
 
+  // The ball blower stands beside the Keno board on a wide screen (css/kenoblowerskin.css), and the status line stays under the pinned bet line
+  for (const [w, h, want] of [[1100, 800, true], [390, 844, false]]) {
+    const page = await open('keno', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/kenoblowerskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('keno: css/kenoblowerskin.css did not load'));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.kn-screen'), '::before').backgroundImage.includes('pieces/keno-blower.webp'));
+    if (has !== want) fail(`keno at ${w}: the blower is ${has ? 'shown' : 'missing'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      if (page.hits['/assets/pieces/keno-blower.webp'] !== 200) fail(`keno: assets/pieces/keno-blower.webp came back ${page.hits['/assets/pieces/keno-blower.webp']}`);
+      const onTop = await page.evaluate(() => { const b = document.querySelector('.game.keno .bet-line .btn-primary'); const r = b.getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!top && (top === b || b.contains(top)); });
+      if (!onTop) fail(`keno at ${w}: something is painted over Play`);
+    }
+    if (page.errs.length) fail(`keno: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('keno: the ball blower, and Play is not covered');
+
+  // The stickman's stick and dice bowl lie on a wide craps felt, and not on a phone (css/crapspropskin.css)
+  for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+    const page = await open('craps', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/crapspropskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('craps: css/crapspropskin.css did not load'));
+    const has = await page.evaluate(() => ['.craps-dice', '.craps-log'].map((q) => getComputedStyle(document.querySelector(q), '::before').backgroundImage.includes('table/craps-')));
+    if (has[0] !== want || has[1] !== want) fail(`craps at ${w}: the bowl and stick are ${want ? 'missing' : 'shown'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      for (const f of ['craps-bowl', 'craps-stick']) if (page.hits[`/assets/table/${f}.webp`] !== 200) fail(`craps: assets/table/${f}.webp came back ${page.hits[`/assets/table/${f}.webp`]}`);
+    }
+    if (page.errs.length) fail(`craps: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('craps: the stick and the dice bowl');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
