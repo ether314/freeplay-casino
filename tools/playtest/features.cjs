@@ -4023,7 +4023,7 @@ const scenarios = {
     const page = await t.page({ seed: {} });
     await open(page, t.base, '#/arcade');
     await page.locator('a[href="#/strike"]').first().click();
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     t.check('the top link names Arcade', (await page.locator('.mg-back').textContent()) === '← Arcade' && (await page.locator('.mg-back').getAttribute('href')) === '#/arcade');
     await start(page);
     for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
@@ -4034,7 +4034,7 @@ const scenarios = {
     await page.evaluate(() => { location.hash = '#/'; });
     await page.waitForSelector('a.tile[href="#/strike"]');
     await page.evaluate(() => { location.hash = '#/strike'; });
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     t.check('from the lobby it says Lobby', (await page.locator('.mg-back').textContent()) === '← Lobby');
   },
 
@@ -4164,7 +4164,7 @@ const scenarios = {
     const page = await t.page({ seed: {}, width: 390 });
     await open(page, t.base, '#/arcade');
     await page.locator('a.arcade-card[href="#/dig"]').click(); // the last card, far down a phone
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     await page.locator('.mg-back').click();
     await page.waitForSelector('.arcade-page');
     await page.waitForTimeout(300);
@@ -4175,7 +4175,7 @@ const scenarios = {
     await still.emulateMedia({ reducedMotion: 'reduce' });
     await open(still, t.base, '#/arcade');
     await still.locator('a.arcade-card[href="#/dig"]').click();
-    await still.waitForSelector('.mg-back');
+    await still.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     await still.locator('.mg-back').click();
     await still.waitForSelector('.arcade-page');
     await still.waitForTimeout(300);
