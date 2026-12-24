@@ -1,3 +1,8 @@
+## Games lane: every pay on the screen (2026-12-24)
+
+- Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
+- Let It Ride Boost lists all its pays instead of pointing at "the usual table".
+
 ## Games lane: Red Five Boost now pays what it says (2026-12-24)
 
 - **Fixed a pay bug.** Red Five Boost showed 4.4 to 1 for four red cards but paid 4 to 1, so it returned 96% instead of its stated 102%. It now pays 4.4 to 1. Rounds already played are not adjusted.
