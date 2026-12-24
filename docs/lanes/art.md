@@ -18054,3 +18054,6 @@ DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/secto
 - OPEN (art): the explorer's hat shows a dark gap under its brim at full size (`tools/assets/girls-symbols.py`, `explorer`). Check: the sheet, `check-reels.cjs --flat`.
 
 TAKEN galileo (2026-12-24): Pretty Girls win copies and the explorer's hat.
+
+TAKEN session 1 (2026-12-24): Symmetry Grid's symmetry tiles (.sg2-move) as lacquer tabs.
+DONE session 1: the symmetry tiles (css/lampskin.css).
