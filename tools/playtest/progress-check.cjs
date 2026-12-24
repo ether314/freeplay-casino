@@ -618,6 +618,70 @@ async function main() {
     JSON.stringify({ betDuring, kind: reasonDuring && reasonDuring.kind, betAfter, balance: breakOver.getState().balance }),
   );
 
+  // 26b. A new break never shortens the one running. The clock is faked, so both sides of midnight can be tried at any hour.
+  const RealDate = Date;
+  const clockAt = (h, m) => {
+    const d = new RealDate();
+    d.setHours(h, m, 0, 0);
+    return d.getTime();
+  };
+  let clock = clockAt(10, 0);
+  globalThis.Date = class extends RealDate {
+    constructor(...args) {
+      super(...(args.length ? args : [clock]));
+    }
+    static now() {
+      return clock;
+    }
+  };
+  try {
+    const open = () => loadModule(JSON.stringify({ ...base, xp: 0 }));
+    const until = (store) => store.lockReason().until;
+
+    const day = await open();
+    const dayStarted = day.startBreak('day');
+    const midnight = until(day);
+    const halfHour = day.startBreak(30);
+    check(
+      '30 minutes chosen during a rest-of-today break leaves the rest of today running',
+      dayStarted === true && halfHour === false && midnight === clockAt(24, 0) && until(day) === midnight,
+      JSON.stringify({ dayStarted, halfHour, midnight, until: until(day) }),
+    );
+
+    clock = clockAt(23, 0);
+    const twoHours = await open();
+    twoHours.startBreak(120); // ends at 01:00 tomorrow
+    const dayAfter = twoHours.startBreak('day'); // ends at midnight, which is sooner
+    check(
+      'near midnight, rest of today does not cut a 2 hour break short',
+      dayAfter === false && until(twoHours) === clock + 120 * 60000,
+      JSON.stringify({ dayAfter, until: until(twoHours), want: clock + 120 * 60000 }),
+    );
+
+    const dayThen = await open();
+    dayThen.startBreak('day');
+    const longer = dayThen.startBreak(120);
+    check(
+      'near midnight, 2 hours chosen during a rest-of-today break runs on past midnight',
+      longer === true && until(dayThen) === clock + 120 * 60000,
+      JSON.stringify({ longer, until: until(dayThen), want: clock + 120 * 60000 }),
+    );
+
+    // another tab saved a break and this tab has not heard of it yet: there is no storage event here
+    const stale = await open();
+    const theirs = clock + 5 * 3600000;
+    mem.set(KEY, JSON.stringify({ ...base, xp: 0, breakUntil: theirs }));
+    const over = stale.startBreak(30);
+    const saved = JSON.parse(mem.get(KEY)).breakUntil;
+    check(
+      'a longer break saved by another tab is not overwritten',
+      over === false && until(stale) === theirs && saved === theirs,
+      JSON.stringify({ over, saved, theirs }),
+    );
+  } finally {
+    globalThis.Date = RealDate;
+  }
+
   // 27. The daily coins top the balance up to DAILY_COINS once a day, and never take a larger balance down.
   const coins = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 2000, claimedDay: YESTERDAY }));
   const topUp = coins.claimDaily();
