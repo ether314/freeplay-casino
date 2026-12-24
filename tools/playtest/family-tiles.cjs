@@ -23,6 +23,7 @@ const problems = [];
 const fail = (m) => { if (problems.length < 60) problems.push(m); };
 
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end('<!doctype html><title>reset</title>'); } // a bare page to reset the play wallet from
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { ...HEADERS, 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
@@ -62,9 +63,17 @@ server.listen(0, '127.0.0.1', async () => {
       await page.setViewportSize({ width, height: 844 });
       for (const id of routes) {
         try {
+          // the tiles fill when a round is dealt: reset the play wallet from a bare page (a reload of the game would save over the reset), open the route and deal once
+          await page.goto(`${base}reset-wallet`, { waitUntil: 'load' });
+          await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
           await page.goto(`${base}#/${id}`, { waitUntil: 'load' });
           await page.waitForSelector('main.view[data-family]', { timeout: 15000 });
-          await page.waitForTimeout(600);
+          await page.waitForTimeout(400);
+          const deal = page.getByRole('button', { name: 'Deal', exact: true });
+          if (await deal.count()) {
+            await deal.first().click();
+            await page.waitForTimeout(3000);
+          }
           const list = await page.evaluate(tiles, SELECTORS);
           for (const t of list) {
             found++;
