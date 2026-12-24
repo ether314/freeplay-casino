@@ -35,6 +35,21 @@ def only_list():
 
 
 # ------------------------------------------------------------------ composing (plain Python with Pillow)
+def save_cover(im, dst):
+    """Writes a cover as WebP: cwebp's sharp-YUV at q92 when cwebp is installed (Mines: 36.7 dB at 2x and 33.9 at 3x in 20.7 KB, against PIL's q86 at 33.1 and 31.5 in 15.2 KB, queue 213 (1)); PIL q86 otherwise."""
+    import shutil
+    import subprocess
+    import tempfile
+    cw = shutil.which('cwebp')
+    if cw:
+        with tempfile.TemporaryDirectory() as d:
+            png = os.path.join(d, 'cover.png')
+            im.save(png, 'PNG')
+            subprocess.run([cw, '-q', '92', '-sharp_yuv', '-m', '6', '-quiet', png, '-o', dst], check=True)
+    else:
+        im.save(dst, 'WEBP', quality=86, method=6)
+
+
 def compose(src):
     import importlib.util
 
@@ -46,7 +61,6 @@ def compose(src):
 
     from PIL import Image
     D = load("dice_covers", "dice-covers.py")
-    T = load("table_covers", "table-covers.py")
     out = os.path.join(ROOT, "assets", "tables")
     made = []
     for key in only_list():
@@ -59,7 +73,7 @@ def compose(src):
         im.alpha_composite(shot)
         small = im.convert("RGB").resize((510, 312), Image.LANCZOS)
         dst = os.path.join(out, f"cover-{key}.webp")
-        T.save_cover(small, dst)
+        save_cover(small, dst)
         print(f"cover-{key}.webp", os.path.getsize(dst), "bytes")
         made.append(small)
     if "--sheet" in sys.argv and made:

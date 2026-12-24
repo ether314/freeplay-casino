@@ -6,7 +6,7 @@
 # The table and puzzle games' lobby cards are photographs of the game, or Blender renders (skipped here). When that art changes, the
 # card does not change by itself: the roulette card kept the old wheel after the wheel was rebuilt, and the puzzle cards kept flat tiles after
 # the boards got glossy ones. This takes every such picture again into a
-# temporary folder (table-covers, puzzle-covers, blackjack-cover) and compares it with the committed one. A picture is STALE when it
+# temporary folder (puzzle-covers, blackjack-cover) and compares it with the committed one. A picture is STALE when it
 # reads under 35.5 dB against the fresh one, or when more than 0.3% of its pixels differ by over 40 levels in a channel. Exit 1 on any.
 # The boards in MOVING are photographed mid-animation, so two photos of the same art differ (up to 22 dB and 6%, measured 2026-12-22): they are
 # listed as "moved" for a look by eye (High Striker's needle and Blackjack's last dealt card among them), and fail only past 12% of pixels (a redesign: the old roulette wheel read 25%). A small change to a
@@ -27,14 +27,17 @@ from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = os.path.join(ROOT, 'tools', 'assets')
 FLOOR_DB, MOST_CHANGED, MOVING_MOST = 35.5, 0.003, 0.12
-MOVING = {'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'strike', 'blackjack', 'switchgrid', 'marbles'}
+MOVING = {'strike', 'blackjack', 'switchgrid', 'marbles'}
 
 
 def rendered():
     """The ids whose lobby picture is a Blender render (tools/assets/flagship-covers.py): puzzle-covers still photographs a few of them."""
     src = open(os.path.join(A, 'flagship-covers.py'), encoding='utf-8').read()
-    cards = next(n for n in ast.parse(src).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'CARD_COVERS')
-    return set(ast.literal_eval(cards.value)) | {'roulette', 'plinko', 'crash', 'baccarat', 'dragontiger', 'threecard', 'starpair', 'pairingup', 'twobag', 'edgewalk', 'walk', 'rps'}
+    named = {getattr(n.targets[0], 'id', ''): n.value for n in ast.parse(src).body if isinstance(n, ast.Assign)}
+    ids = {'roulette', 'plinko', 'crash', 'baccarat', 'dragontiger', 'threecard'}
+    for name in ('CARD_COVERS', 'PIECE_SCENES', 'SIN_SCENES'):
+        ids |= set(ast.literal_eval(named[name]))
+    return ids
 
 
 def opt(name):
@@ -59,8 +62,6 @@ def main():
         for p in glob.glob(os.path.join(out, 'cover-*.webp')):  # it also composes ids whose lobby card is a dice picture elsewhere
             if not os.path.exists(os.path.join(ROOT, 'assets', 'tables', os.path.basename(p))):
                 os.remove(p)
-        run('node', os.path.join(A, 'table-covers.cjs'), os.path.join(work, 'table'))
-        run(*py, os.path.join(A, 'table-covers.py'), os.path.join(work, 'table'), '--out', out)
         run('node', os.path.join(A, 'blackjack-cover.cjs'), os.path.join(work, 'blackjack.png'))
         run(*py, os.path.join(A, 'blackjack-cover.py'), os.path.join(work, 'blackjack.png'), '--out', out)
 

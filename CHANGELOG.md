@@ -2,9 +2,26 @@
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
 
+## Features lane: Your numbers keeps your view (2026-12-24)
+
+- Your filters and sorting on Your numbers are still set when you come back from a game.
+
 ## Games lane: main button stays on a sideways phone (2026-12-24)
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
+
+## Art lane: lacquer plaques for the option buttons (2026-12-24)
+
+- The choices in Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick and Twin Wheels are lacquer plaques in gold rims, green for a win.
+
+## Art lane: jewels and lamps on five more tile games (2026-12-24)
+
+- Chain React, Mirror Run and Domino Links show each letter over its cut stone.
+- Bit Flip's bits are lamps that light; Lattice Walk's winning stones carry a struck star.
+
+## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
+
+- The shapes are now rendered jewels in gold settings: ruby, sapphire, emerald, topaz, amethyst and aquamarine.
 
 ## Games lane: one board where there were stacked dark strips (2026-12-24)
 
@@ -14,6 +31,10 @@ In about 30 games the pick buttons and the dice, coins or cards under them each 
 
 On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
 
+## Art lane: lacquer plaques for the dice and total buttons (2026-12-24)
+
+- The number and dice-face choices in Two Dice Total and the face-count games are black lacquer plaques that turn gold when chosen.
+
 ## Art lane: glass marbles for Marble Race (2026-12-24)
 
 - The five marbles are glass cat's eyes, on the pick buttons and on the rails, where they spin as they roll.
@@ -21,6 +42,10 @@ On a desktop or tablet, the row where you pick a die face, a door, a hand or a h
 ## Art lane: rendered pieces on four tile games (2026-12-24)
 
 - Tile Flip, Scratch Six, Treasure Dig and Star Pair show a struck gold star, sun and blue-silver moon, the crown, emerald and coin, and an open treasure chest where they showed text characters.
+
+## Art lane: rendered lobby covers for the seven sin machines (2026-12-24)
+
+- Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed a small screenshot of their reels on the lobby card. Each now shows its own symbol as a solid piece among gold coins: a crowned mirror, a spilling coin bag, a fire over glowing coals, a jeweled eye, a snail, an apple and a rose.
 
 ## Art lane: six more rendered lobby covers (2026-12-24)
 

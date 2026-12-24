@@ -455,6 +455,37 @@ server.listen(0, async () => {
   }
   ok('marbles: the glass marbles');
 
+  // The dice-face and total buttons are lacquer plaques, gilt when chosen (css/numbtnskin.css)
+  for (const route of ['twodice', 'twofaces']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/numbtnskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/numbtnskin.css did not load`));
+    await page.locator('.ck-num').nth(2).click();
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.ck-picks > .ck-num')].filter((e) => { const s = getComputedStyle(e); return !s.backgroundImage.includes('pieces/pick-squares.webp') || s.backgroundPositionX !== (e.classList.contains('on') ? '100%' : '0px'); }).length);
+    if (bad) fail(`${route}: ${bad} buttons show the wrong plaque`);
+    await page.waitForTimeout(200);
+    if (page.hits['/assets/pieces/pick-squares.webp'] !== 200) fail(`${route}: assets/pieces/pick-squares.webp came back ${page.hits['/assets/pieces/pick-squares.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('twodice, twofaces: the number plaques');
+
+  // The pick games' option buttons are lacquer plaques (css/choiceskin.css), each state its own color
+  {
+    const page = await open('balloonpump', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/choiceskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('balloonpump: css/choiceskin.css did not load'));
+    const src = () => page.evaluate(() => [...document.querySelectorAll('.blp-target')].map((e) => getComputedStyle(e).borderImageSource.match(/choice-([a-z]+)\.webp/)?.[1] ?? 'none'));
+    let got = await src();
+    if (got.length !== 6 || got.some((c) => c !== 'violet')) fail(`balloonpump: the idle plaques read ${got}`);
+    await page.locator('.blp-target').first().evaluate((e) => e.classList.add('picked', 'won'));
+    got = await src();
+    if (got[0] !== 'green') fail(`balloonpump: a winning pick reads ${got[0]}`);
+    await page.waitForTimeout(300);
+    for (const n of ['violet', 'green']) if (page.hits[`/assets/pieces/choice-${n}.webp`] !== 200) fail(`balloonpump: choice-${n}.webp came back ${page.hits[`/assets/pieces/choice-${n}.webp`]}`);
+    if (page.errs.length) fail(`balloonpump: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('balloonpump: the option plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
@@ -909,7 +940,7 @@ server.listen(0, async () => {
     await page.close();
     ok(`lobby: ${n} coin cards (${seen.size} games and their Boosts) show a rendered cover`);
   }
-  // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/table-covers.cjs) ----
+  // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/flagship-covers.py) ----
   {
     const SINS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']; // the seven sin machines have no Boosts
     const page = await open('', 1280, 900);

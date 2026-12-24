@@ -17929,7 +17929,6 @@ RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in 
 RESULT: shipped. tools/assets/stars.py writes the pictures and css/starskin.css (inline data: pictures, so a round still asks the network for nothing). The <i> keeps its own box: a fixed smaller box failed the clipped-text checks. Same pass fixed item 3: its nowrap made the history 29 px wider than a 320 px screen (features.cjs historygaps).
 
 - RESULT galileo (2026-12-24): the 11 stale covers retaken; `cover-fresh.py` reports none stale. Run it after any board re-skin, and copy `<keep>/covers/cover-<id>.webp` into `assets/tables/`.
-- OPEN (art): the seven sin slots' lobby covers are framed screenshots (`table-covers.py`). Render a scene each from the sin's own symbols and backdrop. Same checks.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Star Pair, Pairing Up, Two Bag, Edge Walk, Walk and Rock Paper Scissors (flagship-covers.py).
 
@@ -17946,3 +17945,30 @@ RESULT (item 5): shipped. css/tileartskin.css; tools/assets/stars.py also render
 DONE session 1: Marble Race's glass marbles (tools/assets/cats-eye.py, css/marbleskin.css, a few lines in js/games/marbles.js; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): the dice-face and total buttons of Chuck-a-Luck, the face-count games and Two Dice Total as lacquer plaques.
+6. TAKEN bold-lovelace: Cluster Pop's and Pair Flip's shape pieces (characters) as cut stones: a rhombus, a star and a cross join cut-gems.py's three. Check: clusterpop.cjs, pairflip tests, screenshots at 390.
+RESULT (item 6): shipped. tools/assets/cut-gems.py `--set more` writes assets/pieces/cut-gems-more.webp; css/shapegemskin.css. clusterpop.cjs, pairflip.cjs and audit.cjs on the four routes exit 0. Chain React, Mirror Run and Domino Links still draw their shapes as characters beside a letter.
+
+
+TAKEN session 1 (2026-12-24): the dice-face and total buttons of the face-count games and Two Dice Total as lacquer plaques.
+DONE session 1: the number buttons (rank-tiles.py's pick-squares, css/numbtnskin.css). Chuck-a-Luck's printed felt boxes are left as they are (decided: they are the felt layout).
+
+TAKEN session 1 (2026-12-24): the purple option buttons (Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick, Twin Wheels) as lacquer plaques. Next: Frog Pond's lily pads.
+
+
+TAKEN galileo (2026-12-24): rendered lobby covers for the seven sin slots (flagship-covers.py).
+
+- RESULT galileo (2026-12-24): the seven sin covers are rendered (`flagship-covers.py` `SIN_SCENES`). `table-covers.py` and `.cjs` are gone; `save_cover` lives in `game-covers.py`.
+- OPEN (art): the seven sin machines' backdrops (`assets/bg-sin-*.webp`) are plain gradients with a few lines. Render each as a lit Blender set in its own color
+  (the `sin_stage` look of the covers), readable behind the reels at 390 px. Check: the backdrop capture at 390 and 1280 px, art-checks, smoke the seven routes.
+- OPEN (art): the sin reel symbols (`assets/sins/*.svg`) are flat vector next to the rendered covers. Render the same nine as 3D pieces from the cover scenes,
+  with their win glows. Check: symbols tell apart at reel size at 390 px, art-checks, smoke the seven routes (a small change in `js/games/sins.js` for the paths).
+7. TAKEN bold-lovelace (claimed and done in one pass, no other claim on these): jewels on Chain React, Mirror Run, Domino Links; lamps on Bit Flip; the star on Lattice Walk.
+RESULT: shipped. The three games wrap their shape in `<i class="gs">` (cross-lane.md); their five tests and audit.cjs on eight routes exit 0.
+
+
+TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
+
+DONE session 1: the option buttons (rank-tiles.py's nine(), css/choiceskin.css). For any further button: add its class to that sheet and to card-skin's selector.
+
+TAKEN session 1 (2026-12-24): Frog Pond's frog, lily pads and bank.
+8. TAKEN bold-lovelace (2026-12-24): Domino Chain tiles as rendered ivory dominoes and Multiplier Duo panels as rendered plaques.
