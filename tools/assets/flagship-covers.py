@@ -1042,8 +1042,8 @@ def token(glyph, loc, size=0.62):
         n = len(outline)
         verts = [(x, y, 0.2) for x, y in outline] + [(x, y, 0.0) for x, y in outline]
         faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
-        paint = material("arrow", (0.015, 0.42, 0.07) if up == 1 else (0.75, 0.012, 0.03), 0.42, coat=0.25, emit=0.08)
-        paint.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.25
+        paint = material("arrow", (0.015, 0.42, 0.07) if up == 1 else (0.75, 0.012, 0.03), 0.6, emit=0.08)
+        paint.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.04
         me = bpy.data.meshes.new("arrow")
         me.from_pydata(verts, [], faces)
         me.materials.append(paint)
@@ -1053,10 +1053,14 @@ def token(glyph, loc, size=0.62):
         bev.width = 0.05
         bev.segments = 3
     else:
-        cylinder((0, 0, 0.07), size, 0.14, material("ivory", (0.8, 0.76, 0.64), 0.35, coat=0.3), bevel=0.04)
+        ivory = material("ivory", (0.72, 0.68, 0.56), 0.6)
+        ivory.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.08
+        cylinder((0, 0, 0.07), size, 0.14, ivory, bevel=0.04)
         ring((0, 0, 0.142), size * 0.82, size * 0.06, gold_print())
         ink = (0.55, 0.004, 0.02) if glyph in "♥♦" else (0.012, 0.012, 0.016)
-        lettering(glyph, (0, 0, 0.146), size * 1.2, material("ink", ink, 0.4))
+        paint = material("ink", ink, 0.9)
+        paint.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0
+        lettering(glyph, (0, 0, 0.146), size * 1.2, paint)
     hold = bpy.data.objects.new("token", None)
     bpy.context.collection.objects.link(hold)
     for ob in set(bpy.data.objects) - before - {hold}:
@@ -1071,7 +1075,7 @@ def scene_hand(key):
     n = len(hand)
     felt_table(felt)
     gold = gold_print()
-    w, step, turn = {1: (1.9, 0, 0), 2: (1.66, 1.5, 0.11), 3: (1.45, 1.0, 0.22), 4: (1.22, 1.03, 0.11), 5: (1.14, 0.84, 0.12)}[n]
+    w, step, turn = {1: (1.9, 0, 0), 2: (1.66, 1.7, 0.09), 3: (1.45, 1.0, 0.22), 4: (1.22, 1.03, 0.11), 5: (1.14, 0.84, 0.12)}[n]
     back_y = 0.35 if touch in ("suits", "ride") else 0.0
     for i, face in enumerate(hand):
         k = i - (n - 1) / 2
@@ -1091,7 +1095,7 @@ def scene_hand(key):
             token(glyph, ((i - 1.5) * 1.12, -1.6, -0.2), size=0.42)
         chip_stacks(((colours[0], -3.2, -0.5, tall()), (colours[1], 3.2, -0.5, tall()), (colours[2], -3.0, 0.9, tall()), (colours[3], 3.0, 0.9, tall())))
     elif marks:
-        spots = ((-2.6, 0.35), (-2.45, -0.95), (2.6, 0.35), (2.45, -0.95)) if len(marks) == 4 else ((-2.45, -0.2), (2.45, -0.2))
+        spots = ((-2.6, 0.35), (-2.45, -0.95), (2.6, 0.35), (2.45, -0.95)) if len(marks) == 4 else ((-2.55, -0.2), (2.55, -0.2))
         for glyph, (x, y) in zip(marks, spots):
             token(glyph, (x, y, 0.0), size=0.5 if len(marks) == 4 else 0.62)
         chip_stacks(((colours[0], -3.05, 1.35, tall()), (colours[1], 3.05, 1.35, tall())))
