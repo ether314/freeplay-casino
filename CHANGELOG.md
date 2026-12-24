@@ -1,3 +1,9 @@
+## Features lane: break and reality-check screens (2026-12-24)
+
+- The "on a break", "out of tokens" and reality-check boxes are light like the rest of the site, with no dark patch behind the words.
+- The reality check's session line has its missing space, and says "1 round" for one.
+- On the break screen, "Back to lobby" comes after the message.
+
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
