@@ -88,7 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- The features check runs in under 320 s. Check: its own "seconds" line.
 - At 1920 wide, Arcade and Your numbers use the width without lines too long to read. Check: `wide`.
 
 
@@ -272,6 +271,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Features check time, measured and left alone (2026-12-24).** 405 s at six workers, under the 600 s a run is allowed.
+  Nine workers: 340 s; eight: one click timed out in `toastclear`, so six stays (a flaky check costs more than a minute).
+  Playing the card-fit games side by side took those two from 100 s to 33 s each and the whole run not at all (405 s):
+  the four cores are the limit. To go faster, cut waiting that burns CPU or split the run across machines.
 - **No round on a blank board (2026-12-24).** With pictures slow to arrive, Start worked and Whack-a-Gem, Gem Pairs, Gem
   Echo and others ran with nothing to see. Start now says "Getting the pictures…" until they are in (12 s at most, and a
   failed picture does not hold it). Each game names its skin's pictures in `preload`, because the skin stylesheets load
