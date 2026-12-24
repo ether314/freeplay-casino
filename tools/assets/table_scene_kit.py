@@ -15,6 +15,7 @@ import math
 import os
 import random
 import sys
+import time
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -128,11 +129,14 @@ class Kit:
         sc.cycles.device = "CPU"
         sc.cycles.samples = self.samples
         sc.cycles.use_denoising = False
-        sc.cycles.max_bounces = 6
-        sc.cycles.transmission_bounces = 6
+        sc.cycles.max_bounces = 4
+        sc.cycles.transmission_bounces = 4
+        sc.cycles.use_adaptive_sampling = True
+        sc.cycles.adaptive_threshold = 0.03
+        sc.render.use_persistent_data = False
         sc.cycles.sample_clamp_indirect = 4
         sc.render.film_transparent = False
-        sc.render.resolution_x, sc.render.resolution_y = 2 * W, 2 * H
+        sc.render.resolution_x, sc.render.resolution_y = W * 3 // 2, H * 3 // 2
         sc.render.image_settings.file_format = "PNG"
         sc.render.image_settings.color_mode = "RGB"
         sc.view_settings.view_transform = "Filmic"
@@ -192,6 +196,7 @@ class Kit:
         em.inputs["Color"].default_value = self.G.lin(color)
         em.inputs["Strength"].default_value = strength
         nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        m.cycles.emission_sampling = "NONE"  # a lamp is seen, not a light: sampling each one as a light costs time and noise
         return m
 
     def _lights(self):
@@ -221,9 +226,9 @@ class Kit:
         warm = ("#ffd27a", "#ffb04a", "#fff0c4")
         for i in range(12):
             x = -7.0 + i * 1.27 + self.rnd.uniform(-0.35, 0.35)
-            G.sphere(self.rnd.uniform(0.07, 0.13), self.glow_mat(warm[i % 3], self.rnd.uniform(4, 9)), (x, 5.6, self.rnd.uniform(0.35, 2.0)))
+            G.sphere(self.rnd.uniform(0.09, 0.17), self.glow_mat(warm[i % 3], self.rnd.uniform(1.6, 3.5)), (x, 5.8, self.rnd.uniform(0.35, 2.0)))
 
-    def camera(self, width=9.8, pitch=37.0, target=(0, 0.3, 0.85), focus=None, fstop=0.28):
+    def camera(self, width=9.8, pitch=37.0, target=(0, 0.3, 0.85), focus=None, fstop=0.14):
         bpy, V = self.bpy, self.Vector
         sc = bpy.context.scene
         if sc.camera:
@@ -507,7 +512,7 @@ class Kit:
         d = r * 0.7
         self.bar((x - d, y - d * 0.5, z - d * 0.82), (x + d, y + d * 0.5, z + d * 0.82), r * 0.12, red)
 
-    def trail(self, points, r=0.09, color="#ffe9a0", strength=2.6):
+    def trail(self, points, r=0.09, color="#ffc040", strength=1.3):
         """A streak of light behind a piece in the air."""
         G = self.G
         o = G.tube(points, r, self.glow_mat(color, strength))
@@ -523,12 +528,13 @@ def render(scenes, keys, out, samples):
     kit.G.bpy = bpy
     os.makedirs(out, exist_ok=True)
     for key in keys:
+        start = time.time()
         felt, build = scenes[key]
         kit.stage(felt, list(scenes).index(key) + 11)
         build(kit)
         bpy.context.scene.render.filepath = os.path.join(out, key + ".png")
         bpy.ops.render.render(write_still=True)
-        print("RENDERED", key, flush=True)
+        print("RENDERED", key, round(time.time() - start), flush=True)
 
 
 def main(scenes, folder, manifest):

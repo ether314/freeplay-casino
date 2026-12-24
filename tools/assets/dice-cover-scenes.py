@@ -65,11 +65,12 @@ def sicbo(K):
     G.ring(2.42, 0.11, G.gold(0.16), (0, 0, 0.38))
     for v, x, y, yaw in ((4, -1.2, 0.0, 18), (5, 0.15, -0.65, -8), (6, 1.25, 0.25, -24)):
         K.die(v, x, y, 1.3, yaw, z=1.08)
-    glass = G.mat("#eef6ff", 0.02, trans=1.0, ior=1.04)
-    R = 2.25
+    glass = G.mat("#dceeff", 0.02, trans=1.0, ior=1.18)
+    R = 1.75
     dome = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in range(0, 91, 6)]
-    G.lathe(dome + [(0.001, R - 0.03)], glass, (3.1, 1.6, 0.9), (0, 36, 0))
-    G.ring(R, 0.08, G.gold(0.18), (3.1, 1.6, 0.9), (0, 36, 0))
+    G.lathe(dome + [(0.001, R - 0.03)], glass, (3.25, 1.3, 0.75), (0, 40, 0))
+    G.ring(R, 0.08, G.gold(0.18), (3.25, 1.3, 0.75), (0, 40, 0))
+    G.sphere(0.26, G.gold(0.14), (3.25 + R * 0.66, 1.3, 0.75 + R * 0.79))
     K.chips(-3.6, -0.2, 6, "#1650c8")
     K.chips(-3.0, 0.9, 3, "#108040")
 
@@ -80,13 +81,13 @@ def chuckaluck(K):
     brass = G.gold(0.2)
     K.camera(10.0, 27, (0, 0.3, 1.9), (0, -0.4, 1.9))
     zc = 2.15
-    for x, rr in ((-2.5, 1.75), (0.0, 0.85), (2.5, 1.75)):
+    for x, rr in ((-2.5, 1.75), (0.0, 1.15), (2.5, 1.75)):
         G.ring(rr, 0.09, brass, (x, 0, zc), (0, 90, 0))
-    for i in range(12):
-        a = math.tau * (i + 0.5) / 12
+    for i in range(9):
+        a = math.tau * (i + 0.5) / 9
         c, sn = math.cos(a), math.sin(a)
-        K.bar((-2.5, 1.75 * c, zc + 1.75 * sn), (0, 0.85 * c, zc + 0.85 * sn), 0.035, brass)
-        K.bar((0, 0.85 * c, zc + 0.85 * sn), (2.5, 1.75 * c, zc + 1.75 * sn), 0.035, brass)
+        K.bar((-2.5, 1.75 * c, zc + 1.75 * sn), (0, 1.15 * c, zc + 1.15 * sn), 0.035, brass)
+        K.bar((0, 1.15 * c, zc + 1.15 * sn), (2.5, 1.75 * c, zc + 1.75 * sn), 0.035, brass)
     for x in (-3.0, 3.0):
         K.bar((x, 0, 0), (x, 0, zc), 0.15, brass)
         G.cyl(0.6, 0.2, G.walnut(), (x, 0, 0.1), round_=0.06)
@@ -94,7 +95,7 @@ def chuckaluck(K):
     K.bar((-3.0, 0, zc), (-2.5, 0, zc), 0.08, brass)
     K.bar((2.5, 0, zc), (3.0, 0, zc), 0.08, brass)
     K.die(5, -1.55, 0.0, 1.45, 25, "red", z=1.55, tip=(14, 22))
-    K.die(3, 0.05, -0.3, 1.0, -12, "red", z=1.95, tip=(-18, 10))
+    K.die(3, 0.05, -0.2, 1.15, -12, "red", z=2.3, tip=(-18, 10))
     K.die(6, 1.55, 0.0, 1.45, -28, "red", z=1.85, tip=(8, -18))
 
 
@@ -223,7 +224,7 @@ def sixsymbols(K):
                 K.bar((dx * s, -0.04 * s, 0.05), (0.04 * s, 0.27 * s, 0.05), 0.025 * s, G.lacquer("#1a7a20")).parent = holder
         else:  # the bell
             pts = [(-0.28, -0.14), (0.28, -0.14), (0.2, -0.05), (0.16, 0.16), (0.08, 0.26), (-0.08, 0.26), (-0.16, 0.16), (-0.2, -0.05)]
-            gold = G.mat("#e8a010", 0.25, metal=1.0)
+            gold = G.lacquer("#f0a800", 0.12)
             G.prism([(x * s, y * s) for x, y in pts], 0.06, gold, round_=0.02).parent = holder
             G.sphere(0.07 * s, gold, (0, -0.2 * s, 0.04)).parent = holder
         return holder
