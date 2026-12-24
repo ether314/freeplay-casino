@@ -301,8 +301,8 @@ export function recentIds() {
   }
 }
 export function rememberGame(id) {
+  const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
   try {
-    const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
     localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
     recentUnsaved = null;
   } catch {
