@@ -49,9 +49,18 @@ async function arcade(page, id) {
   // longer than a whole Quick Draw wait; the settle lets short flashes clear
   const { before, after } = await held(page, read, 1200, 6000);
   check(`${id}: the round stands still behind the check`, before === after);
+  // Any change counts, so a replay that ends where it began is still seen. The frame's own "Get ready" does not:
+  // it is written before the round is resumed.
+  await page.locator('.mg').evaluate((el) => {
+    window.mgMoved = false;
+    new MutationObserver((list) => {
+      const own = (n) => (n.nodeType === 1 ? n : n.parentElement).closest('.mg-voice, .mg-ready');
+      if (list.some((m) => !own(m.target))) window.mgMoved = true;
+    }).observe(el, { subtree: true, childList: true, attributes: true, characterData: true });
+  });
   await keepPlaying(page);
   await page.waitForTimeout(6000); // the get-ready beat, then a whole Quick Draw wait
-  check(`${id}: the round carries on once it is closed`, (await read()) !== after);
+  check(`${id}: the round carries on once it is closed`, await page.evaluate(() => window.mgMoved));
 }
 
 async function gemBreaker(page, id) {
