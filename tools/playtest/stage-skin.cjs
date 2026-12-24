@@ -198,6 +198,17 @@ server.listen(0, async () => {
   }
   ok('andar bahar and fan-tan: rail and cloth');
 
+  // Video poker's pay table sits in a rendered machine bezel (css/vpskin.css)
+  {
+    const page = await open('videopoker');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.vp-pays')).borderImageSource.includes('table/vp-bezel.webp'), null, { timeout: 5000 }).catch(() => fail('videopoker: the pay table has no bezel'));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/table/vp-bezel.webp'] !== 200) fail(`videopoker: assets/table/vp-bezel.webp came back ${page.hits['/assets/table/vp-bezel.webp']}`);
+    if (page.errs.length) fail(`videopoker: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('video poker: the machine bezel');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

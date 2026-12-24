@@ -3,6 +3,10 @@
 - "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
 - Importing a file that holds nothing new says so.
 
+## Art lane: a machine screen for Video Poker (2026-12-24)
+
+- Video Poker's pay table sits behind a rendered black, chrome and brass bezel, like the glass of a real machine.
+
 ## Art lane: Andar Bahar on a real table (2026-12-24)
 
 - Andar Bahar's cards lie on woven felt in the padded leather and mahogany rail.
