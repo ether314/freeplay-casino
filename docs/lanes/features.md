@@ -88,8 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- The features check runs in under 320 s. Check: its own "seconds" line.
-- At 1920 wide, Arcade and Your numbers use the width without lines too long to read. Check: `wide`.
 
 
 
@@ -272,12 +270,18 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Wide screens (2026-12-24).** At 1920 the two pages keep the site's 880 px column; two gray paragraphs ran to 90 to
+  106 characters a line and now stop at 75. Check: `wide`.
+- **Features check time, measured and left alone (2026-12-24).** 405 s at six workers, under the 600 s a run is allowed.
+  Nine workers: 340 s; eight: one click timed out in `toastclear`, so six stays (a flaky check costs more than a minute).
+  Playing the card-fit games side by side took those two from 100 s to 33 s each and the whole run not at all (405 s):
+  the four cores are the limit. To go faster, cut waiting that burns CPU or split the run across machines.
 - **No round on a blank board (2026-12-24).** With pictures slow to arrive, Start worked and Whack-a-Gem, Gem Pairs, Gem
   Echo and others ran with nothing to see. Start now says "Getting the pictures…" until they are in (12 s at most, and a
   failed picture does not hold it). Each game names its skin's pictures in `preload`, because the skin stylesheets load
   after the card is drawn: **a skin that gains a picture must add it there** (`slowskins` fails if not). Checks:
   `slowpics`, `slowskins`.
-- **Focus back on the Arcade card (2026-12-24).** Coming back from a game focuses its card and brings it into sight
+- **Focus back on the Arcade card (2026-12-24).** Coming back from a game focuses its card and brings it to the middle of the screen
   (cross-lane, `js/main.js`). README's section on levels and Your numbers tells of the day's changes, read against the
   page. Check: `arcadefocus`. Whole-lobby smoke 2026-12-24 06:34 UTC on `741ee2edf`: 500 routes, no errors.
 - **Game names lead to games (2026-12-24).** The chip history's "Where" and the "Closest to unlocking" goals link to
