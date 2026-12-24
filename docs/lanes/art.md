@@ -18008,3 +18008,4 @@ DONE session 1: Whack-a-Gem's brass wells (tools/assets/whack-pieces.py).
 
 TAKEN session 1 (2026-12-24): the racing lanes of Dice Race and Track Pick (rim, walnut lane, rods).
 DONE session 1: the racing lanes (tools/assets/race-lanes.py, css/racelaneskin.css).
+10. TAKEN bold-lovelace (2026-12-24): Dice Roll and Boost Dice: a rendered brass rail and a gold pointer that rides to the roll.
