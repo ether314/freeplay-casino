@@ -17911,3 +17911,5 @@ DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcard
 
 TAKEN session 1 (2026-12-24): the Calm/Wild risk toggles on every game that has them (rendered lacquer plaques).
 DONE session 1: the risk toggles (rank-tiles.py's toggle-plaques, css/riskskin.css, matches any button class containing -riskbtn).
+
+SMOKE session 1 (2026-12-24 08:50 UTC): whole lobby, strict, with the toggle plaques: every route clean (492 in the run; the 8 cut off by its 590 s limit replayed clean). Give the full run more than 10 minutes next time.
