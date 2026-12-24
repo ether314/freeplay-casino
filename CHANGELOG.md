@@ -1,3 +1,7 @@
+## Games lane: Roulette results for screen readers (2026-12-24)
+
+- A screen reader now announces the number and what you won after a Roulette spin.
+
 ## Games lane: a game that fails to load says so (2026-12-24)
 
 - If a game cannot be downloaded (a dropped connection), the screen now says so, with Try again and a way back, instead of staying blank.
