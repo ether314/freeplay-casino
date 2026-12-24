@@ -1,6 +1,6 @@
 # Plinko's board as rendered pictures (art lane, 2026-12-24): a felt backdrop (its brass rim is CSS), a brass peg stud and a bucket plate. The
 # pictures replace the flat navy board and the white dots; the ball, the paths and every payout stay as js/games/plinko.js draws them.
-# The bucket plate is grey: css/plinko.css multiplies it by each bucket's own colour, so the yellow-to-red row keeps its colours.
+# The bucket plate is white to grey: css/plinko.css multiplies it by each bucket's own colour, so the yellow-to-red row keeps its colours.
 #
 #   python3 -I tools/assets/plinko_board.py [--out DIR]     (writes plk-felt.webp, plk-peg-brass.webp and plk-bucket.webp; default assets/pieces)
 import math
@@ -73,7 +73,7 @@ def peg(size=48):
 
 
 def bucket(w=160, h=160):
-    """A grey slot plate with a lit lip, a rounded body and a shadowed floor. The page multiplies it by the bucket's colour."""
+    """A slot plate with a rounded body and a shadowed floor. The page multiplies it by the bucket's colour, so any grey darkens that colour."""
     s_w, s_h = w * SS, h * SS
     img = Image.new("RGBA", (s_w, s_h), (0, 0, 0, 0))
     px = img.load()
@@ -82,7 +82,7 @@ def bucket(w=160, h=160):
     ImageDraw.Draw(body).rounded_rectangle((0, 0, s_w - 1, s_h - 1), radius=rad, fill=255)
     for y in range(s_h):
         t = y / (s_h - 1)
-        g = int(round(255 - 70 * t ** 1.4))  # lit at the top, shaded toward the floor
+        g = int(round(255 - 70 * max(0.0, (t - 0.78) / 0.22)))  # white behind the label, shaded only at the floor: the black labels keep 4.5:1
         for x in range(s_w):
             px[x, y] = (g, g, g, 255)
     img.putalpha(body)
