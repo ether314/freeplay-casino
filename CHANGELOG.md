@@ -4,6 +4,10 @@
 - The reality check's session line has its missing space, and says "1 round" for one.
 - On the break screen, "Back to lobby" comes after the message.
 
+## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
+
+- On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.

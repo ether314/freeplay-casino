@@ -17756,3 +17756,4 @@ TAKEN bold-lovelace (2026-12-24): the daily chest (.pg-chest, .pg-chest-fx) and 
 DONE session 1: the achievement medals (tools/assets/pg-medals.py, css/medalskin.css; check: stage-skin --only felt). Next for session 1: flat pieces away from the progress page (the chest and rank coins are bold-lovelace's).
 
 TAKEN session 1 (2026-12-24): the card shoe and discard tray on the felt card games (.felt on wide screens).
+DONE session 1: card shoe and discard tray (tools/assets/table-props.py, css/shoeskin.css, wide screens only; check: stage-skin --only felt). Next for session 1: a dealer's chip tray and a dealer button, same places.
