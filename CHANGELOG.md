@@ -3,6 +3,10 @@
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
 - Let It Ride Boost lists all its pays instead of pointing at "the usual table".
 
+## Art lane: metal gears (2026-12-24)
+
+- Gear Train and its Boost turn rendered gold, silver and copper gears, struck like coins with a ring of beads and a dark hub for the tooth count.
+
 ## Art lane: gold bullion and silver coins (2026-12-23)
 
 - New rendered art: struck gold and silver coins, a stamped gold bar, coin stacks and a treasure hoard (our own designs).
