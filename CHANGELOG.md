@@ -2,6 +2,10 @@
 
 - Your numbers can show the chip history of one table at a time, with the new "Where" picker.
 
+## Art lane: lacquer step pills (2026-12-24)
+
+- The round bars in Bracket and the step and rider pills in Elevator Stops, Water Jugs and Bit Flip are lacquer tabs in gold rims.
+
 ## Games lane: Pack Rip plays through by keyboard (2026-12-24)
 
 After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
