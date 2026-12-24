@@ -27,6 +27,10 @@
 
 - Long notes on Arcade and Your numbers wrap sooner on a wide screen.
 
+## Art lane: cut stones on the gem covers (2026-12-24)
+
+- The lobby pictures for Mines, Gem Catch, Whack-a-Gem and Bracket Pick show faceted, sparkling stones.
+
 ## Features lane: no blank boards on a slow connection (2026-12-24)
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
