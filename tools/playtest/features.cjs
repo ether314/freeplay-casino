@@ -185,6 +185,8 @@ async function cardsAt(t, size) {
       const have = await page.evaluate(() => ['coin-silver', 'bar', 'hoard'].filter((n) => performance.getEntriesByType('resource').some((e) => e.name.endsWith(`/bullion/${n}.webp`))));
       t.check(`${id}: the coins a great round throws are there before it starts`, have.length === 3, have.join(', '));
     }
+    // the round begins at Start, which opens once the game's skin and pictures are in
+    await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 15000 });
     const asked = [];
     page.on('request', (r) => asked.push(new URL(r.url()).pathname));
     await start(page);
@@ -4450,6 +4452,26 @@ const scenarios = {
     await page.waitForSelector('.pg-page');
     const fresh = await read();
     t.check('a reload starts afresh', fresh.filter === 'filter-all' && !fresh.locked && fresh.days === 7, JSON.stringify(fresh));
+  },
+
+  async slowsheet(t) {
+    // A game's skin stylesheet that is slow to arrive holds Start too: the board must not change its look mid-round.
+    for (const [game, sheet, part] of [['strike', 'strikeskin', '.hs-gauge'], ['reaction', 'reactionskin', '.qd-pad'], ['dig', 'gemdigskin', '.gd-cell']]) {
+      const page = await t.page({ seed: {} });
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      await page.route((u) => u.pathname.endsWith(`/css/${sheet}.css`), async (route) => { await gate; route.continue().catch(() => {}); });
+      await page.goto(`${t.base.replace(/\/$/, '')}/#/${game}`, { waitUntil: 'domcontentloaded' });
+      const button = page.locator('.mg-overlay .btn-primary');
+      await button.waitFor();
+      await page.waitForTimeout(700);
+      t.check(`${game}: Start waits for the skin`, await button.isDisabled(), await button.textContent());
+      release();
+      await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
+      const skinned = await page.evaluate(([name, sel]) => [...document.styleSheets].some((s) => s.href?.endsWith(`/css/${name}.css`)) && getComputedStyle(document.querySelector(sel)).backgroundImage, [sheet, part]);
+      t.check(`${game}: and opens with it on`, /url\(/.test(String(skinned)), String(skinned).slice(0, 120));
+      await page.context().close();
+    }
   },
 
   async echolead(t) {

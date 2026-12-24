@@ -261,6 +261,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Start waits for the skin stylesheet too (2026-12-24).** Under load, `strikeskin.css` was asked for as the round began,
+  so the board could change its look mid-round. `frame.js` now waits for the game's skin (`SKINS`, the same file
+  `js/card-skin.js` loads) and then for the pictures it names. **A new mini-game skin file goes in `SKINS`.** Check:
+  `slowsheet`; `cardsfit` now starts counting requests once Start is open.
 - **Your numbers remembers your choices (2026-12-24).** History filter and reach, the "Your games" sort, the achievement
   boxes and the "Show all" lists now stay through a visit to a game (a reload starts afresh), now that rows there link to
   games. Check: `filterkept`. Dropped from the same batch: Arcade and lobby counts already ignore unknown ids; a link on
