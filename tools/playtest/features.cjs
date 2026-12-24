@@ -4042,6 +4042,51 @@ const scenarios = {
     t.check('right and middle clicks drop nothing; a left click drops', after === before && (await count()) > before, JSON.stringify({ before, after, then: await count() }));
   },
 
+  async historylapse(t) {
+    // The chosen "Where" goes back to Everywhere when its last move leaves the kept history, here from another tab.
+    const history = [{ t: Date.UTC(2026, 2, 2, 9), k: 'bet', g: 'dice', a: 100, b: 9000 }, ...Array.from({ length: 30 }, (_, i) => ({ t: Date.UTC(2026, 2, 2, 10, i), k: 'bet', g: 'slots', a: 100, b: 8000 }))];
+    const page = await t.page({ seed: { history } });
+    await open(page, t.base, '#/progress');
+    await page.getByLabel('Where').selectOption('dice');
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    await other.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1')); s.history = s.history.filter((e) => e.g !== 'dice'); s.history.push({ t: Date.now(), k: 'claim', a: 100, b: 9100 }); localStorage.setItem('freeplay.v1', JSON.stringify(s)); });
+    await page.bringToFront();
+    await page.waitForTimeout(500);
+    const got = await page.evaluate(() => ({ value: document.querySelector('.pg-where-pick')?.value, rows: document.querySelectorAll('.pg-history tbody tr').length }));
+    t.check('it lapses to Everywhere and the list is back', got.value === '' && got.rows > 20, JSON.stringify(got));
+  },
+
+  async screentitles(t) {
+    // The browser tab names Arcade and Your numbers, also after a mini-game.
+    const page = await t.page({ seed: {} });
+    const seen = [];
+    for (const route of ['arcade', 'whack', 'arcade', 'progress', 'dig', 'progress', '']) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForTimeout(150);
+      seen.push([route, await page.title()]);
+    }
+    const ok = seen.every(([r, x]) => (r === 'arcade' ? /Arcade/.test(x) : r === 'progress' ? /Your numbers/.test(x) : r === 'whack' ? /Whack-a-Gem/.test(x) : r === 'dig' ? /Gem Dig/.test(x) : !/Arcade|Your numbers|Gem Dig/.test(x)));
+    t.check('each screen names itself in the tab', ok, JSON.stringify(seen));
+  },
+
+  async jumpsideways(t) {
+    // On a phone held sideways, each jump button brings its part to the screen, clear of the header.
+    const page = await t.page({ seed: { xp: 900 } });
+    await page.setViewportSize({ width: 844, height: 390 });
+    await open(page, t.base, '#/progress');
+    const bad = [];
+    for (const [label, sel] of [['Today', '.pg-today'], ['Trophies', '.pg-h3:text-matches("^Achievements")'], ['Games', '.pg-h3:text-is("Your games")'], ['History', '.pg-h3:text-is("Chip history")'], ['Settings', '.pg-h3:text-is("Settings")']]) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.locator(`[data-k="jump-${label}"]`).click();
+      await page.waitForTimeout(900);
+      const target = await page.locator(sel).first().boundingBox();
+      const header = await page.evaluate(() => Math.round(Math.max(0, document.querySelector('.topbar').getBoundingClientRect().bottom)));
+      if (!(target && target.y >= header - 2 && target.y < 300)) bad.push([label, Math.round(target?.y), header]);
+    }
+    t.check('every jump lands in view under the header', bad.length === 0, JSON.stringify(bad));
+  },
+
   async breakarcade(t) {
     // A break closes the whole floor: every free mini-game says so at Start and plays nothing. Your numbers stays open.
     const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });

@@ -88,6 +88,14 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- Gem Echo's rounds can be replayed by eye with sound off: each pad's flash is distinct enough without color. Check:
+  `echoshape`, the lit pad differs by more than hue.
+- Stack Tower's perfect run shows its length on the result card. Check: extend `stackpill`.
+- Your numbers says the day the history begins ("kept since Mar 2"), so a short list is not mistaken for all of it.
+  Check: `historysince`.
+- The weekly challenges' finished ones stay legible: claimed rows move below the open ones. Check: `weeklyorder`.
+- A level's title change is named on the result card that reached it, with pop-ups quiet too. Check: `titlecard`.
+
 
 
 
@@ -266,6 +274,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Three more behaviors proved (2026-12-24).** A "Where" choice lapses when its last move leaves the history
+  (`historylapse`); Arcade and Your numbers name themselves in the browser tab (`screentitles`); each jump button lands
+  under the header on a phone held sideways (`jumpsideways`). All already worked.
 - **A right click no longer drops a slab (2026-12-24).** Stack Tower took any mouse button on its board; the other games
   take only the primary one. Check: `stackclick`, which fails without the fix.
 - **An import while a round runs (2026-12-24).** The round lands on top of the imported records (`importmidround`).
