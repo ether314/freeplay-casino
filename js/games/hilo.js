@@ -8,6 +8,9 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RTP, odds, payoutFor } from './hilo-math.js';
+
+// rounded down, so the multiple on screen is never more than what is paid
+const times = (m) => (Math.floor(m * 100 + 1e-9) / 100).toFixed(2) + '×';
 import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
@@ -71,8 +74,8 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
     if (playing) {
       const hi = odds(current.rank, 'higher', rtp);
       const lo = odds(current.rank, 'lower', rtp);
-      higherMult.textContent = hi.pWin ? hi.mult.toFixed(2) + '×' : 'no chance';
-      lowerMult.textContent = lo.pWin ? lo.mult.toFixed(2) + '×' : 'no chance';
+      higherMult.textContent = hi.pWin ? times(hi.mult) : 'no chance';
+      lowerMult.textContent = lo.pWin ? times(lo.mult) : 'no chance';
       higherBtn.disabled = hi.pWin === 0;
       lowerBtn.disabled = lo.pWin === 0;
     }

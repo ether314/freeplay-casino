@@ -20,6 +20,9 @@
 //                second card) for any other difference, else SAME. Exit 1 on TWICE, OVERPAY or ERROR.
 //   --rotate     instead of leaving, turn the phone sideways and back and switch away and back in the middle of the round (390x844), and
 //                compare with the same seeded round left alone: DIFF when the stake or the end balance differs. Exit 1 on DIFF or ERROR.
+//   --listed     instead of leaving, play until six rounds have paid and check each one's multiple (all that came back over all that was staked)
+//                appears on the game's screen or in its Paytable, as "N×" or "N to 1". LISTED, OVERSTATED (a shown multiple is more than was paid), else UNLISTED with the unexplained multiples: read
+//                by hand (two bets or several lines add up to a multiple no table lists). NOBET, NOWIN. Exit 1 on OVERSTATED or ERROR.
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
 // LOST line on them by hand.
@@ -352,8 +355,59 @@ async function moneyCheck(browser, base, id) {
   } finally { await ctx.close(); }
 }
 
+// --listed: what a paying round returned, as a multiple of the stake, must be a number the game shows.
+const shown = () => {
+  const text = [document.querySelector('main .game'), ...document.querySelectorAll('.modal-backdrop')].map((e) => e?.innerText || '').join(' \n ');
+  const out = [];
+  for (const m of text.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*×|×\s*(\d[\d,]*(?:\.\d+)?)/g)) out.push(Number((m[1] || m[2]).replace(/,/g, '')));
+  for (const m of text.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(?:to|:)\s*1\b/g)) out.push(Number(m[1].replace(/,/g, '')) + 1);
+  return out;
+};
+async function listedCheck(browser, base, id) {
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  const seen = new Set();
+  const paid = new Map(); // multiple -> the seed that paid it
+  const rounds = []; // every paying round, in hundredths
+  const collect = async () => { for (const n of await page.evaluate(shown)) seen.add(n); };
+  const t0 = Date.now();
+  try {
+    await collect();
+    if (await page.evaluate(() => { const b = [...document.querySelectorAll('main .game button, main .game a')].find((x) => /paytable|pay table/i.test(x.textContent)); b?.click(); return !!b; })) {
+      await page.waitForTimeout(250);
+      await collect();
+      await page.evaluate(() => document.querySelectorAll('.modal-backdrop button').forEach((b) => /close|ok|got it/i.test(b.textContent) && b.click()));
+      await page.evaluate(() => document.querySelectorAll('.modal-backdrop').forEach((d) => d.remove()));
+    }
+    let paying = 0;
+    for (let seed = 1; seed <= 80 && paying < 6 && Date.now() - t0 < 120000; seed++) {
+      await page.evaluate(() => { window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance(); });
+      if (!(await placeStake(page, id, seed))) { if (seed === 1) return { id, verdict: 'NOBET' }; break; }
+      await collect();
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) { await sleep(20); const r = await step(page, null, 8000, true); if (r.done) finished = true; else if (r.timeout) break; else await collect(); }
+      if (!finished) break;
+      await sleep(80);
+      await collect();
+      const d = await page.evaluate(() => ({ stake: window.__lc.wagered() - window.__w0, net: window.__lc.balance() - window.__b0 }));
+      const back = d.stake + d.net;
+      if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+      if (back > 0 && d.stake > 0 && back !== d.stake) { paying++; const x = Math.round((back / d.stake) * 100) / 100; if (!paid.has(x)) paid.set(x, seed); rounds.push({ x, back, stake: d.stake, seed }); }
+    }
+    if (!paid.size) return { id, verdict: 'NOWIN' };
+    // the number on screen must not be more than what was paid (a multiple rounded up)
+    const near = (x) => [...seen].filter((n) => Math.abs(n - x) < 0.0051);
+    const short = rounds.find((r) => near(r.x).length && near(r.x).every((n) => n * r.stake - r.back > 1.0001));
+    if (short) return { id, verdict: 'OVERSTATED', note: `seed ${short.seed}: staked ${short.stake}, got ${short.back}, the screen says ${near(short.x).join(' or ')}×` };
+    const unlisted = [...paid].filter(([x]) => ![...seen].some((n) => Math.abs(n - x) < 0.0051));
+    return unlisted.length
+      ? { id, verdict: 'UNLISTED', note: `paid ${unlisted.map(([x, seed]) => `${x}× (seed ${seed})`).join(', ')}; shows ${[...seen].sort((a, b) => a - b).slice(0, 14).join(' ')}` }
+      : { id, verdict: 'LISTED', note: `${[...paid.keys()].join(' ')}` };
+  } finally { await ctx.close(); }
+}
+
 async function check(browser, base, id) {
   if (opt.money) return moneyCheck(browser, base, id);
+  if (opt.listed) return listedCheck(browser, base, id);
   if (opt.break) return breakCheck(browser, base, id);
   if (opt.double) return doubleCheck(browser, base, id);
   if (opt.rotate) return rotateCheck(browser, base, id);
@@ -442,6 +496,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });
