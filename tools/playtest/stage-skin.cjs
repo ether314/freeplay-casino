@@ -425,6 +425,23 @@ server.listen(0, async () => {
   }
   ok('bracket: the seed plaques');
 
+  // The Calm/Wild toggles are lacquer plaques, gilt when chosen, on every game that has them (css/riskskin.css)
+  for (const route of ['colorruns', 'headsrow', 'combolock']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/riskskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/riskskin.css did not load`));
+    const read = () => page.evaluate(() => [...document.querySelectorAll('.game button[class*="-riskbtn"]')].map((e) => { const s = getComputedStyle(e); return s.backgroundImage.includes('pieces/toggle-plaques.webp') && s.backgroundPositionX === (e.getAttribute('aria-checked') === 'true' ? '100%' : '0px'); }));
+    let state = await read();
+    if (state.length < 2 || state.includes(false)) fail(`${route}: toggles read ${JSON.stringify(state)}`);
+    await page.locator('.game button[class*="-riskbtn"]').nth(1).click();
+    state = await read();
+    if (state.includes(false)) fail(`${route}: after choosing the second, toggles read ${JSON.stringify(state)}`);
+    await page.waitForTimeout(200);
+    if (page.hits['/assets/pieces/toggle-plaques.webp'] !== 200) fail(`${route}: assets/pieces/toggle-plaques.webp came back ${page.hits['/assets/pieces/toggle-plaques.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('colorruns, headsrow, combolock: the risk toggles');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

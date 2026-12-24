@@ -17929,4 +17929,9 @@ RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in 
 - OPEN (art): the seven sin slots' lobby covers are framed screenshots (`table-covers.py`). Render a scene each from the sin's own symbols and backdrop. Same checks.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Star Pair, Pairing Up, Two Bag, Edge Walk, Walk and Rock Paper Scissors (flagship-covers.py).
+
+DONE session 1: the risk toggles (rank-tiles.py's toggle-plaques, css/riskskin.css, matches any button class containing -riskbtn).
+
+SMOKE session 1 (2026-12-24 08:50 UTC): whole lobby, strict, with the toggle plaques: every route clean (492 in the run; the 8 cut off by its 590 s limit replayed clean). Give the full run more than 10 minutes next time.
+
 - RESULT galileo (2026-12-24): the six drawn covers are rendered (`flagship-covers.py` `PIECE_SCENES`); `card-hands.py` and `card-covers.py` are gone.
