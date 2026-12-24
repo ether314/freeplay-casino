@@ -31,7 +31,7 @@ async function paintCompare(page) {
     const tcs = getComputedStyle(track), bcs = getComputedStyle(track, '::before');
     const bandTop = parseFloat(tcs.borderTopWidth) + parseFloat(tcs.paddingTop) + parseFloat(bcs.marginTop);
     const lanes = [...track.querySelectorAll('.hr-lane')].map((l) => { const r = l.getBoundingClientRect(); return [(r.top - tr.top) * k, (r.bottom - tr.top) * k]; });
-    return { bandTop: bandTop * k, bandBottom: (bandTop + parseFloat(bcs.height)) * k, lanes };
+    return { k, bandTop: bandTop * k, bandBottom: (bandTop + parseFloat(bcs.height)) * k, lanes };
   });
   await page.evaluate(() => { const s = document.createElement('style'); s.id = 'band-probe'; s.textContent = '.hr-track::before{visibility:hidden !important}'; document.head.appendChild(s); });
   const off = (await page.locator('.hr-track').screenshot({ animations: 'disabled' })).toString('base64');
@@ -56,7 +56,7 @@ async function paintCompare(page) {
     return {
       w, h,
       band: changed(geo.bandTop + 4, geo.bandBottom - 4),
-      gap: geo.lanes.length ? changed(geo.bandBottom + 1, geo.lanes[0][0] - 1) : 0,
+      gap: geo.lanes.length ? changed(geo.bandBottom + geo.k, geo.lanes[0][0] - geo.k) : 0,
       lanes: geo.lanes.map(([t, bt]) => changed(t + 3, bt - 3)),
     };
   }, { on, off, geo });
