@@ -17997,3 +17997,4 @@ TAKEN session 1 (2026-12-24): the bet-choice buttons of the dice, coin and walk 
 DONE session 1: the dice, coin and walk games' choices (css/pickplaqueskin.css).
 
 TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells (assets/whack/holes.webp).
+DONE session 1: Whack-a-Gem's brass wells (tools/assets/whack-pieces.py).
