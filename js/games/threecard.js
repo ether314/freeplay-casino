@@ -1,7 +1,7 @@
 // Three Card Poker: an ante, then fold or play (a bet equal to the ante) against the dealer's three cards. The rules and the
 // odds are in tcp-rules.js and tools/simulate-tcp.mjs: the return is 97.99% with the suggested play rule (play on Queen-6-4
 // or better, otherwise fold) and the ante bonus included. The whole hand is decided first, then shown in turn.
-import { h, sleep, fmt, toast, onSpace, CURRENCY } from '../ui.js';
+import { h, sleepHere, fmt, toast, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -109,11 +109,11 @@ export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
     for (let i = 0; i < 3; i++) {
       playerRow.cards.children[i].replaceWith(cardEl(0, true, 'Your'));
       sfx('card');
-      await sleep(DEAL_MS);
+      await sleepHere(DEAL_MS, () => !dead);
       if (dead) return;
       dealerRow.cards.children[i].replaceWith(cardEl(0, true));
       sfx('card');
-      await sleep(DEAL_MS / 2);
+      await sleepHere(DEAL_MS / 2, () => !dead);
       if (dead) return;
     }
     // your three cards turn over together; from here leaving folds the hand: the ante is lost, the bonus still pays
@@ -152,11 +152,11 @@ export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
     for (let i = 0; i < 3; i++) {
       dealerRow.cards.children[i].replaceWith(cardEl(hand.dealer[i]));
       sfx('card');
-      await sleep(DEAL_MS / 2);
+      await sleepHere(DEAL_MS / 2, () => !dead);
       if (dead) return;
     }
     dealerRow.name.textContent = handName(hand.dealer);
-    await sleep(200);
+    await sleepHere(200, () => !dead);
     if (dead) return;
 
     const stakeSpent = played ? 2 * ante : ante;

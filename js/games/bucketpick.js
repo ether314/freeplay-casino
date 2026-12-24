@@ -1,7 +1,7 @@
 // Bucket Pick: a ball will fall through four rows of pegs into one of five buckets. Press Deal, tap the bucket you want, and watch the ball bounce left or right at each peg. A bucket reached by n of the 16 equally
 // likely paths pays 15.36 / n (15.36x for an end bucket, 3.84x next to it, 2.56x in the middle), so every bucket returns 96.0000%, exact over the 16 paths (tools/simulate-bucketpick.mjs). Shared with the
 // player-favored Boost (js/games/bucketpick-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -100,20 +100,20 @@ export function mountBuckets(root, ctx, { pays, title, pct }) {
     owe(ret);
     let rights = 0;
     for (let r = 0; r < ROWS; r++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 230, () => !dead);
       if (dead) return;
       rights += bounces[r];
       place(rights, r + 1); // bounce off this row's peg to the left or right
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 230, () => !dead);
     if (dead) return;
     place(rights, ROWS);
     ball.style.top = '150px';
     const landed = bucketOf(path);
     const win = landed === b;
     buckets[landed].classList.add('landed');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 300, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

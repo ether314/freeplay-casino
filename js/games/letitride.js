@@ -2,7 +2,7 @@
 // third card you ride or withdraw the first bet; after the fourth card, the second bet. The third bet always stays. The best
 // five-card hand pays every bet that stayed; a withdrawn bet returns its stake. The rules and the pays are in letitride-math.js,
 // and tools/simulate-letitride.mjs checks the return under the house's suggested strategy (96.6597% on the base).
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -115,12 +115,12 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
     for (let i = 0; i < 3; i++) {
       if (!reducedMotion()) {
         sfx('tick');
-        await sleep(ROLL_MS / 2);
+        await sleepHere(ROLL_MS / 2, () => !dead);
         if (dead) return;
       }
       showCard(player[i], cards[i]);
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
       if (dead) return;
     }
 
@@ -139,7 +139,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       paint();
       showCard(community[0], cards[3]);
       sfx('flip');
-      await sleep(ROLL_MS);
+      await sleepHere(ROLL_MS, () => !dead);
       if (dead) return;
       const suggestion = ridesSecond(cards.slice(0, 4)) ? 'ride' : 'withdraw';
       state = 'second';
@@ -152,7 +152,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       paint();
       showCard(community[1], cards[4]);
       sfx('flip');
-      await sleep(ROLL_MS);
+      await sleepHere(ROLL_MS, () => !dead);
       if (dead) return;
       resolve();
     }

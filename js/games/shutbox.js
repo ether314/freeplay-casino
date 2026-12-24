@@ -1,7 +1,7 @@
 // Shut the Box: after each roll, close open tiles that add up to it; the game ends when nothing does, and a low total left open pays. The stake is taken
 // at Play and the dice are drawn as the game goes. A player who leaves mid-game has it finished by the plain rule (close the largest tile that fits), so
 // the stake is never lost. Rules and pays are in shutbox-math.js; tools/simulate-shutbox.mjs solves the return.
-import { h, fmt, sleep, toast, reducedMotion, onSpace, isModalOpen } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace, isModalOpen } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -146,14 +146,14 @@ export function mountShutBox(root, ctx, { pays, title, subtitle, note }) {
     if (!quick) {
       sfx('tick');
       paintDice(dice.map(() => 1 + randInt(6)), true);
-      await sleep(isTurbo() ? 180 : 420);
+      await sleepHere(isTurbo() ? 180 : 420, () => !dead);
       if (dead || at !== turn) return;
     }
     paintDice(dice);
     const subs = options(mask, sum).sort((a, b) => tilesOf(a).length - tilesOf(b).length || b - a);
     if (!subs.length) {
       message.textContent = `You rolled ${sum}. Nothing fits.`;
-      if (!quick) await sleep(700);
+      if (!quick) await sleepHere(700, () => !dead);
       if (dead || at !== turn) return;
       return end(sum, settled);
     }
