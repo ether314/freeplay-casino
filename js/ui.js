@@ -199,13 +199,18 @@ export function onSpace(fn) {
 let focusOwner = null;
 let pendingFocus = null;
 document.addEventListener('focusin', (e) => { focusOwner = e.target; }, true);
-new MutationObserver((records) => {
-  for (const r of records) {
-    const el = r.target;
-    if (el.disabled && el === focusOwner && (document.activeElement === el || document.activeElement === document.body)) pendingFocus = el;
-    else if (!el.disabled && el === pendingFocus) {
-      pendingFocus = null;
-      if (document.activeElement === document.body) el.focus({ preventScroll: true });
-    }
-  }
-}).observe(document.body, { attributes: true, attributeFilter: ['disabled'], subtree: true });
+// Games item 49: the same for a control that is hidden for the round (Hi-Lo's Deal, Scratch's Buy card) instead of disabled. When the
+// control that had focus stays hidden (a Higher or Lower call at the end of a round), focus goes to the game's main button.
+const gone = (el) => el.disabled || !!el.closest('[hidden]');
+new MutationObserver(() => {
+  const onPage = document.activeElement === document.body;
+  if (focusOwner && gone(focusOwner) && (onPage || document.activeElement === focusOwner)) pendingFocus = focusOwner;
+  if (!pendingFocus) return;
+  if (!pendingFocus.isConnected) { pendingFocus = null; return; }
+  let el = pendingFocus;
+  if (el.closest('[hidden]')) el = el.closest('.game')?.querySelector('.btn-primary.big, .btn-spin');
+  if (!el || gone(el)) return;
+  if (el === pendingFocus && document.activeElement === el) return; // not dropped yet: the browser blurs a hidden control a little later
+  pendingFocus = null;
+  if (document.activeElement === document.body) el.focus({ preventScroll: true });
+}).observe(document.body, { attributes: true, attributeFilter: ['disabled', 'hidden'], subtree: true });

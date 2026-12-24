@@ -916,4 +916,13 @@ with a generic margin rule pushed about 100 other games off by 2 to 4 px: the fu
 (44) DONE, no fault: Boost games carry the base game's class, so `.xxxboost` selectors are unused duplicates; rules naming `.chuckaluck`,
 `.sixsymbols`, `.gemhd`, `.greed` never match, but those games fit sideways (568x320 too) and their contrast audit is clean.
 (45) DONE, no change: `--narrow` 481 FITS + 18 NOBET; `--meddle` 467 LOCKED, 13 SAME, 18 NOBET, 1 DIFF (crashboost cash-out timing, as before).
-Next: (46) upright small phones (375x667): is the main button on the first screen (`landscape-check --viewports 375x667`)?
+(46) DONE, no change: at 375x667 only Keno's Play is below the first screen (with its Boost), which UI-W336 decided (a pinned bar
+covered the board).
+(47) DONE, all clean: 238 `simulate-*.mjs` pass; return-text (header, Paytable, lobby), name, title, dialog-widow and focus-return checks: 0.
+(48) DONE, no fault: `leave-check --announce` (new): 481 games put the outcome into a live region that was there before the deal, none
+chatty; 18 free mini-games take no stake.
+(49) DONE: `leave-check --focus` (new): Hi-Lo and Scratch (and Boosts) dropped keyboard focus because they hide their button; fixed
+in `js/ui.js`. 478 KEPT; roulette needs chips again and packrip waits on its card dialog, so neither is driven this way. Whole-lobby
+smoke and `money-edges` pass.
+(50) DONE: Roulette moves focus to Repeat last after a spin (fine); Pack Rip dropped it after the fifth card, now on Rip another.
+Next: (51) dialogs opened from inside a game (pack card viewer, set picker): does Escape give focus back to what opened them?

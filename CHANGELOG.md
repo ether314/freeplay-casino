@@ -1,3 +1,23 @@
+## Features lane: chip history by table (2026-12-24)
+
+- Your numbers can show the chip history of one table at a time, with the new "Where" picker.
+
+## Games lane: Pack Rip plays through by keyboard (2026-12-24)
+
+After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
+
+## Art lane: real mirrors in Mirror Maze (2026-12-24)
+
+- The mirrors are rendered silvered glass in brass frames, and glow when the beam strikes them.
+
+## Art lane: lacquer tabs on Symmetry Grid (2026-12-24)
+
+- The six symmetry tiles are dark lacquer tabs in gold rims, lit like a lamp when the grid has that symmetry.
+
+## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
+
+After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.
+
 ## Features lane: small phones and large text (2026-12-24)
 
 - On the narrowest phones, the daily rows on Your numbers are easier to read.
@@ -11,9 +31,17 @@
 
 - With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.
 
+## Art lane: enamel discs on Dial Window's sectors (2026-12-24)
+
+- The twelve sectors are rendered enamel discs in brass bezels: violet waiting, gold as the light runs, green or iron at the end.
+
 ## Art lane: brass keys on Combo Lock's dials (2026-12-24)
 
 - The up and down buttons are rendered brass keys with faceted gold arrows.
+
+## Art lane: Ring Echo's wheel looks like a wheel (2026-12-24)
+
+- The turning face was twelve plain color wedges. It now has brass dividers with a pin at each, a shade toward the rim and the Lucky Wheel's rendered crystal over it.
 
 ## Features lane: a result is said once (2026-12-24)
 

@@ -443,6 +443,8 @@ export function mount(root, ctx) {
       busy = false;
       phase = 'done';
       paint();
+      // the last card stops being a button as it turns: the keyboard moves on to "Rip another" instead of the top of the page
+      if (!isModalOpen() && (document.activeElement === document.body || stage.contains(document.activeElement))) mainBtn.focus({ preventScroll: true });
     }
   }
 

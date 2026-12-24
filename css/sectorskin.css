@@ -1,0 +1,7 @@
+/* Dial Window's sectors are enamel discs in brass bezels (art lane, 2026-12-24; assets/pieces/sector-discs.webp, tools/assets/sector-discs.py): violet
+   while they wait, gold as the light runs round, green or iron at the end. The teal ring still marks your window. */
+html body .game .dwn-sector { border: 0; background: url('../assets/pieces/sector-discs.webp') 0 0 / 400% 100% no-repeat; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
+html body .game .dwn-sector.hot { background-position-x: 33.333%; }
+html body .game .dwn-sector.won { background-position-x: 66.667%; }
+html body .game .dwn-sector.lost { background-position-x: 100%; }
+html body .game .dwn-sector.window { box-shadow: 0 0 0 2px #7fd0c4, 0 0 12px rgba(127, 208, 196, 0.85); }

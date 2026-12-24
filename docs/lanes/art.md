@@ -18027,8 +18027,6 @@ RESULT (item 11): shipped. tools/ui/frame-spill.cjs is clean on every route at 3
 TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (assets/girls/3d, tools/assets/girls-symbols.py).
 - RESULT galileo (2026-12-24): survey of all 268 non-Boost routes at 390 px. The one large flat set left is the Pretty Girls reels. Small and already renders:
   Crash's rocket, the race runners, the horses. Coin Pusher's empty shelf and the painted skies behind Gem Stack and Gem Breaker are weaker than the rest.
-- OPEN (art): Gem Stack and Gem Breaker skies are flat paintings; render them. Check: stage captures at 390 px, backdrop-ladders, contrast.
-- OPEN (art): Coin Pusher's shelf reads as an empty dark box before coins drop; a rendered tray and walls. Check: captures, its playtest.
 
 DONE session 1: the mode toggles (css/pickplaqueskin.css).
 
@@ -18046,3 +18044,23 @@ DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyski
 TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
 12. TAKEN bold-lovelace (2026-12-24): a struck gold laurel medal on the "Achievement unlocked" pop-ups.
 RESULT (item 12): shipped, with one change of plan: the pop-up reuses the progress page medals (pg-medals.webp, cut to 88 px and inlined by tools/assets/toast-medals.py), so each achievement shows the same bronze, silver or gold in both places. Checks: features toastclear 20/20, no request during a round.
+
+
+DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/sectorskin.css).
+
+- RESULT galileo (2026-12-24): Ring Echo's face dressed (`css/dialskin.css`); playtest, contrast on both ring games, ref-check and art gate pass.
+  The two open items above it in the last survey were already done: the Gem Stack and Breaker skies were re-rendered on 2026-12-23, and the pusher reads well with coins on it.
+  A second survey with 54 puzzle boards dealt found them all rendered except the mirrors below.
+- OPEN (art): Mirror Maze's mirrors are flat white strokes; render a silvered strip in a brass frame. Check: a dealt board at 390 px, art-checks, its playtest.
+- OPEN (art): the Pretty Girls winning cell has only the shared glow; render a win copy per bust (her medallion lit from behind), as the sins have. Check: a forced win at 390 px, `win-psnr.py`, art-checks.
+- OPEN (art): the explorer's hat shows a dark gap under its brim at full size (`tools/assets/girls-symbols.py`, `explorer`). Check: the sheet, `check-reels.cjs --flat`.
+
+TAKEN galileo (2026-12-24): Pretty Girls win copies and the explorer's hat.
+
+TAKEN session 1 (2026-12-24): Symmetry Grid's symmetry tiles (.sg2-move) as lacquer tabs.
+DONE session 1: the symmetry tiles (css/lampskin.css).
+
+TAKEN session 1 (2026-12-24): Mirror Maze's mirrors (the OPEN item above): silvered strips in brass frames.
+DONE session 1: Mirror Maze's mirrors (tools/assets/maze-mirrors.py, css/mirrorskin.css; the OPEN item above).
+
+TAKEN session 1 (2026-12-24): the step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip as lacquer tabs.
