@@ -5,6 +5,8 @@
 //   node tools/playtest/stage-skin.cjs            (all of it, about four minutes)
 //   node tools/playtest/stage-skin.cjs --only roulette   (the Roulette section alone, about six seconds)
 //   node tools/playtest/stage-skin.cjs --only felt       (the felt games and Craps' legend, about half a minute)
+//   --only takes one section, so a long run can be split into one sandbox call per section (the 540 s limit):
+//     felt, slotStage, marquee, clusterPop, symbols, signs, lobbySlots, lobbyDice, lobbyCoins, lobbyTable, winScreen, roulette, keno, wheel, negative
 //
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
@@ -98,27 +100,24 @@ server.listen(0, async () => {
   }
   const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage', 'kenoballs', 'wheelstage'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
 
-  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
+  const onlyAt = process.argv.indexOf('--only');
+  const only = onlyAt >= 0 ? process.argv[onlyAt + 1] || '' : '';
+  const SECTIONS = ['felt', 'slotStage', 'marquee', 'clusterPop', 'symbols', 'signs', 'lobbySlots', 'lobbyDice', 'lobbyCoins', 'lobbyTable', 'winScreen', 'roulette', 'keno', 'wheel', 'negative'];
+  if (onlyAt >= 0 && !SECTIONS.includes(only)) {
+    console.error(`stage-skin: --only takes one of: ${SECTIONS.join(' ')}`);
+    process.exit(2);
+  }
+  const skip = (name) => only !== '' && only !== name; // --only runs the one section whose label has this name
   const finish = async () => {
     await browser.close();
     server.close();
     console.log(failures.length ? `\nFAILED: ${failures.length}` : '\nstage-skin: ok');
     process.exit(failures.length ? 1 : 0);
   };
-  if (only === 'roulette') { // a single section, for a quick control run
-    await roulette();
-    await finish();
-  }
-  if (only === 'keno') { // Keno's lottery balls alone, a few seconds
-    await keno();
-    await finish();
-  }
-  if (only === 'wheel') { // Lucky Wheel's stage alone, a few seconds
-    await wheel();
-    await finish();
-  }
 
   // ---- felt ----
+  felt: {
+    if (skip('felt')) break felt;
   for (const route of FELT_GAMES.concat(ROW_GAMES)) {
     const page = await open(route);
     const loaded = await sheets(page);
@@ -770,9 +769,12 @@ server.listen(0, async () => {
     }
   }
   ok('felt: Craps prints its pass line on a rubber back wall at the top edge; Three Card Poker prints its dealer rule at the bottom with 8 px clear; Baccarat, Dragon Tiger and Sic Bo print none');
-  if (only === 'felt') await finish(); // `--only felt`: the felt games alone, about 30 seconds
+  if (only) await finish();
+  }
 
   // ---- slot stage ----
+  slotStage: {
+    if (skip('slotStage')) break slotStage;
   const prints = {};
   for (const [route, box, cell, theme] of SMALL) {
     const page = await open(route);
@@ -856,9 +858,12 @@ server.listen(0, async () => {
     if (prints.tripleboost !== prints.triple) fail('tripleboost does not look like triple');
   }
   ok(`slot stage: ${SMALL.length} routes checked (the 320 px width of each, a win, and that the nine differ)`);
+  if (only) await finish();
+  }
 
   // ---- the marquee chase and the frame control ----
-  {
+  marquee: {
+    if (skip('marquee')) break marquee;
     const seenSources = async (page) => {
       const seen = new Set();
       for (let i = 0; i < 26; i++) {
@@ -886,10 +891,12 @@ server.listen(0, async () => {
     if (quiet.length !== 1 || quiet[0] !== 'frame-vegas.webp') fail(`triple, reduced motion: the frame moves (saw ${quiet.join(', ')})`);
     await still.close();
     ok(`marquee: the bulbs chase between two pictures (${moving.length} seen), stand still with reduced motion, and the control sees a bare stage`);
+    if (only) await finish();
   }
 
   // ---- Cluster Pop's gems ----
-  {
+  clusterPop: {
+    if (skip('clusterPop')) break clusterPop;
     const page = await open('clusterpop');
     await page.locator('button.btn-primary').first().click();
     await page.waitForTimeout(3200);
@@ -907,9 +914,12 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`clusterpop: page error ${page.errs[0]}`);
     await page.close();
     ok(`cluster pop: ${cells.length} gems on their forged tiles, glyphs hidden`);
+    if (only) await finish();
   }
 
   // ---- symbols: each world draws the games' symbols in its own material (js/sym-skin.js, tools/assets/slot-syms.py) ----
+  symbols: {
+    if (skip('symbols')) break symbols;
   const symProblems = (imgs, theme, hits) => {
     const out = [];
     if (imgs.length < 1) out.push('no symbol pictures after a spin');
@@ -974,8 +984,12 @@ server.listen(0, async () => {
     else ok(`control: ${bad.length} symbol problems seen with the swap blocked`);
     await ctx.close();
   }
+  if (only) await finish();
+  }
 
   // ---- signs: each world hangs its modeled title sign above the reels (js/sym-skin.js, tools/assets/slot-signs.py) ----
+  signs: {
+    if (skip('signs')) break signs;
   const signProblems = (r, route, theme, hits) => {
     const out = [];
     if (r.count !== 1) return [`${r.count} signs, expected 1`];
@@ -1017,9 +1031,12 @@ server.listen(0, async () => {
     else ok('control: no sign with the script blocked, as the check says');
     await ctx.close();
   }
+  if (only) await finish();
+  }
 
   // ---- the lobby: each small slot's card wears its world's own cover (js/slot-covers.js, tools/assets/slot-covers.py) ----
-  {
+  lobbySlots: {
+    if (skip('lobbySlots')) break lobbySlots;
     const WORLD_OF = { triple: 'vegas', tripleboost: 'vegas', nudge: 'neon', nudgeboost: 'neon', wildtriple: 'royal', wildtripleboost: 'royal', bellbonus: 'saloon', bellbonusboost: 'saloon',
       stardouble: 'cosmos', stardoubleboost: 'cosmos', tworeel: 'deepsea', tworeelboost: 'deepsea', lucky5: 'emerald', lucky5boost: 'emerald', cherryscatter: 'blossom',
       cherryscatterboost: 'blossom', clusterpop: 'forge', clusterpopboost: 'forge' };
@@ -1045,9 +1062,11 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
     await page.close();
     ok(`lobby: ${drawn} small-slot cards wear their world's cover (${seen.size} different)`);
+    if (only) await finish();
   }
   // ---- the lobby: each dice game's card shows its rendered cover (js/slot-covers.js, tools/assets/dice-covers.py) ----
-  {
+  lobbyDice: {
+    if (skip('lobbyDice')) break lobbyDice;
     const page = await open('', 1280, 900);
     const DICE = await page.evaluate(async () => (await import('/js/slot-covers.js')).DICE_COVERS); // every dice cover the lobby lists, not a copy of the list
     const seen = new Set();
@@ -1068,9 +1087,11 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
     await page.close();
     ok(`lobby: ${n} dice cards (${seen.size} games and their Boosts) show a rendered cover`);
+    if (only) await finish();
   }
   // ---- the lobby: each coin game's card shows its rendered cover (js/slot-covers.js, tools/assets/coin-covers.py) ----
-  {
+  lobbyCoins: {
+    if (skip('lobbyCoins')) break lobbyCoins;
     const page = await open('', 1280, 900);
     const COINS = await page.evaluate(async () => (await import('/js/slot-covers.js')).COIN_COVERS);
     const seen = new Set();
@@ -1096,9 +1117,11 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
     await page.close();
     ok(`lobby: ${n} coin cards (${seen.size} games and their Boosts) show a rendered cover`);
+    if (only) await finish();
   }
   // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/flagship-covers.py) ----
-  {
+  lobbyTable: {
+    if (skip('lobbyTable')) break lobbyTable;
     const SINS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']; // the seven sin machines have no Boosts
     const page = await open('', 1280, 900);
     const TABLE = await page.evaluate(async () => (await import('/js/slot-covers.js')).TABLE_COVERS); // every table, card and puzzle cover the lobby lists
@@ -1123,6 +1146,7 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
     await page.close();
     ok(`lobby: ${n} table and card cards show their game in play`);
+    if (only) await finish();
   }
 
   // ---- win screen ----
@@ -1145,6 +1169,8 @@ server.listen(0, async () => {
       };
     });
   }
+  winScreen: {
+    if (skip('winScreen')) break winScreen;
   const worlds = {};
   for (const [route, theme] of WIN_SCREEN) {
     const page = await open(route);
@@ -1173,6 +1199,8 @@ server.listen(0, async () => {
     if (names.length !== 12) fail(`expected twelve win-screen worlds, measured ${names.length}`);
   }
   ok(`win screen: ${WIN_SCREEN.length} slot routes checked, ${Object.keys(worlds).length} worlds, all different`);
+  if (only) await finish();
+  }
 
   // ---- roulette ----
   async function wheel() {
@@ -1329,12 +1357,25 @@ server.listen(0, async () => {
     ok('roulette: the walnut stage, the pool of light, the bowl grain and the puck colors on Roulette and its Boost');
 
   }
-  await roulette();
-  await keno();
-  await wheel();
+  roulette: {
+    if (skip('roulette')) break roulette;
+    await roulette();
+    if (only) await finish();
+  }
+  keno: {
+    if (skip('keno')) break keno;
+    await keno();
+    if (only) await finish();
+  }
+  wheel: {
+    if (skip('wheel')) break wheel;
+    await wheel();
+    if (only) await finish();
+  }
 
   // ---- negative ----
-  {
+  negative: {
+    if (skip('negative')) break negative;
     const page = await open('dice');
     const loaded = await sheets(page);
     if (loaded.includes('roulettestage')) fail('dice loaded the roulette sheet');
