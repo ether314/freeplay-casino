@@ -77,7 +77,7 @@ function measure(pngPath, box) {
     });
     if ((!tb || tb.w < 4) && PLAQUE_ROUTES.includes(ROUTE)) { console.log(`${ROUTE} ${VW}px: no ribbon title on this route (the slot plaque replaces the ribbon), title geometry not applicable`); }
     else if (!tb || tb.w < 4) { const msg = `${ROUTE} ${VW}px (no title: .bw-title or .bw-inner is not in the DOM)`; console.log(msg); failed.push(msg); await context.close(); continue; }
-    if (!tb.shown) { console.log(`${ROUTE} ${VW}px: the ribbon is not drawn on this route (the slot plaque replaces it), so the title geometry does not apply here`); }
+    if (!tb || !tb.shown) { console.log(`${ROUTE} ${VW}px: the ribbon is not drawn on this route (the slot plaque replaces it), so the title geometry does not apply here`); }
     else {
     const clear = tb.titleTop - tb.trimBottom;
     const titleLine = `${ROUTE} ${VW}px ribbon picture y ${tb.picTop.toFixed(1)} h ${tb.picH.toFixed(1)}: top trim ends ${tb.trimBottom.toFixed(1)}, title starts ${tb.titleTop.toFixed(1)}, clearance ${clear.toFixed(1)} css px`;
