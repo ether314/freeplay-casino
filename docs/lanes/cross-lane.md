@@ -1435,3 +1435,4 @@ Format: `date | lane | files | item unblocked | commit`
 
 
 - 2026-12-24, art lane (galileo) in `js/games/girls.js` (games lane): a winning cell takes its `-win` picture (`winPictures`, `winSrcset`, as `js/games/sins.js` does).
+- 2026-12-24, ui lane (casino-bigwin-banner): the ribbon is redrawn (`tools/assets/win-ribbon.py`) and `tools/playtest/bigwin-rule.cjs` now checks two things at 320, 390 and 1280 px: the amount against the lower gold rule (dice route, exit 0 on the committed sha) and the title against the top gold trim, read from the browser box of the ribbon picture (clearance 3.1 css px at 320 and 390, 7.0 at 1280). The ROUTE=slots run is not a ribbon proof: `css/slotwin.css` hides the ribbon on slot routes and draws the plaque, so the title check is skipped there, and the slots amount check passes only on the rule rows, not on the plaque digits (the digit rows read the plaque's cream). Plaque clearance on #/slots is not measured: open item.
