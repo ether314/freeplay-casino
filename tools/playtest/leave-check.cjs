@@ -524,14 +524,15 @@ async function announceCheck(browser, base, id) {
       window.__said = new Map();
       for (const e of window.__heard.keys()) {
         let last = e.textContent;
-        new MutationObserver(() => { if (e.textContent !== last) { last = e.textContent; window.__said.set(e, (window.__said.get(e) || 0) + 1); } }).observe(e, { childList: true, characterData: true, subtree: true });
+        new MutationObserver(() => { if (e.textContent !== last && !e.closest('[aria-busy="true"]')) { last = e.textContent; window.__said.set(e, (window.__said.get(e) || 0) + 1); } }).observe(e, { childList: true, characterData: true, subtree: true });
       }
     }, LIVE);
     if (!(await placeStake(page, id, 1))) return { id, verdict: 'NOBET' };
     let done = false;
     for (let n = 0; n < 40; n++) {
       await sleep(30);
-      const r = await step(page, null, 12000, false);
+      // after a few choices (holding cards, say) press the last one offered, which is the Draw button once there is one
+      const r = await step(page, n < 3 ? null : 99, 12000, false);
       if (r.done) done = true;
       if (r.done || r.timeout) break;
     }
@@ -543,7 +544,7 @@ async function announceCheck(browser, base, id) {
       for (let a = e; a; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.display === 'none' || cs.visibility === 'hidden') return false; }
       return e.textContent.trim() && e.textContent.trim() !== was;
     }).map(([e]) => e.textContent.trim().replace(/\s+/g, ' ')));
-    const outcome = said.find((t) => /\b(win|wins|won|lose|loses|lost|pays?|paid|returns?|returned|push|tie[sd]?|bust|busts|crash(ed)?|cashed|nothing|not this time|miss(ed)?)\b|₿|×\d|\d×/i.test(t));
+    const outcome = said.find((t) => /\b(win|wins|won|lose|loses|lost|pays?|paid|returns?|returned|push|tie[sd]?|bust|busts|crash(ed)?|cashed|nothing|not this time|miss(ed)?|paying|luck)\b|₿|×\d|\d×/i.test(t));
     const chatty = await page.evaluate(() => [...window.__said].filter(([, n]) => n > 12).map(([e, n]) => `${String(e.className).split(' ')[0]} changed ${n} times`));
     if (chatty.length) return { id, verdict: 'CHATTY', note: chatty.join('; ') };
     return outcome ? { id, verdict: 'HEARD', note: outcome.slice(0, 90) } : { id, verdict: 'QUIET', note: said.join(' | ').slice(0, 160) || 'no live region changed' };
