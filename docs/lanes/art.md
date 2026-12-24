@@ -17780,3 +17780,4 @@ TAKEN session 1 (2026-12-24): a rendered ball blower beside the Keno board (wide
 DONE session 1: Keno blower (tools/assets/keno-blower.py, css/kenoblowerskin.css, from 1100 px; check: stage-skin --only felt). The render masks the shadow catcher with a second objects-only pass: use that for new props.
 
 TAKEN session 1 (2026-12-24): the stickman's stick and dice bowl on the craps felt (wide screens).
+DONE session 1: craps stick and dice bowl (tools/assets/craps-props.py, css/crapspropskin.css, from 1240 px; check: stage-skin --only felt).
