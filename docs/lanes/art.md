@@ -17977,3 +17977,5 @@ DONE session 1: Frog Pond (tools/assets/frog-pond.py, css/frogpondskin.css). The
 
 TAKEN session 1 (2026-12-24): the face-down tile backs of Tile Flip and Pair Flip.
 DONE session 1: the flip tiles (tools/assets/flip-tiles.py, css/fliptileskin.css).
+
+TAKEN session 1 (2026-12-24): Dart Aim's board, as a sisal tournament board (dartboard.webp).
