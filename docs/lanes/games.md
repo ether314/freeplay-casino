@@ -926,4 +926,7 @@ in `js/ui.js`. 478 KEPT; roulette needs chips again and packrip waits on its car
 smoke and `money-edges` pass.
 (50) DONE: Roulette moves focus to Repeat last after a spin (fine); Pack Rip dropped it after the fifth card, now on Rip another.
 (51) DONE, no fault: Pack Rip's Paytable and card viewer give focus back to their opener on Escape.
-Next: (52) `audit.cjs all` (layout, contrast, keyboard) over every screen (running).
+(52) DONE: `audit.cjs all` over every screen: layout, contrast, keyboard, header, odds, arcade HUD 0; the only findings were Dial Window
+sector pairs, round 44 px buttons whose square boxes overlap (0 of 3,984 points inside a circle hit anything else). `overlap-check.cjs`
+now treats two round controls as circles.
+Next: (53) read each family's "How it works" note against its math once (words that promise something the code does not do).
