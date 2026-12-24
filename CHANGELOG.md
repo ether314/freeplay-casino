@@ -6,9 +6,17 @@ Elevator Stops and its Boost called the elevator a "lift" in their messages and 
 
 - The lobby cards of Color Runs, Double Pick, Triple Pick, Pick Three, Echo, Exactly Two, Heap Swaps, Tree Height, Lockpick, High Striker and Vault Key showed the boards as they looked before their newer art. They are photographed again.
 
+## Art lane: coins in the chip history (2026-12-24)
+
+- Each move in the chip history has its coin: gold for a win, silver for a bet, the pouch for daily tokens.
+
 ## Games lane: Horse Race keeps its finish; Baccarat's Road uncovered (2026-12-24)
 
 Horse Race (and Boost) put every horse back on the start line the moment it named the winner. They now stay where they finished, the winning lane lit, until the next race. In Baccarat (and Boost) the table's rail covered half of the Road's beads on every screen size; the Road now sits below it, and "pays 0.95 to 1" fits on one line on a phone.
+
+## Art lane: a jeweler's tray behind Gem Pairs (2026-12-24)
+
+- The bare velvet behind the cards now holds gold and silver coins, a gold bar and cut gems, placed where the cards leave room.
 
 ## Games lane: Cycle Count's header on a phone (2026-12-24)
 

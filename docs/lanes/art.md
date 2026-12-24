@@ -17915,9 +17915,14 @@ RESULT: shipped. tools/assets/bet-stack.py rewrites every assets/machine/coin-st
 DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcardskin.css).
 
 TAKEN session 1 (2026-12-24): the Calm/Wild risk toggles on every game that has them (rendered lacquer plaques).
+2. TAKEN bold-lovelace: Gem Pairs' stage is bare velvet: lay the rendered coins, bar and gems round the card grid. Check: backdrop-ladders.py --check, screenshots at 390 and 1280.
+RESULT: shipped. tools/assets/pairs-stage-tray.py writes its own master (assets/pairs/bg-pairs-stage-2400.png); the pairs-stage ladder reads that. Slightly out of focus on purpose: sharp pieces cost 3x the bytes at the 42 dB floor. Seven copies, 276 KB in all (15 to 63 KB each); --check exits 0.
+
 TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-covers.py and card-hands.py (not tiles, links, balls, track, walk, rps).
 - RESULT galileo (2026-12-24): all 35 card-hand covers are rendered tables (`flagship-covers.py` `CARD_COVERS`: felt, cards, marks, touch). A new hand is one line there, then `card-faces.cjs <out>/faces`, a blender run per id and `--finish`. `card-covers.cjs` is gone; `card-hands.py` draws only the six non-card pictures. Matt marks: a glossy one under the key light reads washed out on the left.
 
 
 TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).
+3. TAKEN bold-lovelace: a coin by each move in the chip history. Check: progress-check.cjs, audit.cjs --ids progress, screenshot at 390.
+RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in js/features/progress.js, see cross-lane.md). On phones the coin sits above the word: beside it, "When" and "Where" wrapped.
 - RESULT galileo (2026-12-24): the 11 stale covers retaken; `cover-fresh.py` reports none stale. Run it after any board re-skin, and copy `<keep>/covers/cover-<id>.webp` into `assets/tables/`.
