@@ -1,5 +1,5 @@
 // No timed round runs on behind the reality check. The real check is made due in the middle of each thing that moves on a timer (the
-// timed arcade games, Bingo's Auto call, a slot's auto spins); once its dialog is up, the round must stand still until it is closed.
+// timed arcade games, Gem Breaker's ball, Bingo's Auto call, a slot's auto spins); once its dialog is up, the round must stand still until it is closed.
 // The arcade games then carry on (which also shows they were still running); the auto callers stay stopped. Quick Draw and Gem Echo
 // give one cue and then wait for a tap, so it is "carries on" that catches a round that ran on behind the dialog there.
 // Crash and Crash Boost hold the check back instead: tools/playtest/crash-reality.cjs. A new timed round belongs in one of the two.
@@ -54,6 +54,22 @@ async function arcade(page, id) {
   check(`${id}: the round carries on once it is closed`, (await read()) !== after);
 }
 
+async function gemBreaker(page, id) {
+  const read = () => page.locator('.gs-canvas').evaluate((el) => el.toDataURL());
+  await page.getByRole('button', { name: 'Launch', exact: true }).first().click({ timeout: 10000 });
+  await page.waitForTimeout(600);
+  const flight = await read();
+  await page.waitForTimeout(300);
+  check(`${id}: the ball is in flight`, (await read()) !== flight);
+  await due(page);
+  await dialogUp(page);
+  const { before, after } = await held(page, read, 500, 2000);
+  check(`${id}: the ball stands still behind the check`, before === after);
+  await keepPlaying(page);
+  await page.waitForTimeout(1500); // the short beat before the ball moves again
+  check(`${id}: the ball moves again once it is closed`, (await read()) !== after);
+}
+
 async function bingo(page, id) {
   const read = () => page.locator('.gs-score').textContent();
   await page.getByRole('button', { name: 'Auto call' }).click({ timeout: 10000 });
@@ -85,7 +101,7 @@ async function autoSpins(page, id) {
   check(`${id}: the run stays ended once it is closed`, (await read()) === after && !(await page.locator('.pm-status').isVisible()));
 }
 
-const CASES = { ...Object.fromEntries(ARCADE.map((id) => [id, arcade])), bingo, slots: autoSpins };
+const CASES = { ...Object.fromEntries(ARCADE.map((id) => [id, arcade])), gembreaker: gemBreaker, bingo, slots: autoSpins };
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
