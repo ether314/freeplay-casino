@@ -4165,6 +4165,17 @@ const scenarios = {
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { id: e.dataset.id || e.tagName, seen: r.top >= 0 && r.bottom <= innerHeight }; });
     t.check('focus is on the card of the game just left, on screen', got.id === 'dig' && got.seen, JSON.stringify(got));
+    // clear of the edges, so its focus ring is whole (also with no entrance animation to leave a margin)
+    const still = await t.page({ seed: {}, width: 390 });
+    await still.emulateMedia({ reducedMotion: 'reduce' });
+    await open(still, t.base, '#/arcade');
+    await still.locator('a.arcade-card[href="#/dig"]').click();
+    await still.waitForSelector('.mg-back');
+    await still.locator('.mg-back').click();
+    await still.waitForSelector('.arcade-page');
+    await still.waitForTimeout(300);
+    const edge = await still.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { top: Math.round(r.top), under: Math.round(innerHeight - r.bottom) }; });
+    t.check('and clear of the bottom edge, with room for the ring', edge.under >= 8 && edge.top >= 0, JSON.stringify(edge));
   },
 
   async slowskins(t) {
@@ -4224,6 +4235,86 @@ const scenarios = {
     await page.goto(`${t.base.replace(/\/$/, '')}/#/whack`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
     t.check('a picture that cannot be had does not hold Start', true);
+  },
+
+  async wide(t) {
+    // At 1920 wide, no paragraph on Arcade or Your numbers runs to a line too long to read.
+    const page = await t.page({ seed: {} });
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    for (const [route, sel] of [['arcade', '.arcade-page'], ['progress', '.pg-page']]) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForSelector(sel);
+      const got = await page.evaluate((s) => {
+        let longest = 0; let what = '';
+        for (const e of document.querySelectorAll(`${s} p`)) {
+          const range = document.createRange(); range.selectNodeContents(e);
+          const width = Math.max(0, ...[...range.getClientRects()].map((r) => r.width));
+          const chars = width / (parseFloat(getComputedStyle(e).fontSize) * 0.5); // half an em is about one letter
+          if (chars > longest) { longest = chars; what = e.textContent.slice(0, 40); }
+        }
+        return { longest: Math.round(longest), what, over: document.documentElement.scrollWidth - innerWidth };
+      }, sel);
+      t.check(`${route}: no line of over 90 characters, no sideways scroll`, got.longest > 20 && got.longest <= 90 && got.over <= 0, JSON.stringify(got));
+    }
+  },
+
+  async turned(t) {
+    // A phone turned on its side mid-round: every piece stays inside the board, and nothing scrolls sideways.
+    await Promise.all(['whack', 'catch', 'stack', 'strike', 'memory', 'echo', 'dig', 'lockpick', 'reaction'].map(async (game) => {
+      const page = await t.page({ seed: {}, width: 390, touch: true });
+      await open(page, t.base, '#/' + game);
+      await page.locator('.mg-overlay .btn-primary').click();
+      await page.waitForTimeout(1500);
+      await page.setViewportSize({ width: 844, height: 390 });
+      await page.waitForTimeout(900);
+      const got = await page.evaluate(() => {
+        const board = document.querySelector('.mg-board');
+        const frame = board.getBoundingClientRect();
+        const out = [...board.querySelectorAll('*')].filter((e) => {
+          const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+          return r.width > 4 && cs.visibility !== 'hidden' && +cs.opacity > 0.1 && (r.right > frame.right + 3 || r.left < frame.left - 3 || r.bottom > frame.bottom + 3);
+        });
+        return { board: Math.round(frame.height), over: document.documentElement.scrollWidth - innerWidth, out: out.slice(0, 4).map((e) => e.getAttribute('class') || e.tagName) };
+      });
+      t.check(`${game}: turned mid-round, everything stays on the board`, got.board > 80 && got.over <= 0 && got.out.length === 0, JSON.stringify(got));
+    }));
+  },
+
+  async filesame(t) {
+    // A file exported here and loaded into a fresh browser shows the same Your numbers and Arcade.
+    const best = { whack: 130, stack: 12, dig: 30 };
+    const read = async (page) => {
+      const seen = {};
+      for (const route of ['progress', 'arcade']) {
+        await open(page, t.base, '#/' + route);
+        const more = page.getByRole('button', { name: /Show all/ });
+        if (await more.count()) await more.first().click();
+        seen[route] = await page.evaluate(() => document.querySelector('.view').innerText.split('\n').map((l) => l.trim()).filter(Boolean));
+      }
+      return seen;
+    };
+    const page = await t.page({ seed: { balance: 250000, xp: 700, roundsToday: 7, lastGame: 'dig', history: [{ t: Date.now() - 60000, k: 'bet', g: 'dice', a: 500, b: 250000 }], games: { dice: { rounds: 7, wagered: 3500, won: 1200, biggest: 700 } }, arcade: { best, plays: 3, counts: { whack: 1, stack: 1, dig: 1 } }, stats: { rounds: 7, wagered: 3500, won: 1200, days: 2 } } });
+    const before = await read(page);
+    await open(page, t.base, '#/progress');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+    const file = fs.readFileSync(await dl.path());
+    const fresh = await t.page({ seed: { balance: 250000 } });
+    await open(fresh, t.base, '#/progress');
+    await fresh.locator('input[type=file]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: file });
+    await fresh.waitForTimeout(800);
+    const after = await read(fresh);
+    for (const route of ['progress', 'arcade']) {
+      const lost = before[route].filter((l) => !after[route].includes(l));
+      const gained = after[route].filter((l) => !before[route].includes(l));
+      t.check(`${route}: the restored screen reads the same`, before[route].length > 20 && !lost.length && !gained.length, JSON.stringify({ lost: lost.slice(0, 5), gained: gained.slice(0, 5) }));
+    }
+    const old = JSON.parse(file);
+    old.day = '2020-01-01';
+    const other = await t.page({ seed: {} });
+    await open(other, t.base, '#/progress');
+    await other.locator('input[type=file]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(old)) });
+    await other.waitForTimeout(800);
+    t.check('rounds from another day do not count today', (await state(other)).roundsToday === 0, String((await state(other)).roundsToday));
   },
 
   async echolead(t) {

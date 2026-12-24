@@ -1,3 +1,11 @@
+## Features lane: a restored export keeps today's progress (2026-12-24)
+
+- A progress file now carries today's table-challenge count and your last mini-game.
+
+## Features lane: easier reading on wide screens (2026-12-24)
+
+- Long notes on Arcade and Your numbers wrap sooner on a wide screen.
+
 ## Features lane: no blank boards on a slow connection (2026-12-24)
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
@@ -5,6 +13,14 @@
 ## Art lane: rendered covers for Roulette, Plinko and Crash (2026-12-24)
 
 - The lobby cards for European Roulette and Crash (and their Boosts) were screenshots in a gold frame, and Plinko's was a small board on flat rays. All are now full rendered scenes: the game's own roulette wheel on green felt with stacked chips, a peg board with balls falling into its pockets, and a rocket climbing its curve through a night sky (`tools/assets/flagship-covers.py`; 11 to 34 KB each).
+
+## Art lane: real-looking loose gems (2026-12-24)
+
+- The diamond, gold, ruby and emerald in Gem Catch, Gem Dig, Gem Pairs, Whack-a-Gem and Bracket Pick now sparkle like cut stones.
+
+## Art lane: cut gems for Color Runs (2026-12-24)
+
+- Color Runs deals real-looking stones: a round ruby, a triangular sapphire and a square emerald in gold.
 
 ## Art lane: rendered covers for Gem Rush, Gem Rush 3D and Vault Rush (2026-12-24)
 

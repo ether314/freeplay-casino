@@ -2140,3 +2140,6 @@ body .pg-page .arcade-stats p:empty { display: none; }
 }
 
 .pg-ach-none:empty { display: none; }
+
+/* on a wide screen a paragraph stops before the column's edge: a line of 75 characters is as long as reads comfortably */
+body .pg-page p:not(.pg-totop), body .arcade-page p { max-width: 75ch; }
