@@ -39,7 +39,7 @@ refused bet strands no money; Yacht's digit keys now ignore an open dialog. Queu
 (4) DONE: 320 px, nothing clipped; no widow on a game screen (whack, dig and lockpick have one each, logged for the features lane);
 (5) DONE: 1452 dialogs, contrast clean.
 Next items: (6) DONE: a held Enter staked round after round (60 dice rounds from one press); blocked in `js/ui.js`, `money-edges.cjs` case 7;
-(7) `leave-check.cjs --double`: every press pressed twice at once (a phone double tap) ends on the same wallet as single presses;
+(7) DONE: `leave-check.cjs --double`, 249 routes the same or paid once, 18 NOBET; Crash can differ by a few hundredths (it pays by the moment), never twice;
 (8) console errors over long play: `leave-check.cjs --money` on every route again, no ERROR or WRONG; (9) `tap-gap.cjs` at 320 px on game screens;
 (10) `small-text.cjs --below 11` on game screens.
 
