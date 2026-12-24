@@ -17853,3 +17853,5 @@ RESULT 2026-12-24 (galileo): the flagship covers shipped (tools/assets/flagship-
 TAKEN galileo (2026-12-24): rendered lobby covers for European Roulette, Plinko and Crash, with their Boosts (more scenes in tools/assets/flagship-covers.py).
 
 DONE session 1: Color Runs' cut gems (tools/assets/cut-gems.py, css/gemcutskin.css; check: stage-skin --only felt). The foil dish behind each stone is what gives the sparkle: reuse it for new gems.
+
+TAKEN session 1 (2026-12-24): the four gem sprites (gem-diamond/gold/ruby/emerald) re-rendered with real refraction.
