@@ -17812,3 +17812,5 @@ TAKEN bold-lovelace (2026-12-24): item 4, the weekly challenge rosettes.
 
 RESULT 2026-12-24 (bold-lovelace): queue item 4 shipped: four prize rosettes (tools/assets/rosette.py) on the weekly challenge rows, by `data-id` in css/chestskin.css (no change to js/features/).
 TAKEN bold-lovelace (2026-12-24): item 5, the crown on Video Poker's big wins.
+
+RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (render, then --finish). Full color PNG: 256 colors banded the background. favicon.png is 9 KB; icon-512 is 257 KB and only fetched on install.
