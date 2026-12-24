@@ -1,10 +1,12 @@
 // Plays the features lane for real in a headless browser: the five mini-games to the end, the Progress page, the daily
 // bonus and challenge, achievements, level, settings, reset, touch input, blocked storage and phone width.
-// Each scenario runs in its own browser context, several at once. The whole run takes about a minute and a half.
+// Each scenario runs in its own browser context, several at once. The whole run takes about seven and a half minutes.
 //
 // Usage: node tools/playtest/features.cjs              run everything; exit 1 if any check fails
 //        ONLY=whack,progress node tools/playtest/features.cjs    run only these scenarios
 //        FEATURE_JOBS=6    scenarios at once (default 6)
+//        FEATURE_PART=1/2  only the first of two halves (every second name); 2/2 is the other. For when the whole run no
+//                          longer fits one command's time limit: the parts together run every scenario once.
 //        BREAK=best        self-test: serve js/store.js with "save the best score" removed. The run must then FAIL,
 //                          which proves these checks notice a broken store.
 //        BREAK=layout      self-test: serve css/minigames.css without the landscape block and the board's own
@@ -189,10 +191,15 @@ async function cardsAt(t, size) {
     await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 15000 });
     const asked = [];
     page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+    const began = await page.evaluate(() => Math.round(performance.now()));
     await start(page);
     await go(page);
     await finished(page, 45000);
-    if (ht > w) t.check(`${id}: the round asks the network for nothing`, asked.length === 0, [...new Set(asked)].slice(0, 6).join(', '));
+    if (ht > w) {
+      // on a failure: who asked for it and when, against the press of Start
+      const why = asked.length ? await page.evaluate((paths) => JSON.stringify(performance.getEntriesByType('resource').filter((e) => paths.includes(new URL(e.name).pathname)).map((e) => [e.initiatorType, Math.round(e.startTime), Math.round(e.responseEnd), e.transferSize])), asked) : '';
+      t.check(`${id}: the round asks the network for nothing`, asked.length === 0, `${[...new Set(asked)].slice(0, 6).join(', ')} started ${began} ${why}`);
+    }
     const fit = await page.locator('.mg-overlay').evaluate((o) => {
       const shown = [...o.children].filter((c) => c.getClientRects().length);
       const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
@@ -2555,6 +2562,11 @@ const scenarios = {
     await page.keyboard.up('ArrowLeft');
     const said = await voice();
     t.check('the result is said: the heading and the words', /^(First score|Out of lives|New best, \+\d+)\. You caught \d+ points and earned \d+ XP\./.test(said), said);
+    const card = await page.locator('.mg-overlay').getAttribute('aria-label');
+    t.check('and the card, which takes the focus, does not say the heading again', card === 'Round result' && !said.includes(card), card);
+    // one announcement, from one place: no other live region on the page holds the same sentence
+    const others = await page.evaluate((x) => [...document.querySelectorAll('[aria-live], [role="status"], [role="alert"]')].filter((e) => !e.classList.contains('mg-voice') && e.textContent.trim() && x.includes(e.textContent.trim())).map((e) => e.className + ': ' + e.textContent), said);
+    t.check('and no other live region repeats it', others.length === 0, JSON.stringify(others));
     await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
     t.check('a new round starts with silence', (await voice()) === '');
   },
@@ -3752,6 +3764,23 @@ const scenarios = {
       return times.map(Math.round).sort((a, b) => a - b);
     });
     t.check('a filter press redraws in under 100 ms', ms[0] < 100, `${ms.join(', ')} ms`);
+
+    // and with every "Show all" open (the achievements, the days, the longest history list)
+    await page.locator('[data-k="all-achievements"]').click();
+    await page.locator('[data-k="all-history"]').click();
+    for (let i = 0; i < 5 && (await page.locator('.pg-older').count()); i++) await page.locator('.pg-older').click();
+    const open_ = await page.evaluate(async () => {
+      const times = [];
+      // a sort press redraws the page and keeps the list as long as it was (a filter press starts it again)
+      for (const key of ['net', 'biggest', 'rounds', 'net', 'biggest', 'rounds']) {
+        const t0 = performance.now();
+        document.querySelector(`[data-k="games-${key}"]`).click();
+        document.body.offsetHeight;
+        times.push(performance.now() - t0);
+      }
+      return { times: times.map(Math.round).sort((a, b) => a - b), rows: document.querySelectorAll('.pg-history tbody tr:not([hidden])').length };
+    });
+    t.check('and in under 150 ms with everything shown, all 200 moves listed', open_.times[0] < 150 && open_.rows === 200, `${open_.times.join(', ')} ms, ${open_.rows} rows`);
   },
 
   async fullstore(t) {
@@ -4023,7 +4052,7 @@ const scenarios = {
     const page = await t.page({ seed: {} });
     await open(page, t.base, '#/arcade');
     await page.locator('a[href="#/strike"]').first().click();
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     t.check('the top link names Arcade', (await page.locator('.mg-back').textContent()) === '← Arcade' && (await page.locator('.mg-back').getAttribute('href')) === '#/arcade');
     await start(page);
     for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
@@ -4034,7 +4063,7 @@ const scenarios = {
     await page.evaluate(() => { location.hash = '#/'; });
     await page.waitForSelector('a.tile[href="#/strike"]');
     await page.evaluate(() => { location.hash = '#/strike'; });
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     t.check('from the lobby it says Lobby', (await page.locator('.mg-back').textContent()) === '← Lobby');
   },
 
@@ -4164,7 +4193,7 @@ const scenarios = {
     const page = await t.page({ seed: {}, width: 390 });
     await open(page, t.base, '#/arcade');
     await page.locator('a.arcade-card[href="#/dig"]').click(); // the last card, far down a phone
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     await page.locator('.mg-back').click();
     await page.waitForSelector('.arcade-page');
     await page.waitForTimeout(300);
@@ -4175,7 +4204,7 @@ const scenarios = {
     await still.emulateMedia({ reducedMotion: 'reduce' });
     await open(still, t.base, '#/arcade');
     await still.locator('a.arcade-card[href="#/dig"]').click();
-    await still.waitForSelector('.mg-back');
+    await still.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     await still.locator('.mg-back').click();
     await still.waitForSelector('.arcade-page');
     await still.waitForTimeout(300);
@@ -4456,8 +4485,8 @@ const scenarios = {
 
   async slowsheet(t) {
     // A game's skin stylesheet that is slow to arrive holds Start too: the board must not change its look mid-round.
-    for (const [game, sheet, part] of [['strike', 'strikeskin', '.hs-gauge'], ['reaction', 'reactionskin', '.qd-pad'], ['dig', 'gemdigskin', '.gd-cell']]) {
-      const page = await t.page({ seed: {} });
+    for (const [game, sheet, part] of [['strike', 'strikeskin', '.hs-gauge'], ['reaction', 'reactionskin', '.qd-pad'], ['dig', 'gemdigskin', '.gd-cell'], ['whack', 'whackskin', '.wg-hole'], ['memory', 'gempairsskin', '.gp-card'], ['echo', 'gemechoskin', '.ge-pad'], ['lockpick', 'lockpickskin', '.lp-digit'], ['catch', 'catchskin', '.gc-basket'], ['stack', 'stackskin', '.st-block']]) {
+      const page = await t.page({ seed: {}, width: 390 });
       let release;
       const gate = new Promise((r) => { release = r; });
       await page.route((u) => u.pathname.endsWith(`/css/${sheet}.css`), async (route) => { await gate; route.continue().catch(() => {}); });
@@ -4466,9 +4495,20 @@ const scenarios = {
       await button.waitFor();
       await page.waitForTimeout(700);
       t.check(`${game}: Start waits for the skin`, await button.isDisabled(), await button.textContent());
+      const boxes = () => page.evaluate(() => ['.mg-stage', '.mg-overlay .btn-primary', '.mg-head'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }).flat());
+      const bare = await boxes();
       release();
       await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
-      const skinned = await page.evaluate(([name, sel]) => [...document.styleSheets].some((s) => s.href?.endsWith(`/css/${name}.css`)) && getComputedStyle(document.querySelector(sel)).backgroundImage, [sheet, part]);
+      await page.waitForTimeout(300);
+      const dressed = await boxes();
+      // the button holds its place under the finger: nothing above it may grow or shrink as the skin lands
+      t.check(`${game}: and nothing under the start card moves`, dressed.every((v, i) => Math.abs(v - bare[i]) <= 2), JSON.stringify({ bare, dressed }));
+      const skinned = await page.evaluate(([name, sel]) => {
+        if (![...document.styleSheets].some((x) => x.href?.endsWith(`/css/${name}.css`))) return 'sheet not there';
+        const part = document.querySelector(sel);
+        if (!part) return 'url( none on the board before the round'; // the tower is built as the round starts
+        return [null, '::before', '::after'].map((p) => { const cs = getComputedStyle(part, p); return cs.backgroundImage + ' ' + cs.borderImageSource; }).join(' ');
+      }, [sheet, part]);
       t.check(`${game}: and opens with it on`, /url\(/.test(String(skinned)), String(skinned).slice(0, 120));
       await page.context().close();
     }
@@ -4505,6 +4545,290 @@ const scenarios = {
     }
     const [first, , last] = laps;
     t.check('nothing piles up from the first lap to the third', last.nodes - first.nodes <= 20 && last.listeners - first.listeners <= 4 && last.timers <= first.timers, JSON.stringify(laps));
+  },
+
+  async lateart(t) {
+    // Pictures that arrive late move no button on the lobby, Your numbers or Arcade: a finger must not land elsewhere.
+    for (const route of ['', 'progress', 'arcade']) {
+      const page = await t.page({ seed: { balance: 5000, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 5000 }] }, width: 390 });
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      await page.route((u) => /\/assets\/(chest|bullion|tables)\//.test(u.pathname), async (to) => { await gate; to.continue().catch(() => {}); });
+      await page.goto(`${t.base.replace(/\/$/, '')}/#/${route}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(1500);
+      const read = () => page.evaluate(() => [...document.querySelectorAll('.view button, .view a.btn, .view .arcade-card')].filter((e) => e.getClientRects().length).slice(0, 16).map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
+      const before = await read();
+      release();
+      await page.waitForTimeout(1500);
+      const after = await read();
+      const moved = before.map((v, i) => (after[i] ?? NaN) - v).filter((d) => !(Math.abs(d) <= 2));
+      t.check(`${route || 'lobby'}: nothing moves when the pictures arrive`, before.length > 3 && moved.length === 0, JSON.stringify({ buttons: before.length, moved }));
+      await page.context().close();
+    }
+  },
+
+  async skinsmap(t) {
+    // Every skin stylesheet a mini-game loads is one its Start waits for (frame.js SKINS against js/card-skin.js): held
+    // back one at a time, each must hold Start.
+    for (const game of ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig']) {
+      const base = t.base.replace(/\/$/, '');
+      const look = await t.page({ seed: {} });
+      await open(look, t.base, '#/' + game);
+      await look.waitForTimeout(600);
+      // those the page adds as it goes: the ones index.html links are there before any screen
+      const linked = await (await fetch(`${base}/index.html`)).text();
+      const added = (await look.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href')))).filter((h) => /skin\.css$/.test(h) && !linked.includes(`href="${h}"`)
+        && h !== 'css/starskin.css'); // the stars of the result card, pictures inside it: nothing on the board
+      await look.context().close();
+      const loose = [];
+      for (const sheet of added) {
+        const page = await t.page({ seed: {} });
+        let release;
+        const gate = new Promise((r) => { release = r; });
+        await page.route((u) => u.pathname.endsWith(`/${sheet}`), async (to) => { await gate; to.continue().catch(() => {}); });
+        await page.goto(`${base}/#/${game}`, { waitUntil: 'domcontentloaded' });
+        const button = page.locator('.mg-overlay .btn-primary');
+        await button.waitFor();
+        await page.waitForTimeout(400);
+        if (!(await button.isDisabled())) loose.push(sheet);
+        release();
+        await page.context().close();
+      }
+      t.check(`${game}: Start waits for every skin it loads`, added.length >= 1 && loose.length === 0, JSON.stringify({ added, loose }));
+    }
+  },
+
+  async breakends(t) {
+    // A break that runs out while the page is open lets the mini-games start again, with no reload.
+    const now = new Date('2026-03-04T12:00:00');
+    const page = await t.page({ seed: { day: '2026-03-04', claimedDay: '2026-03-04', breakUntil: now.getTime() + 60000 } });
+    await page.clock.install({ time: now });
+    await page.goto(t.base.replace(/\/$/, '') + '/#/whack', { waitUntil: 'load' });
+    await page.clock.runFor(1000);
+    const shut = page.locator('.modal.lock');
+    if (!(await shut.count())) await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    t.check('closed while the break runs', /on a break/.test(await shut.textContent()) && /Back in/.test(await shut.textContent()), await shut.textContent());
+    await page.clock.runFor(70000);
+    t.check('the dialog says when it is over', /You can play again now/.test(await shut.textContent()), await shut.textContent());
+    await page.locator('.modal button', { hasText: 'Back to lobby' }).click();
+    await page.clock.runFor(1000);
+    await page.evaluate(() => { location.hash = '#/whack'; });
+    await page.clock.runFor(1500);
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await page.clock.runFor(1500);
+    t.check('and the game starts', (await page.locator('.modal').count()) === 0 && (await page.locator('.mg-overlay').isHidden()) && parseFloat(await page.locator('.mg-time').textContent()) > 0, await page.locator('.mg-time').textContent());
+  },
+
+  async quietrecent(t) {
+    // With pop-ups quiet, a table round's unlock is still findable: Your numbers lists it under Recent.
+    const page = await t.page({ seed: { balance: 5000, settings: { quietToasts: true } } });
+    await rollDice(page, t.base);
+    await page.waitForTimeout(1500);
+    t.check('no pop-up names it', (await page.locator('.toast', { hasText: 'Achievement unlocked' }).count()) === 0);
+    await open(page, t.base, '#/progress');
+    const recent = await page.locator('.pg-recent-list li strong').allTextContents();
+    t.check('Recent lists what the round unlocked', recent.length >= 1 && recent.some((x) => /First/i.test(x)), JSON.stringify(recent));
+  },
+
+  async bigfile(t) {
+    // The fullest file there could be, numbers at their largest, loads on a small phone and nothing runs off the screen.
+    const huge = 9e15;
+    const ids = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const now = Date.now();
+    const file = {
+      format: 'freeplay-progress', version: 1, xp: huge,
+      arcade: { best: each(huge), plays: huge, counts: each(huge), recent: each([huge, huge, huge, huge, huge]), xp: huge },
+      games: Object.fromEntries(['dice', 'slots', 'blackjack', 'roulette', 'crash', 'hilo'].map((g) => [g, { rounds: huge, wagered: huge, won: 0, biggest: huge }])),
+      history: Array.from({ length: 200 }, (_, i) => ({ t: now - (200 - i) * 3600000, k: i % 3 ? 'bet' : 'win', g: 'blackjack', a: huge, b: huge })),
+      stats: Object.fromEntries(['rounds', 'wagered', 'won', 'wins', 'days', 'seconds', 'biggestWin', 'chests', 'chestXp', 'picks', 'dailyClaims', 'slabs', 'memoryGames', 'pairs', 'reactionGames', 'taps', 'catchGames', 'crowns', 'echoRounds', 'lockpickGames', 'guesses', 'cracks', 'gems', 'perfects'].map((k) => [k, huge])),
+    };
+    const page = await t.page({ seed: {}, width: 320 });
+    await open(page, t.base, '#/progress');
+    const marker = await page.evaluate(async () => (await import('/js/store.js')).exportProgress().format);
+    file.format = marker;
+    await page.locator('input[type=file]').setInputFiles({ name: 'big.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+    await page.waitForTimeout(1200);
+    for (const route of ['progress', 'arcade']) {
+      await open(page, t.base, '#/' + route);
+      for (const key of ['all-achievements', 'all-history', 'all-days']) {
+        const b = page.locator(`[data-k="${key}"]`);
+        if (await b.count()) await b.click();
+      }
+      if (route === 'arcade') await page.locator('.arcade-fold').click();
+      await page.waitForTimeout(500);
+      const got = await page.evaluate(() => ({
+        loaded: JSON.parse(localStorage.getItem('freeplay.v1')).history.length,
+        over: document.documentElement.scrollWidth - innerWidth,
+        odd: (document.querySelector('.view').innerText.match(/NaN|undefined|Infinity|\d+e\+\d+/g) || []).slice(0, 5),
+      }));
+      t.check(`${route}: loaded, no sideways scroll, no NaN or exponent on screen`, got.loaded === 200 && got.over <= 0 && got.odd.length === 0, JSON.stringify(got));
+    }
+  },
+
+  async twotabweekly(t) {
+    // The same for the weekly claims: claimed in one tab, an already open second tab cannot take them again.
+    const W = await weekly();
+    const huge = { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], claimed: [] };
+    const page = await t.page({ seed: { week: huge } });
+    await open(page, t.base, '#/progress');
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    const keys = await page.locator('.pg-weekly-claim:enabled').evaluateAll((els) => els.map((e) => e.dataset.k));
+    for (const k of keys) await page.locator(`[data-k="${k}"]`).click();
+    const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')));
+    const xp = (await read()).xp;
+    await other.bringToFront();
+    await other.waitForTimeout(400);
+    const shown = await other.locator('.pg-weekly-claim').evaluateAll((els) => els.map((e) => ({ off: e.disabled, text: e.textContent })));
+    for (const k of keys) await other.locator(`[data-k="${k}"]`).click({ force: true, timeout: 2000 }).catch(() => {});
+    await other.waitForTimeout(300);
+    const after = await read();
+    t.check('all three were claimed once', keys.length === 3 && after.week.claimed.length === 3 && after.xp === xp, JSON.stringify({ keys, claimed: after.week.claimed, xp: after.xp, want: xp }));
+    t.check('and the second tab shows them as claimed', shown.length === 3 && shown.every((b) => b.off && b.text === 'Claimed'), JSON.stringify(shown));
+  },
+
+  async showfocus(t) {
+    // "Show all" keeps the keyboard's focus on its button through the redraw, and "Show fewer", which takes the rows out
+    // from above it, leaves the button where the eye is: not far down the page under what moved up.
+    const history = Array.from({ length: 200 }, (_, i) => ({ t: Date.now() - (200 - i) * 86400000 / 12, k: 'bet', g: 'dice', a: 100, b: 9000 + i }));
+    for (const width of [390, 1280]) {
+      const page = await t.page({ seed: { history }, width });
+      await open(page, t.base, '#/progress');
+      const at = () => page.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { k: a.dataset.k || a.tagName, top: Math.round(r.top), seen: r.bottom > 0 && r.top < innerHeight }; });
+      for (const key of ['all-achievements', 'all-history', 'all-days']) {
+        const b = page.locator(`[data-k="${key}"]`);
+        await b.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(300);
+        const open_ = await at();
+        await b.focus(); // brings it back into view, as tabbing to it would
+        const before = await at();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(300);
+        const shut = await at();
+        t.check(`${width} ${key}: focus stays on it, and "Show fewer" leaves it in view`, open_.k === key && shut.k === key && shut.seen, JSON.stringify({ open_, before, shut }));
+      }
+      await page.context().close();
+    }
+  },
+
+  async stripsaid(t) {
+    // Taken from the lobby by keyboard, the chest and the bonus say what they paid, and the focus moves on.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/');
+    for (const [cls, words] of [['pg-strip-chest', /chest held \d+ XP/], ['pg-strip-bonus', /bonus|\+25 XP/i]]) {
+      await page.evaluate(() => document.querySelectorAll('.live-region .toast').forEach((e) => e.remove())); // only this press's words
+      await page.locator(`.${cls}`).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(500);
+      const got = await page.evaluate(() => ({ said: [...document.querySelectorAll('.live-region .toast')].map((e) => e.textContent).join(' | '), role: document.querySelector('.live-region').getAttribute('role'), focus: document.activeElement === document.body ? 'lost' : document.activeElement.className }));
+      t.check(`${cls}: what it paid is said, and focus stays in the strip`, words.test(got.said) && got.role === 'status' && /pg-(chip|strip)/.test(got.focus), JSON.stringify(got));
+    }
+  },
+
+  async leaveearly(t) {
+    // Left while Start still says "Getting the pictures…", a mini-game opens cleanly next time and nothing fails.
+    const page = await t.page({ seed: {} });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    let release;
+    const gate = new Promise((r) => { release = r; });
+    await page.route((u) => u.pathname.endsWith('/css/gemdigskin.css'), async (to) => { await gate; to.continue().catch(() => {}); });
+    await page.goto(t.base.replace(/\/$/, '') + '/#/dig', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.mg-overlay .btn-primary:disabled');
+    await page.evaluate(() => { location.hash = '#/'; });
+    await page.waitForSelector('a.tile[href="#/dig"]');
+    release();
+    await page.waitForTimeout(800);
+    await page.evaluate(() => { location.hash = '#/dig'; });
+    await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 8000 });
+    t.check('it opens with one board and a ready Start', (await page.locator('.mg-overlay').count()) === 1 && (await page.locator('.mg-overlay .btn-primary').textContent()) === 'Start' && errors.length === 0, errors.join(' '));
+    await start(page);
+    t.check('and the round starts', (await page.locator('.mg-overlay').isHidden()) && errors.length === 0, errors.join(' '));
+  },
+
+  async arcadebig(t) {
+    // Arcade with its records unfolded, on the narrowest phone at 200% text: all of it readable, nothing sideways.
+    const ids = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const page = await t.page({ seed: { arcade: { best: each(123456), plays: 9999, counts: each(1111), recent: each([123456, 100000, 99999, 88888, 77777]), bestOn: each('2026-02-20') } }, width: 320 });
+    await open(page, t.base, '#/arcade');
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.locator('.arcade-fold').click();
+    await page.waitForTimeout(600);
+    const got = await clippedWords(page);
+    const rows = await page.locator('tr[data-id]').count();
+    // and nothing runs out of its own box: a value printed over its neighbor, or a word past its card, scrolls no page
+    const spill = await page.evaluate(() => [...document.querySelectorAll('.pg-arcade td, .pg-arcade td a, .arcade-stats p, .arcade-stats p a')].filter((e) => e.getClientRects().length).map((e) => {
+      // the letters themselves: a link's tap padding may reach past its cell
+      const nodes = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      const text = [];
+      for (let n = nodes.nextNode(); n; n = nodes.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        text.push(...range.getClientRects());
+      }
+      const box = (e.closest('td, p') || e).getBoundingClientRect();
+      const out = Math.round(Math.max(0, ...text.map((r) => r.right - box.right)));
+      return out > 1 ? `${e.textContent.slice(0, 24)} +${out}` : '';
+    }).filter(Boolean).slice(0, 6));
+    t.check('records at 320 and 200%: nothing cut off, sideways or out of its box', rows >= 9 && got.bad.length === 0 && got.wide <= 0 && spill.length === 0, JSON.stringify({ rows, ...got, spill }));
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/arcadebig.png`, fullPage: true });
+  },
+
+  async spill(t) {
+    // On the narrowest phone, at normal and at 200% text, no word leaves the box it sits in: on the lobby strip, Your
+    // numbers, Arcade and the nine games, with a full save and each game's top score. Sideways scroll alone misses this.
+    const best = { whack: 300, stack: 30, memory: 120, reaction: 400, catch: 500, echo: 204, strike: 150, lockpick: 100, dig: 90 };
+    const ids = Object.keys(best);
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const now = Date.now();
+    const seed = {
+      xp: 123456, balance: 5000, achievements: { 'first-round': now },
+      arcade: { best, plays: 9999, counts: each(1111), recent: Object.fromEntries(ids.map((id) => [id, Array(5).fill(best[id])])), bestOn: each('2026-02-20'), xp: 99999 },
+      games: Object.fromEntries(['dice', 'slots', 'blackjack', 'roulette', 'crash', 'hilo'].map((g) => [g, { rounds: 123456, wagered: 98765432, won: 87654321, biggest: 1234567 }])),
+      history: Array.from({ length: 200 }, (_, i) => ({ t: now - (200 - i) * 3600000, k: ['bet', 'win', 'claim'][i % 3], g: 'blackjack', a: 1234567, b: 98765432 })),
+      stats: { rounds: 123456, wagered: 98765432, won: 87654321, biggestWin: 1234567 },
+    };
+    for (const zoom of [100, 200]) {
+      const bad = [];
+      for (const route of ['', 'progress', 'arcade', ...ids]) {
+        const page = await t.page({ seed, width: 320 });
+        await open(page, t.base, '#/' + route);
+        if (zoom > 100) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+        for (const key of ['all-achievements', 'all-days']) if (await page.locator(`[data-k="${key}"]`).count()) await page.locator(`[data-k="${key}"]`).click();
+        if (route === 'arcade' && (await page.locator('.arcade-fold').isVisible())) await page.locator('.arcade-fold').click();
+        await page.waitForTimeout(500);
+        const found = await page.evaluate((lobby) => {
+          const scope = document.querySelector(lobby ? '.pg-strip' : '.view');
+          const out = [];
+          const walk = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            const el = n.parentElement;
+            if (!n.textContent.trim() || el.closest('.sr-only, [aria-hidden="true"], [hidden]') || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
+            let box = el; // the nearest ancestor that is a block of its own
+            while (box !== scope && /^inline$|contents/.test(getComputedStyle(box).display)) box = box.parentElement;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            const own = box.getBoundingClientRect();
+            if (own.width <= 2) continue;
+            const card = box.parentElement.closest('li, td, .pg-row, .pg-card, p, button, a')?.getBoundingClientRect();
+            const over = Math.max(0, ...[...range.getClientRects()].map((r) => Math.max(r.right - own.right, own.left - r.left, card ? r.right - card.right : 0)));
+            if (over > 2) out.push(`${String(box.className || box.tagName).slice(0, 24)} "${n.textContent.trim().slice(0, 20)}" +${Math.round(over)}`);
+          }
+          return [...new Set(out)].slice(0, 3);
+        }, route === '');
+        if (found.length) bad.push([route || 'lobby', found]);
+        if (ids.includes(route)) {
+          // the score boxes: label over value at normal size, one line each only when large text stacks them
+          const way = await page.locator('.mg-stat:visible').first().evaluate((e) => getComputedStyle(e).flexDirection);
+          if (way !== (zoom > 100 ? 'row' : 'column')) bad.push([route, `score boxes lie ${way}`]);
+        }
+        await page.context().close();
+      }
+      t.check(`at ${zoom}% text on a 320 px phone every word stays in its box`, bad.length === 0, JSON.stringify(bad));
+    }
   },
 
   async echolead(t) {
@@ -6883,7 +7207,9 @@ server.listen(0, '127.0.0.1', async () => {
     const declared = [...fs.readFileSync(__filename, 'utf8').matchAll(/^  async ([A-Za-z0-9_]+)\(t\)/gm)].map((m) => m[1]);
     const twice = declared.filter((n, k) => declared.indexOf(n) !== k);
     if (twice.length) throw new Error(`scenario names used twice: ${twice.join(', ')}`);
-    const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n));
+    const [part, parts] = (process.env.FEATURE_PART || '1/1').split('/').map(Number);
+    if (!(part >= 1 && part <= parts)) throw new Error(`FEATURE_PART must read like 1/2, not ${process.env.FEATURE_PART}`);
+    const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n)).filter((_, i) => i % parts === part - 1);
     const queue = [...names];
     const took = []; // [seconds, scenario]: the slowest are named at the end, so the run stays inside ten minutes
     const worker = async () => {

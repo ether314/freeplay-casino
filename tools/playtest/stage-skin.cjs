@@ -500,17 +500,100 @@ server.listen(0, async () => {
   ok('frogpond: the frog and pads');
 
   // The flip games' tiles are renders (css/fliptileskin.css): a jeweled back face down, with the "?" out of sight
-  for (const [route, sel, file] of [['tileflip', '.tf-tile', 'flip-tiles'], ['pairflip', '.pfl-tile', 'flip-back']]) {
+  for (const [route, sel, file] of [['tileflip', '.tf-tile', 'flip-tiles'], ['pairflip', '.pfl-tile', 'flip-back'], ['starpair', 'button.sp-tile', 'flip-back']]) {
     const page = await open(route, 390, 844);
     await page.waitForFunction(() => document.querySelector('link[href="css/fliptileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/fliptileskin.css did not load`));
-    const got = await page.evaluate(([s, f]) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${f}.webp`) || getComputedStyle(e.firstElementChild).fontSize !== '0px').length, [sel, file]);
+    const got = await page.evaluate(([s, f]) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${f}.webp`) || getComputedStyle(e.firstElementChild || e).fontSize !== '0px').length, [sel, file]);
     if (got) fail(`${route}: ${got} face-down tiles are not the render`);
     await page.waitForTimeout(300);
     if (page.hits[`/assets/pieces/${file}.webp`] !== 200) fail(`${route}: ${file}.webp came back ${page.hits[`/assets/pieces/${file}.webp`]}`);
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
     await page.close();
   }
-  ok('tileflip, pairflip: the tile backs');
+  ok('tileflip, pairflip, starpair: the tile backs');
+
+  // The dice and coin games' bet choices are lacquer plaques (css/pickplaqueskin.css); the chosen one keeps the game's gold
+  {
+    const page = await open('topdie', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pickplaqueskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('topdie: css/pickplaqueskin.css did not load'));
+    const src = () => page.evaluate(() => [...document.querySelectorAll('.td-pick')].map((e) => (getComputedStyle(e).borderImageSource.includes('choice-violet') ? 'v' : '-')).join(''));
+    const idle = await src();
+    if (idle.length < 6 || idle.includes('-')) fail(`topdie: the idle plaques read ${idle}`);
+    await page.locator('.td-pick').nth(2).click();
+    const got = await src();
+    if (got[2] !== '-' || got.split('-').length !== 2) fail(`topdie: with one chosen they read ${got}`);
+    if (page.errs.length) fail(`topdie: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('topdie: the pick plaques');
+
+  // Dice Race's and Track Pick's lanes are renders (css/racelaneskin.css): walnut, a brass rim, and lacquer rods
+  for (const [route, sel] of [['dicerace', '.dr-track'], ['trackpick', '.trk-track']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/racelaneskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/racelaneskin.css did not load`));
+    const got = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes('pieces/lane-wood.webp')).length, sel);
+    if (got) fail(`${route}: ${got} lanes are not walnut`);
+    if (route === 'dicerace' && !(await page.evaluate(() => [...document.querySelectorAll('.dr-fill')].every((e) => getComputedStyle(e).borderImageSource.includes('lane-rod') && getComputedStyle(e).backgroundImage === 'none')))) fail('dicerace: a rod still shows the old fill');
+    await page.waitForTimeout(300);
+    for (const n of ['lane-wood', 'lane-rim']) if (page.hits[`/assets/pieces/${n}.webp`] !== 200) fail(`${route}: ${n}.webp came back ${page.hits[`/assets/pieces/${n}.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('dicerace, trackpick: the racing lanes');
+
+  // The puzzle games' unlit result boxes are lacquer tabs under the lamp skin (css/lampskin.css)
+  for (const [route, sel] of [['geartrain', '.gt-band'], ['roombooking', '.rb-band']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/lampskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/lampskin.css did not load`));
+    const got = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => !e.classList.contains('on') && !getComputedStyle(e).borderImageSource.includes('choice-iron')).length, sel);
+    if (got) fail(`${route}: ${got} unlit boxes are still flat`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('geartrain, roombooking: the result tabs');
+
+  // The mode toggles are lacquer plaques, and one reads as chosen from the first paint (css/pickplaqueskin.css)
+  for (const route of ['coinflip', 'mines']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pickplaqueskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/pickplaqueskin.css did not load`));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.dice-mode')].map((e) => { const s = getComputedStyle(e); return [e.getAttribute('aria-pressed'), s.borderImageSource.includes('choice-violet'), e.classList.contains('on') ? s.backgroundImage.includes('gradient') : s.boxShadow.includes('255, 210, 74')]; }));
+    if (got.filter((g) => g[0] === 'true' && g[2]).length !== 1) fail(`${route}: the chosen toggle does not read as chosen (${JSON.stringify(got)})`);
+    if (got.some((g) => g[0] !== 'true' && (!g[1] || g[2]))) fail(`${route}: an unchosen toggle is flat or reads as chosen`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('coinflip, mines: the mode toggles');
+
+  // Horse Race's picks are enamel discs, one colour each, and the picked one shows its whole face (css/horsepickskin.css)
+  {
+    const page = await open('horses', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/horsepickskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('horses: css/horsepickskin.css did not load'));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.hr-pick')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('horse-picks'), s.backgroundPosition, e.classList.contains('on'), Math.abs(e.offsetWidth - e.offsetHeight)]; }));
+    if (got.length !== 6 || got.some((g) => !g[0] || g[3] > 1)) fail(`horses: a pick is flat or not round (${JSON.stringify(got)})`);
+    if (new Set(got.map((g) => g[1])).size !== 6) fail('horses: two picks share a disc');
+    if (got.filter((g) => g[2] && g[1].endsWith('100%')).length !== 1) fail('horses: the picked disc does not show its face');
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/horse-picks.webp'] !== 200) fail(`horses: horse-picks.webp came back ${page.hits['/assets/pieces/horse-picks.webp']}`);
+    if (page.errs.length) fail(`horses: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('horses: the pick discs');
+
+  // Combo Lock's dial buttons are brass keys, an up and a down (css/combokeyskin.css), and they still turn the dials
+  {
+    const page = await open('combolock', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/combokeyskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('combolock: css/combokeyskin.css did not load'));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.clk-step')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('combo-keys'), s.backgroundPositionX, e.dataset.d]; }));
+    if (got.length !== 6 || got.some((g) => !g[0] || parseInt(g[1], 10) !== (g[2] === '1' ? 0 : 100))) fail(`combolock: a dial button shows the wrong key (${JSON.stringify(got)})`);
+    const before = await page.textContent('.clk-digit');
+    await page.click('.clk-step[data-i="0"][data-d="1"]');
+    if ((await page.textContent('.clk-digit')) === before) fail('combolock: the up key did not turn the dial');
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/combo-keys.webp'] !== 200) fail(`combolock: combo-keys.webp came back ${page.hits['/assets/pieces/combo-keys.webp']}`);
+    if (page.errs.length) fail(`combolock: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('combolock: the brass dial keys');
 
   // The progress page's achievement medals are renders (css/medalskin.css)
   {

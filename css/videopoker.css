@@ -45,3 +45,5 @@
   body .game.videopoker > .bj-panel { grid-column: 2; grid-row: 3; margin-top: 0; }
   body .game.videopoker > .hint { grid-column: 1 / -1; }
 }
+/* app.css caps every card row at 520px on a wide screen; five 96px cards need 536, so they sat on the table's wooden rim. */
+@media (min-width: 700px) and (min-height: 500px) { body .game.videopoker > .vp-hand { width: min(620px, 100%); } }

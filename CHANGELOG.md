@@ -2,13 +2,88 @@
 
 After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.
 
+## Features lane: small phones and large text (2026-12-24)
+
+- On the narrowest phones, the daily rows on Your numbers are easier to read.
+- With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
+
+## Features lane: Arcade records at large text (2026-12-24)
+
+- With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.
+
+## Art lane: brass keys on Combo Lock's dials (2026-12-24)
+
+- The up and down buttons are rendered brass keys with faceted gold arrows.
+
+## Features lane: a result is said once (2026-12-24)
+
+- Screen readers no longer hear a mini-game result's heading twice.
+
+## Features lane: buttons stay put on a slow connection (2026-12-24)
+
+- On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
+
+## Art lane: enamel discs for Horse Race's picks (2026-12-24)
+
+- The six pick buttons are rendered enamel discs in brass bezels, in each horse's colour; the one you back shows its whole face.
+
+## Art lane: lacquer plaques for the mode toggles (2026-12-24)
+
+- Heads or Tails, Roll under or over, the mines count, Over or Under and the suit buttons are violet lacquer plaques; the chosen one stays gold, and Mines' starting count wears a gold ring.
+
+## Art lane: Pretty Girls in 3D (2026-12-24)
+
+- The heroines on the Pretty Girls reels and lobby tile were flat drawings. Each is now a rendered collectible bust, with her own hat or gear, in a gold-rimmed medallion of her color; the scatter is a faceted gold star.
+
+## Art lane: Video Poker's cards stay on the felt (2026-12-24)
+
+- On tablets and desktops the five cards covered the table's wooden rim. The table is now wide enough, and lines up with the pay board.
+
+## Art lane: lacquer tabs for the puzzle games' result boxes (2026-12-24)
+
+- The result boxes under Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking and Tide Pools are dark lacquer tabs in gold rims; the one that pays still lights up.
+
+## Art lane: a brass rail for Dice Roll (2026-12-24)
+
+- Dice Roll and Boost Dice show their 1 to 100 track as a brass rail, and a gold pointer with a ruby rides to the roll.
+
+## Art lane: racing lanes for Dice Race and Track Pick (2026-12-24)
+
+- The lanes are walnut with a brass rim and step marks; Dice Race's progress runs as gold and violet lacquer rods.
+
 ## Games lane: Deal stays on screen on a small sideways phone (2026-12-24)
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
 
+## Art lane: paytables keep their row names on small phones (2026-12-24)
+
+- On phones 360 px wide or narrower, paytables hid their first column even when it held words, so payouts had no hand names. Only picture columns hide now.
+- Tile Flip's paytable shows the same rendered pieces as its board.
+
+## Art lane: brass wells for Whack-a-Gem (2026-12-24)
+
+- Whack-a-Gem's holes are polished brass rings, riveted, round velvet-lined pits, as on its lobby cover.
+
+## Art lane: rendered syrup on Gumdrop Falls' big win (2026-12-24)
+
+- The pink splash at each end of the big-win amount is now glossy, rounded syrup rendered in Blender instead of a flat drawing.
+- Pick a Box no longer flashes a drawn gift box before the rendered ones arrive.
+
+## Art lane: lacquer plaques for the dice and coin games' choices (2026-12-24)
+
+- The bet choices of the dice, coin and walk games are violet lacquer plaques in gold rims; the chosen one stays gold.
+
+## Art lane: Star Pair's tiles (2026-12-24)
+
+- Star Pair's face-down tiles wear the jeweled back, and turn up ivory, or gilt with a star.
+
 ## Art lane: a real sisal board for Dart Aim (2026-12-24)
 
 - Dart Aim's board is a tournament board of red, green, black and cream bristle with a steel wire spider.
+
+## Art lane: the seven sin machines have rendered stages (2026-12-24)
+
+- Behind the reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust was a flat gradient with a few lines. Each now has a theater set in its own color: a sunburst wall, velvet drapes and a gold-fringed valance, and the machine's symbol on a gilded pedestal at each side.
 
 ## Art lane: jeweled tile backs for Tile Flip and Pair Flip (2026-12-24)
 

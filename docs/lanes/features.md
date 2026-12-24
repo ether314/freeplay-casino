@@ -88,6 +88,11 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- Your numbers opened with a locked storage (private window that throws on write) says so once, at the top, not per
+  press. Check: extend `fullstore` to the daily claims and the weekly buttons.
+
+
+
 
 
 ## Decisions
@@ -261,6 +266,40 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Narrow cards and large text (2026-12-24).** At 320 px the Today rows squeezed a sentence to five words a line beside
+  its button: the button now goes under the status. At 200% text, headings, achievement names, a level rank, an Arcade
+  card name and the mini-game score boxes ran out of their boxes: the column counts now drop as text grows, and stacked
+  score boxes read as one line each. Normal size at 390 px is unchanged. Check: `spill` (every word inside its box on 12
+  screens at 320 px, 100% and 200%).
+- **Arcade records at large text on a small phone (2026-12-24).** At 320 px and 200% text, Best printed over Plays, "This
+  week" and "Last five" were cut off, and "15 of 35 achievements" ran out of its card. Columns now drop to one as text
+  grows (three and two as before at normal size). `bigtext` had passed: it sees sideways scroll, not a spill inside a
+  box. Check: `arcadebig`, which measures each cell's letters against its box.
+- **Three more behaviors proved (2026-12-24).** "Show all" and "Show fewer" keep the keyboard's place (`showfocus`); the
+  lobby's Chest and Bonus say what they paid (`stripsaid`); a mini-game left before Start opened is clean next time
+  (`leaveearly`).
+- **Seen once, not reproduced (2026-12-24 ~11:30 UTC):** `cardsfit` reported that Quick Draw's round fetched
+  `qd-domes.webp`, which the game preloads. It passed alone twice and the same half passed twice more. The check now
+  prints each such request's starter and time; read those before changing anything.
+- **A result card no longer repeats its heading to a screen reader (2026-12-24).** The card takes the focus and was named
+  by its heading, which the voice then said again; a result card is now named "Round result". Check: `resultvoice`.
+- **Two more behaviors proved (2026-12-24).** Weekly claims made in one tab cannot be taken again in another
+  (`twotabweekly`); a progress file with every number at its largest imports and shows cleanly at 320 px (`bigfile`).
+- **Two behaviors proved (2026-12-24).** A break that runs out with the page open lets a mini-game start without a
+  reload (`breakends`); with pop-ups quiet, a table round's unlock is listed under Recent (`quietrecent`). Both already
+  worked.
+- **Your numbers stays quick fully expanded (2026-12-24).** All 200 moves and every achievement listed: a redraw stays
+  under 150 ms (about 40 to 50 ms when measured). Guard added to `redraw`.
+- **The features check can run in two halves (2026-12-24).** `FEATURE_PART=1/2` then `2/2`: 342 scenarios, each once,
+  195 s and 244 s. Use it when one run nears the ten-minute command limit.
+- **A late skin moves nothing under the start card (2026-12-24).** All nine held: the stage, the Start button and the
+  title stay where they were when the sheet lands. `slowsheet` now covers all nine.
+- **A check that the two skin lists agree (2026-12-24).** `skinsmap` holds back each skin sheet a mini-game loads, one at
+  a time, and Start must stay shut (`starskin.css` excepted: result-card stars only). Result cards at 667 by 375 were
+  already covered by `cardsfitside`.
+- **Buttons stay put while art arrives (2026-12-24).** `css/chestskin.css`, loaded on demand, pushed "Open the chest"
+  down 130 px on a slow connection, and the claim buttons under it up to 215 px. It now loads with the page (cross-lane,
+  `index.html`). Check: `lateart`. Whole-lobby smoke 2026-12-24 10:44 UTC on `55121d719`: 500 routes, no errors.
 - **Leaving games mid-round leaves nothing behind (2026-12-24).** All nine, three laps: elements, listeners and timers
   stay flat. Guard: `navleak`. (The 60 frames a second seen on Arcade afterwards are the header's sound bars while music
   plays, as designed.)

@@ -9,6 +9,13 @@
   html body .tf-tile.up.s3 .tf-face { background-image: url(../assets/symbols-3d/webp/coin-128.webp); }
   /* the slot symbols carry a wide margin of their own */
   html body .tf-tile.up:is(.s1, .s2, .s3) .tf-face { background-size: 128%; }
+  /* the same four beside their names in the Paytable */
+  html body td:has(> .tf-sym) { white-space: nowrap; text-align: left; }
+  html body .tf-sym { display: inline-block; width: 24px; height: 24px; margin-right: 2px; font-size: 0; vertical-align: -7px; background: center / contain no-repeat; }
+  html body .tf-sym.s0 { background-image: url(../assets/pieces/sym-star.webp); }
+  html body .tf-sym.s1 { background-image: url(../assets/symbols-3d/webp/crown-128.webp); background-size: 128%; }
+  html body .tf-sym.s2 { background-image: url(../assets/symbols-3d/webp/emerald-128.webp); background-size: 128%; }
+  html body .tf-sym.s3 { background-image: url(../assets/symbols-3d/webp/coin-128.webp); background-size: 128%; }
 
   html body .scx-cell:not(.covered)[class*=' s'] b { display: block; width: 46px; height: 46px; font-size: 0; background: center / contain no-repeat; }
   html body .scx-cell:not(.covered).s0 b { background-image: url(../assets/pieces/sym-star.webp); }

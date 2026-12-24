@@ -14,3 +14,5 @@ html body .game :is(.sbx-pay, .yht-pay).hit {
 html body .game :is(.sbx-pay, .yht-pay).hit :is(b, span), html body .game :is(.cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band).on :is(b, span) { color: #2a1400; }
 @keyframes pay-lamp { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.2) drop-shadow(0 0 8px rgba(255, 214, 80, 0.9)); } }
 @media (prefers-reduced-motion: reduce) { html body .game :is(.cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band).on, html body .game :is(.sbx-pay, .yht-pay).hit { animation: none; } }
+/* The boxes not lit are dark lacquer tabs in gold rims (assets/pieces/choice-iron.webp, tools/assets/rank-tiles.py). */
+html body .game :is(.cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band):not(.on) { background: none; border-color: transparent; border-image: url('../assets/pieces/choice-iron.webp') 36 fill / 6px / 0 stretch; color: #e6e0f4; }

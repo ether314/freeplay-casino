@@ -1,0 +1,5 @@
+/* Combo Lock's dial buttons are brass keys with gold pyramid arrows (art lane, 2026-12-24; assets/pieces/combo-keys.webp,
+   tools/assets/combo-keys.py). The button keeps its own ▲ or ▼ for screen readers' sake through its label; the glyph is not drawn. */
+html body .game .clk-step { border: 0; font-size: 0; background: url('../assets/pieces/combo-keys.webp') 0 0 / 200% 100% no-repeat; }
+html body .game .clk-step[data-d='-1'] { background-position-x: 100%; }
+html body .game .clk-step:active:not(:disabled) { transform: translateY(2px); filter: brightness(1.12); }
