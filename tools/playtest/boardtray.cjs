@@ -1,6 +1,7 @@
 // The puzzle boards' tray (css/boardtrayskin.css) must move nothing. On every route with one of its boards, at two phone widths, a landscape band and a
-// desktop, this measures the board and everything in it with the sheet on and off, and checks that the frame lies inside the board's padding, matches
-// its rounded corners and is not cut off by a parent or the page edge.
+// desktop, this plays one round, measures the board and everything in it with the sheet on and off, and checks that the frame lies inside the board's
+// padding, that nothing in the board lands on it (offsets, negative margins, scale and rotation included), that it matches the board's rounded corners
+// and is not cut off by a parent or the page edge. The boards the sheet leaves out must have no tray.
 // Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
 const fs = require('fs');
@@ -8,10 +9,11 @@ const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
-const BOARDS = fs.readFileSync(path.join(ROOT, 'css', 'boardtrayskin.css'), 'utf8').match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
-// Room (padding and border) a board may have under the frame's 7 px, checked by eye: Balance Beam's board has no padding and its column stands on the
-// bottom rim; Lattice Walk's landscape layout leaves 5 px at the bottom, so its grid's foot covers 2 px of the brass lip.
-const UNDER = { 'bb-board': 1, 'lwk-board': 5 };
+const SHEET = fs.readFileSync(path.join(ROOT, 'css', 'boardtrayskin.css'), 'utf8');
+const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
+const BARE = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: none; \}/m)[1].split(',').map((s) => s.trim().slice(1));
+// Room a board may have under the frame's 7 px: Lattice Walk's landscape layout leaves 5 px at the bottom, so its grid's foot covers 2 px of the lip.
+const UNDER = { 'lwk-board': 5 };
 const SIZES = [[320, 640], [390, 844], [844, 390], [1280, 900]];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -21,7 +23,7 @@ const server = http.createServer((req, res) => {
 });
 
 // one synchronous pass, so no animation moves between the two measurements
-function measure([sel, under]) {
+function measure([sel, under, bare]) {
   const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('boardtrayskin'));
   return [...document.querySelectorAll(sel)].filter((el) => el.getClientRects().length).map((el) => {
     const rects = () => [el, ...el.querySelectorAll('*')].map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
@@ -33,10 +35,30 @@ function measure([sel, under]) {
     sheet.disabled = false;
     const out = { name: el.classList[0], moved: on.filter((r, i) => r !== off[i]).length, framed: source.includes('board-tray'), problems: [] };
     if (el.closest('.game.clusterpop, .game.clusterpopboost')) return out.framed ? { ...out, problems: ['framed twice (the slot stage has its own frame)'] } : out;
+    if (bare.includes(el.classList[0])) return out.framed ? { ...out, problems: ['has a tray, but the sheet leaves this board out'] } : out;
     if (!out.framed) return { ...out, problems: ['no tray'] };
     // the band reaches 7 px in from the box edge
     const room = ['Top', 'Right', 'Bottom', 'Left'].map((s) => parseFloat(cs['padding' + s]) + parseFloat(cs['border' + s + 'Width']));
     if (Math.min(...room) < (under[el.classList[0]] || 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
+    // where the pieces really are: what shows of each painted one (a hidden overflow cuts it first) stays off the band
+    for (const k of el.querySelectorAll('*')) {
+      if (k.ownerSVGElement || k.offsetWidth < 10 || k.offsetHeight < 10) continue;
+      const ks = getComputedStyle(k);
+      const painted = k.tagName === 'IMG' || k.tagName === 'BUTTON' || ks.backgroundImage !== 'none' || ks.backgroundColor !== 'rgba(0, 0, 0, 0)' || [...k.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!painted || ks.visibility === 'hidden' || ks.opacity === '0') continue;
+      const own = k.getBoundingClientRect();
+      if (own.width >= el.getBoundingClientRect().width - 2) continue; // a full-width band is the frame's own furniture
+      const r = { left: own.left, right: own.right, top: own.top, bottom: own.bottom };
+      for (let a = k.parentElement; a; a = a === el ? null : a.parentElement) {
+        if (getComputedStyle(a).overflow === 'visible') continue;
+        const c = a.getBoundingClientRect();
+        Object.assign(r, { left: Math.max(r.left, c.left), right: Math.min(r.right, c.right), top: Math.max(r.top, c.top), bottom: Math.min(r.bottom, c.bottom) });
+      }
+      if (r.right <= r.left || r.bottom <= r.top) continue;
+      const b = el.getBoundingClientRect();
+      const gap = Math.min(r.top - b.top, b.right - r.right, b.bottom - r.bottom, r.left - b.left);
+      if (gap < (under[el.classList[0]] || 7) - 0.5) out.problems.push(`${k.classList[0] || k.tagName} lands on the tray, ${gap.toFixed(1)} px from the edge`);
+    }
     if (cs.borderTopLeftRadius !== '16px') out.problems.push(`corner radius ${cs.borderTopLeftRadius}, the picture is round for 16px`);
     const box = el.getBoundingClientRect();
     if (box.left < 4 || box.right + 4 > document.documentElement.clientWidth) out.problems.push(`cut by the page edge: ${box.left.toFixed(1)} to ${box.right.toFixed(1)} of ${document.documentElement.clientWidth}`);
@@ -76,12 +98,15 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(300);
       if (await page.locator(sel).count()) {
         routes.push(id);
+        await page.locator('.game .chips button').nth(1).click({ timeout: 500 }).catch(() => {});
+        await page.locator('.game button.btn-primary, .mg button.btn-primary').first().click({ timeout: 500 }).catch(() => {});
+        await page.waitForTimeout(1500);
         await page.waitForFunction(() => [...document.styleSheets].some((s) => (s.href || '').includes('boardtrayskin')), null, { timeout: 5000 })
           .catch(() => fails.push(`${id}: css/boardtrayskin.css never loaded`));
         for (const [width, height] of SIZES) {
           await page.setViewportSize({ width, height });
           await page.waitForTimeout(250);
-          const got = await page.evaluate(measure, [sel, UNDER]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
+          const got = await page.evaluate(measure, [sel, UNDER, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
           for (const b of got) {
             boards++;
             seen.add(b.name);
