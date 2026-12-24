@@ -17925,8 +17925,10 @@ TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-c
 TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).
 3. TAKEN bold-lovelace: a coin by each move in the chip history. Check: progress-check.cjs, audit.cjs --ids progress, screenshot at 390.
 RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in js/features/progress.js, see cross-lane.md). On phones the coin sits above the word: beside it, "When" and "Where" wrapped.
+4. TAKEN bold-lovelace: the arcade's stars are text characters: render a struck gold star and a pewter one. Check: features.cjs, audit.cjs --ids arcade,strike, screenshots.
+RESULT: shipped. tools/assets/stars.py writes the pictures and css/starskin.css (inline data: pictures, so a round still asks the network for nothing). The <i> keeps its own box: a fixed smaller box failed the clipped-text checks. Same pass fixed item 3: its nowrap made the history 29 px wider than a 320 px screen (features.cjs historygaps).
+
 - RESULT galileo (2026-12-24): the 11 stale covers retaken; `cover-fresh.py` reports none stale. Run it after any board re-skin, and copy `<keep>/covers/cover-<id>.webp` into `assets/tables/`.
-- OPEN (art): the six lobby covers that are still flat drawings (`card-hands.py`: Star Pair, Pairing Up, Two Bag, Edge Walk, Walk, Rock Paper Scissors). Render them as solid pieces in `flagship-covers.py`, drop them from `card-hands.py`. Check: tiles seen in the lobby, `ref-check.cjs`, `art-checks.sh --quick`, smoke.
 - OPEN (art): the seven sin slots' lobby covers are framed screenshots (`table-covers.py`). Render a scene each from the sin's own symbols and backdrop. Same checks.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Star Pair, Pairing Up, Two Bag, Edge Walk, Walk and Rock Paper Scissors (flagship-covers.py).
@@ -17936,4 +17938,9 @@ DONE session 1: the risk toggles (rank-tiles.py's toggle-plaques, css/riskskin.c
 SMOKE session 1 (2026-12-24 08:50 UTC): whole lobby, strict, with the toggle plaques: every route clean (492 in the run; the 8 cut off by its 590 s limit replayed clean). Give the full run more than 10 minutes next time.
 
 TAKEN session 1 (2026-12-24): Marble Race's marbles as rendered glass cat's eyes (pick buttons and race).
+
+- RESULT galileo (2026-12-24): the six drawn covers are rendered (`flagship-covers.py` `PIECE_SCENES`); `card-hands.py` and `card-covers.py` are gone.
+5. TAKEN bold-lovelace: the text-character pieces in Tile Flip, Scratch Six, Treasure Dig and Star Pair as rendered pieces (a new moon and sun). Check: their playtests and screenshots at 390.
+RESULT (item 5): shipped. css/tileartskin.css; tools/assets/stars.py also renders sym-star, sym-sun, sym-moon. Star Pair's tile carries data-face (cross-lane.md). Tests treasuredig, tileflip, scratchsix and audit.cjs on the five routes exit 0. The paytable rows still name pieces with characters.
+
 DONE session 1: Marble Race's glass marbles (tools/assets/cats-eye.py, css/marbleskin.css, a few lines in js/games/marbles.js; check: stage-skin --only felt).

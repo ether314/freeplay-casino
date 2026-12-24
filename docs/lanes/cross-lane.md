@@ -1405,3 +1405,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art (bold-lovelace): js/features/progress.js history rows carry `data-kind` (bet, win, claim) so css/chestskin.css can put a coin by each move.
 - 2026-12-24, games lane -> ui lane: css/app.css ends with a rule (games item 38) that holds the games' picker islands to the board's width at 700 px and wider (and 500 px tall or more). Phones are unchanged.
 - 2026-12-24, art lane (session 1), games lane file `js/games/marbles.js`: the racing marbles draw the rendered cat's eye (`assets/pieces/cats-eye.webp`), turned by the body's angle; the old gradient and swirl stay as the fallback. Race logic untouched.
+- 2026-12-24, art (bold-lovelace): js/games/starpair.js marks a turned tile with `data-face` (star, blank) so css/tileartskin.css can draw the star.
