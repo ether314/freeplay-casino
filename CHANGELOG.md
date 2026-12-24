@@ -2,6 +2,10 @@
 
 - On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.
 
+## Art lane: lit payout boxes (2026-12-24)
+
+- Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking, Tide Pools, Shut the Box and Yacht light the box that has paid like a lamp, not as a flat gold block.
+
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.
