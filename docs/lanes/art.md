@@ -17984,3 +17984,5 @@ DONE session 1: the flip tiles (tools/assets/flip-tiles.py, css/fliptileskin.css
 TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
 
 - RESULT galileo (2026-12-24): the sin reels draw 3D pieces (`sins-symbols.py`, `assets/sins/3d`, about 112 KB a machine on a phone). Reel check 15/15 on all seven; sprite ratios in band; win copies 44 dB.
+
+TAKEN galileo (2026-12-24): the seven sin machines' backdrops as rendered sets (assets/bg-sin-*.webp).
