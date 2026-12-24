@@ -3908,6 +3908,60 @@ const scenarios = {
     t.check('and they keep nothing behind', b.nodes - a.nodes < 600 && b.listeners - a.listeners < 10, JSON.stringify({ before: a, after: b }));
   },
 
+  async twotabclaim(t) {
+    // Today's chest and XP bonus, taken in one tab, cannot be taken again from a second tab that was already open.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    await page.locator('.pg-chest-open').click();
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    const xp = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).xp);
+    await other.bringToFront();
+    await other.waitForTimeout(300);
+    for (const b of [other.locator('.pg-chest-open'), other.locator('button', { hasText: /Claim 25 XP|Claimed/ }).first()]) await b.click({ force: true, timeout: 2000 }).catch(() => {});
+    await other.waitForTimeout(400);
+    const after = await other.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')));
+    t.check('the second tab adds nothing', after.xp === xp && after.stats.chests === 1 && after.stats.bonuses === 1, JSON.stringify({ xp: after.xp, want: xp, chests: after.stats.chests, bonuses: after.stats.bonuses }));
+    t.check('and offers neither again', await other.locator('.pg-chest-open').isDisabled());
+  },
+
+  async livefilter(t) {
+    // An achievement unlocked in another tab while "Locked only" is chosen leaves that list at once.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    await page.getByLabel('Locked only', { exact: true }).check();
+    const listed = () => page.locator('.pg-achs .pg-ach', { has: page.locator('strong', { hasText: /^First round$/ }) }).isVisible();
+    const before = await listed();
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/dice');
+    await other.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click();
+    await other.waitForFunction(() => JSON.parse(localStorage.getItem('freeplay.v1') || '{}').achievements?.['first-round'], null, { timeout: 8000 });
+    await page.bringToFront();
+    await page.waitForTimeout(600);
+    t.check('it leaves the locked list without a reload, and the filter stays chosen', before && !(await listed()) && (await page.getByLabel('Locked only', { exact: true }).isChecked()), JSON.stringify({ before, after: await listed() }));
+  },
+
+  async staleimport(t) {
+    // A file saved yesterday does not use up today's claims; one saved after today's claims keeps them used.
+    const stamp = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const today = stamp(new Date());
+    const yesterday = stamp(new Date(Date.now() - 864e5));
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    const got = await page.evaluate(async ([today, yesterday]) => {
+      const s = await import('/js/store.js');
+      const file = (day) => ({ ...s.exportProgress(), chestDay: day, dailyBonusDay: day, challengeDay: day, pickDay: day });
+      const read = () => [s.canOpenChest(), s.canClaimDailyBonus()];
+      s.importProgress(file(yesterday));
+      const old = read();
+      s.importProgress(file(today));
+      return { old, fresh: read() };
+    }, [today, yesterday]);
+    t.check('yesterday’s file leaves today’s claims open', got.old[0] && got.old[1], JSON.stringify(got));
+    t.check('today’s file, taken after claiming elsewhere, leaves them used', !got.fresh[0] && !got.fresh[1], JSON.stringify(got));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

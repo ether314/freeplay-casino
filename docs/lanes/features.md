@@ -88,11 +88,10 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- The daily chest, bonus and table challenge cannot be taken twice by pressing in two tabs at once. Check: `twotabclaim`.
-- With the clock set back a day after claiming, nothing on Today can be claimed again. Check: `dayback`.
-- An achievement unlocked while its filter is chosen moves to the right list without a reload. Check: `livefilter`.
-- A file exported on one day and imported on the next keeps today's claims of the day it is imported, not the file's. Check: `staleimport`.
-- Each mini-game's rules line matches what the game does: the number of holes, swings, guesses and digs. Check: `rulesnumbers`.
+- "Reset progress" offers to export first, from the same dialog. Check: `resetexport`.
+- On a phone, Arcade's table is folded behind a button, so the page is much shorter. Check: `arcadefold`.
+- An import says what it brought in (XP, achievements, bests), or that nothing was new. Check: `importsays`.
+
 
 
 
@@ -271,6 +270,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Claims across tabs and files (2026-12-24).** Nothing to fix: a second open tab cannot retake the chest or bonus, a
+  locked-only list drops an achievement unlocked elsewhere, and an older file leaves today's claims open. Checks:
+  `twotabclaim`, `livefilter`, `staleimport`. Rules lines match the constants in all nine games (read, no check).
+  Dropped `dayback`: a clock set back a day does reopen the claims, but they are XP on the player's own machine, and
+  refusing claims until the date passed the last one would shut out someone whose clock had once run ahead.
 - **A first visit (2026-12-24).** "Clear recent scores" and "Default order" showed with nothing to clear or reorder; each
   shows only when it has something to do. "Almost there" headed goals 10% done; it says "Closest to unlocking". Forty
   replays in a visit keep nothing behind. Checks: `firstvisit`, `replayleak`.
