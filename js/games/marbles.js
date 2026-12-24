@@ -17,6 +17,7 @@ const RAMP_W = 250;
 const RAMP_H = 10;
 const RAMP_YS = [118, 212, 306, 400];
 const RAIL = Object.assign(new Image(), { src: 'assets/pieces/mb-rail.webp' }); // tools/assets/game-pieces.py
+const EYES = Object.assign(new Image(), { src: 'assets/pieces/cats-eye.webp' }); // the five glass marbles, tools/assets/cats-eye.py
 const STEP = 1000 / 60;
 const NUDGE_MS = 22000; // a marble still rolling this long is nudged
 const FORCE_MS = 45000; // after this, the rest are placed by how far down they are
@@ -235,11 +236,20 @@ export function mount(root) {
       grad.addColorStop(0.35, COLORS[m.i]);
       grad.addColorStop(1, '#1b1230');
       const lit = sphereReady('assets/balls/marble.webp'); // the rendered swirl's light over the marble's color (js/ball-sprite.js); the gradient is the fallback
-      g.fillStyle = lit ? COLORS[m.i] : grad;
-      g.beginPath();
-      g.arc(x, y, MARBLE_R, 0, Math.PI * 2);
-      g.fill();
-      if (lit) drawSphere(g, 'assets/balls/marble.webp', x, y, MARBLE_R);
+      const eye = EYES.complete && EYES.naturalWidth; // the glass cat's eye turns as the marble rolls
+      if (eye) {
+        g.save();
+        g.translate(x, y);
+        g.rotate(m.body.angle);
+        g.drawImage(EYES, m.i * EYES.naturalHeight, 0, EYES.naturalHeight, EYES.naturalHeight, -MARBLE_R, -MARBLE_R, MARBLE_R * 2, MARBLE_R * 2);
+        g.restore();
+      } else {
+        g.fillStyle = lit ? COLORS[m.i] : grad;
+        g.beginPath();
+        g.arc(x, y, MARBLE_R, 0, Math.PI * 2);
+        g.fill();
+        if (lit) drawSphere(g, 'assets/balls/marble.webp', x, y, MARBLE_R);
+      }
       if (m.done) {
         g.fillStyle = '#fff';
         g.font = "bold 11px system-ui";

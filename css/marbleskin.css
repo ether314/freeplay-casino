@@ -1,0 +1,8 @@
+/* Marble Race's pick buttons are the rendered glass cat's eyes (art lane, 2026-12-24; assets/pieces/cats-eye.webp, tools/assets/cats-eye.py), the
+   number on a small white disc. The ring round the backed marble stays (css/marbles.css). Loaded on demand by js/card-skin.js. */
+html body .game .mb-pick { position: relative; border: 0; padding: 0; background: url('../assets/pieces/cats-eye.webp') 0 0 / 500% 100% no-repeat; display: flex; align-items: center; justify-content: center; }
+html body .game .mb-pick:nth-child(2) { background-position: 25% 0; }
+html body .game .mb-pick:nth-child(3) { background-position: 50% 0; }
+html body .game .mb-pick:nth-child(4) { background-position: 75% 0; }
+html body .game .mb-pick:nth-child(5) { background-position: 100% 0; }
+html body .game.marbles .mb-pick span { position: absolute; right: -4px; bottom: -4px; width: 19px; height: 19px; border-radius: 50%; background: #fff; color: #0b0614; font-size: 13px; line-height: 19px; text-align: center; text-shadow: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
