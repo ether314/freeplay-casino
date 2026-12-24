@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { COLUMNS, kick } from './penalty-rules.js';
 import { keeperSvg } from '../keeperart.js';
+import { resultGlow, chipBurst, winSparkles } from '../fx.js';
 
 const BEST_KEY = 'freeplay.penalty.best';
 const KICK_MS = 480; // the ball's flight
@@ -65,6 +66,7 @@ export function mount(root) {
   const bestEl = h('span', { class: 'gs-best', text: 'Best streak ' + best });
   const message = h('div', { class: 'dice-message', text: 'Pick a corner of the goal to shoot at.' });
   const banner = h('div', { class: 'pen-banner', 'aria-live': 'polite', text: '' });
+  const stage = h('div', { class: 'pen-stage' }, goal, pitch, banner);
 
   function setKeeper(column) {
     keeper.style.left = `${COL_X[column]}%`;
@@ -106,6 +108,11 @@ export function mount(root) {
       streak++;
       goalsEl.textContent = String(goals);
       goal.classList.add('goal-scored');
+      // every goal glows and sparkles (resultGlow); a streak of three or a new best throws a bigger coin burst, with extra sparks
+      const big = streak >= 3 || streak > best;
+      resultGlow(stage, 2, 1);
+      chipBurst(stage, big ? 18 : 10);
+      if (big) winSparkles(stage, 16);
       sfx(streak >= 3 ? 'chime' : 'cashout');
       banner.textContent = streak >= 3 ? `GOAL! Streak ${streak}` : 'GOAL!';
       banner.className = 'pen-banner win';
@@ -139,7 +146,7 @@ export function mount(root) {
       { class: 'game penalty' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Penalty Shootout' }), h('span', { class: 'muted small', text: 'Free play · no tokens' })),
       h('div', { class: 'gs-hud' }, h('div', { class: 'gs-stat' }, h('span', { class: 'label', text: 'GOALS' }), goalsEl), h('div', { class: 'gs-stat gs-stat-right' }, streakEl, bestEl)),
-      h('div', { class: 'pen-stage' }, goal, pitch, banner),
+      stage,
       message,
       h('p', { class: 'hint', text: 'Tap a zone of the goal to shoot there. The keeper dives one way at random. A low shot to the side he dives to is saved 80% of the time, a high one 60%. Nothing here uses tokens or pays out.' }),
     ),
