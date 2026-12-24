@@ -62,9 +62,9 @@ server.listen(0, '127.0.0.1', async () => {
         });
       });
       const payout = labels.find((l) => l.text === 'PAYOUT ON WIN');
-      // at 390 the label is one line; at 320 it cannot be one line in its cell, so it may take the two-line reserve (values still align)
+      // at 390 the label is one line; at 320 it wraps to two lines (REVIEW.md:123 open), and the two-line reserve keeps the values aligned
       check(!!payout && (w < 390 ? payout.lines <= 2 : payout.lines === 1), `${tag}: PAYOUT ON WIN is ${w < 390 ? 'at most two lines' : 'one line'} (${payout ? payout.lines : 'missing'})`);
-      if (w < 390) known(`${tag}: PAYOUT ON WIN is ${payout ? payout.lines : '?'} lines, not one (REVIEW.md:123 stays open at 320 px; text ${payout ? payout.textW : '?'}px in a ${payout ? payout.inner : '?'}px cell)`);
+      if (w < 390) known(`${tag}: PAYOUT ON WIN is ${payout ? payout.lines : '?'} lines, not one (REVIEW.md:123 stays open at 320 px: the label wraps in its ${payout ? payout.inner : '?'}px cell)`);
       check(!!payout && payout.textW <= payout.inner, `${tag}: PAYOUT ON WIN fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
       for (const l of labels) check(l.textW <= l.inner, `${tag}: ${l.text} fits its stat cell (text ${l.textW}px, cell ${l.inner}px)`);
       const tops = labels.map((l) => l.valueTop);
