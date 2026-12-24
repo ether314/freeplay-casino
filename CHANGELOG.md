@@ -6,6 +6,10 @@
 
 - Dice Roll and Boost Dice show their 1 to 100 track as a brass rail, and a gold pointer with a ruby rides to the roll.
 
+## Art lane: racing lanes for Dice Race and Track Pick (2026-12-24)
+
+- The lanes are walnut with a brass rim and step marks; Dice Race's progress runs as gold and violet lacquer rods.
+
 ## Games lane: Deal stays on screen on a small sideways phone (2026-12-24)
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
