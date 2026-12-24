@@ -945,4 +945,6 @@ Dice plays one round, listeners 28 -> 29, intervals 2 -> 2.
 - V4: a `--zoom` check: the screen at 200% text size keeps the main button reachable and nothing clipped.
 - V5: a `--reality` check: the reality-check and break dialogs during a round leave the stake and the result right.
 
-Next: (58) = V1.
+(58) DONE (V1): `--space --all`: 247 games dealt on Space; Blackjack did not (no key at all), now it does. Roulette is the one left: its
+bet clears after a spin, so Space has nothing to spin.
+Next: (59) = V3: two tabs on the same multi-decision game.

@@ -1,3 +1,7 @@
+## Games lane: Space deals in Blackjack (2026-12-24)
+
+Blackjack and Blackjack Boost were the only dealing games without the Space key. Space deals a hand; it never hits, stands or doubles.
+
 ## Features lane: Stack Tower ignores a right click (2026-12-24)
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.
