@@ -209,6 +209,21 @@ server.listen(0, async () => {
   }
   ok('video poker: the machine bezel');
 
+  // The brass bingo cage stands beside the card on a wide screen, and not on a phone (css/bingocageskin.css)
+  for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+    const page = await open('bingo', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/bingocageskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('bingo: css/bingocageskin.css did not load'));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.bg-card'), '::before').backgroundImage.includes('pieces/bingo-cage.webp'));
+    if (has !== want) fail(`bingo at ${w}: the cage is ${has ? 'shown' : 'missing'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      if (page.hits['/assets/pieces/bingo-cage.webp'] !== 200) fail(`bingo: assets/pieces/bingo-cage.webp came back ${page.hits['/assets/pieces/bingo-cage.webp']}`);
+    }
+    if (page.errs.length) fail(`bingo: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('bingo: the brass cage');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
