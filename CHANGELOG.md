@@ -6,6 +6,10 @@
 
 - Heads or Tails, Roll under or over, the mines count, Over or Under and the suit buttons are violet lacquer plaques; the chosen one stays gold, and Mines' starting count wears a gold ring.
 
+## Art lane: Video Poker's cards stay on the felt (2026-12-24)
+
+- On tablets and desktops the five cards covered the table's wooden rim. The table is now wide enough, and lines up with the pay board.
+
 ## Art lane: lacquer tabs for the puzzle games' result boxes (2026-12-24)
 
 - The result boxes under Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking and Tide Pools are dark lacquer tabs in gold rims; the one that pays still lights up.

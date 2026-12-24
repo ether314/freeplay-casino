@@ -17862,7 +17862,6 @@ DONE session 1: the four gem sprites are path-traced (tools/assets/gems-refract.
 
 TAKEN session 1 (2026-12-24): the lobby covers that show loose gems (mines, catch, whack, bracketpick, horses) with refracting stones.
 - RESULT galileo (2026-12-24): Roulette, Plinko and Crash covers are rendered scenes in `assets/tables/` (`flagship-covers.py`, `TABLE_SCENES`), out of `table-covers.py` / `game-covers.py`. `tile-states.cjs` hover check read `.mini-wheel`, which no lobby tile has (it threw); it reads the tile's picture now. Note for the next agent: a table game's lobby art is `assets/tables/cover-<id>.webp` through `js/slot-covers.js` `dressLobbyCards`; the `art*` functions in `js/lobby.js` for those ids are never drawn.
-- OPEN (art, cleanup): `assets/machine/roulette-wheel*` (about 170 KB for the largest) is drawn only by the never-used `.mini-wheel-3d` rules in `css/scene.css`. Remove the images, those rules (ui file, cross-lane), `tools/assets/roulette-wheel-copies.py`, `roulette-model.py` `tile_picture` and their entries in `machine-webp.py` and `near-lossless.json`. Check: `ref-check.cjs`, `art-checks.sh --quick`, smoke `roulette`.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Baccarat, Dragon Tiger and Three Card Poker, with their Boosts (cards and chips on felt, tools/assets/flagship-covers.py).
 
@@ -18006,11 +18005,12 @@ TAKEN session 1 (2026-12-24): the racing lanes of Dice Race and Track Pick (rim,
 DONE session 1: the racing lanes (tools/assets/race-lanes.py, css/racelaneskin.css).
 10. TAKEN bold-lovelace (2026-12-24): Dice Roll and Boost Dice: a rendered brass rail and a gold pointer that rides to the roll.
 RESULT (item 10): shipped. game-pieces.py `--only dice-rail,dice-pointer`; css/plaqueskin.css; js/games/dice.js sets --roll (cross-lane.md). audit on dice,boostdice exit 0.
+DONE bold-lovelace (2026-12-24): Video Poker and its Boost: the five cards sat on the felt's wooden rim at 700 px and up (app.css caps card rows at 520px; cards need 536). Fixed in css/videopoker.css; a scan of all 54 card rows at 1280 px found only these two.
+
 
 
 - RESULT galileo (2026-12-24): the splash is rendered (`tools/assets/syrup-splash.py`, 19 KB). The gift box item was wrong as written: Pick a Box already drew
   rendered boxes (`css/pickboxskin.css`) and Scratch cards have no gift box; only the drawn fallback in `css/scratch.css` was left, now the rendered one.
-- OPEN (art): look at every route at 390 px in one contact sheet and list the art still drawn flat, one item each. Check: the sheet in the scratchpad, the list here.
 
 
 TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and a survey of every route for art still drawn flat.
@@ -18020,4 +18020,14 @@ TAKEN session 1 (2026-12-24): the unlit result-band boxes (.cr-band, .gt-band an
 DONE session 1: the result-band tabs (css/lampskin.css).
 
 TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
+11. TAKEN bold-lovelace (2026-12-24): frame spill: no card, die or tile lies on a rendered frame at 320, 390, 768 and 1280 px (new scan tools/ui/frame-spill.cjs; video poker was the first case). Check: the scan exits 0.
+
+- RESULT galileo (2026-12-24): the old lobby wheel is gone (five pictures, about 920 KB in the repo, its copies script, the tile render in `roulette-model.py` and the dead `.mini-wheel` rules). ref-check and art gate pass.
+
+TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (assets/girls/3d, tools/assets/girls-symbols.py).
+- RESULT galileo (2026-12-24): survey of all 268 non-Boost routes at 390 px. The one large flat set left is the Pretty Girls reels. Small and already renders:
+  Crash's rocket, the race runners, the horses. Coin Pusher's empty shelf and the painted skies behind Gem Stack and Gem Breaker are weaker than the rest.
+- OPEN (art): Gem Stack and Gem Breaker skies are flat paintings; render them. Check: stage captures at 390 px, backdrop-ladders, contrast.
+- OPEN (art): Coin Pusher's shelf reads as an empty dark box before coins drop; a rendered tray and walls. Check: captures, its playtest.
+
 DONE session 1: the mode toggles (css/pickplaqueskin.css).
