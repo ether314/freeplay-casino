@@ -1,3 +1,7 @@
+## Games lane: the reality check waits for a Crash round (2026-12-24)
+
+- In Crash and Crash Boost, a reality check that falls due while the multiplier is climbing now opens when the round ends, so it no longer covers Cash out.
+
 ## Games lane: Space deals in Blackjack (2026-12-24)
 
 Blackjack and Blackjack Boost were the only dealing games without the Space key. Space deals a hand; it never hits, stands or doubles.
