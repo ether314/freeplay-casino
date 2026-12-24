@@ -60,6 +60,9 @@ the Boost does now too.
 (22) DONE: `tools/check-args.mjs` (run by `ship.cjs`) fails on a pay table passed to a function that does not take it, or left out of a boosted
 game's call. Both mistakes are found when planted. Next: (23) exact return of each boost computed through the game's own pay function, where the
 proof works from a table.
+(23) DONE, another way: `check-args` also fails on a table a function takes and never reads, and on a shared screen that reads the base table
+(Five Card's celebration did). `--listed` already runs each boost's real pay code, so the table proofs stay as math.
+Next: (24) run `--money`, `--listed`, `--double` and `--break` again after other lanes' changes to shared screens.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

@@ -1,3 +1,7 @@
+## Art lane: Card Pair deals drawn playing cards (2026-12-24)
+
+- Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
+
 ## Games lane: every pay on the screen (2026-12-24)
 
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
@@ -12,6 +16,11 @@
 - New rendered art: struck gold and silver coins, a stamped gold bar, coin stacks and a treasure hoard (our own designs).
 - A big win drops a hoard of bars and coins under its banner, and the coin shower mixes gold, silver and bars.
 - The balance coin, the welcome banner, the open vault and the prize door use the new coins and bars.
+
+## Art lane: Let It Ride's community cards (2026-12-24)
+
+- Let It Ride's two community cards now use the same rendered faces and backs as the rest of the cards; face down, all five show the red back
+  instead of dark boxes with "?".
 
 ## Games lane: Red Five Boost now pays what it says (2026-12-24)
 

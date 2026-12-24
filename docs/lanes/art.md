@@ -17726,6 +17726,9 @@ Puzzle and instant-game pieces only (session "1" has the table stages and dealer
 2. Card backs and boxes still drawn flat (pickrank, picksuit, pickcolor, cardrun, acefirst, pickcard): the Blackjack table's card look. Check: the same.
 3. Survey every non-Boost route at 390 px for flat art left beside rendered art; add what is found here, or end the queue.
 
+## Table stages and dealer props (session "1")
+
+RESULT 2026-12-24: Card Pair's cards use js/card-art.js (rank 1 added) through js/card-skin.js, which now redraws when text is written into a card's children. Check: the card-skin, cardpair and letitride-result tests. Next: wooden box frames for Shut the Box and Yacht, then scan the table routes for flat pieces. Usage figures: not visible.
 ## Table stages (the other art session)
 
 CORRECTION 2026-12-24: the lobby never shows the CSS tile pictures (`.art.art-<game>` image-set rules in css/scene.css, 19 games): js/slot-covers.js dresses all those games with rendered covers. A DOM scan of the five lobby tabs and those game screens found none of those classes. So the Breaker tile sharpness work, the dice and whack tile copies and tile-sweep results changed or proved nothing a player sees; only stage and canvas backdrops matter. Do not work on a tile picture without first finding it in the DOM.
