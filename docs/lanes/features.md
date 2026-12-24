@@ -266,6 +266,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Narrow cards and large text (2026-12-24).** At 320 px the Today rows squeezed a sentence to five words a line beside
+  its button: the button now goes under the status. At 200% text, headings, achievement names, a level rank, an Arcade
+  card name and the mini-game score boxes ran out of their boxes: the column counts now drop as text grows, and stacked
+  score boxes read as one line each. Normal size at 390 px is unchanged. Check: `spill` (every word inside its box on 12
+  screens at 320 px, 100% and 200%).
 - **Arcade records at large text on a small phone (2026-12-24).** At 320 px and 200% text, Best printed over Plays, "This
   week" and "Last five" were cut off, and "15 of 35 achievements" ran out of its card. Columns now drop to one as text
   grows (three and two as before at normal size). `bigtext` had passed: it sees sideways scroll, not a spill inside a

@@ -1,3 +1,8 @@
+## Features lane: small phones and large text (2026-12-24)
+
+- On the narrowest phones, the daily rows on Your numbers are easier to read.
+- With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
+
 ## Features lane: Arcade records at large text (2026-12-24)
 
 - With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.
