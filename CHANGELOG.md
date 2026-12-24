@@ -2,6 +2,11 @@
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
 
+## Art lane: brighter bombs and a clearer Gem Rush win meter (2026-12-24)
+
+- The bombs in Mines, Whack-a-Gem and Gem Catch are rendered with a rim light, so the black iron stands out from dark tiles.
+- Gem Rush's WIN amount sits in a dark meter window with a thin gold edge, so the gold digits are easy to read after a win.
+
 ## Art lane: Lucky Numbers draws real balls (2026-12-24)
 
 - Lucky Numbers' six picks and six drawn balls are the rendered lottery balls, ivory when drawn and gold when picked or matched, in place of flat
