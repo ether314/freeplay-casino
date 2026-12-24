@@ -45,7 +45,8 @@ server.listen(0, '127.0.0.1', async () => {
     let { context, page } = await open(false);
     report.cases.levelTwo = await grant(page, 'levelup-check-a', 25);
     report.cases.newTitle = await grant(page, 'levelup-check-b', 75);
-    await page.waitForTimeout(3600);
+    // a new title stays 4.2 s, then fades out for 0.4 s: wait for the card to go rather than sleep a fixed time
+    await page.waitForFunction(() => !document.querySelector('.lvl-reveal'), null, { timeout: 8000 });
     report.cases.afterTimeout = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
     await page.evaluate(async () => { (await import('/js/store.js')).setSetting('quietToasts', true); });
     report.cases.quiet = await grant(page, 'levelup-check-c', 150);
@@ -53,8 +54,8 @@ server.listen(0, '127.0.0.1', async () => {
 
     ({ context, page } = await open(true));
     report.cases.reduced = await grant(page, 'levelup-check-d', 25);
-    await page.click('.lvl-close');
-    await page.waitForTimeout(600);
+    await page.click('.lvl-close', { timeout: 5000 });
+    await page.waitForFunction(() => !document.querySelector('.lvl-reveal'), null, { timeout: 8000 });
     report.cases.afterClose = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
     await context.close();
 
