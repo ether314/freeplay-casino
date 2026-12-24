@@ -18063,3 +18063,5 @@ DONE session 1: Mirror Maze's mirrors (tools/assets/maze-mirrors.py, css/mirrors
 
 TAKEN session 1 (2026-12-24): the step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip as lacquer tabs.
 DONE session 1: the step pills (css/lampskin.css).
+
+TAKEN session 1 (2026-12-24): High-Low's Higher and Lower buttons and Crash's auto cash-out chips as lacquer plaques.
