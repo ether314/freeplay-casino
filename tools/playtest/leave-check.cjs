@@ -20,7 +20,7 @@
 //                second card) for any other difference, else SAME. Exit 1 on TWICE, OVERPAY or ERROR.
 //   --rotate     instead of leaving, turn the phone sideways and back and switch away and back in the middle of the round (390x844), and
 //                compare with the same seeded round left alone: DIFF when the stake or the end balance differs. Exit 1 on DIFF or ERROR.
-//   --listed     instead of leaving, play until six rounds have paid and check each one's multiple (all that came back over all that was staked)
+//   --listed     instead of leaving, play until six rounds have paid (--rounds N) and check each one's multiple (all that came back over all that was staked)
 //                appears on the game's screen or in its Paytable, as "N×" or "N to 1". LISTED, OVERSTATED (a shown multiple is more than was paid), UNSTATED (no pay on the screen or in the Paytable
 //                before the first bet), else UNLISTED with the unexplained multiples: read
 //                by hand (two bets or several lines add up to a multiple no table lists). NOBET, NOWIN. Exit 1 on OVERSTATED, UNSTATED or ERROR.
@@ -384,7 +384,8 @@ async function listedCheck(browser, base, id) {
     }
     const stated = seen.size; // what a player can read before the first bet
     let paying = 0;
-    for (let seed = 1; seed <= 80 && paying < 6 && Date.now() - t0 < 120000; seed++) {
+    const want = Number(opt.rounds) || 6;
+    for (let seed = 1; seed <= Math.max(80, want * 12) && paying < want && Date.now() - t0 < 120000; seed++) {
       await page.evaluate(() => { window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance(); });
       if (!(await placeStake(page, id, seed))) { if (seed === 1) return { id, verdict: 'NOBET' }; break; }
       if (seed === 1 && !stated) return { id, verdict: 'UNSTATED', note: 'takes a stake and states no pay before it' };

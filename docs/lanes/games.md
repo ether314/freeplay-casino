@@ -54,6 +54,12 @@ Decision: round the text down, never change a payout. Next: (18) DONE: `--listed
 (19) DONE: **money bug** found by (18)'s run: Red Five Boost paid the base table (`returnFor` took no table), 96% not 102%. Its proof had its own
 copy of the formula. Rule: a proof calls the game's pay function, never a copy. Next: (20) sample many paying rounds of every boost for pays its
 screen does not list, and point every proof with its own formula at the game's function; (21) Let It Ride shows no pay table.
+(20) DONE: `--listed --rounds 40` on all 233 boosts. No further pay bug; Red Dog's gaps 4 to 11 were unlisted (added). The other rows are sums.
+Proofs that compute from tables are left as math: the game code is checked by `--listed`. (21) DONE: the base already lists its pays in the hint;
+the Boost does now too.
+(22) DONE: `tools/check-args.mjs` (run by `ship.cjs`) fails on a pay table passed to a function that does not take it, or left out of a boosted
+game's call. Both mistakes are found when planted. Next: (23) exact return of each boost computed through the game's own pay function, where the
+proof works from a table.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
