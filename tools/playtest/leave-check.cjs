@@ -35,6 +35,8 @@
 //                (TWICE) and the same pay as left alone (DIFF, read by hand where a key is a decision of the round).
 //   --narrow     instead of leaving, play one round on a 320px phone and check the screen it leaves: no sideways scroll, nothing in the
 //                game off the side, no line of text cut off (OVERFLOW).
+//   --sound      instead of leaving, leave a deal mid-animation (right after the stake) and check no sound follows on the next screen
+//                (OK; SOUNDED when a sound is logged after leaving; QUIET when the deal's own first seconds make no sound, read by hand).
 //   --announce   instead of leaving, play one round and check a screen reader hears the outcome: a live region that was on the screen
 //                before the deal (so it is announced) holds new words about the result afterwards (HEARD; QUIET when none does; CHATTY when a region gets more than 12 changes in the round)
 //   --focus      instead of leaving, start a round with Enter on the main button and check the keyboard is still in the game when the
@@ -562,6 +564,33 @@ async function announceCheck(browser, base, id) {
   } finally { await ctx.close(); }
 }
 
+// --sound: does a deal left mid-animation stay quiet on the next screen? The control stays on the route and must hear a sound (js/audio.js
+// sfx) in the deal's first seconds; the leave run goes to the lobby right after the stake is taken and must log no sound after that
+// (SOUNDED when one does). QUIET when the control hears nothing, so there is no sound to check (read by hand). Free play, nothing is paid.
+async function soundCheck(browser, base, id) {
+  const sounds = async (leave) => {
+    const { ctx, page, errors } = await open(browser, base, id, 1, false);
+    try {
+      await page.evaluate(() => { window.__sfxLog = []; });
+      if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
+      await sleep(30);
+      const t0 = await page.evaluate(() => performance.now());
+      if (leave) await page.evaluate(() => { location.hash = '#/'; });
+      await sleep(leave ? 2500 : 4000);
+      const names = await page.evaluate((t) => window.__sfxLog.filter((e) => e.t >= t).map((e) => e.name), t0);
+      return { names, errors };
+    } finally { await ctx.close(); }
+  };
+  const stay = await sounds(false);
+  if (stay.nobet) return { id, verdict: 'NOBET' };
+  if (stay.errors.length) return { id, verdict: 'ERROR', note: stay.errors[0].slice(0, 160) };
+  const left = await sounds(true);
+  if (left.errors.length) return { id, verdict: 'ERROR', note: left.errors[0].slice(0, 160) };
+  if (stay.names.length === 0) return { id, verdict: 'QUIET', note: 'the deal made no sound in 4 s, so there is none to check' };
+  if (left.names.length > 0) return { id, verdict: 'SOUNDED', note: `after leaving: ${[...new Set(left.names)].join(', ')}` };
+  return { id, verdict: 'OK', note: `control: ${[...new Set(stay.names)].join(', ')}` };
+}
+
 // --focus: a keyboard player presses Enter on Deal; the button is usually disabled for the round, and Chrome then drops focus to <body>.
 async function focusCheck(browser, base, id) {
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
@@ -860,6 +889,7 @@ async function check(browser, base, id) {
   if (opt.keys) return keysCheck(browser, base, id);
   if (opt.count) return countCheck(browser, base, id);
   if (opt.narrow) return narrowCheck(browser, base, id);
+  if (opt.sound) return soundCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
@@ -945,6 +975,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || tally.CHATTY || tally.DROPPED || tally.DEAF || tally.GROWS || tally.UNCOUNTED || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.SOUNDED || tally.LOST ||tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || tally.QUIET || tally.CHATTY || tally.DROPPED || tally.DEAF || tally.GROWS || tally.UNCOUNTED || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });
