@@ -889,6 +889,9 @@ body:has(.mg.calm) #main.fx-lose,
   flex-wrap: wrap;
   margin: 8px 0 10px;
 }
+/* "Where": the history of one table */
+.pg-where { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; font-weight: 800; }
+.pg-where-pick { min-height: 44px; min-width: 0; max-width: 100%; padding: 0 12px; border-radius: 14px; border: 1px solid var(--card-line, rgba(90, 60, 170, 0.22)); background: #fff; color: var(--ink, #2a1656); font: inherit; font-weight: 700; }
 .pg-filter {
   padding: 6px 12px;
   font-size: 0.85rem;

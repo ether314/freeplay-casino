@@ -567,7 +567,7 @@ to Grand master.
 - **Achievements:** 35, earned once and kept. A locked one that a mini-game earns links to that game.
 - **Arcade:** each mini-game's best, stars and recent scores. On a phone the full table waits under a button. A mini-game
   opened from Arcade leads back to it.
-- **Your numbers:** lifetime stakes and pays, your games (sortable), mini-game bests, the last 200 chip moves, and settings.
+- **Your numbers:** lifetime stakes and pays, your games (sortable), mini-game bests, the last 200 chip moves (by kind and by table), and settings.
   Export saves XP, achievements, bests, history and challenges to a file; a file never changes your balance, limits or
   breaks. Reset progress clears XP and bests but keeps achievements, balance, limits and breaks, and offers to export first.
 

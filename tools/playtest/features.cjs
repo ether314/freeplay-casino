@@ -3946,6 +3946,54 @@ const scenarios = {
     t.check('the score boxes keep label over value', lying.length === 0, JSON.stringify(lying));
   },
 
+  async toastbig(t) {
+    // After a first round on a small phone at 200% text, the unlock notices stay clear of Play again and Lobby.
+    const page = await t.page({ seed: {}, width: 320 });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/strike');
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await start(page);
+    for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+    await finished(page, 20000);
+    await page.waitForSelector('.toast', { timeout: 5000 });
+    const got = await page.evaluate(() => {
+      const low = Math.max(...[...document.querySelectorAll('.toast')].map((e) => e.getBoundingClientRect().bottom));
+      const high = Math.min(...[...document.querySelectorAll('.mg-actions button')].map((e) => e.getBoundingClientRect().top));
+      return { notices: Math.round(low), buttons: Math.round(high), through: getComputedStyle(document.querySelector('.live-region')).pointerEvents };
+    });
+    t.check('notices end above the buttons and pass taps through', got.notices < got.buttons && got.through === 'none', JSON.stringify(got));
+  },
+
+  async historygame(t) {
+    // The chip history can show one table's moves; the choice stays through a filter press and a visit to a game.
+    const at = (i, k, g) => ({ t: Date.UTC(2026, 2, 2, 10, i), k, ...(g ? { g } : {}), a: 100 + i, b: 9000 + i });
+    const history = [at(0, 'claim'), at(1, 'bet', 'dice'), at(2, 'win', 'dice'), at(3, 'bet', 'slots'), ...Array.from({ length: 60 }, (_, i) => at(10 + i, 'bet', 'slots'))];
+    const page = await t.page({ seed: { history }, width: 320 });
+    await open(page, t.base, '#/progress');
+    const pick = page.getByLabel('Where');
+    const rows = () => page.locator('.pg-history tbody tr td:nth-child(3)').allTextContents();
+    const options = await pick.locator('option').allTextContents();
+    t.check('it offers the places that have moves', options.length === 4 && options[0] === 'Everywhere' && options.includes('Lobby'), JSON.stringify(options));
+    await pick.focus();
+    await pick.selectOption('dice');
+    await page.waitForTimeout(200);
+    const dice = await rows();
+    t.check('one table: only its moves, and focus stays on the picker', dice.length === 2 && new Set(dice).size === 1 && (await page.evaluate(() => document.activeElement?.dataset.k)) === 'where', JSON.stringify({ dice }));
+    await page.locator('[data-k="filter-claim"]').click();
+    t.check('with a kind that has none there, it says so', /No moves of this kind there/.test(await page.locator('.view').textContent()));
+    await page.locator('[data-k="filter-bet"]').click();
+    await open(page, t.base, '#/dice');
+    await open(page, t.base, '#/progress');
+    t.check('both choices are kept after a visit to a game', (await pick.inputValue()) === 'dice' && (await rows()).length === 1);
+    await pick.selectOption('');
+    t.check('and Everywhere brings the list back', (await rows()).length > 30);
+    const fit = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, tall: Math.round(document.querySelector('.pg-where-pick').getBoundingClientRect().height) }));
+    t.check('it fits a small phone and a finger', fit.over <= 0 && fit.tall >= 44, JSON.stringify(fit));
+    const one = await t.page({ seed: { history: [at(1, 'bet', 'dice')] } });
+    await open(one, t.base, '#/progress');
+    t.check('with one place, there is nothing to pick', (await one.getByLabel('Where').count()) === 0);
+  },
+
   async breakarcade(t) {
     // A break closes the whole floor: every free mini-game says so at Start and plays nothing. Your numbers stays open.
     const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });
