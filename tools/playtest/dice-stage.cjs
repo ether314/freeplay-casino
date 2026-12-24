@@ -4,7 +4,7 @@
 // It proves, on #/dice at 320 by 568 and 390 by 844 px:
 //   - the cube is there with six faces and is still at rest;
 //   - a roll sets .rolling on the cube, the cube settles at the end and carries win or lose;
-//   - each stat label is one line (its text starts on a single top edge), and the three values share one top edge;
+//   - each stat label is one line (its text starts on a single top edge), its text fits its stat cell, and the three values share one top edge;
 //   - the page does not scroll sideways.
 //
 // Usage: node tools/playtest/dice-stage.cjs   (run from the repo root; needs Playwright with Chromium; about twenty seconds). Exit 0 when every check holds.
@@ -50,11 +50,18 @@ server.listen(0, '127.0.0.1', async () => {
           const r = document.createRange();
           r.selectNodeContents(label);
           const lineTops = new Set([...r.getClientRects()].map((x) => Math.round(x.top)));
-          return { text: label.textContent, lines: lineTops.size, valueTop: Math.round(value.getBoundingClientRect().top) };
+          // the label's text must fit inside its stat cell's content box (borders and padding taken off)
+          const cs = getComputedStyle(st);
+          const box = st.getBoundingClientRect();
+          const inner = box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+          const textW = r.getBoundingClientRect().width;
+          return { text: label.textContent, lines: lineTops.size, valueTop: Math.round(value.getBoundingClientRect().top), textW: Math.round(textW * 10) / 10, inner: Math.round(inner * 10) / 10 };
         });
       });
       const payout = labels.find((l) => l.text === 'PAYOUT ON WIN');
       check(!!payout && payout.lines === 1, `${tag}: PAYOUT ON WIN is one line (${payout ? payout.lines : 'missing'})`);
+      check(!!payout && payout.textW <= payout.inner, `${tag}: PAYOUT ON WIN fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
+      for (const l of labels) check(l.textW <= l.inner, `${tag}: ${l.text} fits its stat cell (text ${l.textW}px, cell ${l.inner}px)`);
       const tops = labels.map((l) => l.valueTop);
       check(tops.length === 3 && Math.max(...tops) - Math.min(...tops) <= 1, `${tag}: the three values share a top edge (${tops.join(', ')})`);
 
