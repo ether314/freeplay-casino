@@ -1,0 +1,20 @@
+/* Hint Shop's cup, rendered (art lane, 2026-12-24; js/card-skin.js loads this sheet). A leather cup with a struck gold coin stands over the die; a bought hint is written
+   beside it; the reveal lifts the cup off the die, one picture per face (assets/hintshop/, tools/assets/hint-cup.py). The game's text stays in the box for screen
+   readers; data-face is set by the game. */
+.hnt-cup.hnt-cup { width: 150px; height: 121px; min-height: 121px; padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 0; background: url(../assets/hintshop/cup-closed.webp) left center / 150px 121px no-repeat; }
+.hnt-cup.hnt-cup.hint { width: 260px; padding-left: 132px; box-sizing: border-box; font-size: 21px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7); }
+.hnt-cup.hnt-cup.lifted { width: 150px; padding: 0; font-size: 0; background-position: center; animation: hnt-lift 0.28s ease-out; } /* after a hint the box still has .hint */
+.hnt-cup.hnt-cup.lifted[data-face='1'] { background-image: url(../assets/hintshop/cup-lifted-1.webp); }
+.hnt-cup.hnt-cup.lifted[data-face='2'] { background-image: url(../assets/hintshop/cup-lifted-2.webp); }
+.hnt-cup.hnt-cup.lifted[data-face='3'] { background-image: url(../assets/hintshop/cup-lifted-3.webp); }
+.hnt-cup.hnt-cup.lifted[data-face='4'] { background-image: url(../assets/hintshop/cup-lifted-4.webp); }
+.hnt-cup.hnt-cup.lifted[data-face='5'] { background-image: url(../assets/hintshop/cup-lifted-5.webp); }
+.hnt-cup.hnt-cup.lifted[data-face='6'] { background-image: url(../assets/hintshop/cup-lifted-6.webp); }
+@keyframes hnt-lift { from { transform: translateY(6px) scale(0.95); } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .hintshop .hnt-cup.hnt-cup { width: 92px; height: 74px; min-height: 74px; background-size: 92px 74px; }
+  /* the game hides its .hint paragraph here, and the cup takes the class .hint once a hint is bought: keep the cup */
+  .hintshop .hnt-cup.hnt-cup.hint { display: flex; width: 180px; padding-left: 90px; font-size: 17px; }
+  .hintshop .hnt-cup.hnt-cup.lifted { width: 92px; padding: 0; font-size: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hnt-cup.hnt-cup.lifted { animation: none; } }

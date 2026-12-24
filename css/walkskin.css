@@ -55,3 +55,17 @@ html body .tb-balls .tb-ball:is([style*="#1d4fb8"], [style*="rgb(29, 79, 184)"])
 @media (prefers-reduced-motion: reduce) {
   html body .ew-track .ew-cell { transition: none; }
 }
+
+/* ---- Lattice Walk: the grid, in the same slabs (2026-12-24). Slate where the walk has not been, ivory marble along the path, gold on the exit; the start keeps its
+   teal ring and the walker stands a little proud. ---- */
+html body .lwk-cell.lwk-cell {
+  background: url('../assets/walk/slabs-sq.webp') 0% 0 / 300% 100% no-repeat;
+  border-color: transparent;
+  color: #d2cdf2;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4));
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .55);
+}
+html body .lwk-cell.lwk-cell.start { box-shadow: 0 0 0 2px #7fd0c4; }
+html body .lwk-cell.lwk-cell.seen, html body .lwk-cell.lwk-cell.here { background-position: 50% 0; color: #1b1630; text-shadow: 0 1px 0 rgba(255, 255, 255, .7); }
+html body .lwk-cell.lwk-cell.here { box-shadow: 0 0 0 2px #fff3c4; transform: translateY(-2px); }
+html body .lwk-cell.lwk-cell.scoring { background-position: 100% 0; color: #241700; text-shadow: 0 1px 0 rgba(255, 236, 170, .65); box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
