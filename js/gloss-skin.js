@@ -2,10 +2,12 @@
 // This lays a rendered lighting layer (assets/pieces/gloss-*.webp, made by tools/assets/game-pieces.py) over each shape, so it reads as a glossy
 // moulded piece and keeps its color. The games are not changed: the layer is an <image> placed right after the shape, under its number.
 // The HTML tiles of the same boards get theirs from css/glossskin.css. Some shapes get a rendered object instead of a light: pancakes, the
-// wooden boards and brass pegs under Tower Moves and Pancake Sort, and Gear Train's gold, silver and copper gears.
+// wooden boards and brass pegs under Tower Moves and Pancake Sort, Tide Pools' stone and water, and Gear Train's gold, silver and copper gears.
 const NS = 'http://www.w3.org/2000/svg';
 const RULES = [
-  ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
+  ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect', 'gloss-tile'],
+  ['.tp-slot > .tp-block', 'tide-rock'], // Tide Pools: sandstone blocks and the water they hold
+  ['.tp-slot > .tp-water', 'tide-water'],
   ['.nh-stick', 'gloss-stick'],
   ['.tm-disk > rect', 'disk'], // Tower Moves: lacquered disks, one render per size
   ['.pk-cake > rect', 'pancake'],
@@ -57,7 +59,7 @@ function fit(shape, name) {
     const [x, y, w, h] = box(shape);
     return [`tile-${g.classList.contains('hidden') ? 'hid' : g.dataset.color}`, [x - 1.5, y - 1.5, w + 3, h + 3]];
   }
-  if (name.startsWith('pearl') || name.startsWith('mark-')) { // over the shape's outline too
+  if (name.startsWith('pearl') || name.startsWith('mark-') || name.startsWith('tide-')) { // over the shape's outline too
     const [x, y, w, h] = box(shape);
     return [name, [x - 1.5, y - 1.5, w + 3, h + 3]];
   }
