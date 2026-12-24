@@ -1,10 +1,211 @@
+## Features lane: buttons stay put on a slow connection (2026-12-24)
+
+- On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
+
+## Art lane: lacquer plaques for the mode toggles (2026-12-24)
+
+- Heads or Tails, Roll under or over, the mines count, Over or Under and the suit buttons are violet lacquer plaques; the chosen one stays gold, and Mines' starting count wears a gold ring.
+
+## Art lane: Video Poker's cards stay on the felt (2026-12-24)
+
+- On tablets and desktops the five cards covered the table's wooden rim. The table is now wide enough, and lines up with the pay board.
+
+## Art lane: lacquer tabs for the puzzle games' result boxes (2026-12-24)
+
+- The result boxes under Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking and Tide Pools are dark lacquer tabs in gold rims; the one that pays still lights up.
+
+## Art lane: a brass rail for Dice Roll (2026-12-24)
+
+- Dice Roll and Boost Dice show their 1 to 100 track as a brass rail, and a gold pointer with a ruby rides to the roll.
+
+## Art lane: racing lanes for Dice Race and Track Pick (2026-12-24)
+
+- The lanes are walnut with a brass rim and step marks; Dice Race's progress runs as gold and violet lacquer rods.
+
+## Games lane: Deal stays on screen on a small sideways phone (2026-12-24)
+
+On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
+
+## Art lane: paytables keep their row names on small phones (2026-12-24)
+
+- On phones 360 px wide or narrower, paytables hid their first column even when it held words, so payouts had no hand names. Only picture columns hide now.
+- Tile Flip's paytable shows the same rendered pieces as its board.
+
+## Art lane: brass wells for Whack-a-Gem (2026-12-24)
+
+- Whack-a-Gem's holes are polished brass rings, riveted, round velvet-lined pits, as on its lobby cover.
+
+## Art lane: rendered syrup on Gumdrop Falls' big win (2026-12-24)
+
+- The pink splash at each end of the big-win amount is now glossy, rounded syrup rendered in Blender instead of a flat drawing.
+- Pick a Box no longer flashes a drawn gift box before the rendered ones arrive.
+
+## Art lane: lacquer plaques for the dice and coin games' choices (2026-12-24)
+
+- The bet choices of the dice, coin and walk games are violet lacquer plaques in gold rims; the chosen one stays gold.
+
+## Art lane: Star Pair's tiles (2026-12-24)
+
+- Star Pair's face-down tiles wear the jeweled back, and turn up ivory, or gilt with a star.
+
+## Art lane: a real sisal board for Dart Aim (2026-12-24)
+
+- Dart Aim's board is a tournament board of red, green, black and cream bristle with a steel wire spider.
+
+## Art lane: the seven sin machines have rendered stages (2026-12-24)
+
+- Behind the reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust was a flat gradient with a few lines. Each now has a theater set in its own color: a sunburst wall, velvet drapes and a gold-fringed valance, and the machine's symbol on a gilded pedestal at each side.
+
+## Art lane: jeweled tile backs for Tile Flip and Pair Flip (2026-12-24)
+
+- The face-down tiles are violet lacquer inlaid with a gold sunburst round a ruby; Tile Flip turns up ivory, and gilt for the tiles that count.
+
+## Features lane: Your numbers keeps your view (2026-12-24)
+
+- Your filters and sorting on Your numbers are still set when you come back from a game.
+
+## Art lane: ivory dominoes and casino plaques (2026-12-24)
+
+- Domino Chain's tiles are ivory with a brass spinner and drilled pips; Multiplier Duo's cards are enamel plaques with a gold inlay, gold for a win and rose for a big multiplier.
+
+## Art lane: a real frog for Frog Pond (2026-12-24)
+
+- Frog Pond has a red-eyed tree frog, veined lily pads that turn gold where it lands, and a mossy stump for the bank.
+
+## Games lane: main button stays on a sideways phone (2026-12-24)
+
+Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
+
+## Art lane: lacquer plaques for the option buttons (2026-12-24)
+
+- The choices in Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick and Twin Wheels are lacquer plaques in gold rims, green for a win.
+
+## Art lane: jewels and lamps on five more tile games (2026-12-24)
+
+- Chain React, Mirror Run and Domino Links show each letter over its cut stone.
+- Bit Flip's bits are lamps that light; Lattice Walk's winning stones carry a struck star.
+
+## Art lane: the seven sin machines' reel symbols are 3D (2026-12-24)
+
+- The reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed flat drawings. All 21 pictures are now solid pieces rendered in Blender: the mirror, coin bag, flame, eye, snail, apple and rose, each machine's glowing halo (wild) and gold-rimmed seal (scatter), and a win glow for each sin.
+- The Paytable of those machines and of the girls' machine now names their own wild and scatter instead of "Crown" and "Star".
+
+## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
+
+- The shapes are now rendered jewels in gold settings: ruby, sapphire, emerald, topaz, amethyst and aquamarine.
+
+## Games lane: one board where there were stacked dark strips (2026-12-24)
+
+In about 30 games the pick buttons and the dice, coins or cards under them each sat on a dark strip of their own, with notched edges. They now share one board. Let It Ride and Edge Walk also center their note under the board.
+
+## Games lane: tidier picker rows on wide screens (2026-12-24)
+
+On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
+
+## Art lane: lacquer plaques for the dice and total buttons (2026-12-24)
+
+- The number and dice-face choices in Two Dice Total and the face-count games are black lacquer plaques that turn gold when chosen.
+
+## Art lane: glass marbles for Marble Race (2026-12-24)
+
+- The five marbles are glass cat's eyes, on the pick buttons and on the rails, where they spin as they roll.
+
+## Art lane: rendered pieces on four tile games (2026-12-24)
+
+- Tile Flip, Scratch Six, Treasure Dig and Star Pair show a struck gold star, sun and blue-silver moon, the crown, emerald and coin, and an open treasure chest where they showed text characters.
+
+## Art lane: rendered lobby covers for the seven sin machines (2026-12-24)
+
+- Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed a small screenshot of their reels on the lobby card. Each now shows its own symbol as a solid piece among gold coins: a crowned mirror, a spilling coin bag, a fire over glowing coals, a jeweled eye, a snail, an apple and a rose.
+
+## Art lane: six more rendered lobby covers (2026-12-24)
+
+- Star Pair, Pairing Up, Two From the Bag, Edge Walk, Random Walk and Rock Paper Scissors (and their Boosts) had flat drawings on their lobby cards. They now show solid pieces: lacquered tiles with gold stars, linked medallions, a velvet bag with its balls, a tile track with a gold marble, a zig-zag of balls, and a stone, a sheet of paper and scissors.
+
+## Games lane: Elevator Stops says elevator (2026-12-24)
+
+Elevator Stops and its Boost called the elevator a "lift" in their messages and rules.
+
+## Art lane: struck stars in the arcade (2026-12-24)
+
+- The three stars on the Arcade page and on a mini-game's result card are ridged gold when earned and dull pewter when not.
+- Fix: on a 320 px phone the chip history no longer scrolls sideways ("Daily tokens" wraps again).
+
+## Art lane: eleven lobby photos retaken (2026-12-24)
+
+- The lobby cards of Color Runs, Double Pick, Triple Pick, Pick Three, Echo, Exactly Two, Heap Swaps, Tree Height, Lockpick, High Striker and Vault Key showed the boards as they looked before their newer art. They are photographed again.
+
+## Art lane: coins in the chip history (2026-12-24)
+
+- Each move in the chip history has its coin: gold for a win, silver for a bet, the pouch for daily tokens.
+
+## Games lane: Horse Race keeps its finish; Baccarat's Road uncovered (2026-12-24)
+
+Horse Race (and Boost) put every horse back on the start line the moment it named the winner. They now stay where they finished, the winning lane lit, until the next race. In Baccarat (and Boost) the table's rail covered half of the Road's beads on every screen size; the Road now sits below it, and "pays 0.95 to 1" fits on one line on a phone.
+
+## Art lane: a jeweler's tray behind Gem Pairs (2026-12-24)
+
+- The bare velvet behind the cards now holds gold and silver coins, a gold bar and cut gems, placed where the cards leave room.
+
+## Games lane: Cycle Count's header on a phone (2026-12-24)
+
+Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on separate lines on a phone, pushing the board down. They now share one row, like every other game.
+
+## Art lane: lacquer plaques for the Calm and Wild switches (2026-12-24)
+
+- On every game with a Calm or Wild pay table, the two choices are lacquer plaques in gold rims; the chosen one is gold.
+
+## Games lane: American spelling (2026-12-24)
+
+Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
+
+## Art lane: struck coins on Gem Rush's bet meter (2026-12-24)
+
+- The stack beside TOTAL BET is now one, three or five struck gold coins with reeded edges and the coin sign, not plain tan discs.
+
+## Art lane: seed plaques for Bracket (2026-12-24)
+
+- Bracket's drawn seeds are porcelain plaques: gold for the top seed, blue for the second.
+
+## Features lane: "Next" goals match the game you played (2026-12-24)
+
+- After a mini-game round, the next goal named is one you can earn in that game.
+
+## Art lane: wire between the coins (2026-12-24)
+
+- On Tree Height, Heap Swaps and Pairing Up the lines are round wire, silver, turning gold where lit.
+
+## Games lane: Ring Echo fits a narrow phone (2026-12-24)
+
+On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.
+
+## Art lane: tiles and plaques for Pick a Rank and Pick a Color (2026-12-24)
+
+- Ranks are printed on porcelain tiles that turn gold when chosen; Black and Red are lacquer plaques with gold rims.
+
 ## Features lane: less scrolling on Your numbers (2026-12-24)
 
 - On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.
 
+## Art lane: lit payout boxes (2026-12-24)
+
+- Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking, Tide Pools, Shut the Box and Yacht light the box that has paid like a lamp, not as a flat gold block.
+
+## Art lane: suit tiles for Pick a Suit (2026-12-24)
+
+- Pick a Suit's choices are porcelain tiles with enamel suits; the one you pick turns gold.
+
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.
+
+## Art lane: every card game's lobby card is a rendered table (2026-12-24)
+
+- The lobby cards of 35 card games (Hi-Lo, Red Dog, Let It Ride, Bridge Hands, Twin, Flush Three and the rest, with their Boosts) were flat drawings or screenshots. Each is now rendered: the game's own cards standing on felt with stacked chips, and its arrows, suit marks or betting circles as solid pieces (`tools/assets/flagship-covers.py`, `CARD_COVERS`; 25 KB at most each).
+
+## Art lane: the daily chest's shadow and lid (2026-12-24)
+
+- The chest no longer sits in a grey box: its shadow fades to a soft pool, and the open lid is no longer cut off at the top.
 
 ## Art lane: real pails for Bucket Pick (2026-12-24)
 

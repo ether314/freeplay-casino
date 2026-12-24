@@ -1401,3 +1401,27 @@ Format: `date | lane | files | item unblocked | commit`
 
 - 2026-12-24, features lane, for the art lane: each mini-game names its skin stylesheet's pictures in `preload(...)` (`js/minigames/<game>.js`) so Start can wait for them. A new picture in a `css/*skin.css` of a mini-game needs adding there; check `slowskins`.
 - 2026-12-24, art lane -> ui lane: js/lobby.js draws Gem Rush, Gem Rush 3D and Vault Rush tiles from rendered covers (flagCover), and css/scene.css loses the tile and big-win crest rules. Unblocks the art lane's flagship covers.
+- 2026-12-24, games lane -> ui lane: css/app.css loses the UI-O1168-1 rule that gave Cycle Count's title a whole row; the header's return now has its own row everywhere, so the rule only stacked it. Upright (320, 360, 390) and sideways measured.
+- 2026-12-24, art (bold-lovelace): js/features/progress.js history rows carry `data-kind` (bet, win, claim) so css/chestskin.css can put a coin by each move.
+- 2026-12-24, games lane -> ui lane: css/app.css ends with a rule (games item 38) that holds the games' picker islands to the board's width at 700 px and wider (and 500 px tall or more). Phones are unchanged.
+- 2026-12-24, features lane, for the art lane: `css/chestskin.css` lets the chip history's Move cell wrap on a phone. With `nowrap`, "Daily tokens" made the table 29 px wider than a 320 px screen (check `historygaps`, red on main after 594dcaab2). The coin is unchanged.
+- 2026-12-24, art lane (session 1), games lane file `js/games/marbles.js`: the racing marbles draw the rendered cat's eye (`assets/pieces/cats-eye.webp`), turned by the body's angle; the old gradient and swirl stay as the fallback. Race logic untouched.
+- 2026-12-24, art (bold-lovelace): js/games/starpair.js marks a turned tile with `data-face` (star, blank) so css/tileartskin.css can draw the star.
+- 2026-12-24, games lane -> ui lane: css/app.css (end) joins each game's picker row and the row under it into one dark board (games item 40), 500 px tall and up.
+- 2026-12-24, games lane -> ui lane: css/app.css (end) trims picker margins on short sideways screens for pickrank, picksuit, firsttail, repeatroll (games item 41).
+- 2026-12-24, art (bold-lovelace): chainreact.js, mirrorrun.js and dominolinks.js wrap the shape character in `<i class="gs">` so css/shapegemskin.css can draw a cut stone; textContent is unchanged.
+
+- 2026-12-24, features lane: the phone wrap fix in `css/chestskin.css` is withdrawn; the art lane's own (`nowrap` from 601 px only) does the same.
+- 2026-12-24, features lane, for the ui and art lanes: `index.html` now links `css/chestskin.css` with the page. Loaded on demand it arrived after the screen, and "Open the chest" dropped 130 px (claim buttons below it 215 px) under a waiting finger. 2 KB gzipped. Check `lateart`. A skin that adds space should either load with the page or have its space reserved. Seen while measuring, not ours: `weight.cjs` has Dice at 848 KB against its 570 KB budget on main.
+- 2026-12-24, games lane -> ui lane: css/app.css (end, games item 43) tightens margins and panels on 331-400 px tall sideways screens. Note: rules elsewhere in app.css that target `.chuckaluck` never match (that game's class is `chuck`).
+- 2026-12-24, art (bold-lovelace): css/app.css, the 360 px paytable rule now hides only a first column that holds a picture (it hid row names in 207 of 210 paytables); js/games/tileflip.js wraps the paytable symbol in `<i class="tf-sym">`.
+
+
+- 2026-12-24, art lane (galileo) in `js/games/slots.js` and `js/games/sins.js` (games lane): a machine may pass `ctx.picture` and `ctx.winSrcset`, which the sins use for their rendered symbols (`assets/sins/3d`); the Paytable names the machine's own wild and scatter.
+- 2026-12-24, art (bold-lovelace): js/games/dice.js also sets --roll on the track wrapper, so css/plaqueskin.css can ride a rendered pointer to the result.
+- 2026-12-24, art (bold-lovelace): css/videopoker.css lets the hand be 620px wide from 700px up, so the five cards sit inside the felt's rim (app.css capped it at 520px).
+
+
+- 2026-12-24, art lane (galileo): `css/gumdropfalls.css` (splash picture) and `css/scratch.css` (Pick a Box fallback picture) point at rendered files; one url each.
+- 2026-12-24, art: seen while skinning the toggles, for the ui or games lane: at 390x844 Mines' mine-count row is half under the sticky bet bar at first load, and mines.js marks the starting count with aria-pressed only (no .on).
+- 2026-12-24, art lane (galileo) in `js/lobby.js` and `css/app.css` (ui lane): removed the never-drawn `.mini-wheel` element and its rules; the roulette tile is the rendered cover.

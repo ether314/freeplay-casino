@@ -1,0 +1,41 @@
+/* The pieces on Tile Flip, Scratch Six, Treasure Dig, Star Pair, Bit Flip and Lattice Walk as renders, in place of text characters (art lane, tools/assets/stars.py and the
+   slot symbols). The characters stay in the page for screen readers and tests, drawn at size 0. The games' own classes say what each tile shows.
+   Forced-colors mode keeps the characters. */
+@media (forced-colors: none) {
+  html body .tf-tile.up[class*=' s'] .tf-face { display: block; width: 92%; max-width: 62px; aspect-ratio: 1; font-size: 0; background: center / contain no-repeat; }
+  html body .tf-tile.up.s0 .tf-face { background-image: url(../assets/pieces/sym-star.webp); }
+  html body .tf-tile.up.s1 .tf-face { background-image: url(../assets/symbols-3d/webp/crown-128.webp); }
+  html body .tf-tile.up.s2 .tf-face { background-image: url(../assets/symbols-3d/webp/emerald-128.webp); }
+  html body .tf-tile.up.s3 .tf-face { background-image: url(../assets/symbols-3d/webp/coin-128.webp); }
+  /* the slot symbols carry a wide margin of their own */
+  html body .tf-tile.up:is(.s1, .s2, .s3) .tf-face { background-size: 128%; }
+  /* the same four beside their names in the Paytable */
+  html body td:has(> .tf-sym) { white-space: nowrap; text-align: left; }
+  html body .tf-sym { display: inline-block; width: 24px; height: 24px; margin-right: 2px; font-size: 0; vertical-align: -7px; background: center / contain no-repeat; }
+  html body .tf-sym.s0 { background-image: url(../assets/pieces/sym-star.webp); }
+  html body .tf-sym.s1 { background-image: url(../assets/symbols-3d/webp/crown-128.webp); background-size: 128%; }
+  html body .tf-sym.s2 { background-image: url(../assets/symbols-3d/webp/emerald-128.webp); background-size: 128%; }
+  html body .tf-sym.s3 { background-image: url(../assets/symbols-3d/webp/coin-128.webp); background-size: 128%; }
+
+  html body .scx-cell:not(.covered)[class*=' s'] b { display: block; width: 46px; height: 46px; font-size: 0; background: center / contain no-repeat; }
+  html body .scx-cell:not(.covered).s0 b { background-image: url(../assets/pieces/sym-star.webp); }
+  html body .scx-cell:not(.covered).s1 b { background-image: url(../assets/pieces/sym-moon.webp); }
+  html body .scx-cell:not(.covered).s2 b { background-image: url(../assets/pieces/sym-sun.webp); }
+
+  /* the buried treasure: the open chest */
+  html body .tdg-cell.hit b { display: block; width: 100%; height: 54px; font-size: 0; background: url(../assets/chest/chest-open.webp) center / auto 126% no-repeat; }
+
+  html body .sp-tile[data-face='star'] { font-size: 0 !important; background: url(../assets/pieces/sym-star.webp) center / 76% auto no-repeat, #fff8e6 !important; }
+
+  /* Bit Flip: each bit is a lamp */
+  html body .bf-cell { border-color: transparent; font-size: 0; background: url(../assets/pieces/lamp-off.webp) center / calc(100% + 4px) calc(100% + 4px) no-repeat; }
+  html body .bf-cell.on { border-color: transparent; background: url(../assets/pieces/lamp-lit.webp) center / calc(100% + 4px) calc(100% + 4px) no-repeat; }
+  html body .bf-cell::after { display: none; }
+
+  /* Lattice Walk: the winning stones carry the struck star */
+  html body .lwk-cell.scoring b { display: block; width: 84%; aspect-ratio: 1; font-size: 0; background: url(../assets/pieces/sym-star.webp) center / contain no-repeat; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  html body .scx-cell:not(.covered)[class*=' s'] b { width: 36px; height: 36px; }
+  html body .tdg-cell.hit b { height: 30px; }
+}

@@ -1,8 +1,9 @@
 // Shared layout for the arcade mini-games: header, score line, a stage, and an overlay for start and results.
 import { h, isModalOpen } from '../ui.js';
+import { needStyle } from '../style-on-demand.js';
 import * as store from '../store.js';
 import { STARS, nextStarAt, starsFor } from '../features/medals.js';
-import { ACHIEVEMENTS, achievementProgress, nextInGroup } from '../features/achievements.js';
+import { ACHIEVEMENTS, PLAYS_AT, achievementProgress, nextInGroup } from '../features/achievements.js';
 
 // A tap this soon after Start is the second half of a double tap, not a move.
 const GUARD_MS = 300;
@@ -73,6 +74,8 @@ function pausableClock() {
 // Pictures a round will need, asked for when its game opens: the first gem must not appear blank, or not at all on a
 // dropped connection. They are held, so the browser keeps them for the round.
 const held = new Map();
+// each game's skin stylesheet, the same one js/card-skin.js asks for by the board's class
+const SKINS = { whack: 'whack', catch: 'catch', stack: 'stack', memory: 'gempairs', echo: 'gemecho', lockpick: 'lockpick', strike: 'strike', reaction: 'reaction', dig: 'gemdig' };
 const PICTURE_WAIT_MS = 12000; // after this Start opens anyway: a picture that never comes must not close the game
 export function preload(sources) {
   for (const src of sources) {
@@ -120,7 +123,9 @@ function standing(id, starsBefore) {
   const to = store.xpForLevel(level + 1);
   const bar = h('i');
   bar.style.width = `${Math.min(100, Math.round(((st.xp - from) / (to - from)) * 100))}%`;
-  const next = nextInGroup(st.achievements, 'Arcade') ?? ACHIEVEMENTS.find((a) => !st.achievements[a.id]);
+  // this game's own goal first; once it has none left, the next in the arcade, then any
+  const next = ACHIEVEMENTS.find((a) => PLAYS_AT[a.id] === id && !st.achievements[a.id])
+    ?? nextInGroup(st.achievements, 'Arcade') ?? ACHIEVEMENTS.find((a) => !st.achievements[a.id]);
   const fraction = next ? achievementProgress(next.id, st) : null;
   return h(
     'div',
@@ -166,15 +171,6 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   // Start waits for the board's pictures: on a slow connection a round would otherwise run on a blank board and be lost.
   const holdForPictures = (button) => {
     if (!button || typeof Image !== 'function') return;
-    const urls = new Set(held.keys()); // what preload() asked for, and below what the board already shows
-    for (const part of [board, ...board.querySelectorAll('*')]) {
-      if (part.tagName === 'IMG' && part.getAttribute('src')) urls.add(part.src);
-      for (const pseudo of [null, '::before', '::after']) {
-        for (const found of getComputedStyle(part, pseudo).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(found[1]);
-      }
-    }
-    const waiting = [...urls].map((url) => Object.assign(new Image(), { src: url })).filter((img) => !img.complete);
-    if (!waiting.length) return;
     const label = button.textContent;
     button.disabled = true;
     button.textContent = 'Getting the pictures…';
@@ -184,7 +180,19 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
       button.textContent = label;
     };
     const cap = setTimeout(open, PICTURE_WAIT_MS);
-    Promise.all(waiting.map((img) => img.decode().catch(() => {}))).then(open); // a picture that fails does not hold the game
+    // The skin's stylesheet first: it names pictures, and a board must not change its look in the middle of a round.
+    const sheet = SKINS[id] ? needStyle(`css/${SKINS[id]}skin.css`) : Promise.resolve();
+    sheet.then(() => {
+      const urls = new Set(held.keys()); // what preload() asked for, and below what the board already shows
+      for (const part of [board, ...board.querySelectorAll('*')]) {
+        if (part.tagName === 'IMG' && part.getAttribute('src')) urls.add(part.src);
+        for (const pseudo of [null, '::before', '::after']) {
+          for (const found of getComputedStyle(part, pseudo).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(found[1]);
+        }
+      }
+      const waiting = [...urls].map((url) => Object.assign(new Image(), { src: url })).filter((img) => !img.complete);
+      return Promise.all(waiting.map((img) => img.decode().catch(() => {}))); // a picture that fails does not hold the game
+    }).then(open, open);
   };
   // With large text a card can be taller than the board, and its button is then out of sight below an inner scroll. The
   // board grows to hold it instead; a card that fits changes nothing.

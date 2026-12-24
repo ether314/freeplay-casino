@@ -88,6 +88,18 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- A round started in one tab while the other holds a claim: every claim button reflects the newest state within a
+  second in both. Check: extend `twotabclaim` to the chest, the daily bonus and the weekly rows.
+- A progress file with 200 history entries and every field at its largest imports and shows without overflow at 320 px.
+  Check: `bigfile`.
+- Screen readers hear a result once: the `status` text after a round is not repeated by the card's own label. Check:
+  extend `resultvoice` to count announcements per round in all nine.
+- With "Quiet achievement pop-ups" on, a table round's unlock is still findable: Your numbers' "Recent" lists it first.
+  Check: `quietrecent`.
+- A break that ends while the page is open reopens the mini-games without a reload. Check: `breakends`.
+
+
+
 
 ## Decisions
 
@@ -260,6 +272,36 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Your numbers stays quick fully expanded (2026-12-24).** All 200 moves and every achievement listed: a redraw stays
+  under 150 ms (about 40 to 50 ms when measured). Guard added to `redraw`.
+- **The features check can run in two halves (2026-12-24).** `FEATURE_PART=1/2` then `2/2`: 342 scenarios, each once,
+  195 s and 244 s. Use it when one run nears the ten-minute command limit.
+- **A late skin moves nothing under the start card (2026-12-24).** All nine held: the stage, the Start button and the
+  title stay where they were when the sheet lands. `slowsheet` now covers all nine.
+- **A check that the two skin lists agree (2026-12-24).** `skinsmap` holds back each skin sheet a mini-game loads, one at
+  a time, and Start must stay shut (`starskin.css` excepted: result-card stars only). Result cards at 667 by 375 were
+  already covered by `cardsfitside`.
+- **Buttons stay put while art arrives (2026-12-24).** `css/chestskin.css`, loaded on demand, pushed "Open the chest"
+  down 130 px on a slow connection, and the claim buttons under it up to 215 px. It now loads with the page (cross-lane,
+  `index.html`). Check: `lateart`. Whole-lobby smoke 2026-12-24 10:44 UTC on `55121d719`: 500 routes, no errors.
+- **Leaving games mid-round leaves nothing behind (2026-12-24).** All nine, three laps: elements, listeners and timers
+  stay flat. Guard: `navleak`. (The 60 frames a second seen on Arcade afterwards are the header's sound bars while music
+  plays, as designed.)
+- **Start waits for the skin stylesheet too (2026-12-24).** Under load, `strikeskin.css` was asked for as the round began,
+  so the board could change its look mid-round. `frame.js` now waits for the game's skin (`SKINS`, the same file
+  `js/card-skin.js` loads) and then for the pictures it names. **A new mini-game skin file goes in `SKINS`.** Check:
+  `slowsheet`; `cardsfit` now starts counting requests once Start is open.
+- **Your numbers remembers your choices (2026-12-24).** History filter and reach, the "Your games" sort, the achievement
+  boxes and the "Show all" lists now stay through a visit to a game (a reload starts afresh), now that rows there link to
+  games. Check: `filterkept`. Dropped from the same batch: Arcade and lobby counts already ignore unknown ids; a link on
+  the result card's "Next" line would sit a finger from "Play again"; an achievement count on each Arcade card adds words
+  to cards that are already full; the jump chips are not sticky, so marking the section in view would not be seen.
+- **Only real achievements are counted (2026-12-24).** An id in the save that matches no achievement was counted by
+  "unlocked this week" (which could exceed the total) and by the export message. Check: `ghostach`. Whole-lobby smoke
+  2026-12-24 08:50 UTC on `58fad5f33`: 500 routes, no errors.
+- **A result card names this game's own goal (2026-12-24).** Gem Catch, Dig, Echo, High Striker and Lockpick all ended on
+  "Next: Gem hunter… in Whack-a-Gem", the first locked arcade achievement in list order. The card now takes this game's
+  goal first (`PLAYS_AT`, now exported by `achievements.js`), then falls back as before. Check: `ownnext`.
 - **Shorter on a phone (2026-12-24).** Mini-game totals sit two to a row from 360 to 480 px (32 px picture, lines
   running under it). On the Today card each rule is said once and goes when its claim is done; the table challenge said
   its rule twice, and the bonus note ended "as before". Checks: `careergrid`, `todayshort`.

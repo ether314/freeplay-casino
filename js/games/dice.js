@@ -134,6 +134,7 @@ export function mount(root, ctx) {
   /** Puts the marker on roll r (1 to 100). Each roll owns one column of the 100-wide track. */
   function placeMarker(r) {
     track.marker.setAttribute('x', r - 1);
+    track.svg.parentElement?.style.setProperty('--roll', r); // css/plaqueskin.css rides a gold pointer to it
   }
 
   /** Counts the number up through random values, then lands on the real roll. */

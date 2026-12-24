@@ -85,6 +85,13 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
     message.textContent = 'They’re off…';
     const winner = randInt(HORSES);
     sfx('spin');
+    // back to the start line: the last race's finish stays on screen until now
+    lanes.forEach((l) => {
+      l.horse.style.transition = 'none';
+      l.horse.style.left = '4px';
+      l.lane.classList.remove('winner');
+    });
+    void track.offsetWidth; // the reset is laid out before the run, or the horses would slide from the old finish
     // each horse runs to its own finish; the winner is decided before the race starts
     lanes.forEach((l, i) => {
       const dist = i === winner ? 0.92 : 0.6 + (((i * 37) % 23) / 100);
@@ -124,11 +131,6 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
     }
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
-    lanes.forEach((l) => {
-      l.horse.style.transition = 'none';
-      l.horse.style.left = '4px';
-      l.lane.classList.remove('winner');
-    });
     paint();
   }
 

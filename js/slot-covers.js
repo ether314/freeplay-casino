@@ -46,8 +46,8 @@ export const diceArt = (id, boost = false) => () =>
       style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' + (boost ? 'filter:saturate(1.16) brightness(1.05);' : ''),
     }));
 
-/** The table and card games whose cards show the game itself in play (Blackjack: tools/assets/blackjack-cover.cjs and .py; ten boards and felts, and Plinko, Crash, Mines and Keno played by script: tools/assets/table-covers.cjs and .py; six games that deal a row of cards: tools/assets/card-covers.cjs and .py);
- *  each Boost wears its game's picture, a little warmer. */
+/** The table, card and puzzle games' covers: mostly Blender renders (tools/assets/flagship-covers.py, game-covers.py), Blackjack's a capture of its
+ *  table (tools/assets/blackjack-cover.cjs and .py); each Boost wears its game's picture, a little warmer. */
 export const TABLE_COVERS = {
   blackjack: 'assets/blackjack/cover-blackjack.webp',
   baccarat: 'assets/tables/cover-baccarat.webp',

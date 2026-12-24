@@ -1,0 +1,25 @@
+/* Domino Chain's tiles and Multiplier Duo's two cards as renders (art lane, 2026-12-24): ivory dominoes with a brass spinner and drilled pips,
+   and casino plaques with a gold wire inlay (tools/assets/game-pieces.py). The games' own classes and data-state pick the picture; the pips stay
+   in the game's 3 by 3 grid and the plaques' words stay text. Loaded by js/card-skin.js. */
+@media (forced-colors: none) {
+  html body .dm-tile:not(.ghost) { background: url(../assets/pieces/domino.webp) center / 100% 100% no-repeat; }
+  html body .dm-bar { background: transparent; }
+  html body .dm-half i.on { background: url(../assets/pieces/domino-pip.webp) center / contain no-repeat; transform: scale(1.18); }
+
+  html body .md-card[data-state='up'] { background: url(../assets/pieces/plaque-gold.webp) center / 100% 100% no-repeat; }
+  html body .md-card[data-state='blank'] { background: url(../assets/pieces/plaque-pewter.webp) center / 100% 100% no-repeat; color: #2c2438; }
+  html body .md-card[data-state='big'] { background: url(../assets/pieces/plaque-rose.webp) center / 100% 100% no-repeat; }
+  html body .md-card:not([data-state='down']):not([data-state='up']):not([data-state='blank']):not([data-state='big']) { background: url(../assets/pieces/plaque-ivory.webp) center / 100% 100% no-repeat; }
+}
+/* Dice Roll and Boost Dice: the 1 to 100 track is a brass rail, and a gold pointer with a ruby rides to the roll (--roll, set by js/games/dice.js). */
+@media (forced-colors: none) {
+  html body .dice-track { border-color: transparent; background: none; border-image: url(../assets/pieces/dice-rail.webp) 0 39 fill / 0 13px stretch; clip-path: inset(0 round 13px); }
+  html body .dice-track .zone { transform: scaleY(0.58); transform-origin: 0 7px; opacity: 0.85; clip-path: inset(0 1.3px) view-box; } /* inside the rim */
+  html body .dice-track-wrap[style*='--roll'] .marker { opacity: 0; }
+  html body .dice-track-wrap { position: relative; }
+  html body .dice-track-wrap[style*='--roll']::after {
+    content: ''; position: absolute; top: -9px; left: calc((var(--roll) - 0.3) * 1%); width: 22px; height: 30px; margin-left: -11px; pointer-events: none;
+    background: url(../assets/pieces/dice-pointer.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55));
+  }
+  @media (prefers-reduced-motion: no-preference) { html body .dice-track-wrap::after { transition: left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); } }
+}

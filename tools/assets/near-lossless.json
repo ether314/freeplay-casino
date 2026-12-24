@@ -943,25 +943,6 @@
   "path": "assets/wheel/rim.webp",
   "reading": 42.3
  },
- "roulette-wheel.webp": {
-  "boxes": [
-   540,
-   562,
-   576,
-   585,
-   608,
-   630,
-   652,
-   675,
-   698,
-   720
-  ],
-  "bytes": 170164,
-  "level": 40,
-  "master": "assets/machine/roulette-wheel.png",
-  "path": "assets/machine/roulette-wheel.webp",
-  "reading": 44.1
- },
  "ruby-288.webp": {
   "boxes": [
    205,

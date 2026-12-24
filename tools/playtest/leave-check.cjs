@@ -33,6 +33,8 @@
 //                open: the round must stake and pay what it does left alone (DIFF, read by hand where a choice is a decision of the round).
 //   --keys       instead of leaving, keep pressing Space, Enter, the digits, letters and arrows while a round is open: no second stake
 //                (TWICE) and the same pay as left alone (DIFF, read by hand where a key is a decision of the round).
+//   --narrow     instead of leaving, play one round on a 320px phone and check the screen it leaves: no sideways scroll, nothing in the
+//                game off the side, no line of text cut off (OVERFLOW).
 //   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
@@ -473,6 +475,43 @@ async function keysCheck(browser, base, id) {
   return { id, verdict: 'SAME' };
 }
 
+// --narrow: the screen a finished round leaves on a 320px phone (tools/ui/audit.cjs looks at screens before the deal).
+async function narrowCheck(browser, base, id) {
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  try {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await sleep(200);
+    if (!(await placeStake(page, id, 1))) return { id, verdict: 'NOBET' };
+    for (let n = 0; n < 40; n++) {
+      await sleep(30);
+      const r = await step(page, null, 12000, false);
+      if (r.done || r.timeout) break;
+    }
+    await sleep(900); // banners and counters settle
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    const found = await page.evaluate(() => {
+      const out = [];
+      const W = document.documentElement.clientWidth;
+      if (document.documentElement.scrollWidth > W + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
+      const name = (e) => `${e.tagName.toLowerCase()}.${String(e.className?.baseVal ?? e.className).trim().split(/\s+/).join('.')}`;
+      // an ancestor that clips or scrolls sideways keeps what is past its edge from being a fault of its own
+      const held = (e) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true; return false; };
+      for (const e of document.querySelectorAll('main .game *, .modal-backdrop *, .toast')) {
+        if (e.closest('[aria-hidden="true"]') || e.ownerSVGElement) continue;
+        const r = e.getBoundingClientRect();
+        const cs = getComputedStyle(e);
+        if (r.width < 2 || r.height < 2 || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+        const text = [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim());
+        if (!text && !e.matches('button, input, select')) continue;
+        if ((r.right > W + 1 || r.left < -1) && !held(e)) out.push(`off the side: ${name(e)} "${e.textContent.trim().slice(0, 30)}"`);
+        else if (text && cs.overflowX !== 'visible' && !/auto|scroll/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 4) out.push(`cut off: ${name(e)} "${e.textContent.trim().slice(0, 30)}"`);
+      }
+      return [...new Set(out)];
+    });
+    return found.length ? { id, verdict: 'OVERFLOW', note: found.slice(0, 3).join('; ') } : { id, verdict: 'FITS' };
+  } finally { await ctx.close(); }
+}
+
 async function moneyCheck(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
@@ -609,6 +648,7 @@ async function check(browser, base, id) {
   if (opt.switch) return switchCheck(browser, base, id);
   if (opt.meddle) return meddleCheck(browser, base, id);
   if (opt.keys) return keysCheck(browser, base, id);
+  if (opt.narrow) return narrowCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
@@ -694,6 +734,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || tally.OVERFLOW || ((opt.rotate || opt.switch || opt.meddle || opt.keys) && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });

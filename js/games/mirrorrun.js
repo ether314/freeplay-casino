@@ -51,7 +51,7 @@ export function mountMirror(root, ctx, { pays: calmPays, wild: wildPays, title, 
   function setTile(i, sym) {
     const t = tiles[i];
     t.className = 'mr-tile s' + sym;
-    t.textContent = `${NAMES[sym]}${SHAPES[sym]}`;
+    t.replaceChildren(NAMES[sym], h('i', { class: 'gs', text: SHAPES[sym] })); // css/shapegemskin.css draws the shape
     t.dataset.sym = NAMES[sym];
   }
   const clearTiles = () => tiles.forEach((t) => { t.className = 'mr-tile empty'; t.textContent = ''; delete t.dataset.sym; });

@@ -248,9 +248,6 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 .mini-chips { position: absolute; z-index: 3; right: 20%; bottom: 14px; display: flex; flex-direction: column-reverse; }
 .mini-chips i { display: block; width: 46px; height: 12px; border-radius: 50%; margin-top: -4px; background: repeating-linear-gradient(90deg, #c1202f 0 8px, #fff 8px 12px); border: 1px solid rgba(0, 0, 0, 0.4); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5); }
 .art-rl { background: radial-gradient(circle at 50% 42%, #1fa874, #0a3a2c 72%); }
-.mini-wheel { position: relative; z-index: 2; width: 138px; height: 138px; border-radius: 50%; background: repeating-conic-gradient(#c1202f 0 9.73deg, #14121c 9.73deg 19.46deg); border: 7px solid #c8921a; box-shadow: 0 0 0 3px #5a3600, 0 12px 26px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(0, 0, 0, 0.6); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
-.mini-wheel::after { content: ''; position: absolute; inset: 29%; border-radius: 50%; background: radial-gradient(circle, #ffe27a 0 20%, #2a1a52 22%); border: 3px solid #c8921a; }
-@media (hover: hover) { .tile:hover .mini-wheel { transform: rotate(240deg); } }
 
 .game-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 .game-head h1:not(.sr) { font-family: var(--display); font-size: 26px; margin-right: auto; }
@@ -647,7 +644,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (max-width: 360px) {
-  .paytable th:first-child, .paytable td:first-child { display: none; }
+  /* only a picture column goes (the slots' symbols, whose names are in the next column): a first column of words names the row and stays */
+  .paytable th:first-child:where(table:has(td:first-child img) th), .paytable td:first-child:where(:has(img)) { display: none; } /* :where keeps the old weight, so scene.css still shows the gem symbols */
   .modal { padding: 16px 12px; }
   .modal-actions { margin: 18px -12px -16px; padding: 16px 12px 16px; bottom: -16px; }
   .paytable table { margin: 0; width: 100%; } /* UI-V12-1: no negative margin, so the wider cells stay inside the dialog */
@@ -1799,9 +1797,6 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (orientation: landscape) and (max-height: 330px) { body .game:is(.hilo, .hiloboost) .chips .chip, body .game:is(.hilo, .hiloboost) .dice-bet-tools .btn { min-height: 59px !important; height: 59px !important; } }
 /* UI-O1166-1: the progress page's daily chest on a phone held upright (390 by 844). The Open the chest button (the main action) ends at 861 px; a tighter card top and status-line margins bring it on screen. Check: the button's bottom at or under 844 px at 390 by 844 (set 1191 item 2 probe). */
 @media (max-width: 560px) and (max-height: 900px) { body .pg-page .pg-daily.pg-chest { padding-top: 8px; } body .pg-page .pg-daily.pg-chest > p { margin: 2px 0; } }
-/* UI-O1168-1: Cycle Count Boost's game title wrapped to three lines at 390 by 844 (its title box was 181 px wide beside the back link and status). On this route (section class game cyclecount, shared by the plain and Boost screens) the status text wraps to its own row, so the title takes a full row. Check: the title is two lines or fewer at 390 by 844 and 320 by 568 (set 1196 item 1). */
-body section.game.cyclecount .game-head { flex-wrap: wrap; }
-body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1208-1: Hi-Lo at 568 by 320 (a phone held sideways, the shortest landscape screen): the call block above Deal takes 6 px less top margin, so Deal ends above the 320 px bottom edge. */
 @media (orientation: landscape) and (max-height: 330px) {
@@ -3320,3 +3315,38 @@ body .game.cheapestroute .cr-tag, body .game.cheapestroutes .cr-tag { color: #f3
 .game:is(.lucky5, .lucky5boost) > table thead th { font-size: 12px; }
 .game:is(.lucky5, .lucky5boost) > table th, .game:is(.lucky5, .lucky5boost) > table td { padding: 3px 4px; border-bottom: 1px solid rgba(120, 90, 150, .18); }
 .game:is(.lucky5, .lucky5boost) > table tbody th img { display: block; margin: 0 auto; width: 28px !important; height: 28px !important; }
+
+/* Games item 38: on a wide screen a picker row (dice faces, doors, hands, horses) is a dark island as wide as the whole column, three times the board it belongs to. Hold it to the board's width and round it. Upright phones and short landscape screens are unchanged. */
+@media (min-width: 700px) and (min-height: 500px) {
+  body .game > :is(.ck-picks, .dp-faces, .dice-modes, .dr-picks, .dr-dice, .hr-picks, .hl-row, .tdr-choices, .fdr-choices, .rps-hands, .lr-choices, .wk-board, .dc-picks, .dc-dice, .st-picks, .st-dice, .st-total, .dr-race, .nh-picks, .nh-dice, .rf-picks, .rf-table, .tb-picks, .tb-balls, .sa-picks, .sa-dice, .ew-picks, .ew-track, .rr-picks, .rr-dice, .td-picks, .td-dice, .ft-picks, .ft-coins, .cp-picks, .cp-coins, .pr-ranks, .pr-table)[data-isle] { box-sizing: border-box; width: min(520px, 100%); margin-left: auto !important; margin-right: auto !important; align-self: center; border-radius: 14px; }
+  body .game > .hr-picks[data-isle] { width: min(560px, 100%); }
+}
+/* Random Walk's three rows share one board (js/games/walk.js). */
+body .game .wk-board { border-radius: 14px; }
+@media (min-height: 500px) { body .game .wk-board { padding: 2px 8px 8px; } }
+/* A picker row and the dice, coins or cards under it each got a dark backing of their own (js/theme.js), stacked with notched edges. Join each pair into one board; the 14 px between them becomes padding, so nothing moves. Short screens lay these games out side by side and are unchanged. */
+@media (min-height: 500px) {
+  body .game > :is(.dc-picks, .st-picks, .st-dice, .dr-picks, .dr-race, .nh-picks, .rf-picks, .tb-picks, .sa-picks, .ew-picks, .rr-picks, .td-picks, .ft-picks, .cp-picks, .pr-ranks)[data-isle='bare']:has(+ :is(.dc-dice, .st-dice, .st-total, .dr-race, .dr-dice, .nh-dice, .rf-table, .tb-balls, .sa-dice, .ew-track, .rr-dice, .td-dice, .ft-coins, .cp-coins, .pr-table)[data-isle='bare']) { margin-bottom: 0 !important; padding-bottom: 7px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  body .game > :is(.dc-picks, .st-picks, .st-dice, .dr-picks, .dr-race, .nh-picks, .rf-picks, .tb-picks, .sa-picks, .ew-picks, .rr-picks, .td-picks, .ft-picks, .cp-picks, .pr-ranks)[data-isle='bare'] + :is(.dc-dice, .st-dice, .st-total, .dr-race, .dr-dice, .nh-dice, .rf-table, .tb-balls, .sa-dice, .ew-track, .rr-dice, .td-dice, .ft-coins, .cp-coins, .pr-table)[data-isle='bare'] { margin-top: 0 !important; padding-top: 7px; border-top-left-radius: 0; border-top-right-radius: 0; }
+}
+body .game > .dr-race[data-isle] { box-sizing: border-box; width: min(520px, 100%); max-width: none !important; align-self: center; }
+/* Games item 41: on a phone held sideways these games' main button sat 2 to 5 px below the screen. */
+@media (orientation: landscape) and (max-height: 400px) {
+  body .game:is(.pickrank, .pickrankboost, .picksuit, .picksuitboost, .firsttail, .firsttailboost, .repeatroll, .repeatrollboost) > :is(.pr-ranks, .pr-table, .ft-picks, .ft-coins, .rr-picks, .rr-dice) { margin-top: 6px !important; margin-bottom: 6px !important; }
+}
+/* Games item 43: on a small phone held sideways (667 by 375, 844 by 390) the main button of some 60 games was cut off by the edge. Tighter margins round the message and the pay labels, and for the two-column games with a tall bet panel a slightly smaller panel. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) {
+  body .game:is(.aceorking, .aceorkingboost, .bothblack, .bothblackboost, .bothhigh, .bothhighboost, .bothlow, .bothlowboost, .doubleace, .doubleaceboost, .faces, .facesboost, .luckyseven, .luckysevenboost, .nudge, .nudgeboost, .over14, .over14boost, .pairparity, .pairparityboost, .pickcolor, .pickcolorboost, .reddog, .reddogboost, .samecolor, .samecolorboost, .samesuit, .samesuitboost, .starpair, .starpairboost, .thirteen, .thirteenboost, .topcard, .topcardboost, .twin, .twinboost, .twinorsuit, .twinorsuitboost, .tworeel, .tworeelboost) > .dice-message { margin-top: 4px !important; }
+  body .game:is(.aceorking, .aceorkingboost, .bothblack, .bothblackboost, .bothhigh, .bothhighboost, .bothlow, .bothlowboost, .doubleace, .doubleaceboost, .faces, .facesboost, .luckyseven, .luckysevenboost, .nudge, .nudgeboost, .over14, .over14boost, .pairparity, .pairparityboost, .pickcolor, .pickcolorboost, .reddog, .reddogboost, .samecolor, .samecolorboost, .samesuit, .samesuitboost, .starpair, .starpairboost, .thirteen, .thirteenboost, .topcard, .topcardboost, .twin, .twinboost, .twinorsuit, .twinorsuitboost, .tworeel, .tworeelboost) > .ck-pays { margin-top: 4px !important; margin-bottom: 6px !important; }
+  body .game:is(.acehunt, .acehuntboost) > .dice-message { margin-top: 4px !important; }
+  body .game:is(.acefirst, .acefirstboost, .acehunt, .acehuntboost) > .ck-pays { margin-top: 4px !important; margin-bottom: 6px !important; }
+  body .game:is(.acefirst, .acefirstboost) > .af-table { margin-top: 12px !important; margin-bottom: 12px !important; }
+  body .game.chuck > .game-head { margin-bottom: 8px !important; }
+  body .game:is(.reddog, .reddogboost) > .ck-pays { zoom: 0.72; }
+  body .game.bingo .bg-toggle { zoom: 0.9; }
+  body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bet-line { zoom: 0.9; row-gap: 2px; }
+  body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bet-line > .btn.big { padding-top: 6px; padding-bottom: 6px; line-height: 1.2; }
+  body .game:is(.clusterpop, .clusterpopboost) .cp-colors { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .dice-message { zoom: 0.8; }
+}

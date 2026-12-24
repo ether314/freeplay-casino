@@ -35,7 +35,7 @@ const ROUTES = {
   vaultrush: { hash: '#/vaultrush', selector: 'img[data-sym], .paytable img', paytable: true },
   vaultboost: { hash: '#/vaultboost', selector: 'img[data-sym], .paytable img', paytable: true },
   // fifty-ninth queue, item 1 (art lane, 2026-12-03): the seven sin machines (js/games/sins.js SINS) draw their win sprites from
-  // assets/sins/win/<name>-win-288.webp, which the file-name rule judges like the others (an SVG or unnamed file is not judged).
+  // assets/sins/3d/<name>-<width>.webp (rest and winning alike), which the file-name rule judges like the others.
   pride: { hash: '#/pride', selector: 'img', paytable: false },
   greed: { hash: '#/greed', selector: 'img', paytable: false },
   wrath: { hash: '#/wrath', selector: 'img', paytable: false },

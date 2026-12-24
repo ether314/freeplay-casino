@@ -17862,7 +17862,6 @@ DONE session 1: the four gem sprites are path-traced (tools/assets/gems-refract.
 
 TAKEN session 1 (2026-12-24): the lobby covers that show loose gems (mines, catch, whack, bracketpick, horses) with refracting stones.
 - RESULT galileo (2026-12-24): Roulette, Plinko and Crash covers are rendered scenes in `assets/tables/` (`flagship-covers.py`, `TABLE_SCENES`), out of `table-covers.py` / `game-covers.py`. `tile-states.cjs` hover check read `.mini-wheel`, which no lobby tile has (it threw); it reads the tile's picture now. Note for the next agent: a table game's lobby art is `assets/tables/cover-<id>.webp` through `js/slot-covers.js` `dressLobbyCards`; the `art*` functions in `js/lobby.js` for those ids are never drawn.
-- OPEN (art, cleanup): `assets/machine/roulette-wheel*` (about 170 KB for the largest) is drawn only by the never-used `.mini-wheel-3d` rules in `css/scene.css`. Remove the images, those rules (ui file, cross-lane), `tools/assets/roulette-wheel-copies.py`, `roulette-model.py` `tile_picture` and their entries in `machine-webp.py` and `near-lossless.json`. Check: `ref-check.cjs`, `art-checks.sh --quick`, smoke `roulette`.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Baccarat, Dragon Tiger and Three Card Poker, with their Boosts (cards and chips on felt, tools/assets/flagship-covers.py).
 
@@ -17872,7 +17871,6 @@ TAKEN bold-lovelace (2026-12-24): items 4 and 5 (the daily task pictures, Video 
 RESULT 2026-12-24 (bold-lovelace, round 3): item 4 shipped: tools/assets/task-icons.py, rules in css/chestskin.css (no change to js/features/).
 
 - RESULT galileo (2026-12-24): Baccarat, Dragon Tiger and Three Card covers are rendered tables (`flagship-covers.py` `card()`, `chip_stacks()`, `felt_table()`; faces from `card-faces.cjs` into `<out>/faces`). Note: the lobby badge covers the top left of a tile, so put no lettering there.
-- OPEN (art): the other card-table covers are still flat pictures (Bridge Hands a framed screenshot; Hi-Lo, Red Dog, Let It Ride a leather tray from `card-hands.py`). Render them the same way. Check: tiles seen in the lobby, `ref-check.cjs`, `art-checks.sh --quick`, smoke.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Hi-Lo, Red Dog, Let It Ride and Bridge Hands, with their Boosts (tools/assets/flagship-covers.py).
 
@@ -17881,4 +17879,157 @@ RESULT 2026-12-24 (bold-lovelace, round 3): item 5 shipped: the winning `.vp-pay
 DONE session 1: the gem covers (mines, catch, whack, bracketpick; horses shows no gems). glass() in game-covers.py is the stone for any cover: a mirror-metal cut read flat, plain glass read pale, a glow read plastic; its own reflected-ray studio is what works.
 
 TAKEN session 1 (2026-12-24): Bucket Pick's five buckets as rendered enamel pails.
+
+RESULT 2026-12-24 (bold-lovelace): the chest renders' shadow fades to an oval pool and the open lid fits the frame (tools/assets/chest.py, view 4.95).
+Open for any art session, seen in round 3's screenshots, not claimed: (a) the lines between the new coins on Tree Height, Heap Swaps and Pairing Up are flat strokes: draw them as silver wire, gold when lit (check: those three tests and screenshots); (b) see whether other pay tables' winning rows are flat blocks as Video Poker's was (check: screenshots at 390 px).
+
 DONE session 1: Bucket Pick's pails (tools/assets/pails.py, css/pailskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Pick a Suit's four suit buttons as rendered porcelain tiles.
+
+## Asset queue (bold-lovelace, round 4, 2026-12-24)
+
+1. The lines between the coins on Tree Height, Heap Swaps and Pairing Up are flat strokes: drawn as silver wire, gold when lit. Check: those three tests and screenshots.
+2. Winning rows on the other pay tables: find the flat-block ones and light them as Video Poker's is. Check: screenshots at 390 px, the games' tests.
+
+TAKEN bold-lovelace (2026-12-24): round 4 items 1 and 2.
+
+RESULT 2026-12-24 (bold-lovelace, round 4): item 2 shipped: css/lampskin.css (loaded by js/card-skin.js) lights `.*-band.on` and `.sbx-pay/.yht-pay.hit`; all nine tests pass.
+
+DONE session 1: Pick a Suit's tiles (tools/assets/suit-tiles.py, css/suittileskin.css; check: stage-skin --only felt). suit-tiles.py's pip() builds any suit as a solid for later pieces.
+
+TAKEN session 1 (2026-12-24): the Pick a Rank and Pick a Color buttons (porcelain tiles, lacquer plaques). Next after that: Bracket's flat cards, then a fresh flat scan.
+
+RESULT 2026-12-24 (bold-lovelace, round 4): item 1 shipped: the three boards' edges are silver and gold wire (a highlight line from js/gloss-skin.js, colors in css/glossskin.css). Round 4's queue is done.
+
+DONE session 1: Pick a Rank's tiles and Pick a Color's plaques (tools/assets/rank-tiles.py, css/ranktileskin.css). suit-tiles.py's stage() and slab() make any further tile or plaque.
+
+TAKEN session 1 (2026-12-24): Bracket's eight seed plaques.
+
+## Asset queue (bold-lovelace, round 5, 2026-12-24)
+
+1. TAKEN bold-lovelace: Gem Rush's TOTAL BET stack as struck coins. Check: master-check.py, bet-cell-box.cjs, bet-stack-boxes.py, gem-rush-machine.cjs.
+RESULT: shipped. tools/assets/bet-stack.py rewrites every assets/machine/coin-stack* (names and sizes unchanged); gemrush-stack.py and gemrush-stack-tiers.py are superseded, do not re-run them or the coin-stack-*-lossless.py cuts over it. All four checks exit 0. The files went from 246 KB to 538 KB over 39 copies (the reeding is real detail); a view loads one copy per bet tier.
+
+DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcardskin.css).
+
+TAKEN session 1 (2026-12-24): the Calm/Wild risk toggles on every game that has them (rendered lacquer plaques).
+2. TAKEN bold-lovelace: Gem Pairs' stage is bare velvet: lay the rendered coins, bar and gems round the card grid. Check: backdrop-ladders.py --check, screenshots at 390 and 1280.
+RESULT: shipped. tools/assets/pairs-stage-tray.py writes its own master (assets/pairs/bg-pairs-stage-2400.png); the pairs-stage ladder reads that. Slightly out of focus on purpose: sharp pieces cost 3x the bytes at the 42 dB floor. Seven copies, 276 KB in all (15 to 63 KB each); --check exits 0.
+
+TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-covers.py and card-hands.py (not tiles, links, balls, track, walk, rps).
+- RESULT galileo (2026-12-24): all 35 card-hand covers are rendered tables (`flagship-covers.py` `CARD_COVERS`: felt, cards, marks, touch). A new hand is one line there, then `card-faces.cjs <out>/faces`, a blender run per id and `--finish`. `card-covers.cjs` is gone; `card-hands.py` draws only the six non-card pictures. Matt marks: a glossy one under the key light reads washed out on the left.
+
+
+TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).
+3. TAKEN bold-lovelace: a coin by each move in the chip history. Check: progress-check.cjs, audit.cjs --ids progress, screenshot at 390.
+RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in js/features/progress.js, see cross-lane.md). On phones the coin sits above the word: beside it, "When" and "Where" wrapped.
+4. TAKEN bold-lovelace: the arcade's stars are text characters: render a struck gold star and a pewter one. Check: features.cjs, audit.cjs --ids arcade,strike, screenshots.
+RESULT: shipped. tools/assets/stars.py writes the pictures and css/starskin.css (inline data: pictures, so a round still asks the network for nothing). The <i> keeps its own box: a fixed smaller box failed the clipped-text checks. Same pass fixed item 3: its nowrap made the history 29 px wider than a 320 px screen (features.cjs historygaps).
+
+- RESULT galileo (2026-12-24): the 11 stale covers retaken; `cover-fresh.py` reports none stale. Run it after any board re-skin, and copy `<keep>/covers/cover-<id>.webp` into `assets/tables/`.
+
+TAKEN galileo (2026-12-24): rendered lobby covers for Star Pair, Pairing Up, Two Bag, Edge Walk, Walk and Rock Paper Scissors (flagship-covers.py).
+
+DONE session 1: the risk toggles (rank-tiles.py's toggle-plaques, css/riskskin.css, matches any button class containing -riskbtn).
+
+SMOKE session 1 (2026-12-24 08:50 UTC): whole lobby, strict, with the toggle plaques: every route clean (492 in the run; the 8 cut off by its 590 s limit replayed clean). Give the full run more than 10 minutes next time.
+
+TAKEN session 1 (2026-12-24): Marble Race's marbles as rendered glass cat's eyes (pick buttons and race).
+
+- RESULT galileo (2026-12-24): the six drawn covers are rendered (`flagship-covers.py` `PIECE_SCENES`); `card-hands.py` and `card-covers.py` are gone.
+5. TAKEN bold-lovelace: the text-character pieces in Tile Flip, Scratch Six, Treasure Dig and Star Pair as rendered pieces (a new moon and sun). Check: their playtests and screenshots at 390.
+RESULT (item 5): shipped. css/tileartskin.css; tools/assets/stars.py also renders sym-star, sym-sun, sym-moon. Star Pair's tile carries data-face (cross-lane.md). Tests treasuredig, tileflip, scratchsix and audit.cjs on the five routes exit 0. The paytable rows still name pieces with characters.
+
+DONE session 1: Marble Race's glass marbles (tools/assets/cats-eye.py, css/marbleskin.css, a few lines in js/games/marbles.js; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): the dice-face and total buttons of Chuck-a-Luck, the face-count games and Two Dice Total as lacquer plaques.
+6. TAKEN bold-lovelace: Cluster Pop's and Pair Flip's shape pieces (characters) as cut stones: a rhombus, a star and a cross join cut-gems.py's three. Check: clusterpop.cjs, pairflip tests, screenshots at 390.
+RESULT (item 6): shipped. tools/assets/cut-gems.py `--set more` writes assets/pieces/cut-gems-more.webp; css/shapegemskin.css. clusterpop.cjs, pairflip.cjs and audit.cjs on the four routes exit 0. Chain React, Mirror Run and Domino Links still draw their shapes as characters beside a letter.
+
+
+TAKEN session 1 (2026-12-24): the dice-face and total buttons of the face-count games and Two Dice Total as lacquer plaques.
+DONE session 1: the number buttons (rank-tiles.py's pick-squares, css/numbtnskin.css). Chuck-a-Luck's printed felt boxes are left as they are (decided: they are the felt layout).
+
+TAKEN session 1 (2026-12-24): the purple option buttons (Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick, Twin Wheels) as lacquer plaques. Next: Frog Pond's lily pads.
+
+
+TAKEN galileo (2026-12-24): rendered lobby covers for the seven sin slots (flagship-covers.py).
+
+- RESULT galileo (2026-12-24): the seven sin covers are rendered (`flagship-covers.py` `SIN_SCENES`). `table-covers.py` and `.cjs` are gone; `save_cover` lives in `game-covers.py`.
+7. TAKEN bold-lovelace (claimed and done in one pass, no other claim on these): jewels on Chain React, Mirror Run, Domino Links; lamps on Bit Flip; the star on Lattice Walk.
+RESULT: shipped. The three games wrap their shape in `<i class="gs">` (cross-lane.md); their five tests and audit.cjs on eight routes exit 0.
+
+
+TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
+
+DONE session 1: the option buttons (rank-tiles.py's nine(), css/choiceskin.css). For any further button: add its class to that sheet and to card-skin's selector.
+
+TAKEN session 1 (2026-12-24): Frog Pond's frog, lily pads and bank.
+8. TAKEN bold-lovelace (2026-12-24): Domino Chain tiles as rendered ivory dominoes and Multiplier Duo panels as rendered plaques.
+RESULT (item 8): shipped. game-pieces.py `--only domino,domino-pip,plaque-*`; css/plaqueskin.css (also both Boosts). dominochain.cjs, multiplierduo.cjs, audit and contrast on the four routes exit 0.
+
+
+DONE session 1: Frog Pond (tools/assets/frog-pond.py, css/frogpondskin.css). The frog's build (joined spheres, voxel remesh) is a quick way to make any animal mascot.
+
+TAKEN session 1 (2026-12-24): the face-down tile backs of Tile Flip and Pair Flip.
+DONE session 1: the flip tiles (tools/assets/flip-tiles.py, css/fliptileskin.css).
+9. DONE bold-lovelace (2026-12-24): Tile Flip's paytable pieces; and a bug found on the way (cross-lane.md): at 360 px and narrower, 207 of 210 paytables hid their row names.
+RESULT: shipped. A scan of every paytable at 320 and 360 px finds 0 hidden names and 0 overflow; tileflip.cjs, audit and contrast --dialogs exit 0.
+
+
+
+- RESULT galileo (2026-12-24): the sin reels draw 3D pieces (`sins-symbols.py`, `assets/sins/3d`, about 112 KB a machine on a phone). Reel check 15/15 on all seven; sprite ratios in band; win copies 44 dB.
+
+TAKEN galileo (2026-12-24): the seven sin machines' backdrops as rendered sets (assets/bg-sin-*.webp).
+
+TAKEN session 1 (2026-12-24): Dart Aim's board, as a sisal tournament board (dartboard.webp).
+DONE session 1: the sisal dartboard (tools/assets/sisal-board.py; p_dartboard is gone from game-pieces.py).
+
+TAKEN session 1 (2026-12-24): Star Pair's tiles (the jeweled back, and square faces).
+DONE session 1: Star Pair's tiles (flip-faces.webp).
+
+TAKEN session 1 (2026-12-24): the bet-choice buttons of the dice, coin and walk games (.dc-pick, .cp-pick and the rest), onto the lacquer plaques.
+DONE session 1: the dice, coin and walk games' choices (css/pickplaqueskin.css).
+
+TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells (assets/whack/holes.webp).
+
+- RESULT galileo (2026-12-24): the sin stages are rendered (`tools/assets/sin-backdrop.py`: render `hd`, then `--clean`, then `sin-backdrop-webp.py --write`); 45 to 65 KB a size,
+  all at 42 dB or better; contrast audit clean on the seven; art gate passes. The 1200 px PNG masters had no reader and are gone.
+
+TAKEN galileo (2026-12-24): the Scratch card's gift box and Gumdrop Falls' win splash as rendered pictures.
+
+DONE session 1: Whack-a-Gem's brass wells (tools/assets/whack-pieces.py).
+
+TAKEN session 1 (2026-12-24): the racing lanes of Dice Race and Track Pick (rim, walnut lane, rods).
+DONE session 1: the racing lanes (tools/assets/race-lanes.py, css/racelaneskin.css).
+10. TAKEN bold-lovelace (2026-12-24): Dice Roll and Boost Dice: a rendered brass rail and a gold pointer that rides to the roll.
+RESULT (item 10): shipped. game-pieces.py `--only dice-rail,dice-pointer`; css/plaqueskin.css; js/games/dice.js sets --roll (cross-lane.md). audit on dice,boostdice exit 0.
+DONE bold-lovelace (2026-12-24): Video Poker and its Boost: the five cards sat on the felt's wooden rim at 700 px and up (app.css caps card rows at 520px; cards need 536). Fixed in css/videopoker.css; a scan of all 54 card rows at 1280 px found only these two.
+
+
+
+- RESULT galileo (2026-12-24): the splash is rendered (`tools/assets/syrup-splash.py`, 19 KB). The gift box item was wrong as written: Pick a Box already drew
+  rendered boxes (`css/pickboxskin.css`) and Scratch cards have no gift box; only the drawn fallback in `css/scratch.css` was left, now the rendered one.
+
+
+TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and a survey of every route for art still drawn flat.
+
+
+TAKEN session 1 (2026-12-24): the unlit result-band boxes (.cr-band, .gt-band and the rest), as lacquer tabs under the lamp skin.
+DONE session 1: the result-band tabs (css/lampskin.css).
+
+TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
+11. TAKEN bold-lovelace (2026-12-24): frame spill: no card, die or tile lies on a rendered frame at 320, 390, 768 and 1280 px (new scan tools/ui/frame-spill.cjs; video poker was the first case). Check: the scan exits 0.
+
+- RESULT galileo (2026-12-24): the old lobby wheel is gone (five pictures, about 920 KB in the repo, its copies script, the tile render in `roulette-model.py` and the dead `.mini-wheel` rules). ref-check and art gate pass.
+
+TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (assets/girls/3d, tools/assets/girls-symbols.py).
+- RESULT galileo (2026-12-24): survey of all 268 non-Boost routes at 390 px. The one large flat set left is the Pretty Girls reels. Small and already renders:
+  Crash's rocket, the race runners, the horses. Coin Pusher's empty shelf and the painted skies behind Gem Stack and Gem Breaker are weaker than the rest.
+- OPEN (art): Gem Stack and Gem Breaker skies are flat paintings; render them. Check: stage captures at 390 px, backdrop-ladders, contrast.
+- OPEN (art): Coin Pusher's shelf reads as an empty dark box before coins drop; a rendered tray and walls. Check: captures, its playtest.
+
+DONE session 1: the mode toggles (css/pickplaqueskin.css).
+
+TAKEN session 1 (2026-12-24): Horse Race's pick buttons as enamel discs in brass bezels.

@@ -1,0 +1,9 @@
+/* Dice Race's and Track Pick's lanes are renders (art lane, 2026-12-24; assets/pieces/lane-*.webp, tools/assets/race-lanes.py): a walnut lane with an
+   inlaid brass mark at each step, a polished brass rim, and lacquer rods for the race so far (gold for you, violet for the house). The marks
+   repeat at the game's own step width. Loaded on demand by js/card-skin.js. */
+html body .game .dr-race .dr-track { position: relative; height: 20px; border: 0; border-radius: 10px; background: url('../assets/pieces/lane-wood.webp') 0 0 / 10% 100% repeat-x; }
+html body .game .dr-race .dr-track::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-image: url('../assets/pieces/lane-rim.webp') 32 / 10px / 0 stretch; }
+html body .game .dr-race .dr-lane .dr-fill { box-sizing: border-box; height: 12px; margin-top: 4px; border-radius: 0; background: none; border-image: url('../assets/pieces/lane-rod-gold.webp') 0 16 fill / 0 6px / 0 stretch; }
+html body .game .dr-race .dr-lane:last-child .dr-fill { border-image-source: url('../assets/pieces/lane-rod-violet.webp'); }
+html body .game .trk-track { border: 0; border-radius: 13px; background: url('../assets/pieces/lane-wood.webp') 0 0 / calc(100% / 9) 100% repeat-x; overflow: visible; }
+html body .game .trk-track::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-image: url('../assets/pieces/lane-rim.webp') 32 / 13px / 0 stretch; }

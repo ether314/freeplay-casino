@@ -81,6 +81,7 @@ export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
     tiles.forEach((t, i) => {
       t.replaceChildren();
       t.textContent = '?';
+      delete t.dataset.face;
       t.setAttribute('style', HIDDEN);
     });
     message.className = 'dice-message';
@@ -95,6 +96,7 @@ export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
     const star = stars.has(i);
     tiles[i].setAttribute('style', REVEALED);
     tiles[i].textContent = star ? '★' : '·';
+    tiles[i].dataset.face = star ? 'star' : 'blank'; // css/tileartskin.css draws the star
     sfx('flip');
     if (picks.length < 2) {
       // one tile is seen: leaving now turns the first other tile too, as the player could (a refund would dodge a first miss)

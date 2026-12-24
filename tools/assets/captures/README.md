@@ -12,33 +12,31 @@ Each table cover shows one seeded frame of its game. "Frame-only" means the audi
 | Dragon Tiger | `cover-dragontiger.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Three Card | `cover-threecard.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Roulette | `cover-roulette.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
-| Bridge Hands | `cover-bridgehands.webp` | frame-only |
+| Bridge Hands | `cover-bridgehands.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Lucky Wheel | `cover-wheel.webp` | a Blender render (2026-12-24), no longer a screenshot |
 | Plinko | `cover-plinko.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Crash | `cover-crash.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Mines | `cover-mines.webp` | a Blender render (`tools/assets/game-covers.py`), no capture |
 | Keno | `cover-keno.webp` | a Blender render (`tools/assets/game-covers.py`), no capture |
-| Pride | `cover-pride.webp` | frame-only |
-| Greed | `cover-greed.webp` | frame-only |
-| Wrath | `cover-wrath.webp` | frame-only |
-| Envy | `cover-envy.webp` | frame-only |
-| Sloth | `cover-sloth.webp` | frame-only |
-| Gluttony | `cover-gluttony.webp` | frame-only (coins mid-spin in a fresh capture; the shipped cover has none) |
-| Lust | `cover-lust.webp` | frame-only |
+| Pride | `cover-pride.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Greed | `cover-greed.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Wrath | `cover-wrath.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Envy | `cover-envy.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Sloth | `cover-sloth.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Gluttony | `cover-gluttony.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Lust | `cover-lust.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 
-Walk (`cover-walk.webp`) is not in this table: its cover is a drawn illustration from `tools/assets/card-hands.py`, not a capture of the game, so it has no capture to audit.
+Walk (`cover-walk.webp`) is not in this table: its cover is a Blender render (`tools/assets/flagship-covers.py`), so it has no capture to audit.
 
-Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run, `table-covers.cjs` into an empty directory) is DIFFER to `mines.png` by `cmp`.
+Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run of the capture script of that time, into an empty directory) is DIFFER to `mines.png` by `cmp`.
 
 ## Sources of the covers in `assets/tables/` (queue 223 (3), 2026-12-16)
 
-`assets/tables/` holds 138 covers from four generators. Only the first is reproducible from a capture in the repo; the rest are drawn.
+`assets/tables/` holds covers from these generators; none needs a capture kept in the repo.
 
 | Generator | Covers | Input | Size | Re-render at 1020 px |
 |---|---|---|---|---|
-| `tools/assets/table-covers.py` | the 13 played-by-hand games (Baccarat, Dragon Tiger, Three Card, Roulette, Bridge Hands, Crash, Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) | a capture from `table-covers.cjs` (2x; Mines' 3x capture is 1140 px) | 510 by 312 | yes, from a 3x capture of the game; a new framing, so a resolution step only |
-| `tools/assets/card-covers.py` | card-hand games | drawn | 510 by 312 | needs its own composition at 1020 |
-| `tools/assets/card-hands.py` | card hands, incl. Walk | drawn (no capture) | 510 by 312 | needs its own composition at 1020 |
+| `tools/assets/flagship-covers.py` | card-hand games, the classic tables, the piece games and the seven sin machines | Blender render | 510 by 312 | render at `--width 1020` or more |
 | `tools/assets/puzzle-covers.py` | puzzle games (the rest, about 90) | drawn | varies | needs its own composition |
 
 The Blackjack cover is not in this folder: it is `assets/blackjack/cover-blackjack.webp`, from `tools/assets/blackjack-cover.py` and `.cjs` (another generator, 510 px).

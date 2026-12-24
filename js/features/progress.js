@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, reducedMotion, toast } from '../ui.js';
 import { sfx } from '../audio.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts, PLAYS_AT } from './achievements.js';
 import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { LEVEL_TITLES, levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
@@ -16,8 +16,6 @@ const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pa
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
-// The game that earns each arcade achievement, so the "Next" line can offer a way to go and play it.
-const PLAYS_AT = { 'whack-30': 'whack', 'whack-100': 'whack', 'stack-10': 'stack', 'stack-25': 'stack', 'match-100': 'memory', 'memory-120': 'memory', 'reaction-500': 'reaction', 'catch-150': 'catch', 'strike-150': 'strike', 'echo-204': 'echo', 'dig-90': 'dig', 'lockpick-80': 'lockpick' };
 const HISTORY_SHOWN = 8; // history rows shown until "Show all"
 const HISTORY_PAGE = 40; // rows "Show all" opens, and how many each "Show older" adds
 const count = (n, one, many = one + 's') => `${n || 0} ${(n || 0) === 1 ? one : many}`;
@@ -305,10 +303,11 @@ export function achievementXpSince(unlocked, start, defs = ACHIEVEMENTS) {
 }
 
 /** How many achievements were unlocked on or after the YYYY-MM-DD `start` (local midnight). Pure. */
-export function achievementsSince(unlocked, start) {
+export function achievementsSince(unlocked, start, defs = ACHIEVEMENTS) {
   const [y, m, d] = start.split('-').map(Number);
   const from = new Date(y, m - 1, d).getTime();
-  return Object.values(unlocked || {}).filter((t) => t >= from).length;
+  // only those that exist: a save may hold an id this version does not know
+  return defs.filter((a) => (unlocked || {})[a.id] >= from).length;
 }
 
 export function achievementXp(unlocked, defs = ACHIEVEMENTS) {
@@ -515,20 +514,20 @@ export function rewardStrip() {
   return { el, dispose: off };
 }
 
+// What the player has chosen on the page outlives its re-renders and a visit to a game, until the site is reloaded:
+// the history filter and how far it reaches, the sort of "Your games", the achievement boxes and the "Show all" lists.
+let filter = 'all'; // chip history filter: all | bet | win | claim
+let listed = HISTORY_PAGE; // how far back the list reaches
+let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
+let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
+let allAchievements = false;
+let allHistory = false;
+let allDays = false; // the daily totals show the newest week until asked for the rest
+
 /** The full page. Re-renders itself on every store change while it is open. */
 export function mount(root, ctx) {
   const page = h('section', { class: 'pg-page' });
   root.append(page);
-  // What the player has chosen on this page outlives its re-renders: the history filter, the two achievement boxes and
-  // the two "Show all" lists.
-  let filter = 'all'; // chip history filter: all | bet | win | claim
-  let listed = HISTORY_PAGE; // how far back the list reaches
-  let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
-  let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
-  let allAchievements = false;
-  let allHistory = false;
-  let allDays = false; // the daily totals show the newest week until asked for the rest
-
   /** The Today card: the four things that come back each day. XP only; a missed day costs nothing. */
   function todayCard(st) {
     const day = store.today();
@@ -769,7 +768,7 @@ export function mount(root, ctx) {
       const time = new Date(e.t);
       return h(
         'tr',
-        { hidden: !allHistory && i >= HISTORY_SHOWN },
+        { hidden: !allHistory && i >= HISTORY_SHOWN, 'data-kind': e.k },
         h('td', { class: 'small muted', text: `${dayName(time)}, ${time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` }),
         h('td', { text: KIND[e.k] || e.k }),
         // a game still on the floor is a link back to it; "Lobby" and anything gone stay words
@@ -926,7 +925,7 @@ export function mount(root, ctx) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     // what the file holds, so a player knows it is the save they meant to keep
     const count = (n, one) => `${n.toLocaleString('en-US')} ${n === 1 ? one : one + 's'}`;
-    toast(`Progress saved to a file: ${saved.xp.toLocaleString('en-US')} XP, ${count(Object.keys(saved.achievements).length, 'achievement')}, ${count(Object.keys(saved.arcade.best).length, 'mini-game best')}`);
+    toast(`Progress saved to a file: ${saved.xp.toLocaleString('en-US')} XP, ${count(ACHIEVEMENTS.filter((a) => saved.achievements[a.id]).length, 'achievement')}, ${count(Object.keys(saved.arcade.best).length, 'mini-game best')}`);
   }
 
   async function importProgressFile(e) {
