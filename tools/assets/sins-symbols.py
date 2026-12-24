@@ -325,5 +325,6 @@ def build(name):
     print("wrote", sc.render.filepath)
 
 
-for wanted in (opt("--only").split(",") if "--only" in argv else NAMES):
-    build(wanted)
+if __name__ == "__main__":  # else it was loaded for its pieces (tools/assets/sin-backdrop.py)
+    for wanted in (opt("--only").split(",") if "--only" in argv else NAMES):
+        build(wanted)
