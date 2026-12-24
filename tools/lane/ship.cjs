@@ -19,7 +19,7 @@
 // Run it from your lane branch with everything committed. It never force-pushes, never touches another branch and
 // never checks main out, so it cannot lose another lane's work.
 // Exit code: 0 shipped, 2 not ready to ship (dirty tree, on main), 3 merge conflicts (files are listed; the merge is aborted),
-//            4 a script does not parse or the smoke test failed, 5 gave up after all retries.
+//            4 a script does not parse or the smoke test failed, 5 gave up after all retries, 6 the lanes are stopped (.claude/STOP).
 const { spawnSync, execFile } = require('child_process');
 const path = require('path');
 
@@ -110,6 +110,11 @@ function smoke(ids) {
   for (let attempt = 1; attempt <= TRIES; attempt++) {
     const pb = git('push', 'origin', `HEAD:${branch}`);
     if (pb.status !== 0) say(`pushing ${branch} was rejected (${out(pb).split('\n').pop()}); main still ships below`);
+
+    // The owner's off switch also closes main: a lane in the middle of a long turn does not meet the Stop hook for hours.
+    if (require('fs').existsSync(path.join(ROOT, '.claude', 'STOP'))) {
+      stop(6, `the owner stopped the lanes (.claude/STOP). ${branch} is pushed and main was not updated. Do not push main by hand: write nothing more and end your turn now.`);
+    }
 
     const pm = git('push', 'origin', 'HEAD:main');
     if (pm.status === 0) {
