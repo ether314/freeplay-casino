@@ -176,7 +176,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       sfx('cashout');
       message.className = 'dice-message win';
       message.textContent = `${handName}. You win ${fmt(ret - wager)}.`;
-      // the fountain rises under the result line and the balance; a small win (under five times the stake) gets a shorter run
+      // the fountain rises under the result line and the balance; a small win (under five times the total wager, three stakes) gets a shorter run
       const small = ret < 5 * wager;
       const balance = document.querySelector('.bal-num')?.closest('.pill');
       coinFountain([message, balance], small ? { count: 30, ms: 2400 } : { count: 80, ms: 5200 });
