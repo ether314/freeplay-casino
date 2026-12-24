@@ -17839,3 +17839,4 @@ RESULT 2026-12-24 (galileo): the two Gem Rush checks FOUND open are green (gem-r
 TAKEN galileo (2026-12-24): rendered lobby covers for the three flagship slots, Gem Rush, Gem Rush 3D and Vault Rush, with their Boosts (tools/assets/flagship-covers.py).
 
 DONE session 1: covers for Coin Flip, Video Poker and Respin Wheel (game-covers.py s_coinflip/s_videopoker/s_respinwheel; art-checks --quick passes). The only lobby card left without a render is Pretty Girls (drawn keepers, left alone).
+FIXED session 1 (2026-12-24): bold-lovelace, the lobby Chest button's picture covered "Open" (.pg-strip .pg-chip outranked the sheet); css/chestskin.css now pads .pg-chip.pg-strip-chest. Check: stage-skin --only felt.

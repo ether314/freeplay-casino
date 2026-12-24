@@ -296,6 +296,22 @@ server.listen(0, async () => {
   }
   ok('tilematch: the rendered tiles');
 
+  // The lobby's Chest button keeps its words clear of the little chest picture (css/chestskin.css)
+  for (const [w, h] of [[1280, 800], [320, 640]]) {
+    const page = await open('', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/chestskin.css"]')?.sheet, null, { timeout: 8000 }).catch(() => fail('lobby: css/chestskin.css did not load'));
+    const gap = await page.evaluate(() => {
+      const b = document.querySelector('.pg-strip-chest'); if (!b) return null;
+      const s = getComputedStyle(b, '::before'); const end = parseFloat(s.left) + parseFloat(s.width);
+      const range = document.createRange(); range.selectNodeContents(b);
+      return Math.min(...[...range.getClientRects()].filter((r) => r.width > 4).map((r) => r.left)) - b.getBoundingClientRect().left - end;
+    });
+    if (gap === null || gap < 0) fail(`lobby at ${w}: the chest picture covers the button's words (${gap})`);
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('lobby: the chest button reads clear of its picture');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
