@@ -17851,3 +17851,5 @@ DONE session 1: Ropes and Slides' squares and pawn (tools/assets/rsl-board.py, c
 TAKEN session 1 (2026-12-24): Color Runs' three cut gems (round ruby, trillion sapphire, square emerald).
 RESULT 2026-12-24 (galileo): the flagship covers shipped (tools/assets/flagship-covers.py, js/lobby.js flagCover; 8 to 38 KB each). Decision: the tile crest is retired, as the cover carries the crown (rejected: keeping it over the render, where it read as a small fan). With it went the dead winged big-win crest rules (slotwin.css replaced that card on 2026-12-14), the crest and old tile images, their generators and the three scripts that only measured them; gem-rush-machine now checks the covers.
 TAKEN galileo (2026-12-24): rendered lobby covers for European Roulette, Plinko and Crash, with their Boosts (more scenes in tools/assets/flagship-covers.py).
+
+DONE session 1: Color Runs' cut gems (tools/assets/cut-gems.py, css/gemcutskin.css; check: stage-skin --only felt). The foil dish behind each stone is what gives the sparkle: reuse it for new gems.

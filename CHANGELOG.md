@@ -6,6 +6,10 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: cut gems for Color Runs (2026-12-24)
+
+- Color Runs deals real-looking stones: a round ruby, a triangular sapphire and a square emerald in gold.
+
 ## Art lane: rendered covers for Gem Rush, Gem Rush 3D and Vault Rush (2026-12-24)
 
 - The three flagship slots have full 3D covers in the lobby: a crown on a hoard of gold coins and cut stones, a slot window with three real reel
