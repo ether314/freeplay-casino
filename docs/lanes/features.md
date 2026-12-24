@@ -88,8 +88,12 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Each of the nine mini-games can be started and finished with the keyboard alone. Check: `keysonly`.
-- A chest or bonus claimed, then the clock set back a day, is not offered again. Check: `clockback`.
+- A damaged saved game of any shape never breaks a screen. Check: `fuzzsave`.
+- Very large totals (XP, rounds, wagered, plays) keep Progress, Arcade and the lobby strip inside their boxes at 320. Check: `bignumbers`.
+- Settings changed on one screen show at once on an open mini-game in another tab. Check: `tabsettings`.
+- Export from one browser, Import into a fresh one, then Export again gives the same progress. Check: `roundtrip`.
+- A mini-game opened offline after one visit still plays (nothing is fetched mid-round). Check: `midfetch`.
+
 
 ## Decisions
 
@@ -262,6 +266,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Play by keyboard (2026-12-24).** One move by key in Gem Echo, Gem Pairs, Gem Catch and Whack-a-Gem (the other five are
+  driven by key in the card checks); all act, nothing to fix. Check: `keysonly`. `clockback` dropped: refusing a claim
+  dated later than today would lock out anyone whose clock was once set ahead, to stop cosmetic XP in their own browser.
 - **High-contrast (forced colors) mode (2026-12-24).** Earned and unearned stars looked the same (an unplayed game showed
   three), progress bars lost their fill, and the chosen history filter and the sort toggle did not stand out. Unearned
   stars are now outlines; bars and chosen states use system colors. Check: `forced`.

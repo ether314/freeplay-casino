@@ -3285,6 +3285,54 @@ const scenarios = {
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/forced-prog.png`, fullPage: true });
   },
 
+  async keysonly(t) {
+    // A move by key alone in the four games the card checks drive by pointer or not at all: each one acts on it.
+    const begin = async (id, first) => {
+      const page = await t.page({ seed: {} });
+      if (first) await page.addInitScript(() => { Math.random = () => 0; });
+      await open(page, t.base, '#/' + id);
+      await page.locator('.mg-overlay button', { hasText: 'Start' }).press('Enter');
+      return page;
+    };
+    let page = await begin('echo', true);
+    await page.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 });
+    await page.locator('.ge-pad').first().press('Enter');
+    await page.waitForFunction(() => Number(document.querySelector('.mg-score').textContent.split(' ')[0]) > 0, null, { timeout: 4000 }).catch(() => {});
+    t.check('echo: Enter on the lit gem scores', !/^0\b/.test((await page.locator('.mg-score').textContent()) || '0'), await page.locator('.mg-score').textContent());
+    await page.context().close();
+
+    page = await begin('memory');
+    await page.waitForTimeout(START_GUARD);
+    await page.locator('.gp-card').first().focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(100);
+    const up = await page.locator('.gp-card.up, .gp-card.match').count();
+    t.check('memory: Enter, an arrow and Space turn two cards', up === 2, `${up} cards up`);
+    await page.context().close();
+
+    page = await begin('catch');
+    await page.waitForTimeout(START_GUARD);
+    const at = () => page.locator('.gc-basket').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41);
+    const from = await at();
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForTimeout(400);
+    await page.keyboard.up('ArrowLeft');
+    t.check('catch: the left arrow moves the basket left', (await at()) < from - 20, `${from} to ${await at()}`);
+    await page.context().close();
+
+    page = await begin('whack');
+    let scored = false;
+    for (let i = 0; i < 60 && !scored; i++) {
+      const hole = await page.evaluate(() => [...document.querySelectorAll('.wg-hole')].findIndex((h) => h.classList.contains('up') && !h.querySelector('.wg-item.bomb')));
+      if (hole >= 0) await page.locator('.wg-hole').nth(hole).press('Enter', { timeout: 1000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      scored = !/^0\b/.test((await page.locator('.mg-score').textContent()) || '0');
+    }
+    t.check('whack: Enter on a gem scores', scored, await page.locator('.mg-score').textContent());
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
