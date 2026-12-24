@@ -19,7 +19,7 @@ async function run(browser, base, report, { route, deal }, leave) {
   const t0 = await now(page);
   await button.click();
   if (leave) await page.evaluate(() => { location.hash = '#/'; });
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(5500); // longer than the wheel's spin (4200 ms), so a control hears its whole result
   const names = await namesSince(page, t0);
   await page.close();
   return names.filter((n) => DEAL_SOUNDS.includes(n));
