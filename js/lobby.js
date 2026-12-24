@@ -283,7 +283,7 @@ export const artCoinMatch3 = () => h('div', { 'aria-hidden': 'true', class: 'art
 export const artExactlyTwo = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r')); // three coins (art lane, 2026-11-24)
 export const artLowThree = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('c', 2), die('r', 4)); // three dice, total 7 or less (art lane, 2026-11-24)
 export const artDiceRun = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 3), die('c', 4), die('r', 5)); // three dice in a row (art lane, 2026-11-24)
-export const artRoulette = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel mini-wheel-3d' }));
+export const artRoulette = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }));
 
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
 const RECENT_KEY = 'freeplay.recent';

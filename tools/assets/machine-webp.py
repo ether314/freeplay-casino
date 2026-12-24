@@ -23,7 +23,7 @@ DEFAULT = 95
 # 269 to 493 device px across the widths checked (tools/playtest/picture-sizes.cjs), so its 1024 px PNG is written at 480 px.
 # The SPIN pill (spin-gem, the base route below 2.5 density) is drawn at 97 to 138 CSS px, so its 560 px PNG is written at 256 px (SE, round 146)
 # window-bezel: the reel bezel's copies at the sizes its border image draws (queue 428 item 9, written by tools/assets/window-bezel-sizes.py; lossless, since quality 100 falls under 41 dB in each band)
-VARIANTS = {"window-bezel": [("-120", 120), ("-136", 136), ("-168", 168), ("-184", 184), ("-200", 200), ("-256", 256), ("-312", 312), ("-336", 336), ("-408", 408)], "coin-stack": [("-80", 80), ("-40", 40), ("-96", 96), ("-24", 24), ("-48", 48), ("-56", 56), ("-72", 72)], "blackjack-card": [("-128", 128), ("-256", 256)], "roulette-wheel": [("-256", 256)]}
+VARIANTS = {"window-bezel": [("-120", 120), ("-136", 136), ("-168", 168), ("-184", 184), ("-200", 200), ("-256", 256), ("-312", 312), ("-336", 336), ("-408", 408)], "coin-stack": [("-80", 80), ("-40", 40), ("-96", 96), ("-24", 24), ("-48", 48), ("-56", 56), ("-72", 72)], "blackjack-card": [("-128", 128), ("-256", 256)]}
 WIDTH = {"logo-gem-rush": 480, "spin-gem": 256}
 # variants written lossless: the 1x lobby tile (154 device px) reads 30.9 dB as a q95 WebP and 45.9 dB lossless, against the 576 px source
 # (art lane, queue 187: the 1x tile now takes the 192 copy, which is lossless; the old 160 q95 copy is retired)

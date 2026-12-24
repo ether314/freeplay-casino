@@ -28,7 +28,7 @@ the file on disk, so a script that rewrites a copy lossless or lossy again is fo
 Modes:  (none)    plan: print each candidate's levels and the pick, write nothing
         --write   write the picked copies and tools/assets/near-lossless.json
         --check   re-measure the copies in the json; exit 1 when one reads under FLOOR (42.0 dB) or is missing
-Names on the command line limit the plan to those copies (e.g. roulette-wheel.webp crown.webp). JOBS=N runs N at once (default 4). --no-borders leaves the plaque bands out, --no-sharp the frame bands.
+Names on the command line limit the plan to those copies (e.g. crown.webp). JOBS=N runs N at once (default 4). --no-borders leaves the plaque bands out, --no-sharp the frame bands.
 Needs cwebp (apt package `webp`), Pillow and numpy. Run from the repo root.
 """
 import glob

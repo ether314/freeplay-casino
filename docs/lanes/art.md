@@ -17862,7 +17862,6 @@ DONE session 1: the four gem sprites are path-traced (tools/assets/gems-refract.
 
 TAKEN session 1 (2026-12-24): the lobby covers that show loose gems (mines, catch, whack, bracketpick, horses) with refracting stones.
 - RESULT galileo (2026-12-24): Roulette, Plinko and Crash covers are rendered scenes in `assets/tables/` (`flagship-covers.py`, `TABLE_SCENES`), out of `table-covers.py` / `game-covers.py`. `tile-states.cjs` hover check read `.mini-wheel`, which no lobby tile has (it threw); it reads the tile's picture now. Note for the next agent: a table game's lobby art is `assets/tables/cover-<id>.webp` through `js/slot-covers.js` `dressLobbyCards`; the `art*` functions in `js/lobby.js` for those ids are never drawn.
-- OPEN (art, cleanup): `assets/machine/roulette-wheel*` (about 170 KB for the largest) is drawn only by the never-used `.mini-wheel-3d` rules in `css/scene.css`. Remove the images, those rules (ui file, cross-lane), `tools/assets/roulette-wheel-copies.py`, `roulette-model.py` `tile_picture` and their entries in `machine-webp.py` and `near-lossless.json`. Check: `ref-check.cjs`, `art-checks.sh --quick`, smoke `roulette`.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Baccarat, Dragon Tiger and Three Card Poker, with their Boosts (cards and chips on felt, tools/assets/flagship-covers.py).
 
@@ -18014,3 +18013,4 @@ RESULT (item 10): shipped. game-pieces.py `--only dice-rail,dice-pointer`; css/p
 
 
 TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and a survey of every route for art still drawn flat.
+- RESULT galileo (2026-12-24): the old lobby wheel is gone (five pictures, about 920 KB in the repo, its copies script, the tile render in `roulette-model.py` and the dead `.mini-wheel` rules). ref-check and art gate pass.
