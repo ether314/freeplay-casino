@@ -101,7 +101,7 @@ export function mountUrn(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
       show(i, dice[i]);
-      sfx('chip');
+      if (!reducedMotion() && !store.turboOn()) sfx('chip');
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
     if (dead) return;

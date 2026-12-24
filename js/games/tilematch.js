@@ -100,7 +100,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
       show(i, dice[i]);
-      sfx('tick');
+      if (!reducedMotion() && !store.turboOn()) sfx('tick');
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
     if (dead) return;

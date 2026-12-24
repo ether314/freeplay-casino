@@ -100,7 +100,7 @@ export function mountPair(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
       show(i, dice[i]);
-      sfx('card');
+      if (!reducedMotion() && !store.turboOn()) sfx('card');
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
     if (dead) return;

@@ -108,7 +108,7 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       c.querySelector('.rdl-top').textContent = String(g.tops[i]);
       running += g.tops[i];
       sumEl.textContent = `Total: ${running}`;
-      sfx('stop');
+      if (!reducedMotion() && !store.turboOn()) sfx('stop');
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
     if (dead) return;

@@ -34,7 +34,7 @@ for (const game of [...DICE_GAMES, 'headsrow']) {
 const REVEAL_SOUNDS = { cardpair: 'card', tilematch: 'tick', urndraw: 'chip', rollingdie: 'stop', tugofwar: 'tick' };
 for (const [game, name] of Object.entries(REVEAL_SOUNDS)) {
   const src = fs.readFileSync(path.join(GAMES, game + '.js'), 'utf8');
-  check(new RegExp(`sfx\\('${name}'\\);\\s*\\}\\s*await sleep`).test(src), `${game} has no '${name}' effect for each reveal`);
+  check(new RegExp(`if \\(!reducedMotion\\(\\) && !store\\.turboOn\\(\\)\\) sfx\\('${name}'\\);\\s*\\}\\s*await sleep`).test(src), `${game} has no '${name}' effect for each reveal, gated for reduced motion and turbo`);
   check(!/sfx\('click'\);\s*\}\s*await sleep/.test(src), `${game} clicks for each reveal`);
 }
 
@@ -132,12 +132,15 @@ server.listen(0, '127.0.0.1', async () => {
       }
     }
 
-    // each reveal of these games plays its own effect (a round logs at least one)
+    // each reveal of these games plays its own effect (a round logs at least one); none with reduced motion, where the reveals come at once
     for (const [route, name] of Object.entries(REVEAL_SOUNDS)) {
-      const { page, context } = await open(route, 'no-preference');
-      const { log } = await round(page);
-      check(count(log, name) >= 1, `${route}: a round logged ${log.join(',')}, no '${name}' for a reveal`);
-      await context.close();
+      for (const motion of ['no-preference', 'reduce']) {
+        const { page, context } = await open(route, motion);
+        const { log } = await round(page);
+        const n = count(log, name);
+        check(motion === 'reduce' ? n === 0 : n >= 1, `${route} (${motion}): a round logged ${log.join(',')}, wanted ${motion === 'reduce' ? 'no' : 'a'} '${name}' for a reveal`);
+        await context.close();
+      }
     }
 
     for (const motion of ['no-preference', 'reduce']) {
