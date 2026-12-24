@@ -91,8 +91,6 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 - Gem Echo's rounds can be replayed by eye with sound off: each pad's flash is distinct enough without color. Check:
   `echoshape`, the lit pad differs by more than hue.
 - Stack Tower's perfect run shows its length on the result card. Check: extend `stackpill`.
-- Your numbers says the day the history begins ("kept since Mar 2"), so a short list is not mistaken for all of it.
-  Check: `historysince`.
 - The weekly challenges' finished ones stay legible: claimed rows move below the open ones. Check: `weeklyorder`.
 - A level's title change is named on the result card that reached it, with pop-ups quiet too. Check: `titlecard`.
 
@@ -274,6 +272,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **A full history says how far back it goes (2026-12-24).** At 200 moves the older ones are dropped, and nothing said
+  since when the list runs: "They go back to Mar 2." Check: `historysince`. Whole-lobby smoke 12:59 UTC on `141b18c0c`:
+  500 routes, no errors.
 - **Three more behaviors proved (2026-12-24).** A "Where" choice lapses when its last move leaves the history
   (`historylapse`); Arcade and Your numbers name themselves in the browser tab (`screentitles`); each jump button lands
   under the header on a phone held sideways (`jumpsideways`). All already worked.

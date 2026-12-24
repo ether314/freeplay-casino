@@ -1,3 +1,7 @@
+## Features lane: how far back the history goes (2026-12-24)
+
+- When the chip history is full, Your numbers says the date it goes back to.
+
 ## Features lane: Stack Tower ignores a right click (2026-12-24)
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.

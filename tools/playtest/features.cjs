@@ -4087,6 +4087,18 @@ const scenarios = {
     t.check('every jump lands in view under the header', bad.length === 0, JSON.stringify(bad));
   },
 
+  async historysince(t) {
+    // A full history says how far back it goes, since older moves are gone; a short one has nothing to add.
+    const at = (i) => ({ t: new Date(2026, 2, 2, 9, i).getTime(), k: 'bet', g: 'dice', a: 100, b: 9000 });
+    for (const [n, want] of [[200, /are kept, listed newest first\. They go back to Mar 2\./], [199, /listed newest first\.(?! They)/]]) {
+      const page = await t.page({ seed: { history: Array.from({ length: n }, (_, i) => at(i)) }, locale: 'en-US' });
+      await open(page, t.base, '#/progress');
+      const line = (await page.locator('.view p', { hasText: 'listed newest first' }).textContent()) || '';
+      t.check(`${n} moves: the line says ${n === 200 ? 'how far back' : 'nothing more'}`, want.test(line), line);
+      await page.context().close();
+    }
+  },
+
   async breakarcade(t) {
     // A break closes the whole floor: every free mini-game says so at Start and plays nothing. Your numbers stays open.
     const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });

@@ -98,6 +98,13 @@ const unlockedOn = (when) => {
   return said === 'Today' || said === 'Yesterday' ? said.toLowerCase() : day.toLocaleDateString();
 };
 
+// Once the history is full, older moves have been dropped: say how far back the list goes.
+const historyReach = (history) => {
+  if (history.length < store.HISTORY_MAX) return '';
+  const said = dayName(new Date(Math.min(...history.map((e) => e.t))));
+  return ` They go back to ${said === 'Today' || said === 'Yesterday' ? said.toLowerCase() : said}.`;
+};
+
 /** "Today", "Yesterday", or the date ("Dec 3"), by the calendar day. */
 export function dayName(date, now = new Date()) {
   if (date.toDateString() === now.toDateString()) return 'Today';
@@ -885,7 +892,7 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
       ...career(st).filter(Boolean),
       heads.history,
-      h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept, listed newest first.` : 'Your bets and wins will be listed here.' }),
+      h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept, listed newest first.${historyReach(st.history)}` : 'Your bets and wins will be listed here.' }),
       balanceLine([...store.getHistory()]) || '',
       dayTable(allDays ? days : days.slice(0, DAYS_SHOWN)) || '',
       days.length > DAYS_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-days', 'aria-expanded': String(allDays), text: allDays ? `Show the last ${DAYS_SHOWN} days` : `Show all ${days.length} days`, onclick: () => { allDays = !allDays; render(); } }) : '',
