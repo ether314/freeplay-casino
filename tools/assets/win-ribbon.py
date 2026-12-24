@@ -20,9 +20,14 @@ tools/assets/bigwin-ribbon-bands.py --write, which regenerates the density bands
 
 Usage (from the repo root; needs numpy and Pillow with WebP support):
     python3 tools/assets/win-ribbon.py            # writes the four copies into assets/machine/
-    python3 tools/assets/win-ribbon.py --check    # renders to memory and exits 1 when a rule row would cross the amount (no file written)
+    python3 tools/assets/win-ribbon.py --check    # geometry model: reads the ribbon's CSS box from css/app.css and exits 1 when the
+                                                  # lower trim would cross the amount or the top trim would reach the title (no pixels, no file)
+The --check mode is a geometry model, not a pixel test: it reads the picture's height and centring from the `.bw-inner::before` rule in
+css/app.css, and assumes the amount's bottom is the inner box's bottom (the amount is its last child, with no bottom padding). The pixels
+are measured on a real render by tools/playtest/bigwin-rule.cjs, which is the proof of clearance.
 """
 import os
+import re
 import sys
 
 import numpy as np
@@ -103,19 +108,41 @@ def copies(master):
     return out
 
 
-def check(master):
-    """Returns how far the lower trim's top sits below the inner box's bottom, in inner-box heights (must be above 0)."""
-    # the picture sits 0.09 of the inner box's height above the inner box's top and 1.18 of it tall, so a picture fraction f
-    # is at (f * 1.18 - 0.09) inner heights below the inner box's top; the inner box's bottom is at 1.0
-    return (LOW_TRIM[0] * 1.18 - 0.09) - 1.0
+def css_ribbon_box():
+    """Reads the picture's height (a fraction of the inner box) and its vertical centring from css/app.css."""
+    with open(os.path.join(ROOT, 'css', 'app.css'), encoding='utf-8') as fh:
+        css = fh.read()
+    m = re.search(r'\.bw-inner::before\s*\{([^}]*)\}', css)
+    if not m:
+        raise SystemExit('check: no .bw-inner::before rule in css/app.css')
+    rule = m.group(1)
+    h = re.search(r'(?<![\w-])height:\s*([\d.]+)%', rule)
+    top = re.search(r'(?<![\w-])top:\s*([\d.]+)%', rule)
+    if not h or not top or 'translateY(-50%)' not in rule:
+        raise SystemExit('check: .bw-inner::before no longer has height, top: 50% and translateY(-50%); update win-ribbon.py')
+    if float(top.group(1)) != 50.0:
+        raise SystemExit('check: .bw-inner::before top is not 50%; update win-ribbon.py')
+    return float(h.group(1)) / 100.0
+
+
+def check():
+    """Returns (lower_margin, top_margin) in inner-box heights: the lower trim's top sits this far below the inner box's bottom, and the
+    top trim's bottom sits this far above the inner box's top (the title's box). Both must be above 0."""
+    h = css_ribbon_box()
+    # centred picture: it starts (h - 1) / 2 inner heights above the inner box's top and is h tall
+    lead = (h - 1.0) / 2.0
+    lower = (LOW_TRIM[0] * h - lead) - 1.0
+    top = -(TOP_TRIM[1] * h - lead)
+    return lower, top
 
 
 def main():
-    master = render()
     if '--check' in sys.argv:
-        margin = check(master)
-        print(f'lower trim clears the amount by {margin * 100:.1f} percent of the inner box height')
-        sys.exit(0 if margin > 0 else 1)
+        lower, top = check()
+        print(f'lower trim clears the amount by {lower * 100:.1f} percent of the inner box height')
+        print(f'top trim clears the title by {top * 100:.1f} percent of the inner box height')
+        sys.exit(0 if lower > 0 and top > 0 else 1)
+    master = render()
     for name, im in copies(master).items():
         path = os.path.join(OUT, name)
         if name.endswith('.png'):

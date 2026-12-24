@@ -6,7 +6,8 @@
 // The default route is dice: a slot's win card shows the plaque of css/slotwin.css and hides the ribbon, so a slot route never tests the ribbon's rule.
 // STYLE is a stylesheet injected into the page before the measure (a proposed fix, tried outside the repo).
 // It drives the same win as bigwin-shot.cjs (a 30 times payout), waits 1.2 s, then reads the screenshot's pixels in the browser.
-// Exit 0 when no rule row lies inside the amount's digits at any width; exit 1 and name each width that crosses.
+// Also checks the title: no gold trim row may lie inside the .bw-title box at any width (the title is hidden for that shot).
+// Exit 0 when no rule row lies inside the amount's digits and no trim row inside the title at any width; exit 1 and name each failure.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -57,6 +58,23 @@ function measure(pngPath, box) {
     const dev = { x: box.x * DPR, y: box.y * DPR, w: box.w * DPR, h: box.h * DPR };
     const pngPath = path.join(os.tmpdir(), `bigwin-rule-${VW}.png`);
     fs.writeFileSync(pngPath, await page.screenshot({ fullPage: false }));
+    // the title's own fill is gold, so the title is hidden for a second shot (its box keeps its layout); the gold rows inside its box are the trim's
+    const tbox = await page.evaluate(() => {
+      const el = document.querySelector('.bw-title');
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
+    });
+    if (!tbox || tbox.w < 4) { failed.push(`${VW}px (no title: .bw-title is not in the DOM)`); await context.close(); continue; }
+    await page.addStyleTag({ content: '.bw-title{color:transparent!important;background:none!important;-webkit-text-stroke:0!important;filter:none!important;animation:none!important}' });
+    await page.waitForTimeout(100);
+    const tpath = path.join(os.tmpdir(), `bigwin-title-${VW}.png`);
+    fs.writeFileSync(tpath, await page.screenshot({ fullPage: false }));
+    const tdev = { x: tbox.x * DPR, y: tbox.y * DPR, w: tbox.w * DPR, h: tbox.h * DPR };
+    const trimRows = measure(tpath, tdev).gold.map((f, y) => (f > 0.02 ? y : -1)).filter(y => y >= 0);
+    const titleLine = `${ROUTE} ${VW}px title box y ${tdev.y} h ${tdev.h}: gold trim rows inside the title: ${trimRows.length}`;
+    console.log(titleLine);
+    if (trimRows.length) failed.push(titleLine);
     const { gold, cream } = measure(pngPath, dev);
     const creamRows = cream.map((c, y) => (c > dev.w * 0.02 ? y : -1)).filter(y => y >= 0);
     // the digits' fill is cream; their brown 2 px stroke and dark shadow sit below the last cream row. Calibrated 2026-12-03 against a
@@ -71,6 +89,6 @@ function measure(pngPath, box) {
     await context.close();
   }
   await browser.close(); server.close();
-  if (failed.length) { console.log(`CROSSES: ${failed.length} width(s), the ribbon's rule runs through the amount`); process.exit(1); }
-  console.log('ok: the rule does not cross the amount at any width');
+  if (failed.length) { console.log(`FAILED: ${failed.length} check(s), the ribbon's gold rule runs through the amount or the title`); process.exit(1); }
+  console.log('ok: the rule does not cross the amount or the title at any width');
 })().catch(e => { console.error(e); process.exit(1); });
