@@ -1,0 +1,9 @@
+/* The caller's brass cage beside the Bingo card on a wide screen (art lane, 2026-12-24; assets/pieces/bingo-cage.webp, tools/assets/bingo-cage.py).
+   It is decoration on a pseudo-element: it takes no room and catches no taps, and a phone never downloads it. Loaded on demand by js/card-skin.js. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  html body .game .bg-card { position: relative; }
+  html body .game .bg-card::before {
+    content: ''; position: absolute; right: calc(100% + 30px); bottom: -14px; width: clamp(240px, 22vw, 320px); aspect-ratio: 440 / 480; pointer-events: none;
+    background: url('../assets/pieces/bingo-cage.webp') center bottom / contain no-repeat;
+  }
+}

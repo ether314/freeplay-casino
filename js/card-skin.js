@@ -47,10 +47,14 @@ let winStarted = false;
 const SYM_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board'; // the small slots' reels, whose symbols are modeled per world (js/sym-skin.js)
 let symStarted = false;
 const STAGES = [
-  ['.felt, .hl-row', 'css/feltskin.css'],
+  ['.felt, .hl-row, .anb-stage, .ftn-stage', 'css/feltskin.css'],
   ['.rl-top', 'css/roulettestage.css'],
   ['.kn-board', 'css/kenoballs.css'],
   ['.pg-medal', 'css/medalskin.css'], // the progress page's achievement medals (css/medalskin.css, assets/pieces/pg-medals.webp)
+  ['.craps-felt', 'css/crapspropskin.css'], // the stickman's stick and dice bowl on a wide craps felt (css/crapspropskin.css)
+  ['.kn-screen', 'css/kenoblowerskin.css'], // the ball blower beside the Keno board on a wide screen (css/kenoblowerskin.css)
+  ['.bg-card', 'css/bingocageskin.css'], // the brass bingo cage beside the card on a wide screen (css/bingocageskin.css)
+  ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)
   ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
   ['.wheel-game', 'css/wheelstage.css'],

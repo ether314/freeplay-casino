@@ -1,7 +1,55 @@
+## Features lane: quiet unlocks and weekly links (2026-12-24)
+
+- With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.
+- In the weekly challenge, each mini-game still to try is a link to it.
+
+## Art lane: the stickman's stick and dice bowl on the craps table (2026-12-24)
+
+- On a wide screen, a rattan stick and a walnut bowl of spare red dice lie on the craps felt.
+
+## Features lane: back to the top (2026-12-24)
+
+- "Your numbers" has a "Back to the top" button at its foot.
+
+## Art lane: a glass ball blower for Keno (2026-12-24)
+
+- On a wide screen, a rendered ball blower (glass globe, chrome and black lacquer) stands beside the Keno board.
+- Keno's status line no longer paints over the Play button on desktop.
+
+## Features lane: achievements that lead somewhere (2026-12-24)
+
+- Each locked mini-game achievement has a "Play" link to its game.
+- "Unlocked only" with nothing unlocked says so.
+
+## Features lane: back to Arcade (2026-12-24)
+
+- A mini-game you open from Arcade now takes you back to Arcade, not the lobby.
+
+## Art lane: a brass rail for the drawn balls (2026-12-24)
+
+- Lucky Numbers' drawn balls rest between two polished brass rails.
+
+## Features lane: a shorter Arcade page on phones (2026-12-24)
+
+- On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
+
+## Art lane: a brass bingo cage (2026-12-24)
+
+- On a wide screen, a rendered brass ball cage on a walnut base stands beside the Bingo card.
+
 ## Features lane: saving before a reset (2026-12-24)
 
 - "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
 - Importing a file that holds nothing new says so.
+
+## Art lane: a machine screen for Video Poker (2026-12-24)
+
+- Video Poker's pay table sits behind a rendered black, chrome and brass bezel, like the glass of a real machine.
+
+## Art lane: Andar Bahar on a real table (2026-12-24)
+
+- Andar Bahar's cards lie on woven felt in the padded leather and mahogany rail.
+- Fan-Tan's beads lie on red woven felt in the same rail.
 
 ## Features lane: a first visit to Arcade and Your numbers (2026-12-24)
 
@@ -41,6 +89,11 @@
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
+
+## Art lane: brighter bombs and a clearer Gem Rush win meter (2026-12-24)
+
+- The bombs in Mines, Whack-a-Gem and Gem Catch are rendered with a rim light, so the black iron stands out from dark tiles.
+- Gem Rush's WIN amount sits in a dark meter window with a thin gold edge, so the gold digits are easy to read after a win.
 
 ## Art lane: Lucky Numbers draws real balls (2026-12-24)
 

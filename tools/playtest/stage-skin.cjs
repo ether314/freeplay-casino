@@ -189,6 +189,73 @@ server.listen(0, async () => {
   }
   ok('card tables: the dealing shoe and discard tray');
 
+  // Andar Bahar lies on the same cloth and rendered rail as the other card tables (css/feltskin.css)
+  for (const [route, sel] of [['andarbahar', '.anb-stage'], ['fantan', '.ftn-stage']]) {
+    const page = await open(route);
+    await page.waitForFunction((q) => getComputedStyle(document.querySelector(q)).borderImageSource.includes('table/rail.webp'), sel, { timeout: 5000 }).catch(() => fail(`${route}: the stage has no rendered rail`));
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('andar bahar and fan-tan: rail and cloth');
+
+  // Video poker's pay table sits in a rendered machine bezel (css/vpskin.css)
+  {
+    const page = await open('videopoker');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.vp-pays')).borderImageSource.includes('table/vp-bezel.webp'), null, { timeout: 5000 }).catch(() => fail('videopoker: the pay table has no bezel'));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/table/vp-bezel.webp'] !== 200) fail(`videopoker: assets/table/vp-bezel.webp came back ${page.hits['/assets/table/vp-bezel.webp']}`);
+    if (page.errs.length) fail(`videopoker: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('video poker: the machine bezel');
+
+  // The brass bingo cage stands beside the card on a wide screen, and not on a phone (css/bingocageskin.css)
+  for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+    const page = await open('bingo', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/bingocageskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('bingo: css/bingocageskin.css did not load'));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.bg-card'), '::before').backgroundImage.includes('pieces/bingo-cage.webp'));
+    if (has !== want) fail(`bingo at ${w}: the cage is ${has ? 'shown' : 'missing'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      if (page.hits['/assets/pieces/bingo-cage.webp'] !== 200) fail(`bingo: assets/pieces/bingo-cage.webp came back ${page.hits['/assets/pieces/bingo-cage.webp']}`);
+    }
+    if (page.errs.length) fail(`bingo: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('bingo: the brass cage');
+
+  // The ball blower stands beside the Keno board on a wide screen (css/kenoblowerskin.css), and the status line stays under the pinned bet line
+  for (const [w, h, want] of [[1100, 800, true], [390, 844, false]]) {
+    const page = await open('keno', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/kenoblowerskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('keno: css/kenoblowerskin.css did not load'));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.kn-screen'), '::before').backgroundImage.includes('pieces/keno-blower.webp'));
+    if (has !== want) fail(`keno at ${w}: the blower is ${has ? 'shown' : 'missing'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      if (page.hits['/assets/pieces/keno-blower.webp'] !== 200) fail(`keno: assets/pieces/keno-blower.webp came back ${page.hits['/assets/pieces/keno-blower.webp']}`);
+      const onTop = await page.evaluate(() => { const b = document.querySelector('.game.keno .bet-line .btn-primary'); const r = b.getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!top && (top === b || b.contains(top)); });
+      if (!onTop) fail(`keno at ${w}: something is painted over Play`);
+    }
+    if (page.errs.length) fail(`keno: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('keno: the ball blower, and Play is not covered');
+
+  // The stickman's stick and dice bowl lie on a wide craps felt, and not on a phone (css/crapspropskin.css)
+  for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+    const page = await open('craps', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/crapspropskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('craps: css/crapspropskin.css did not load'));
+    const has = await page.evaluate(() => ['.craps-dice', '.craps-log'].map((q) => getComputedStyle(document.querySelector(q), '::before').backgroundImage.includes('table/craps-')));
+    if (has[0] !== want || has[1] !== want) fail(`craps at ${w}: the bowl and stick are ${want ? 'missing' : 'shown'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      for (const f of ['craps-bowl', 'craps-stick']) if (page.hits[`/assets/table/${f}.webp`] !== 200) fail(`craps: assets/table/${f}.webp came back ${page.hits[`/assets/table/${f}.webp`]}`);
+    }
+    if (page.errs.length) fail(`craps: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('craps: the stick and the dice bowl');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
@@ -204,10 +271,12 @@ server.listen(0, async () => {
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.lt-num'), '::before').backgroundImage.includes('pieces/lotto-white.webp'), null, { timeout: 5000 }).catch(() => fail('lottery: the numbers are not rendered balls'));
     await page.waitForTimeout(300);
     if (page.hits['/assets/pieces/lotto-white.webp'] !== 200) fail(`lottery: assets/pieces/lotto-white.webp came back ${page.hits['/assets/pieces/lotto-white.webp']}`);
+    if (!(await page.evaluate(() => getComputedStyle(document.querySelector('.lt-draw')).backgroundImage.includes('table/lotto-rail.webp')))) fail('lottery: the draw has no brass rail');
+    if (page.hits['/assets/table/lotto-rail-front.webp'] !== 200) fail(`lottery: assets/table/lotto-rail-front.webp came back ${page.hits['/assets/table/lotto-rail-front.webp']}`);
     if (page.errs.length) fail(`lottery: page error ${page.errs[0]}`);
     await page.close();
   }
-  ok('lottery: rendered balls');
+  ok('lottery: rendered balls on the brass rail');
 
   // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
   // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.

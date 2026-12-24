@@ -17760,3 +17760,29 @@ DONE session 1: card shoe and discard tray (tools/assets/table-props.py, css/sho
 
 RESULT 2026-12-24 (bold-lovelace): playing cards were blank on the hosted and Docker builds (the CSP refused the blob: card pictures); fixed, and smoke.cjs now sends firebase.json's headers. LESSON: the local test server must send the production headers.
 RESULT 2026-12-24 (bold-lovelace): the daily chest and the nine rank coins (tools/assets/chest.py, css/chestskin.css). Checks: progress-check.cjs, features.cjs, 320 and 390 px screenshots.
+
+TAKEN session 1 (2026-12-24): Andar Bahar's stage (.anb-stage) gets the rendered rail and cloth.
+DONE session 1: Andar Bahar on the felt and rail (css/feltskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Fan-Tan's table (rail and a rendered brass cup).
+DONE session 1: Fan-Tan on red felt and rail (css/feltskin.css; check: stage-skin --only felt). Cup and wand were already rendered.
+
+TAKEN session 1 (2026-12-24): Video Poker's pay table bezel (.vp-pays).
+DONE session 1: video poker bezel (tools/assets/vp-bezel.py, css/vpskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a rendered bingo cage beside the Bingo card (wide screens).
+RESULT 2026-12-24: draws-check is green again. Mines bomb re-rendered with two rim cards (tools/assets/mines-pieces.py --rim), blast framed inside its tile; Gem Rush WIN meter got a dark window. draws-check scores picture pieces against the pixels beside them (old bombs 1.8 to 2.0:1, new 3.3 to 3.8, a darkened control 1.5 to 1.7). LESSON: read a check's exit code before shipping; `;` let a ship run past a failing one.
+FOUND 2026-12-24, open: tools/playtest/gem-rush-machine.cjs (18 FAIL: tune name "The Wire", big-win crest, Paytable tints) and gem-rush-tile-crest.cjs (3 lobby links match `a[href="#/slots"]`) fail the same on the build before this change. Next: sort which are stale checks and which are lost art, and fix each.
+TAKEN galileo (2026-12-24): the coin mascot Sunny and the header mark (assets/ui) as Blender renders; also note: draws-check, Lucky Numbers balls and the Mines bomb are done.
+DONE session 1: bingo cage (tools/assets/bingo-cage.py, css/bingocageskin.css, from 1100 px; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a brass ball rail under Lucky Numbers' draw (.lt-draw).
+DONE session 1: lottery ball rail (tools/assets/lotto-rail.py, css/lotteryskin.css, from 376 px wide; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a rendered ball blower beside the Keno board (wide screens).
+DONE session 1: Keno blower (tools/assets/keno-blower.py, css/kenoblowerskin.css, from 1100 px; check: stage-skin --only felt). The render masks the shadow catcher with a second objects-only pass: use that for new props.
+
+TAKEN session 1 (2026-12-24): the stickman's stick and dice bowl on the craps felt (wide screens).
+DONE session 1: craps stick and dice bowl (tools/assets/craps-props.py, css/crapspropskin.css, from 1240 px; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): the card shoe and discard tray inside the wide card rows (.hl-row games, wide screens).
