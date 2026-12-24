@@ -4154,6 +4154,19 @@ const scenarios = {
     t.check('and the history link opens the table', true);
   },
 
+  async arcadefocus(t) {
+    // Back on Arcade from a game, the focus is on that game's card, and the card is in sight.
+    const page = await t.page({ seed: {}, width: 390 });
+    await open(page, t.base, '#/arcade');
+    await page.locator('a.arcade-card[href="#/dig"]').click(); // the last card, far down a phone
+    await page.waitForSelector('.mg-back');
+    await page.locator('.mg-back').click();
+    await page.waitForSelector('.arcade-page');
+    await page.waitForTimeout(300);
+    const got = await page.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { id: e.dataset.id || e.tagName, seen: r.top >= 0 && r.bottom <= innerHeight }; });
+    t.check('focus is on the card of the game just left, on screen', got.id === 'dig' && got.seen, JSON.stringify(got));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

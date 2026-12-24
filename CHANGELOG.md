@@ -1,3 +1,7 @@
+## Features lane: your place in the Arcade (2026-12-24)
+
+- Coming back to Arcade from a game, you land on that game's card.
+
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
