@@ -84,6 +84,9 @@ columns that split one set of outcomes add up to it (10 more are separate bets, 
 (33) DONE: what the player reads is American spelling (every screen, label and Paytable scanned; five games changed).
 (34) DONE: of 490 game headers at 390 px only Cycle Count and its Boost stacked onto four lines; an old rule in `css/app.css` did it
 (removed, cross-lane note). Both now match the rest.
+(35) DONE, from looking at result screens: Horse Race erased its own finish (every horse back at the start as the winner was named); it now
+stays until the next race. Baccarat's table rail covered the Road beads; fixed in `css/baccarat.css`. Audit clean, fold check 0.
+Next: (36) look at the result screen of every other game family for a picture that disagrees with its result line.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

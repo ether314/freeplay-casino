@@ -1,3 +1,7 @@
+## Games lane: Horse Race keeps its finish; Baccarat's Road uncovered (2026-12-24)
+
+Horse Race (and Boost) put every horse back on the start line the moment it named the winner. They now stay where they finished, the winning lane lit, until the next race. In Baccarat (and Boost) the table's rail covered half of the Road's beads on every screen size; the Road now sits below it, and "pays 0.95 to 1" fits on one line on a phone.
+
 ## Games lane: Cycle Count's header on a phone (2026-12-24)
 
 Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on separate lines on a phone, pushing the board down. They now share one row, like every other game.
