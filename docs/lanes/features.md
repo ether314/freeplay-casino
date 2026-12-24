@@ -275,7 +275,7 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 - **Focus back on the Arcade card (2026-12-24).** Coming back from a game focuses its card and brings it into sight
   (cross-lane, `js/main.js`). README's section on levels and Your numbers tells of the day's changes, read against the
-  page. Check: `arcadefocus`.
+  page. Check: `arcadefocus`. Whole-lobby smoke 2026-12-24 06:34 UTC on `741ee2edf`: 500 routes, no errors.
 - **Game names lead to games (2026-12-24).** The chip history's "Where" and the "Closest to unlocking" goals link to
   their games, like the other lists on the page. Check: `gamelinks`.
 - **Quiet unlocks, and games still to try (2026-12-24).** With achievement pop-ups quiet, a mini-game's result card
