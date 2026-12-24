@@ -15,6 +15,7 @@
 # --compare-only compares what is already in it without taking the pictures again. About eight minutes. Needs Playwright, Pillow, numpy and cwebp.
 import ast
 import glob
+import json
 import math
 import os
 import subprocess
@@ -31,12 +32,14 @@ MOVING = {'strike', 'blackjack', 'switchgrid', 'marbles'}
 
 
 def rendered():
-    """The ids whose lobby picture is a Blender render (tools/assets/flagship-covers.py): puzzle-covers still photographs a few of them."""
+    """The ids whose lobby picture is a Blender render (tools/assets/flagship-covers.py and lobby_covers.py): puzzle-covers still photographs a few of them."""
     src = open(os.path.join(A, 'flagship-covers.py'), encoding='utf-8').read()
     named = {getattr(n.targets[0], 'id', ''): n.value for n in ast.parse(src).body if isinstance(n, ast.Assign)}
     ids = {'roulette', 'plinko', 'crash', 'baccarat', 'dragontiger', 'threecard'}
     for name in ('CARD_COVERS', 'PIECE_SCENES', 'SIN_SCENES'):
         ids |= set(ast.literal_eval(named[name]))
+    with open(os.path.join(A, 'lobby-covers.json'), encoding='utf-8') as f:
+        ids |= set(json.load(f))
     return ids
 
 

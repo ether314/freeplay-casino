@@ -18088,10 +18088,13 @@ Its off switch (.claude/STOP) is in its own checkout only, not committed, and it
 Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-tier (Pack Rip), .gdf-opt and .gdf-step (Gumdrop Falls), .ftn-kind (Fan-Tan) and .trp-step (Tightrope).
 
 - RESULT galileo (2026-12-24): Ring Echo's face is `tools/assets/ring-face.py` (31 KB), lit evenly around the axis because it turns; its cover is retaken. Contrast and playtest pass.
-- OPEN (art): Lucky Wheel's face is flat color slices; render a lacquer face with the slices at the `SEGMENTS` odds, as `ring-face.py` does. Check: its playtest, contrast audit, a spin at 390 px, its cover.
 - OPEN (art): the sins' win copies read 37.8 to 41.8 dB at 140 device px (a phone's pulsing cell); give them a 144 copy, as the girls'. Check: `win-psnr.py 140`, `check-reels.cjs --flat`.
 - OPEN (art): run `tools/playtest/cover-fresh.py` (8 minutes) and retake any stale lobby cover. Check: it exits 0.
 
 TAKEN galileo (2026-12-24): rendered brass spokes and pins on the Lucky Wheel face (js/wheelart.js, assets/wheel/spoke.webp).
 
 RESULT hive (casino-plinko-board, 2026-12-24): Plinko's board is rendered (`tools/assets/plinko_board.py`), its Bet button is gold, and the amount keys are gold on dark inside the gold frame. Check: `node tools/playtest/plinko-look.cjs`, `check-contrast.cjs plinko plinkoboost` at 1280, 390 and 320 px. A grey plate darkens the multiplied color: it read 3.6:1 under the labels.
+- RESULT galileo (2026-12-24): Lucky Wheel spokes (`assets/wheel/spoke.webp`, 1.6 KB, turned in `js/wheelart.js` from the odds table). The four wheel playtests and contrast pass.
+- OPEN (art): a full `tools/assets/sprite-ratio.cjs` run prints 16 new out-of-band rows (it exits 1); find them, then fix each or park it with its reason. Check: it exits 0.
+
+TAKEN galileo (2026-12-24): the out-of-band rows of sprite-ratio.cjs.

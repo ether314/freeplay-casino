@@ -1,6 +1,7 @@
 # Lobby covers for the puzzle games (art lane, 2026-12-15): each game's own board (photographed by tools/assets/puzzle-covers.cjs) in a gold rim on a sunburst
 # whose color is the game's own (the hue steps by the golden ratio, so neighbors in the list never look alike), with a soft glow behind the board and a few
-# sparkles. Composed on dice-covers.py's sunburst at 680 by 416 and shrunk to 510 by 312. Writes assets/tables/cover-<id>.webp.
+# sparkles. Composed on dice-covers.py's sunburst at 680 by 416 and shrunk to 510 by 312. Writes assets/tables/cover-<id>.webp, except for the ids in
+# tools/assets/lobby-covers.json, whose cover is a rendered scene (tools/assets/lobby_covers.py).
 #   node tools/assets/puzzle-covers.cjs <dir> && python3 -I tools/assets/puzzle-covers.py --src <dir> [--only tidepools,geartrain] [--sheet OUT.png]
 import colorsys
 import importlib.util
@@ -110,7 +111,12 @@ if __name__ == '__main__':
     sheet = argv[argv.index('--sheet') + 1] if '--sheet' in argv else None
     os.makedirs(OUT, exist_ok=True)
     made, total = [], 0
+    # the tiles with a rendered scene keep it (tools/assets/lobby_covers.py); their ids stay in IDS, which sets every later tile's color
+    with open(os.path.join(HERE, 'lobby-covers.json')) as f:
+        rendered = set(json.load(f))
     for k in only or IDS:
+        if k in rendered:
+            continue
         if not os.path.exists(os.path.join(SRC, k + '.png')):
             print('missing', k)
             continue

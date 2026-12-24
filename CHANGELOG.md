@@ -3,9 +3,21 @@
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
 
+## Art lane: rendered lobby covers for thirty tiles (2026-12-24)
+
+- Yacht, Shut the Box, Fan-Tan, Andar Bahar and the dice, coin, number, graph and machine puzzle tiles now show large rendered pieces on a felt in place of a small picture of each game's panel.
+
+## Games lane: Space deals in Blackjack (2026-12-24)
+
+Blackjack and Blackjack Boost were the only dealing games without the Space key. Space deals a hand; it never hits, stands or doubles.
+
 ## Features lane: Stack Tower ignores a right click (2026-12-24)
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.
+
+## Art lane: brass spokes on the Lucky Wheel (2026-12-24)
+
+- The wheel's slice edges now carry rendered brass spokes, each with a pin at the rim, in place of a thin painted line.
 
 ## Features lane: from Your games to its moves (2026-12-24)
 

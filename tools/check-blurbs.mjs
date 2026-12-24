@@ -37,6 +37,19 @@ for (const { name, blurb } of entries) {
   const d = bf.includes('.') ? bf.split('.')[1].length : 0;
   if (Math.abs(roundTo(Number(rf), d) - Number(bf)) > 1e-9) bad.push(`${name}: blurb ${bf}%, README ${rf}%`);
 }
+// The "Your numbers" paragraph must state the usual 96% and the Player-favored 102% as a category, and must not name a fixed
+// number of bonus games or list them by name (the count goes stale whenever a game is added or moved).
+const honestMatch = main.match(/class: 'honest', text: '([^']*)'/);
+if (!honestMatch) {
+  bad.push('Your numbers paragraph (class honest) not found in js/main.js');
+} else {
+  const honest = honestMatch[1];
+  if (!honest.includes('96%')) bad.push('Your numbers paragraph does not state the usual 96% return');
+  if (!honest.includes('102%')) bad.push('Your numbers paragraph does not state the Player-favored 102% return');
+  const count = /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(?:of\s+(?:the\s+)?)?(?:Player-favou?red|bonus)\b/i;
+  if (count.test(honest)) bad.push('Your numbers paragraph names a fixed number of Player-favored games');
+  if (/Player-favou?red[^.]*\(/i.test(honest)) bad.push('Your numbers paragraph lists Player-favored games by name');
+}
 console.log(`blurbs with a return figure and a README row: ${checked}`);
 if (bad.length) {
   for (const b of bad) console.log(`MISMATCH  ${b}`);

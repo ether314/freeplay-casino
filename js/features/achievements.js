@@ -1,7 +1,8 @@
 // Achievements: checked on every change to the store. Each one is earned once, stays earned, and grants a little XP.
 // They read lifetime stats and arcade bests, so earning one never depends on something that can be reset.
 import * as store from '../store.js';
-import { toast, fmt } from '../ui.js';
+import { toast, fmt, reducedMotion } from '../ui.js';
+import { levelReveal } from '../fx.js';
 import { levelTitle } from './levels.js';
 
 const lvl = (st) => store.levelFor(st.xp);
@@ -167,7 +168,14 @@ export function startAchievements() {
     if (now > level) {
       level = now;
       // The toast also says how much XP the next level needs: "Level 3 · Regular. 75 XP to level 4."
-      if (!remote && !store.getState().settings.quietToasts) toast(`Level ${now} · ${levelTitle(now)}${levelTitle(now) !== levelTitle(now - 1) ? ', your new title' : ''}. ${store.xpForLevel(now + 1) - store.getState().xp} XP to level ${now + 1}.`);
+      if (!remote && !store.getState().settings.quietToasts) {
+        const title = levelTitle(now);
+        const newTitle = title !== levelTitle(now - 1);
+        const nextXp = store.xpForLevel(now + 1) - store.getState().xp;
+        // the coin card takes the level toast's place (its layer sits over the card's slot); the toast stays when no card shows
+        const shown = levelReveal(now, title, newTitle, reducedMotion() || !!store.getState().settings.reducedEffects, nextXp); // quiet toasts get none
+        if (!shown) toast(`Level ${now} · ${title}${newTitle ? ', your new title' : ''}. ${nextXp} XP to level ${now + 1}.`);
+      }
     }
   });
 }
