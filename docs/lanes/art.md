@@ -17990,6 +17990,8 @@ DONE session 1: Star Pair's tiles (flip-faces.webp).
 TAKEN session 1 (2026-12-24): the bet-choice buttons of the dice, coin and walk games (.dc-pick, .cp-pick and the rest), onto the lacquer plaques.
 DONE session 1: the dice, coin and walk games' choices (css/pickplaqueskin.css).
 
+TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells (assets/whack/holes.webp).
+
 - RESULT galileo (2026-12-24): the sin stages are rendered (`tools/assets/sin-backdrop.py`: render `hd`, then `--clean`, then `sin-backdrop-webp.py --write`); 45 to 65 KB a size,
   all at 42 dB or better; contrast audit clean on the seven; art gate passes. The 1200 px PNG masters had no reader and are gone.
 - OPEN (art): the Scratch card's gift box (`assets/symbols/giftbox.svg`, `css/scratch.css`) is a flat drawing: render it in Blender. Check: the scratch board
