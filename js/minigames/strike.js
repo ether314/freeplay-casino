@@ -4,7 +4,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading, onPress } from './frame.js';
+import { frame, bestLabel, newBestHeading, onPress, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'strike';
@@ -16,6 +16,7 @@ export const strikeScore = (pos) => Math.max(0, Math.round(30 - Math.abs(pos - 5
 export const PERFECT = SWINGS * strikeScore(50);
 
 export function mount(root, ctx) {
+  preload(['assets/strike/gauge.webp', 'assets/strike/marker.webp']);
   const fr = frame({
     title: 'High Striker',
     timeLabel: 'Swing',

@@ -1,3 +1,7 @@
+## Features lane: no blank boards on a slow connection (2026-12-24)
+
+- A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
+
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.
@@ -9,6 +13,11 @@
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
+
+## Art lane: the Gem Rush big-win gems stay clear of the words (2026-12-24)
+
+- On a Gem Rush big win the three gems above the card had slid down over the win's title. They sit above it again.
+- With reduced motion on, the ornament on any slot's big-win card now appears without popping in.
 
 ## Art lane: rendered tiles for Tile Match (2026-12-24)
 
