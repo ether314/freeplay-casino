@@ -105,6 +105,22 @@ def front(name, width, zc, true_color=False):
     sc.render.resolution_x, sc.render.resolution_y = w * 2, h * 2  # rendered double and shrunk: there is no denoiser
 
 
+def bullion():
+    """tools/assets/bullion.py: the floor's gold ingot and its struck gold and silver coins, for the piles behind the vault and the prize door."""
+    spec = importlib.util.spec_from_file_location("bullion", os.path.join(HERE, "bullion.py"))
+    B = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(B)
+    return B
+
+
+def gold_bar(B, loc, width, tilt=24, yaw=0):
+    """One of the ingots, a little taller than cast so it reads at a button's size, `width` wide with its foot at `loc`, leaned back to show its top."""
+    e = B.ingot(G, loc, (tilt, 0, yaw), stamps=False)
+    k = width / 3.0
+    e.scale = (k, k * 1.25, k * 1.9)
+    return e
+
+
 # ---------------- the dartboard: the game's own rings (radius 30, 58 and 86 of a 200 box) and twelve wedges, 20 box units to a unit
 def p_dartboard():
     front("dartboard", 10.0, 5.0)
@@ -232,12 +248,17 @@ def p_door_prize():
     nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Emission Color"])
     nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
     G.box((1.7, 0.1, 2.68), glow, (0, 0.5, 1.4), round_=0)
+    # gold bars at the back, and a heap of the floor's gold and silver coins in front of them
+    B = bullion()
+    for x, z, yaw in ((-0.48, 0.42, -6), (0.0, 0.42, 0), (0.48, 0.42, 6), (-0.24, 0.62, 3), (0.24, 0.62, -3), (0.0, 0.82, 0)):
+        gold_bar(B, (x, 0.3, z), 0.46, yaw=yaw)
     rnd = random.Random(6)
-    g = G.gold(0.2)
-    for _ in range(95):
-        x = rnd.uniform(-0.76, 0.76)
-        top = 0.62 - abs(x) * 0.45
-        G.cyl(0.16, 0.035, g, (x, rnd.uniform(-0.05, 0.3), rnd.uniform(0.11, max(0.12, top))), (rnd.uniform(20, 100), rnd.uniform(-35, 35), rnd.uniform(0, 180)), verts=28, round_=0.008)
+    gold = B.token(G, "gold", "B", loc=(-0.55, -0.12, 0.27), rot=(74, 0, -12), radius=0.19)
+    silver = B.token(G, "silver", "star", loc=(0.56, -0.14, 0.26), rot=(70, 0, 14), radius=0.17)
+    for i in range(70):
+        x = rnd.uniform(-0.72, 0.72)
+        top = 0.58 - abs(x) * 0.32
+        B.copy_of(G, silver if i % 4 == 1 else gold, (x, rnd.uniform(-0.05, 0.2), rnd.uniform(0.14, max(0.15, top))), (rnd.uniform(25, 85), rnd.uniform(-35, 35), rnd.uniform(-90, 90)), rnd.uniform(0.13, 0.17))
     G.stone(0.2, "#e8183c", (-0.34, -0.22, 0.5), (20, 30, 0))
     G.stone(0.17, "#18a8ff", (0.4, -0.2, 0.42), (40, 0, 20))
     G.stone(0.14, "#10c060", (0.05, -0.24, 0.66), (0, 25, 40))
@@ -879,13 +900,24 @@ def vault(name, state):
         G.ring(0.9, 0.03, G.mat("#ffd65a", 0.3, emit=3.0), (0, -0.3, cz), (90, 0, 0))
     if state == "open":
         door.rotation_euler = (0, 0, math.radians(-100))
-        g = G.gold(0.16)
-        for row, n in enumerate((4, 3, 2, 1)):
+        # the strong room's gold on a shelf, high enough to clear the door's frame: a pyramid of bars, a column of silver coins and one
+        # of gold beside it, and two coins standing against the bars
+        B = bullion()
+        lamp_data = bpy.data.lights.new("strongroom", "AREA")  # a lamp under the strong room's ceiling, so the gold is not a dark hole
+        lamp_data.energy, lamp_data.size, lamp_data.color = 9.0, 0.9, (1.0, 0.9, 0.72)
+        G.place(G.link(bpy.data.objects.new("strongroom", lamp_data)), (0, -0.08, 1.85), (18, 0, 0))
+        G.box((1.66, 0.46, 0.05), dark, (0, 0.27, 0.66), round_=0.012)
+        for row, n in enumerate((3, 2, 1)):
             for i in range(n):
-                G.box((0.36, 0.3, 0.17), g, ((i - (n - 1) / 2) * 0.39, 0.2, 0.44 + row * 0.19), round_=0.035)
+                gold_bar(B, ((i - (n - 1) / 2) * 0.45, 0.3, 0.69 + row * 0.215), 0.44)
         rnd = random.Random(4)
-        for _ in range(36):
-            G.cyl(0.11, 0.03, g, (rnd.uniform(-0.75, 0.75), rnd.uniform(-0.15, 0.1), rnd.uniform(0.38, 0.5)), (rnd.uniform(-30, 30), rnd.uniform(-30, 30), 0), verts=24, round_=0.008)
+        gold = B.token(G, "gold", "B", loc=(-0.15, -0.02, 0.87), rot=(78, 0, 8), radius=0.19)
+        silver = B.token(G, "silver", "star", loc=(0.25, -0.04, 0.84), rot=(76, 0, -14), radius=0.155)
+        for x, proto, n in ((-0.57, silver, 8), (0.59, gold, 11)):  # flat, edge on: the reeded rims read as a stack
+            for i in range(n):
+                B.copy_of(G, proto, (x + rnd.uniform(-0.01, 0.01), 0.08, 0.69 + (i + 0.5) * 0.17 * 0.195), (3, 0, rnd.uniform(0, 360)), 0.195)
+        for x, proto in ((-0.43, gold), (0.46, silver), (0.04, gold)):
+            B.copy_of(G, proto, (x, -0.08 + abs(x) * 0.1, 0.705), (16, 0, rnd.uniform(-40, 40)), 0.135)
         for x, z, r in ((-0.35, 1.75, 0.15), (0.5, 1.45, 0.11), (0.2, 2.02, 0.08)):
             G.prism(G.star_points(r, r * 0.22, 4), 0.02, G.mat("#ffe9a0", 0.3, emit=3.0), (x, -0.2, z), (90, 0, 0), round_=0)
 

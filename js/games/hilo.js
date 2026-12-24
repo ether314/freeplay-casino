@@ -177,7 +177,8 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
       table,
       h('div', { class: 'hl-calls' }, lowerBtn, dealBtn, higherBtn),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn))),
-      h('p', { class: 'hint', text: note }),
+      // the stake is taken before the card shows, so say here what a call can pay: least on an Ace or King, most one step in
+      h('p', { class: 'hint', text: `${note} A winning call pays ${times(odds(1, 'higher', rtp).mult)} to ${times(odds(12, 'higher', rtp).mult)} your stake, by your card.` }),
     ),
   );
   return {

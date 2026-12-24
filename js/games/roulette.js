@@ -44,7 +44,7 @@ function buildWheel() {
   return svg;
 }
 
-const BASE_NOTE = 'Zero beats every outside bet · The house edge is 2.7% on every bet, always';
+const BASE_NOTE = 'A single number pays 35:1, dozens and columns 2:1, the even bets 1:1 · Zero beats every outside bet · The house edge is 2.7% on every bet, always';
 
 export function mount(root, ctx) {
   return mountRoulette(root, ctx, { totals: BASE_TOTALS, title: 'European Roulette', subtitle: 'Single zero · 35:1', note: BASE_NOTE });

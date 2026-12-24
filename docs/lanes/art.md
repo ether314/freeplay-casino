@@ -17709,3 +17709,19 @@ RESULT 2026-12-24: Twin Wheels' lobby card matches the game (numbers, sector sha
 RESULT 2026-12-24: bg-vault is a modeled door (tools/assets/vault-backdrop.py; `preview` renders a quick look). Ten copies, lowest 42.0 dB, a phone loads 25 to 39 KB. LESSON: fine circle-brushing tripled the copy sizes; soft machining reads better and compresses. Next open: the other dim backdrops behind games at 2x for plain shapes (check: view, ladder --check, contrast).
 RESULT 2026-12-24: bg-dice is a modeled tray with no dice in it (tools/assets/dice-backdrop.py; `preview` renders a quick look). Contrast and layout clean on the 47 dice screens; tile sweep 0 rows under 38 dB. LESSON: bright hairlines (glossy brass, pale stitches) read 36 dB as lobby tiles whatever the quality; satin metal and muted thread fixed it. Next open: the flat stall behind Whack and the plain beam behind Marble Race (check: view, ladder --check, tile sweep, contrast).
 RESULT 2026-12-24: bg-whack is a modeled booth (tools/assets/whack-backdrop.py; `preview` renders a quick look). tile-sweep has a whack family now: 0 rows under 38 dB. Card copies are cut by hand (ladder tool does not own them): q90, q85 from 1920. Satin, darker trim and fewer, larger bulbs were needed to pass. Next open: the plain beam behind Marble Race (check: view, tile-sweep --family marbles, ladder --check, contrast).
+
+## Bullion and silver coins (2026-12-23, the owner: "gold bullion, gold bars and silver coins too to have a numismatic feel")
+
+- `tools/assets/bullion.py` makes `assets/bullion/`: coin-gold, coin-silver, bar, stacks, hoard (all our own stamps; "FREEPLAY MINT", a crown, a star, the floor's coin sign). `bullion.ingot()`, `token()`, `copy_of()` are for other scenes.
+- Placed: win shower and chip burst, big-win hoard, balance pill, welcome banner, `vault-open` and `door-prize` (game-pieces.py). RESULT: chipburst, showerclean, showertaps, rapidburst, arcadeburst, dailycoins, bingoline, the three burst tests, three/four doors and the lobby picture checks pass; `forcewin` keno fails the same way on unchanged main.
+- Load: +8 KB a page (coin picture 1.4 to 10.7 KB), lobby +55 KB. weight.cjs: blackjack, dice and slots are over budget on unchanged main (1501, 810, 804 KB against 1270, 570, 770); not caused here, still open.
+- Usage figures: not visible.
+
+
+## Asset queue (bold-lovelace session, 2026-12-24)
+
+Puzzle and instant-game pieces only (session "1" has the table stages and dealer props). Others rendered the Gem Breaker and Gem Stack stones, the Shut the Box tiles and the Fan-Tan beads meanwhile: check before starting an item.
+
+1. Dice faces on the face-picker buttons (facepick, two to five faces, double and triple pick): rendered dice, not text glyphs. Check: smoke those routes, a 390 px screenshot of each.
+2. Card backs and boxes still drawn flat (pickrank, picksuit, pickcolor, cardrun, acefirst, pickcard): the Blackjack table's card look. Check: the same.
+3. Survey every non-Boost route at 390 px for flat art left beside rendered art; add what is found here, or end the queue.
