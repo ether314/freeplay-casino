@@ -94,6 +94,7 @@ const STAGES = [
   ['.game:not(.chuck):not(.chuckboost) .ck-picks > .ck-num', 'css/numbtnskin.css'], // the dice-face and total buttons (css/numbtnskin.css)
   ['.blp-target, .dta-aim, .dwn-width, .frg-bet, .hnt-hint, .nxc-call, .prw-choice, .sbd-bid, .trk-runner, .twn-bet', 'css/choiceskin.css'], // css/choiceskin.css
   ['.frg-strip', 'css/frogpondskin.css'], // Frog Pond's frog and pads (css/frogpondskin.css)
+  ['.tf-tile, .pfl-tile', 'css/fliptileskin.css'], // Tile Flip's and Pair Flip's tiles (css/fliptileskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
   ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)

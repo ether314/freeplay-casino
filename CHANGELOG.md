@@ -2,6 +2,10 @@
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
 
+## Art lane: jeweled tile backs for Tile Flip and Pair Flip (2026-12-24)
+
+- The face-down tiles are violet lacquer inlaid with a gold sunburst round a ruby; Tile Flip turns up ivory, and gilt for the tiles that count.
+
 ## Features lane: Your numbers keeps your view (2026-12-24)
 
 - Your filters and sorting on Your numbers are still set when you come back from a game.
