@@ -74,6 +74,12 @@
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
 
+## Art lane: a treasure chest and rank coins (2026-12-24)
+
+- The daily chest is a walnut and brass chest: shut while today's is waiting, and open on gold bars, gold and silver coins once claimed, on the
+  progress page and in the lobby's opening animation.
+- Each level title on the progress page has its own struck coin, copper, silver or gold, dull until the rank is reached.
+
 ## Playing cards show again on the hosted site (2026-12-24)
 
 - Video Poker, and every other game that uses the drawn cards, showed empty outlines where the cards should be on the hosted and Docker builds:
