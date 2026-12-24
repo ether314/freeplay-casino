@@ -1,3 +1,50 @@
+## Features lane: a shorter Arcade page on phones (2026-12-24)
+
+- On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
+
+## Features lane: saving before a reset (2026-12-24)
+
+- "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
+- Importing a file that holds nothing new says so.
+
+## Art lane: a machine screen for Video Poker (2026-12-24)
+
+- Video Poker's pay table sits behind a rendered black, chrome and brass bezel, like the glass of a real machine.
+
+## Art lane: Andar Bahar on a real table (2026-12-24)
+
+- Andar Bahar's cards lie on woven felt in the padded leather and mahogany rail.
+- Fan-Tan's beads lie on red woven felt in the same rail.
+
+## Features lane: a first visit to Arcade and Your numbers (2026-12-24)
+
+- Arcade offers "Clear recent scores" and "Default order" only when there is something to clear or reorder.
+- The list of goals you are nearest to is called "Closest to unlocking", not "Almost there".
+
+## Features lane: break and reality-check screens (2026-12-24)
+
+- The "on a break", "out of tokens" and reality-check boxes are light like the rest of the site, with no dark patch behind the words.
+- The reality check's session line has its missing space, and says "1 round" for one.
+- On the break screen, "Back to lobby" comes after the message.
+
+## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
+
+- On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+
+## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
+
+- The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
+
+## Playing cards show again on the hosted site (2026-12-24)
+
+- Video Poker, and every other game that uses the drawn cards, showed empty outlines where the cards should be on the hosted and Docker builds:
+  the security policy refused the card pictures. `firebase.json` and `nginx.conf` now allow them, and the smoke test serves pages under the
+  same headers, so a blocked picture fails a ship.
+
+## Art lane: struck medals for achievements (2026-12-24)
+
+- The progress page's achievement medals are rendered bronze, silver and gold with a laurel and a star; locked ones are pewter with a padlock.
+
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
@@ -15,6 +62,16 @@
 ## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
 
 - Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
+
+## Art lane: Lattice Walk and Tide Pools (2026-12-24)
+
+- Lattice Walk's grid is slate tiles, with ivory marble along the walk and a gold tile on the exit.
+- Tide Pools and its Boost show sandstone blocks and rippled water in place of flat squares, and the lobby card is retaken.
+
+## Art lane: Hint Shop's dice cup (2026-12-24)
+
+- Hint Shop's plain box is now a rendered leather dice cup with a gold coin on its front; a bought hint sits beside it, and the reveal lifts
+  the cup off the die. On a phone held sideways the cup no longer disappears once a hint is bought.
 
 ## Art lane: Let It Ride is played on a table (2026-12-24)
 

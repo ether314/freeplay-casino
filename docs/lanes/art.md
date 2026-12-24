@@ -17738,7 +17738,35 @@ CLOSED 2026-12-24: the flat beam for Marble Race is not shown anywhere (rendered
 DONE 2026-12-24 (next line but one): remove the dead tile rules and the 414 images only they use (5.3 MB), with their ladder families, tile-sweep.cjs and the tile-sweep steps in art-checks.sh (check: the DOM scan still finds none; ref-check; art-checks --quick; audit). Then the dice tray and the booth may use brighter brass: both were muted only to pass tile-sweep.
 RESULT 2026-12-24: removed the 34 unrendered tile rules, 414 images (5.3 MB), 25 ladder families, the density report, tile-sweep.cjs and tile-box-copies.py. ref-check, art-checks --quick and the lobby DOM scan clean. The *-backdrop-webp.py wrappers for breaker, catch, draw, gemstack, marbles, mines, pegs, pusher, stack, swap and whack name families that did not exist before this either. The dice tray and Whack booth may now use brighter brass if wanted.
 RESULT 2026-12-24: bg-catch is a modeled cave with soft focus on the far wall (tools/assets/catch-backdrop.py; `preview` renders a quick look). The stage loads 28 KB at 1x, 47 KB at 2x. LESSON: fine rock detail tripled the 2x copy; depth of field fixed size and readability together. Next open: Quick Draw's stage backdrop (mostly behind the pad), then survey the remaining stage backdrops at 390 px for flat shapes.
+
+RESULT 2026-12-24 (session 1): Let It Ride's cards on the felt (css/feltskin.css); Lucky Numbers uses Keno's rendered balls (css/lotteryskin.css). 
+
 RESULT 2026-12-24: Let It Ride uses the shared felt. audit, contrast, landscape-check and its two game checks clean. LESSON: a taller table pushed Deal below a sideways phone's screen; run tools/ui/landscape-check.cjs when a stage grows. Survey of 12 table games found the other classic tables already on felt.
 RESULT 2026-12-24: Lucky Numbers' picks and draw use the lotto ball renders (css/ballskin.css). Viewed blackjack, roulette, hilo, chuckaluck, fivecard, shutbox, yacht, dice, scratch, twinwheels, doubles, acehunt at 390 px: already rendered.
+
+RESULT 2026-12-24 (session 1): both art sessions had put Let It Ride on felt; the .lr-felt version (the other session's) stays and session 1's .lr-table rules are removed.
+
+RESULT 2026-12-24 (session 1): Lucky Numbers' grid is balls too (css/lotteryskin.css; picks and draw stay css/ballskin.css). The art sessions have twice built the same piece at once: before starting one, write `TAKEN <session> <route>` here and ship that line first.
+
+TAKEN session 1 (2026-12-24): the achievement medals on the progress page (.pg-medal).
+
+RESULT 2026-12-24 (bold-lovelace): shipped Let It Ride's community cards, metal gears (tools/assets/gear-metal.py), Hint Shop's leather cup (tools/assets/hint-cup.py), Lattice Walk slabs, Tide Pools stone and water (tools/assets/tide-pieces.py).
+
+TAKEN bold-lovelace (2026-12-24): the daily chest (.pg-chest, .pg-chest-fx) and the level rank coins on the progress page (not .pg-medal).
+DONE session 1: the achievement medals (tools/assets/pg-medals.py, css/medalskin.css; check: stage-skin --only felt). Next for session 1: flat pieces away from the progress page (the chest and rank coins are bold-lovelace's).
+
+TAKEN session 1 (2026-12-24): the card shoe and discard tray on the felt card games (.felt on wide screens).
+DONE session 1: card shoe and discard tray (tools/assets/table-props.py, css/shoeskin.css, wide screens only; check: stage-skin --only felt). Next for session 1: a dealer's chip tray and a dealer button, same places.
+
+TAKEN session 1 (2026-12-24): Andar Bahar's stage (.anb-stage) gets the rendered rail and cloth.
+DONE session 1: Andar Bahar on the felt and rail (css/feltskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Fan-Tan's table (rail and a rendered brass cup).
+DONE session 1: Fan-Tan on red felt and rail (css/feltskin.css; check: stage-skin --only felt). Cup and wand were already rendered.
+
+TAKEN session 1 (2026-12-24): Video Poker's pay table bezel (.vp-pays).
+DONE session 1: video poker bezel (tools/assets/vp-bezel.py, css/vpskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a rendered bingo cage beside the Bingo card (wide screens).
 RESULT 2026-12-24: draws-check is green again. Mines bomb re-rendered with two rim cards (tools/assets/mines-pieces.py --rim), blast framed inside its tile; Gem Rush WIN meter got a dark window. draws-check scores picture pieces against the pixels beside them (old bombs 1.8 to 2.0:1, new 3.3 to 3.8, a darkened control 1.5 to 1.7). LESSON: read a check's exit code before shipping; `;` let a ship run past a failing one.
 FOUND 2026-12-24, open: tools/playtest/gem-rush-machine.cjs (18 FAIL: tune name "The Wire", big-win crest, Paytable tints) and gem-rush-tile-crest.cjs (3 lobby links match `a[href="#/slots"]`) fail the same on the build before this change. Next: sort which are stale checks and which are lost art, and fix each.

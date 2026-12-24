@@ -1878,6 +1878,13 @@ body .view .pg-page .btn.btn-danger:hover {
   margin: 0;
 }
 
+/* On a phone the table mostly says again what the cards say, at twice the page's length: it waits under a button. */
+.view .arcade-fold { display: none; }
+@media (max-width: 560px) {
+  .view .arcade-fold { display: inline-flex; align-items: center; min-height: 44px; margin: 8px 0; }
+  .view .arcade-full:not(.open) { display: none; }
+}
+
 /* Narrower than a full table: each game is a small card of labeled cells, and the headings become a row of sort buttons. */
 @media (max-width: 900px) {
   .view .pg-arcade :is(table, thead, tbody) {

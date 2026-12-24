@@ -1044,7 +1044,8 @@ function showLock(r) {
     title: r.title,
     className: 'lock',
     dismissible: false,
-    body: h('div', {}, h('p', { text: r.text }), timer),
+    // "kit": js/theme.js takes an unmarked box in a dialog for a game's board and backs it dark
+    body: h('div', { class: 'kit' }, h('p', { text: r.text }), timer),
     actions,
   }).then((value) => {
     clearInterval(iv);
@@ -1153,7 +1154,7 @@ async function reality() {
     title: `${st.realityMinutes} minutes of play`,
     dismissible: false,
     noDefault: true, // the check can open in the middle of a key run or a tap: none of those may choose
-    body: h('div', {}, h('p', { text: `This session: ${fmtSigned(se.net)}over ${se.rounds} rounds.` }), h('p', { class: 'muted', text: 'Is this still how you want to spend the next while?' })),
+    body: h('div', { class: 'kit' }, h('p', { text: `This session: ${fmtSigned(se.net)} over ${se.rounds} ${se.rounds === 1 ? 'round' : 'rounds'}.` }), h('p', { class: 'muted', text: 'Is this still how you want to spend the next while?' })),
     actions: [
       { label: 'I am done for today', value: 'day', primary: true },
       { label: 'Take 30 minutes', value: 30 },

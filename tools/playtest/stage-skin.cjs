@@ -123,7 +123,7 @@ server.listen(0, async () => {
     const loaded = await sheets(page);
     if (!loaded.includes('feltskin')) fail(`${route}: css/feltskin.css was not loaded (${loaded.join(',') || 'none'})`);
     const r = await page.evaluate(() => {
-      const el = document.querySelector('.felt') || document.querySelector('.hl-row, .lr-table');
+      const el = document.querySelector('.felt') || document.querySelector('.hl-row');
       if (!el) return null;
       const s = getComputedStyle(el);
       return { cls: el.className, img: s.backgroundImage, rail: s.borderImageSource };
@@ -171,6 +171,63 @@ server.listen(0, async () => {
     await page.close();
   }
   ok('shut the box and yacht: the walnut box');
+
+  // The dealing shoe and discard tray on wide card tables, and not on a phone (css/shoeskin.css)
+  for (const route of ['hilo', 'threecard', 'letitride', 'dragontiger']) {
+    for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+      const page = await open(route, w, h);
+      await page.waitForFunction(() => document.querySelector('link[href="css/shoeskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/shoeskin.css did not load`));
+      const has = await page.evaluate(() => getComputedStyle(document.querySelector('.felt'), '::after').backgroundImage.includes('table/card-shoe.webp'));
+      if (has !== want) fail(`${route} at ${w}: the card shoe is ${has ? 'shown' : 'missing'}`);
+      if (want) {
+        await page.waitForTimeout(300);
+        for (const f of ['card-shoe', 'discard-tray']) if (page.hits[`/assets/table/${f}.webp`] !== 200) fail(`${route}: assets/table/${f}.webp came back ${page.hits[`/assets/table/${f}.webp`]}`);
+      }
+      if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+  }
+  ok('card tables: the dealing shoe and discard tray');
+
+  // Andar Bahar lies on the same cloth and rendered rail as the other card tables (css/feltskin.css)
+  for (const [route, sel] of [['andarbahar', '.anb-stage'], ['fantan', '.ftn-stage']]) {
+    const page = await open(route);
+    await page.waitForFunction((q) => getComputedStyle(document.querySelector(q)).borderImageSource.includes('table/rail.webp'), sel, { timeout: 5000 }).catch(() => fail(`${route}: the stage has no rendered rail`));
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('andar bahar and fan-tan: rail and cloth');
+
+  // Video poker's pay table sits in a rendered machine bezel (css/vpskin.css)
+  {
+    const page = await open('videopoker');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.vp-pays')).borderImageSource.includes('table/vp-bezel.webp'), null, { timeout: 5000 }).catch(() => fail('videopoker: the pay table has no bezel'));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/table/vp-bezel.webp'] !== 200) fail(`videopoker: assets/table/vp-bezel.webp came back ${page.hits['/assets/table/vp-bezel.webp']}`);
+    if (page.errs.length) fail(`videopoker: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('video poker: the machine bezel');
+
+  // The progress page's achievement medals are renders (css/medalskin.css)
+  {
+    const page = await open('progress');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.pg-medal')).backgroundImage.includes('pieces/pg-medals.webp'), null, { timeout: 5000 }).catch(() => fail('progress: the achievement medals are not the rendered sheet'));
+    if (page.errs.length) fail(`progress: page error ${page.errs[0]}`);
+    await page.close();
+    ok('progress: rendered medals');
+  }
+
+  // Lucky Numbers plays with the rendered balls (css/lotteryskin.css)
+  {
+    const page = await open('lottery');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.lt-num'), '::before').backgroundImage.includes('pieces/lotto-white.webp'), null, { timeout: 5000 }).catch(() => fail('lottery: the numbers are not rendered balls'));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/lotto-white.webp'] !== 200) fail(`lottery: assets/pieces/lotto-white.webp came back ${page.hits['/assets/pieces/lotto-white.webp']}`);
+    if (page.errs.length) fail(`lottery: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('lottery: rendered balls');
 
   // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
   // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.

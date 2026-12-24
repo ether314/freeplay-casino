@@ -180,6 +180,11 @@ async function cardsAt(t, size) {
     await page.mouse.move(0, 0);
     // what the round asks the network for: a dropped connection mid-round would lose it
     await page.waitForLoadState('networkidle').catch(() => {});
+    if (ht > w) {
+      // only a perfect round or a new star throws the coins, so look for them rather than wait for such a round
+      const have = await page.evaluate(() => ['coin-silver', 'bar', 'hoard'].filter((n) => performance.getEntriesByType('resource').some((e) => e.name.endsWith(`/bullion/${n}.webp`))));
+      t.check(`${id}: the coins a great round throws are there before it starts`, have.length === 3, have.join(', '));
+    }
     const asked = [];
     page.on('request', (r) => asked.push(new URL(r.url()).pathname));
     await start(page);
@@ -3756,6 +3761,253 @@ const scenarios = {
     const notice = ((await page.locator('.pg-unsaved').textContent().catch(() => '')) || '').trim();
     const row = (await page.locator('.pg-bests tbody tr', { hasText: 'High Striker' }).textContent()) || '';
     t.check('the round stays for the visit and the page says nothing is saved', best === scored && /not saving/.test(notice) && !/Not played/.test(row), JSON.stringify({ scored, best, notice: notice.slice(0, 40), row }));
+  },
+
+  async breakarcade(t) {
+    // A break closes the whole floor: every free mini-game says so at Start and plays nothing. Your numbers stays open.
+    const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });
+    await open(page, t.base, '#/');
+    await page.locator('.modal button', { hasText: 'Back to lobby' }).click();
+    const open_ = [];
+    for (const game of ['whack', 'memory', 'stack', 'dig', 'catch', 'echo', 'strike', 'reaction', 'lockpick']) {
+      await page.evaluate((g) => { location.hash = `#/${g}`; }, game);
+      await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+      const said = ((await page.locator('.modal').textContent({ timeout: 3000 }).catch(() => '')) || '');
+      if (!/on a break/.test(said) || !(await page.locator('.mg-overlay:not([hidden])').count())) open_.push(game);
+      await page.locator('.modal button', { hasText: 'Back to lobby' }).click({ timeout: 3000 }).catch(() => {});
+      await page.waitForFunction(() => location.hash === '#/' && !document.querySelector('.modal'));
+    }
+    t.check('all nine mini-games are closed during a break', open_.length === 0, open_.join(', '));
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-page');
+    t.check('and Your numbers stays open', (await page.locator('.modal').count()) === 0 && (await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade?.plays || 0)) === 0);
+  },
+
+  async lightdialogs(t) {
+    // The break, out-of-tokens and reality-check dialogs are light like the rest of the site: no dark box inside, and the
+    // session line reads as words.
+    const dark = (page) => page.evaluate(() => [...document.querySelectorAll('.modal [data-isle]')].map((e) => e.tagName));
+    for (const [name, seed] of [['break', { breakUntil: Date.now() + 1800000 }], ['out of tokens', { balance: 0 }], ['reality check', {}]]) {
+      const page = await t.page({ seed, width: 390 });
+      await open(page, t.base, '#/dice');
+      if (name === 'out of tokens') await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click();
+      if (name === 'reality check') await page.evaluate(async () => { const s = await import('/js/store.js'); for (let i = 0; i < 1201; i++) s.tickSecond(); });
+      await page.waitForSelector('.modal', { timeout: 6000 });
+      await page.waitForTimeout(500);
+      t.check(`the ${name} dialog has no dark box in it`, (await dark(page)).length === 0, (await dark(page)).join(', '));
+      const under = await page.evaluate(() => { const b = document.querySelector('.modal-actions button').getBoundingClientRect(); const m = document.querySelector('.modal-body').getBoundingClientRect(); return Math.round(b.top - m.bottom); });
+      t.check(`the ${name} dialog’s buttons come after its words`, under >= 0, `${under} px`);
+      if (name === 'reality check') {
+        const line = (await page.locator('.modal p').first().textContent()) || '';
+        t.check('the session line has its space', /^This session: [+−]?₿[\d.,]+ over \d+ rounds?\.$/.test(line.replace(/\u00a0/g, ' ')), line);
+      }
+      if (process.env.SHOTS) await page.locator('.modal').screenshot({ path: `${process.env.SHOTS}/light-${name.replace(/ /g, '-')}.png` });
+      await page.context().close();
+    }
+  },
+
+  async realityround(t) {
+    // A reality check that comes up mid-round holds the round; keys meant for the game choose nothing; the round then ends
+    // and is recorded once.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    await swing(2);
+    await page.evaluate(async () => { const s = await import('/js/store.js'); for (let i = 0; i < 1201; i++) s.tickSecond(); });
+    await page.waitForSelector('.modal', { timeout: 5000 });
+    const at = (await page.locator('.mg-time').textContent()) || '';
+    for (let i = 0; i < 4; i++) { await page.keyboard.press('Enter'); await page.keyboard.press('Space'); await page.waitForTimeout(200); }
+    t.check('the dialog stays and the round waits', (await page.locator('.modal').count()) === 1 && (await page.locator('.mg-time').textContent()) === at, `${at} then ${await page.locator('.mg-time').textContent()}`);
+    await page.locator('.modal button', { hasText: 'Keep playing' }).click();
+    await swing(3);
+    await finished(page, 15000);
+    const plays = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade.counts.strike);
+    t.check('the round finishes and counts once', plays === 1, String(plays));
+  },
+
+  async resetround(t) {
+    // Progress reset in another tab while a round runs here: the round counts, and the old totals stay gone.
+    const page = await t.page({ seed: { xp: 700, arcade: { best: { strike: 140, memory: 100 }, plays: 9, counts: { strike: 9 } } } });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    await swing(2);
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    await other.locator('button', { hasText: 'Reset progress' }).first().click();
+    await other.locator('.modal button', { hasText: 'Reset progress' }).click();
+    await other.waitForTimeout(400);
+    await page.bringToFront();
+    await swing(3);
+    await finished(page, 15000);
+    await page.waitForTimeout(1200);
+    const got = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1')); return { xp: s.xp, plays: s.arcade.counts.strike, memory: s.arcade.best.memory || 0, strike: s.arcade.best.strike || 0 }; });
+    t.check('one play since the reset, and none of the old bests or XP', got.plays === 1 && got.memory === 0 && got.strike < 140 && got.xp < 200, JSON.stringify(got));
+  },
+
+  async buttonnames(t) {
+    // Read on its own, as in a screen reader's list of buttons, no two buttons on Your numbers that do different things
+    // share a name.
+    const page = await t.page({ seed: { xp: 900, history: [{ t: Date.UTC(2026, 2, 2), k: 'bet', g: 'dice', a: 100, b: 9900 }] } });
+    await open(page, t.base, '#/progress');
+    await page.waitForTimeout(400);
+    const names = await page.evaluate(() => [...document.querySelectorAll('.view button, .view a[href]')].filter((e) => e.getClientRects().length).map((e) => {
+      const described = (e.getAttribute('aria-describedby') || '').split(' ').map((id) => document.getElementById(id)?.textContent || '').join(' ').trim();
+      return { name: (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' '), to: e.getAttribute('href') || e.dataset.k || e.className, described };
+    }));
+    const clash = names.filter((a, i) => !a.name || names.some((b, j) => j !== i && b.name === a.name && b.described === a.described && !(a.to === b.to && a.to.startsWith('#'))));
+    t.check('each button and link says which one it is', clash.length === 0, JSON.stringify(clash.slice(0, 6)));
+  },
+
+  async firstvisit(t) {
+    // A new visitor is offered nothing that does nothing, and is not told a goal is nearly met when it is barely begun.
+    const page = await t.page({ seed: {}, width: 390 });
+    await open(page, t.base, '#/arcade');
+    const shown = (sel) => page.locator(sel).isVisible();
+    t.check('no "Clear recent scores" with no scores, no "Default order" before a sort', !(await shown('.arcade-clear')) && !(await shown('.arcade-default')));
+    await page.locator('.arcade-fold').click(); // the table, with its sorting, is folded on a phone
+    await page.locator('.arcade-sort[data-key="best"]').click();
+    t.check('a sort brings "Default order"', await shown('.arcade-default'));
+    await page.locator('.arcade-default').click();
+    t.check('which goes again once used, leaving focus on the first heading', !(await shown('.arcade-default')) && (await page.evaluate(() => document.activeElement?.dataset.key)) === 'name');
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-almost');
+    const text = (await page.locator('.pg-page').textContent()) || '';
+    t.check('the goals list says closest, not almost', /Closest to unlocking/.test(text) && !/Almost there/.test(text));
+  },
+
+  async replayleak(t) {
+    // Forty rounds of "Play again" in one visit: no elements or listeners pile up.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/lockpick');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const measure = async () => {
+      await page.waitForTimeout(3200); // pop-ups and coins have gone
+      for (let i = 0; i < 2; i++) { await cdp.send('HeapProfiler.collectGarbage'); await page.waitForTimeout(200); }
+      const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+      return { nodes: m.Nodes, listeners: m.JSEventListeners };
+    };
+    // a round is ten guesses at most, pressed from inside the page so forty of them take seconds
+    const rounds = (n) => page.evaluate(async (n) => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let r = 0; r < n; r++) {
+        const card = document.querySelector('.mg-overlay');
+        card.querySelector('.btn-primary').click();
+        for (let i = 0; i < 12 && card.hidden; i++) { document.querySelector('.lp-try').click(); await wait(20); }
+        for (let i = 0; i < 100 && card.hidden; i++) await wait(20);
+        await wait(720); // the card takes no press for a moment after a round
+      }
+      return JSON.parse(localStorage.getItem('freeplay.v1')).arcade.counts.lockpick;
+    }, n);
+    await rounds(5);
+    const a = await measure();
+    const played = await rounds(40);
+    const b = await measure();
+    t.check('forty more rounds were played', played === 45, String(played));
+    t.check('and they keep nothing behind', b.nodes - a.nodes < 600 && b.listeners - a.listeners < 10, JSON.stringify({ before: a, after: b }));
+  },
+
+  async twotabclaim(t) {
+    // Today's chest and XP bonus, taken in one tab, cannot be taken again from a second tab that was already open.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    await page.locator('.pg-chest-open').click();
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    const xp = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).xp);
+    await other.bringToFront();
+    await other.waitForTimeout(300);
+    for (const b of [other.locator('.pg-chest-open'), other.locator('button', { hasText: /Claim 25 XP|Claimed/ }).first()]) await b.click({ force: true, timeout: 2000 }).catch(() => {});
+    await other.waitForTimeout(400);
+    const after = await other.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')));
+    t.check('the second tab adds nothing', after.xp === xp && after.stats.chests === 1 && after.stats.bonuses === 1, JSON.stringify({ xp: after.xp, want: xp, chests: after.stats.chests, bonuses: after.stats.bonuses }));
+    t.check('and offers neither again', await other.locator('.pg-chest-open').isDisabled());
+  },
+
+  async livefilter(t) {
+    // An achievement unlocked in another tab while "Locked only" is chosen leaves that list at once.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    await page.getByLabel('Locked only', { exact: true }).check();
+    const listed = () => page.locator('.pg-achs .pg-ach', { has: page.locator('strong', { hasText: /^First round$/ }) }).isVisible();
+    const before = await listed();
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/dice');
+    await other.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click();
+    await other.waitForFunction(() => JSON.parse(localStorage.getItem('freeplay.v1') || '{}').achievements?.['first-round'], null, { timeout: 8000 });
+    await page.bringToFront();
+    await page.waitForTimeout(600);
+    t.check('it leaves the locked list without a reload, and the filter stays chosen', before && !(await listed()) && (await page.getByLabel('Locked only', { exact: true }).isChecked()), JSON.stringify({ before, after: await listed() }));
+  },
+
+  async staleimport(t) {
+    // A file saved yesterday does not use up today's claims; one saved after today's claims keeps them used.
+    const stamp = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const today = stamp(new Date());
+    const yesterday = stamp(new Date(Date.now() - 864e5));
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    const got = await page.evaluate(async ([today, yesterday]) => {
+      const s = await import('/js/store.js');
+      const file = (day) => ({ ...s.exportProgress(), chestDay: day, dailyBonusDay: day, challengeDay: day, pickDay: day });
+      const read = () => [s.canOpenChest(), s.canClaimDailyBonus()];
+      s.importProgress(file(yesterday));
+      const old = read();
+      s.importProgress(file(today));
+      return { old, fresh: read() };
+    }, [today, yesterday]);
+    t.check('yesterday’s file leaves today’s claims open', got.old[0] && got.old[1], JSON.stringify(got));
+    t.check('today’s file, taken after claiming elsewhere, leaves them used', !got.fresh[0] && !got.fresh[1], JSON.stringify(got));
+  },
+
+  async resetexport(t) {
+    // The Reset dialog can save a file first and asks again; that file brings the progress back after a reset, and a file
+    // with nothing new says so.
+    const page = await t.page({ seed: { xp: 700, arcade: { best: { strike: 140 }, plays: 3, counts: { strike: 3 } }, achievements: { 'first-round': 1000 } } });
+    await open(page, t.base, '#/progress');
+    const xp = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).xp);
+    const had = await xp(); // the seeded XP and what its own achievements add as the page opens
+    await page.locator('button', { hasText: 'Reset progress' }).first().click();
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.modal button', { hasText: 'Export first' }).click()]);
+    const file = await download.path();
+    await page.waitForSelector('.modal');
+    t.check('the dialog asks again after the file is saved, and nothing is reset yet', (await page.locator('.modal').count()) === 1 && had >= 700 && (await xp()) === had);
+    await page.locator('.modal button', { hasText: 'Reset progress' }).click();
+    t.check('then Reset resets', (await xp()) === 0, String(await xp()));
+    const bring = async () => {
+      const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('button', { hasText: 'Import progress' }).click()]);
+      await chooser.setFiles(file);
+      await page.waitForTimeout(500);
+      return (await page.locator('.toast').last().textContent().catch(() => '')) || '';
+    };
+    const first = await bring();
+    t.check('the file brings the XP and best back', (await xp()) === had && /Progress restored/.test(first) && (await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade.best.strike)) === 140, first);
+    const again = await bring();
+    t.check('the same file again says there was nothing new', /Nothing new in that file/.test(again), again);
+  },
+
+  async arcadefold(t) {
+    // On a phone the table waits under a button and the page is much shorter; on a desktop it is simply there.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40 }, plays: 1, counts: { whack: 1 } } }, width: 390 });
+    await open(page, t.base, '#/arcade');
+    const tall = () => page.evaluate(() => document.documentElement.scrollHeight);
+    const rows = () => page.locator('.pg-arcade tbody tr').first().isVisible();
+    const fold = page.locator('.arcade-fold');
+    const short = await tall();
+    t.check('the table is folded and the page is short', !(await rows()) && (await fold.getAttribute('aria-expanded')) === 'false' && short < 3000, `${short} px`);
+    await fold.click();
+    t.check('the button opens it', (await rows()) && (await fold.getAttribute('aria-expanded')) === 'true' && /^Hide/.test(await fold.textContent()), `${short} then ${await tall()} px`);
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-weekly');
+    await page.evaluate(() => { location.hash = '#/arcade'; });
+    await page.waitForSelector('.arcade-fold');
+    t.check('and it is still open on coming back', await rows());
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await fold.evaluate((b) => b.click()); // closed again, out of sight at this width
+    t.check('on a desktop there is no button and the table is there', !(await fold.isVisible()) && (await rows()));
   },
 
   async echolead(t) {
