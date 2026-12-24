@@ -1,3 +1,7 @@
+## Art lane: rendered lobby covers for thirty tiles (2026-12-24)
+
+- Yacht, Shut the Box, Fan-Tan, Andar Bahar and the dice, coin, number, graph and machine puzzle tiles now show large rendered pieces on a felt in place of a small picture of each game's panel.
+
 ## Features lane: Stack Tower ignores a right click (2026-12-24)
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.
