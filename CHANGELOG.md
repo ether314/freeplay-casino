@@ -7,6 +7,11 @@
 - "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
 - Importing a file that holds nothing new says so.
 
+## Art lane: Andar Bahar on a real table (2026-12-24)
+
+- Andar Bahar's cards lie on woven felt in the padded leather and mahogany rail.
+- Fan-Tan's beads lie on red woven felt in the same rail.
+
 ## Features lane: a first visit to Arcade and Your numbers (2026-12-24)
 
 - Arcade offers "Clear recent scores" and "Default order" only when there is something to clear or reorder.
@@ -18,9 +23,19 @@
 - The reality check's session line has its missing space, and says "1 round" for one.
 - On the break screen, "Back to lobby" comes after the message.
 
+## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
+
+- On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
+
+## Playing cards show again on the hosted site (2026-12-24)
+
+- Video Poker, and every other game that uses the drawn cards, showed empty outlines where the cards should be on the hosted and Docker builds:
+  the security policy refused the card pictures. `firebase.json` and `nginx.conf` now allow them, and the smoke test serves pages under the
+  same headers, so a blocked picture fails a ship.
 
 ## Art lane: struck medals for achievements (2026-12-24)
 

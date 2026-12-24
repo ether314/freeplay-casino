@@ -172,6 +172,32 @@ server.listen(0, async () => {
   }
   ok('shut the box and yacht: the walnut box');
 
+  // The dealing shoe and discard tray on wide card tables, and not on a phone (css/shoeskin.css)
+  for (const route of ['hilo', 'threecard', 'letitride', 'dragontiger']) {
+    for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+      const page = await open(route, w, h);
+      await page.waitForFunction(() => document.querySelector('link[href="css/shoeskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/shoeskin.css did not load`));
+      const has = await page.evaluate(() => getComputedStyle(document.querySelector('.felt'), '::after').backgroundImage.includes('table/card-shoe.webp'));
+      if (has !== want) fail(`${route} at ${w}: the card shoe is ${has ? 'shown' : 'missing'}`);
+      if (want) {
+        await page.waitForTimeout(300);
+        for (const f of ['card-shoe', 'discard-tray']) if (page.hits[`/assets/table/${f}.webp`] !== 200) fail(`${route}: assets/table/${f}.webp came back ${page.hits[`/assets/table/${f}.webp`]}`);
+      }
+      if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+  }
+  ok('card tables: the dealing shoe and discard tray');
+
+  // Andar Bahar lies on the same cloth and rendered rail as the other card tables (css/feltskin.css)
+  for (const [route, sel] of [['andarbahar', '.anb-stage'], ['fantan', '.ftn-stage']]) {
+    const page = await open(route);
+    await page.waitForFunction((q) => getComputedStyle(document.querySelector(q)).borderImageSource.includes('table/rail.webp'), sel, { timeout: 5000 }).catch(() => fail(`${route}: the stage has no rendered rail`));
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('andar bahar and fan-tan: rail and cloth');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

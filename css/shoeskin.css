@@ -1,0 +1,13 @@
+/* The dealing shoe and the discard tray on the card felts (art lane, 2026-12-24; assets/table/card-shoe.webp and discard-tray.webp,
+   tools/assets/table-props.py). Only where the cloth has empty sides: a wide screen (under 1240 px the game column is narrow and they would cover cards). They are paint on one pseudo-element, so they take no room and
+   catch no taps, and a phone never downloads them. Loaded on demand by js/card-skin.js. */
+@media (min-width: 1240px) and (min-height: 600px) {
+  html body .game :is(.felt.hl-felt, .felt.tcp-felt, .felt.lr-felt, .felt.dt-felt) { position: relative; }
+  html body .game :is(.felt.hl-felt, .felt.tcp-felt, .felt.lr-felt, .felt.dt-felt)::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: url('../assets/table/card-shoe.webp') right 4px top 4px / 144px 120px no-repeat,
+      url('../assets/table/discard-tray.webp') left 8px top 12px / 110px 88px no-repeat;
+  }
+}
+/* Three Card Poker's cloth is narrower than the others below 1280 px: its dealer's panel would run under the shoe */
+@media (min-width: 1240px) and (max-width: 1279px) { html body .game .felt.tcp-felt::after { content: none; } }
