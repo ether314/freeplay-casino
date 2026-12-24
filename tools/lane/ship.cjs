@@ -95,6 +95,9 @@ function smoke(ids) {
   // 2. Check the merged tree once. The uniqueness check runs on every ship: it also refuses a new game (owner, 2026-12-23).
   const uniq = spawnSync(process.execPath, ['tools/check-unique.mjs'], { cwd: ROOT, encoding: 'utf8' });
   if (uniq.status !== 0) stop(4, `tools/check-unique.mjs failed:\n${(uniq.stdout + uniq.stderr).trim().split('\n').slice(0, 12).join('\n')}`);
+  // a Boost that pays the base table throws no error, so it is read for on every ship (about a second)
+  const args = spawnSync(process.execPath, ['tools/check-args.mjs'], { cwd: ROOT, encoding: 'utf8' });
+  if (args.status !== 0) stop(4, `tools/check-args.mjs failed:\n${(args.stdout + args.stderr).trim().split('\n').slice(0, 12).join('\n')}`);
   if (opt.smoke) {
     const broken = await checkScripts();
     if (broken.length) stop(4, `these scripts do not parse:\n${broken.join('\n')}`);

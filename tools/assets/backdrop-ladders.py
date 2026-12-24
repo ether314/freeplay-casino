@@ -57,46 +57,9 @@ OVERRIDES = {
 OVERRIDES['track'] = {'master': 'assets/track/bg-track-2800.png', 'aspect': 1 / 14, 'rules': {'.hr-track .hr-lane': (528, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}
 # the Gem Pairs game stage (queue 143 b): its own family `pairs-stage` (copies assets/bg-pairs-stage-<width>.webp from the same master as `pairs`), a cover background drawn at 540 px at every window (height-driven: the box is 360 px tall)
 OVERRIDES['pairs-stage'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.gp-grid) .mg-stage': (540, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}
-# the Gem Pairs lobby tile (queue 144 a): `.art.art-memory` is drawn 282 to 442 px at every density, a 1.57 spread; each copy is 420 px times the previous descriptor, so a density's narrowest draw is at most 1.5 times its copy (the probe's 501.6 px at a 540 px window is a wider tile than that pass measured at 480x667; item 136 reads it)
-OVERRIDES['pairs-tile'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-memory': (442, [(1.1, 420), (1.2, 462), (1.3, 504), (1.4, 546), (1.5, 588), (1.6, 630), (1.7, 672), (1.8, 714), (1.9, 756), (2, 798), (2.25, 840), (2.5, 945), (2.75, 1050), (3, 1155), (3.5, 1260), (4, 1470)])}}
-# the Keno lobby tile (queue 146 a, width split): the tile draws 247 to 502 px, and one 1x copy cannot cover that within the 1.5 cap and the 42 dB floor. `keno-wide` (windows wider than 600 px, box about 263 to 320 px) and `keno-phone` (windows up to 600 px, box 442 to 502 px) each get their own ladder, planned automatically. The phone rule is its own line inside `@media (max-width: 600px)` (the key is the text before ' {').
-# the wide rung is sized for the narrowest wide draw (263 px at 1x: copies at most 1.5 times it) and the phone rung for the narrowest phone draw (352 px at 390 wide: 528 at 1x, 1.34 times the wide ladder); each rung steps about 1.1 to 1.15, so a density just above a rung still draws within the cap
-OVERRIDES['keno-wide'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.8, 'rules': {'.art.art-keno': (320, [(1.1, 394), (1.2, 433), (1.3, 473), (1.4, 512), (1.5, 552), (1.6, 591), (1.7, 630), (1.8, 670), (1.9, 709), (2, 749), (2.25, 788), (2.5, 886), (2.75, 985), (3, 1084), (3.5, 1182), (4, 1379)])}}
-OVERRIDES['keno-phone'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0.8, 'rules': {'@media (max-width: 600px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-# the Catch lobby tile (queue 146 b): the tile draws 282 px on a desktop window (900 by 1080 at 1x), 315 (1280 by 800) and 352 to 502 on phones, so it takes the same width split as Keno: `catch-wide` (windows wider than 600 px, base 1.5 times 282 = 423) and `catch-phone` (up to 600 px, base 1.5 times 352 = 528; its css key is written without the space after the colon, `@media (max-width:600px)`, because the Keno phone rule has the same media text and the two keys must differ). The Catch game stage `.mg:has(.gc-field) .mg-stage` draws at 624 px at every window (json min and max), so it is planned automatically (`catch-stage`, like `pairs-stage`). Masters: `assets/catch/bg-catch-2400.png`.
-OVERRIDES['catch-wide'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-catch': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
-OVERRIDES['catch-phone'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-# the Draw lobby tile and game stage (queue 146 b): the tile `.art.art-reaction` draws 282 px on a desktop window, 315 at 1280 and 352 to 442 on phones, the same grid as Catch, so it takes the same width split: `draw-wide` (base 423) and `draw-phone` (base 528). The phone key is `@media (max-width:600px) and (min-width:0px)`, a different text from the Keno and Catch keys, because keys must be unique. The Draw game stage `.mg:has(.qd-pad) .mg-stage` draws at 540 px at every window, planned automatically (`draw-stage`). Masters: `assets/draw/bg-draw-2400.png`.
-OVERRIDES['draw-wide'] = {'master': 'assets/draw/bg-draw-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-reaction': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
-OVERRIDES['draw-phone'] = {'master': 'assets/draw/bg-draw-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:0px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
 # the Stack lobby tile is parked (queue 146 b, Blocked in docs/lanes/art.md): its copies read 38 to 42 dB in WebP at every rung, so only `stack-stage` is planned. The Stack stage `.mg:has(.st-board) .mg-stage` draws at 576 px at every window (json min and max), planned automatically (`stack-stage`). Masters: `assets/stack/bg-stack-2400.png`.
 # the Whack game stage (queue 146 b): `.mg:has(.wg-grid) .mg-stage` draws 540 to 594 px and the Strike stage `.mg:has(.hs-wrap) .mg-stage` 606 to 642 px (json box ranges), so each is planned automatically at its widest box. The lobby tile `.art.art-whack` stays on the whack family until its own check. Masters: `assets/whack/bg-whack-2400.png`.
 OVERRIDES['whack-strike'] = {'master': 'assets/whack/bg-whack-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.hs-wrap) .mg-stage': (642, None)}}
-# the Gem Stack lobby tile (queue 146 e, the 720 family): the tile `.art.art-gemstack` draws 282 px (900 by 1080), 315 (1280 by 800), 352 (390 wide) and 442 (480 wide) like the other tiles, so it takes the wide and phone split at a 1440 master (its largest file; the canvas game reads bg-gemstack-720 and -1440 by name, so the tile families use their own copy names `gemstack-wide` and `gemstack-phone`).
-OVERRIDES['gemstack-wide'] = {'master': 'assets/gemstack/bg-gemstack-1440.png', 'aspect': 2 / 3, 'rules': {'.art.art-gemstack': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1440)])}}
-OVERRIDES['gemstack-phone'] = {'master': 'assets/gemstack/bg-gemstack-1440.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:3px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1440), (3.5, 1440), (4, 1440)])}}
-# the Lucky (Lottery) lobby tile (queue 146 e): `.art.art-lottery` takes the wide and phone split at the 1440 master.
-OVERRIDES['lucky-wide'] = {'master': 'assets/lucky/bg-lucky-1440.png', 'aspect': 2 / 3, 'rules': {'.art.art-lottery': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1440)])}}
-OVERRIDES['lucky-phone'] = {'master': 'assets/lucky/bg-lucky-1440.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:5px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1440), (3.5, 1440), (4, 1440)])}}
-OVERRIDES['marbles-wide'] = {'master': 'assets/marbles/bg-marbles-1440.png', 'aspect': 2 / 3, 'rules': {'.art.art-marbles': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1440)])}}
-OVERRIDES['marbles-phone'] = {'master': 'assets/marbles/bg-marbles-1440.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:6px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1440), (3.5, 1440), (4, 1440)])}}
-OVERRIDES['pusher-wide'] = {'master': 'assets/pusher/bg-pusher-1440.png', 'aspect': 2 / 3, 'rules': {'.art.art-coinpusher': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1440)])}}
-OVERRIDES['pusher-phone'] = {'master': 'assets/pusher/bg-pusher-1440.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:7px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1440), (3.5, 1440), (4, 1440)])}}
-# queue 147 d, the Dice lobby tile `.art.art-dice` (box 282 to 352 desktop and phone, 442 at 480 wide): the master is aspect 0.625 (not 2/3); the wide and phone split at the 2560 master
-OVERRIDES['dice-wide'] = {'master': 'assets/dice/bg-dice-2560.png', 'aspect': 0.625, 'sharp': True, 'rules': {'.art.art-dice': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
-OVERRIDES['dice-phone'] = {'master': 'assets/dice/bg-dice-2560.png', 'aspect': 0.625, 'sharp': True, 'rules': {'@media (max-width:600px) and (min-width:14px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-# queue 147 c, the Table (Roulette-lobby) tile `.art.art-rl` (box 282 to 502): the wide and phone split; the table game's felt and roulette rules stay on the table family
-OVERRIDES['rl-wide'] = {'master': 'assets/table/bg-table-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-rl': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
-OVERRIDES['rl-phone'] = {'master': 'assets/table/bg-table-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:13px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-# queue 147 c, the Stadium (Penalty) lobby tile `.art.art-penalty` (box 247 to 502): the wide and phone split at the 2200 master; the penalty stage `.penalty .pen-stage` stays on the stadium family
-OVERRIDES['stadium-wide'] = {'master': 'assets/stadium/bg-stadium-2200.png', 'aspect': 2 / 3, 'rules': {'.art.art-penalty': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
-OVERRIDES['stadium-phone'] = {'master': 'assets/stadium/bg-stadium-2200.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:12px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-# queue 147 c, the Pegs (Plinko) lobby tile `.art.art-pachinko` (box 247 to 502): the wide and phone split; the plinko board `svg.pl-board` is an svg and is not in this ladder
-OVERRIDES['pegs-wide'] = {'master': 'assets/pegs/bg-pegs-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-pachinko': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
-OVERRIDES['pegs-phone'] = {'master': 'assets/pegs/bg-pegs-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:11px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-# queue 147 b, the Gem Swap lobby tile `.art.art-gemswap` (box 282 to 352 on the desktop and phone grid, 442 at 480 wide): the wide and phone split
-OVERRIDES['swap-wide'] = {'master': 'assets/swap/bg-swap-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-gemswap': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
-OVERRIDES['swap-phone'] = {'master': 'assets/swap/bg-swap-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:10px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
 # rules the probe finds under one family name that a later pass moved to a family of their own (both Gem Pairs rules now: `pairs-stage` and `pairs-tile`)
 DROP = {'mines': ['.mn-screen .mn-grid', '.mg:has(.gd-grid) .mg-stage', '.art.art-mines'], 'breaker': ['.art.art-breaker'], 'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory'], 'keno': ['.art.art-keno'], 'catch': ['.art.art-catch', '.mg:has(.gc-field) .mg-stage'], 'draw': ['.art.art-reaction', '.mg:has(.qd-pad) .mg-stage'], 'stack': ['.mg:has(.st-board) .mg-stage'], 'gemstack': ['.art.art-gemstack'], 'lucky': ['.art.art-lottery'], 'marbles': ['.art.art-marbles'], 'pusher': ['.art.art-coinpusher'], 'swap': ['.art.art-gemswap', 'html .gw-board'], 'pegs': ['.art.art-pachinko'], 'stadium': ['.art.art-penalty'], 'table': ['.art.art-rl'], 'dice': ['.art.art-dice'],    'whack': ['.mg:has(.wg-grid) .mg-stage', '.mg:has(.hs-wrap) .mg-stage']}
 # the canvas games that draw a backdrop copy by name from js/ (paintBackdrop in js/backdrop.js: a `cover` picture over a W by H canvas at the page's density, so drawn max(W * d, H * d / aspect) device px wide):
@@ -123,6 +86,8 @@ def canvas_boxes(fam):
     return out
 
 
+# The lobby cards are rendered covers (js/slot-covers.js), so no family here is for a lobby tile: the `.art.art-<game>` picture rules, their copies
+# and their families were removed on 2026-12-24.
 def load_families():
     """family -> {master, aspect, rules: {selector: (widest drawn width, None)}}, from tools/assets/backdrop-boxes.json (tools/playtest/backdrop-boxes.cjs) and the PNG masters.
     A rule whose background is not `cover` (bg-pitch's pitch, bg-track's lane) is left out: its drawn width is not a box width, and its list stays as it is."""
@@ -408,8 +373,6 @@ def solve(fam):
 
 
 def main():
-    if '--density' in sys.argv:
-        return density_main()
     names = [a for a in sys.argv[1:] if not a.startswith('--')]
     do_check = '--check' in sys.argv
     write = '--write' in sys.argv
@@ -455,59 +418,6 @@ def main():
         open(CSS, 'w').write('\n'.join(want))
     return 0
 
-
-
-# queue 152 (1): a cover-fit density report for the live tile rules, read from css/scene.css. A cover fit is limited by
-# whichever axis overflows (is cropped), so the copy's density on a box is min(copy_w / box_w, copy_h / box_h) per device pixel
-# (the cropped axis is not drawn at the larger ratio). Boxes are measured on the lobby (tools/assets/tile-views in the
-# lane's scratchpad: the painted art box), and each view takes the copy whose descriptor is the first at or above its DPR.
-# Informational: `--density` prints the report and exits 0; the gate (`--check`) does not read it until the tiles are fixed.
-TILE_VIEWS = {
-    # queue 192 item 2: the lobby selectors are .art.art-coinpusher and .art.art-pachinko, so the keys match the class names (the copies are 3:2 wide crops, see docs/lanes/art.md queue 191)
-    'coinpusher': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
-                   (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
-    'pachinko': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
-                 (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
-    'marbles': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
-                (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
-    # 1.25x and 1.5x are in the list too (queue 153): the live rules serve a 1.25x and a 1.5x copy, and at those ratios the
-    # device box is 1.25 or 1.5 times the css box, so the cap is checked there as well.
-    'breaker': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
-                (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
-    'mines': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
-              (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
-}
-
-
-def live_list(sel):
-    """[(descriptor, file)] for the first `sel { background: image-set(...)` line in css/scene.css."""
-    for line in open(os.path.join(ROOT, 'css', 'scene.css'), encoding='utf-8'):
-        if line.startswith(sel + ' { background: image-set('):
-            body = line.split('image-set(', 1)[1].split(') center', 1)[0]
-            return [(float(d), f) for f, d in re.findall(r"url\('\.\./assets/([^']+)'\)\s*([\d.]+)x", body)]
-    return []
-
-
-def density_report(fam):
-    rows = []
-    for bw, bh, dpr in TILE_VIEWS[fam]:
-        lst = live_list('.art.art-' + fam)
-        if not lst:
-            rows.append((bw, bh, dpr, None, 'no live list'))
-            continue
-        pick = next((f for d, f in sorted(lst) if d >= dpr), sorted(lst)[-1][1])
-        cw, ch = Image.open(os.path.join(ROOT, 'assets', pick)).size
-        dens = min(cw / (bw * dpr), ch / (bh * dpr))  # the cover fit crops the overflowing axis: copy px per box px is the smaller ratio
-        rows.append((bw, bh, dpr, pick, round(dens, 2)))
-    return rows
-
-
-def density_main():
-    for fam in TILE_VIEWS:
-        print(f'{fam} tile, live rule (density per device pixel, cover fit):')
-        for bw, bh, dpr, pick, dens in density_report(fam):
-            print(f'  box {bw}x{bh} at {dpr}x: {pick} -> {dens}')
-    return 0
 
 
 if __name__ == '__main__':

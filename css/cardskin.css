@@ -8,3 +8,7 @@
    span to hide, so its font size collapses. The card's size never depends on its text: every skinned family sets a width and a height. */
 .cs-on, .cs-back { font-size: 0 !important; }
 .cs-on > *, .cs-back > * { opacity: 0 !important; }
+
+/* Card Pair's cards (2026-12-23): the whole card, never stretched (a short phone makes their boxes square), and a scoring card keeps its gold ring */
+html body .cpd-die.cs-on { background-size: contain !important; box-shadow: none; }
+html body .cpd-die.cs-on.scoring { box-shadow: 0 0 0 3px #f2c75c, 0 0 14px rgba(242, 199, 92, 0.85); }

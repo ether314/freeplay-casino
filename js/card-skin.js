@@ -23,9 +23,12 @@ const FACES = [
   ['.bac-card', '.bac-r', '.bac-s'],
   ['.card > .card-inner > .face', '.rk', '.st'],
   ['.bhd-card:not(.empty)', 'b', 'span'],
+  ['.cpd-die:not(.empty)', 'b', 'small'],   // Card Pair's five cards
 ];
 // a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
-const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]', '.af-card', '.cr-card'];
+const WHOLE = ['.lr-card', '.lr-community', '.pr-card[style*="width:76px"]', '.af-card', '.cr-card'];
+// Let It Ride writes "·" or "?" into a card that is face down: that card takes the back
+const DOWN = '.lr-card, .lr-community';
 // (`.pr-back` only inside a pick game's slot: Pack Rip has its own `.pr-back`)
 const BACKS = ['.tcp-card.back', '.card > .card-inner > .back', '.pr-slot > .pr-back', '.af-back', '.cr-back'];
 
@@ -97,7 +100,7 @@ const stagesLoaded = new Set();
 const FACE_SEL = FACES.map((f) => f[0]).concat(WHOLE).join(',');
 const BACK_SEL = BACKS.join(',');
 const ANY_SEL = FACE_SEL + ',' + BACK_SEL;
-const RANK = /^(10|[2-9AJQK])$/;
+const RANK = /^(10|[1-9AJQK])$/;
 const SUIT = /^[♠♥♦♣]/;
 
 let art = null; // the loaded drawing code
@@ -133,12 +136,14 @@ function picture(key, small) {
 const smallAt = (el) => el.getBoundingClientRect().width * (window.devicePixelRatio || 1) < SMALL;
 
 function dress(el, key, back) {
-  // a game that rewrites className drops the skin's class: the same card in the same place must be dressed again
-  if (!key || (el.dataset.cs === key && el.classList.contains(back ? 'cs-back' : 'cs-on'))) return;
+  // a game that rewrites className drops the skin's class, and one that rewrites the style attribute (Let It Ride) drops the picture: the same
+  // card in the same place must be dressed again
+  if (!key || (el.dataset.cs === key && el.classList.contains(back ? 'cs-back' : 'cs-on') && el.style.getPropertyValue(back ? '--cs-back' : '--cs-face'))) return;
   el.dataset.cs = key;
   picture(key, smallAt(el)).then((url) => {
     if (!url || el.dataset.cs !== key) return;
     el.style.setProperty(back ? '--cs-back' : '--cs-face', `url(${url})`);
+    el.classList.remove(back ? 'cs-on' : 'cs-back'); // a card that turned over keeps only the side it shows
     el.classList.add(back ? 'cs-back' : 'cs-on');
   });
 }
@@ -186,7 +191,8 @@ function scan(root) {
   for (const el of here(WHOLE.join(','))) {
     const m = (el.textContent || '').trim().match(/^(10|[2-9AJQK])([♠♥♦♣])/);
     if (m) dress(el, keyOf(m[1], m[2]), false);
-    else if (el.classList.contains('cs-on')) { el.classList.remove('cs-on'); delete el.dataset.cs; } // Let It Ride turns a card back into a dot
+    else if (el.matches(DOWN)) dress(el, 'back', true); // Let It Ride turns a card face down again between hands
+    else if (el.classList.contains('cs-on')) { el.classList.remove('cs-on'); delete el.dataset.cs; }
   }
   for (const el of here(BACK_SEL)) dress(el, 'back', true);
 }
@@ -209,8 +215,9 @@ export function startCardSkin() {
     for (const m of list) {
       if (m.type === 'childList') {
         for (const n of m.addedNodes) if (n.nodeType === 1) queue(n);
-        // a card whose text was replaced (Let It Ride writes "K♥" into a card it already has)
-        if (m.target.nodeType === 1 && m.target.matches(FACE_SEL)) queue(m.target);
+        // a card whose text was replaced (Let It Ride writes "K♥" into a card it already has; Card Pair writes into the card's two children)
+        const card = m.target.nodeType === 1 && m.target.closest(FACE_SEL);
+        if (card) queue(card);
       }
     }
   }).observe(document.body, { childList: true, subtree: true });
