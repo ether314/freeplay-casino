@@ -17920,3 +17920,4 @@ TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-c
 
 
 TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).
+- RESULT galileo (2026-12-24): the 11 stale covers retaken; `cover-fresh.py` reports none stale. Run it after any board re-skin, and copy `<keep>/covers/cover-<id>.webp` into `assets/tables/`.
