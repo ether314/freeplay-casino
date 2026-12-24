@@ -19,6 +19,7 @@ const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
 // The game that earns each arcade achievement, so the "Next" line can offer a way to go and play it.
 const PLAYS_AT = { 'whack-30': 'whack', 'whack-100': 'whack', 'stack-10': 'stack', 'stack-25': 'stack', 'match-100': 'memory', 'memory-120': 'memory', 'reaction-500': 'reaction', 'catch-150': 'catch', 'strike-150': 'strike', 'echo-204': 'echo', 'dig-90': 'dig', 'lockpick-80': 'lockpick' };
 const HISTORY_SHOWN = 8; // history rows shown until "Show all"
+const HISTORY_PAGE = 40; // rows "Show all" opens, and how many each "Show older" adds
 const count = (n, one, many = one + 's') => `${n || 0} ${(n || 0) === 1 ? one : many}`;
 // The lifetime counters of each mini-game, each on its own line. A line at zero stays in the page but hidden.
 const CAREER = {
@@ -511,6 +512,7 @@ export function mount(root, ctx) {
   // What the player has chosen on this page outlives its re-renders: the history filter, the two achievement boxes and
   // the two "Show all" lists.
   let filter = 'all'; // chip history filter: all | bet | win | claim
+  let listed = HISTORY_PAGE; // how far back the list reaches
   let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
   let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
   let allAchievements = false;
@@ -738,10 +740,12 @@ export function mount(root, ctx) {
 
   function render() {
     const st = store.getState();
-    const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
+    const matching = store.getHistory().filter((e) => filter === 'all' || e.k === filter);
+    const history = matching.slice(0, listed);
+    const older = Math.min(HISTORY_PAGE, matching.length - history.length); // rows one more press would add
     const days = dailyTotals(store.getHistory());
     const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
-      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'data-k': 'filter-' + id, 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
+      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'data-k': 'filter-' + id, 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; listed = HISTORY_PAGE; render(); } }),
     );
 
     const rows = history.map((e, i) => {
@@ -845,14 +849,20 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
       ...career(st).filter(Boolean),
       heads.history,
-      h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept; the newest 40 are listed, newest first.` : 'Your bets and wins will be listed here.' }),
+      h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept, listed newest first.` : 'Your bets and wins will be listed here.' }),
       balanceLine([...store.getHistory()]) || '',
       dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'When' }), h('th', { scope: 'col', text: 'Move' }), h('th', { scope: 'col', text: 'Where' }), h('th', { scope: 'col', text: 'Amount' }), h('th', { scope: 'col', text: 'Balance after' }))), h('tbody', {}, rows)))
         : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
-      history.length > HISTORY_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-history', 'aria-expanded': String(allHistory), text: allHistory ? 'Show fewer' : `Show all ${history.length} moves`, onclick: () => { allHistory = !allHistory; render(); } }) : '',
+      history.length > HISTORY_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-history', 'aria-expanded': String(allHistory), text: allHistory ? 'Show fewer' : matching.length > history.length ? `Show the newest ${history.length}` : `Show all ${history.length} moves`, onclick: () => { allHistory = !allHistory; if (!allHistory) listed = HISTORY_PAGE; render(); } }) : '',
+      allHistory && older > 0 ? h('button', { class: 'btn btn-ghost pg-more pg-older', 'data-k': 'older-history', text: `Show ${older} older moves`, onclick: () => {
+        listed += HISTORY_PAGE;
+        render();
+        // the last press removes this button: focus moves to the one beside it rather than to the top of the page
+        if (!root.querySelector('.pg-older')) root.querySelector('[data-k="all-history"]')?.focus();
+      } }) : '',
       heads.settings,
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
       h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),

@@ -261,6 +261,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Older chip moves (2026-12-24).** 200 moves were kept and only 40 could be seen. "Show 40 older moves" now reaches all
+  of them. Check: `historyolder`. Also checked, nothing to fix: hammering Start and Play again, Back then Forward
+  mid-round (`hammered`).
 - **Round pictures load when the game opens (2026-12-24).** Gem Dig, Gem Pairs, Stack Tower, Gem Catch and Whack-a-Gem
   fetched a picture the first time it appeared mid-round. `preload()` in `frame.js`. Check: the card checks record each
   round's requests (none, nine games).

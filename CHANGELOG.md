@@ -1,3 +1,7 @@
+## Features lane: older chip moves (2026-12-24)
+
+- Your chip history now goes back as far as it is kept: "Show 40 older moves" under the list, up to 200.
+
 ## Features lane: mini-game pictures ready (2026-12-24)
 
 - Gems, slabs and cards are ready when a mini-game opens, so none appears blank in the middle of a round on a slow connection.

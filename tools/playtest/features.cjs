@@ -3435,6 +3435,61 @@ const scenarios = {
     }
   },
 
+  async hammered(t) {
+    // Start and Play again pressed over and over, and Back then Forward mid-round, record one play for each round finished
+    // and none for a round left.
+    const plays = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1') || '{}').arcade?.counts?.strike || 0);
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/');
+    await page.evaluate(() => { location.hash = '#/strike'; });
+    await page.waitForSelector('.mg-overlay .btn-primary');
+    const hammer = () => page.evaluate(() => { const b = document.querySelector('.mg-overlay .btn-primary'); for (let i = 0; i < 6; i++) b.click(); });
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    await hammer();
+    await page.waitForTimeout(START_GUARD);
+    await swing(2);
+    await page.goBack();
+    await page.waitForTimeout(300);
+    await page.goForward();
+    await page.waitForSelector('.mg-overlay .btn-primary');
+    await page.waitForTimeout(2500);
+    t.check('leaving mid-round records nothing, and the game is back at its start card', (await plays(page)) === 0 && (await page.locator('.hs-gauge[data-live="1"]').count()) === 0, String(await plays(page)));
+    await hammer();
+    await page.waitForTimeout(START_GUARD);
+    await swing(5);
+    await finished(page, 15000);
+    t.check('one round after six presses of Start records one play', (await plays(page)) === 1, String(await plays(page)));
+    await page.waitForTimeout(START_GUARD);
+    await hammer();
+    await page.waitForTimeout(START_GUARD);
+    t.check('six presses of Play again start one round', (await plays(page)) === 1 && (await page.locator('.mg-time').textContent()).startsWith('1 '), await page.locator('.mg-time').textContent());
+    await swing(5);
+    await finished(page, 15000);
+    t.check('and it records one more play', (await plays(page)) === 2, String(await plays(page)));
+  },
+
+  async historyolder(t) {
+    // All 200 kept moves can be reached: 8, then 40, then 40 more at a time; Show fewer goes back to the start.
+    const history = Array.from({ length: 200 }, (_, i) => ({ t: Date.UTC(2026, 2, 1) + i * 60000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 9000 + i }));
+    const page = await t.page({ seed: { history }, width: 320 });
+    await open(page, t.base, '#/progress');
+    const shown = () => page.locator('.pg-history tbody tr:not([hidden])').count();
+    const more = page.locator('[data-k="all-history"]');
+    const older = page.locator('.pg-older');
+    t.check('8 rows, and no older button yet', (await shown()) === 8 && (await older.count()) === 0 && (await more.textContent()) === 'Show the newest 40', await more.textContent());
+    await more.click();
+    t.check('then 40, with 40 older on offer', (await shown()) === 40 && (await older.textContent()) === 'Show 40 older moves', String(await shown()));
+    for (let i = 0; i < 4; i++) { await older.press('Enter'); await page.waitForTimeout(50); }
+    t.check('four presses reach all 200, and the button goes', (await shown()) === 200 && (await older.count()) === 0, String(await shown()));
+    t.check('focus stays by the list', await page.evaluate(() => document.activeElement?.dataset?.k === 'all-history'));
+    await more.click();
+    await more.click();
+    t.check('Show fewer goes back to the start', (await shown()) === 40 && (await older.count()) === 1, String(await shown()));
+    await older.click();
+    await page.locator('[data-k="filter-win"]').click();
+    t.check('a filter starts again at its newest 40', (await shown()) === 40 && (await older.textContent()) === 'Show 40 older moves', String(await shown()));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
