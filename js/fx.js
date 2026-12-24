@@ -640,6 +640,18 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
 
+// ---- reward pop-ups carry the picture their reward has elsewhere (css/toast-art.css): told apart by their wording ----
+function toastArt(text) {
+  const xp = Number(/^Achievement unlocked.*\+(\d+) XP/.exec(text)?.[1]);
+  if (xp) return xp >= 50 ? 'gold' : xp >= 25 ? 'silver' : 'bronze'; // the progress page's medal for that achievement
+  const level = Number(/^Level (\d+) ·/.exec(text)?.[1]);
+  if (level) return `rank-${[40, 30, 20, 15, 10, 8, 5, 3, 1].find((r) => level >= r)}`; // the coin of the rank reached
+  if (/^\+\d+ XP for /.test(text)) return 'rosette';
+  if (/^\+\d+ XP daily bonus/.test(text)) return 'gift';
+  if (/^The chest held /.test(text)) return 'chest';
+  return / in tokens$/.test(text) ? 'pouch' : null;
+}
+
 // ---- achievement unlocks: a chime and a few sparkles over the toast that announces one ----
 // The achievement watcher shows the toast; this only listens for it, so nothing in features/ changes. Quiet toasts
 // (the player's setting) produce no toast, so they make no sound either.
@@ -648,9 +660,9 @@ new MutationObserver((records) => {
   for (const r of records) {
     for (const node of r.addedNodes) {
       if (node.nodeType !== 1 || !node.classList?.contains('toast')) continue;
+      const art = toastArt(node.textContent || '');
+      if (art) node.classList.add('toast-art', `ta-${art}`);
       if (!/^Achievement unlocked/.test(node.textContent || '')) continue;
-      const xp = Number(/\+(\d+) XP/.exec(node.textContent)?.[1] || 0); // the medal the progress page gives this achievement (css/chestskin.css)
-      node.classList.add('toast-medal', ...(xp >= 50 ? ['gold'] : xp >= 25 ? ['silver'] : []));
       // achievements that unlock together chime once: each toast still sparkles
       if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', 4);
       lastUnlockChimeAt = performance.now();

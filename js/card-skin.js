@@ -75,6 +75,7 @@ const STAGES = [
   ['.tf-board, .scx-board, .tdg-board, .sp-board, .bf-grid, .lwk-cell', 'css/tileartskin.css'], // rendered pieces on six tile games (css/tileartskin.css)
   ['.cp-board, .pfl-board, .crx-tile, .mr-tile, .dml-end', 'css/shapegemskin.css'], // cut stones for the shape pieces of five tile games (css/shapegemskin.css)
   ['.dm-row, .md-row, .dice-track', 'css/plaqueskin.css'], // ivory dominoes, casino plaques, Dice Roll's brass rail (css/plaqueskin.css)
+  ['.game, .mg, .pg-page, .pg-strip, .claim, .toast', 'css/toast-art.css'], // the pictures on reward pop-ups, fetched before any round
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)

@@ -18065,3 +18065,5 @@ DONE session 1: Mirror Maze's mirrors (tools/assets/maze-mirrors.py, css/mirrors
 
 TAKEN session 1 (2026-12-24): the step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip as lacquer tabs.
 DONE session 1: the step pills (css/lampskin.css).
+CHECKED 2026-12-24 (bold-lovelace): the gem-rush FOUND item above is closed. gem-rush-machine.cjs passes every line; gem-rush-tile-crest.cjs no longer exists. No art was lost.
+RESULT (item 12, extended): the other reward pop-ups carry pictures too. tools/assets/toast-art.py (was toast-medals.py) packs 16 pictures into css/toast-art.css, loaded with a game screen; the medals left css/chestskin.css.
