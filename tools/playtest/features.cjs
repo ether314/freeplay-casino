@@ -4003,6 +4003,45 @@ const scenarios = {
     t.check('with one place, there is nothing to pick', (await one.getByLabel('Where').count()) === 0);
   },
 
+  async importmidround(t) {
+    // A file imported in another tab while a round runs: the round's result lands on top of what was imported.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    for (let i = 0; i < 2; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    const imported = await other.evaluate(async () => {
+      const s = await import('/js/store.js');
+      const file = { ...s.exportProgress(), xp: 1000, arcade: { best: { whack: 40 }, plays: 7, counts: { whack: 7 }, recent: { whack: [40] }, xp: 70 } };
+      const r = s.importProgress(file);
+      return { ok: r.ok, xp: s.getState().xp };
+    });
+    await page.bringToFront();
+    for (let i = 0; i < 3; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+    await finished(page, 15000);
+    const after = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')));
+    const score = parseInt(await page.locator('.mg-score').textContent(), 10);
+    t.check('both are kept: the imported records and the round just played', imported.ok && after.xp > 1000 && after.arcade.best.whack === 40 && after.arcade.best.strike === score && after.arcade.counts.strike === 1 && after.arcade.counts.whack === 7 && after.arcade.plays === 8, JSON.stringify({ imported, xp: after.xp, arcade: after.arcade, score }));
+  },
+
+  async stackclick(t) {
+    // Only the primary button drops a slab: a right click (or a middle one) for a menu leaves the tower as it is.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/stack');
+    await start(page);
+    await page.waitForTimeout(300);
+    const count = () => page.locator('.st-block').count();
+    const before = await count();
+    await page.locator('.mg-stage').click({ button: 'right' });
+    await page.locator('.mg-stage').click({ button: 'middle' });
+    await page.waitForTimeout(300);
+    const after = await count();
+    await page.locator('.mg-stage').click();
+    await page.waitForTimeout(300);
+    t.check('right and middle clicks drop nothing; a left click drops', after === before && (await count()) > before, JSON.stringify({ before, after, then: await count() }));
+  },
+
   async breakarcade(t) {
     // A break closes the whole floor: every free mini-game says so at Start and plays nothing. Your numbers stays open.
     const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });
