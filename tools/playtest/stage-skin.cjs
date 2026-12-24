@@ -161,6 +161,17 @@ server.listen(0, async () => {
   }
   ok('shut the box: the tiles are rendered wood');
 
+  // Shut the Box and Yacht sit in the rendered walnut box (css/diceboxskin.css)
+  for (const [route, sel] of [['shutbox', '.sbx-stage'], ['shutboxboost', '.sbx-stage'], ['yacht', '.yht-stage'], ['yachtboost', '.yht-stage']]) {
+    const page = await open(route);
+    await page.waitForFunction((q) => getComputedStyle(document.querySelector(q)).borderImageSource.includes('dicebox.webp'), sel, { timeout: 5000 }).catch(() => fail(`${route}: no walnut box`));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/table/dicebox.webp'] !== 200) fail(`${route}: assets/table/dicebox.webp came back ${page.hits['/assets/table/dicebox.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('shut the box and yacht: the walnut box');
+
   // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
   // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.
   for (const route of ['crash', 'crashboost']) {

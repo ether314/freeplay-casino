@@ -1,0 +1,4 @@
+/* The walnut dice box round Shut the Box and Yacht (art lane, 2026-12-24; assets/table/dicebox.webp, tools/assets/dice-box.py): a crowned wall,
+   a brass bead at the cloth, screwed brass plates on the corners. Drawn over the games' plain border and a little into their padding, so nothing
+   moves. Loaded on demand by js/card-skin.js. */
+html body :is(.sbx-stage, .yht-stage) { border-radius: 12px; border-color: transparent; border-image: url('../assets/table/dicebox.webp') 96 / 15px / 0 round; }
