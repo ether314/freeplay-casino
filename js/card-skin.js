@@ -59,7 +59,7 @@ const STAGES = [
   ['.cr-row', 'css/gemcutskin.css'], // Color Runs' cut gems (css/gemcutskin.css)
   ['.kn-screen', 'css/kenoblowerskin.css'], // the ball blower beside the Keno board on a wide screen (css/kenoblowerskin.css)
   ['.bg-card', 'css/bingocageskin.css'], // the brass bingo cage beside the card on a wide screen (css/bingocageskin.css)
-  ['.sg2-move, .cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band, .sbx-pay, .yht-pay', 'css/lampskin.css'], // the box that has just paid, lit like a lamp (css/lampskin.css)
+  ['.br-bar, .elv-rider, .wjg-pill, .bf-pill, .sg2-move, .cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band, .sbx-pay, .yht-pay', 'css/lampskin.css'], // the box that has just paid, lit like a lamp (css/lampskin.css)
   ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)
   ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt, .hl-row', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)

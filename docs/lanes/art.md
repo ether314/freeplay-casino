@@ -18062,3 +18062,4 @@ TAKEN session 1 (2026-12-24): Mirror Maze's mirrors (the OPEN item above): silve
 DONE session 1: Mirror Maze's mirrors (tools/assets/maze-mirrors.py, css/mirrorskin.css; the OPEN item above).
 
 TAKEN session 1 (2026-12-24): the step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip as lacquer tabs.
+DONE session 1: the step pills (css/lampskin.css).
