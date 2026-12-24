@@ -9,6 +9,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const GAMES = path.join(ROOT, 'js', 'games');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' };
 
+const DICE_GAMES = 'coupondice dicedifference dicehands diceorder evenoddsplit gapdice ladderrungs lowdrop luckypairs mirrordice oddone pairingdice ropeslides rundice secondhigh spreaddice sumedge'.split(' ');
+
 const failures = [];
 const check = (ok, what) => { if (!ok) failures.push(what); };
 
@@ -18,7 +20,13 @@ for (const file of fs.readdirSync(GAMES).filter((f) => f.endsWith('.js') && f !=
   lines.forEach((line, i) => {
     if (line.includes("'dice-message lose'")) check(!lines.slice(Math.max(0, i - 2), i + 1).join('\n').includes("sfx('click')"), `${file}:${i + 1} a lost round clicks`);
   });
-  check(!/show\(i, dice\[i\]\);\s*sfx\('click'\)/.test(src), `${file} clicks for each die or coin it shows`);
+}
+
+// the dice and coin games never click for a die or coin they show (card, ball and tile draws are not covered here)
+for (const game of [...DICE_GAMES, 'headsrow']) {
+  const src = fs.readFileSync(path.join(GAMES, game + '.js'), 'utf8');
+  check(!/show\(i, dice\[i\]\);\s*sfx\('click'\)/.test(src), `${game} clicks for each die or coin it shows`);
+  check(src.includes(game === 'headsrow' ? "sfx('coin')" : "sfx('dice')"), `${game} has no effect of its own for the throw`);
 }
 
 const server = http.createServer((req, res) => {
