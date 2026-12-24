@@ -123,7 +123,7 @@ server.listen(0, async () => {
     const loaded = await sheets(page);
     if (!loaded.includes('feltskin')) fail(`${route}: css/feltskin.css was not loaded (${loaded.join(',') || 'none'})`);
     const r = await page.evaluate(() => {
-      const el = document.querySelector('.felt') || document.querySelector('.hl-row, .lr-table');
+      const el = document.querySelector('.felt') || document.querySelector('.hl-row');
       if (!el) return null;
       const s = getComputedStyle(el);
       return { cls: el.className, img: s.backgroundImage, rail: s.borderImageSource };
@@ -171,6 +171,17 @@ server.listen(0, async () => {
     await page.close();
   }
   ok('shut the box and yacht: the walnut box');
+
+  // Lucky Numbers plays with the rendered balls (css/lotteryskin.css)
+  {
+    const page = await open('lottery');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.lt-num'), '::before').backgroundImage.includes('pieces/lotto-white.webp'), null, { timeout: 5000 }).catch(() => fail('lottery: the numbers are not rendered balls'));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/lotto-white.webp'] !== 200) fail(`lottery: assets/pieces/lotto-white.webp came back ${page.hits['/assets/pieces/lotto-white.webp']}`);
+    if (page.errs.length) fail(`lottery: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('lottery: rendered balls');
 
   // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
   // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.

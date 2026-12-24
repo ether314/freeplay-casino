@@ -1,3 +1,7 @@
+## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
+
+- The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
+
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
