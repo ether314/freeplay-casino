@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
 import { spriteCanvas } from '../ball-sprite.js';
+import { chipBurst } from '../fx.js';
 
 const W = 360;
 const H = 540;
@@ -25,6 +26,9 @@ const piece = (name) => Object.assign(new Image(), { src: `assets/pieces/${name}
 const PLATE_PIC = piece('pusher-plate');
 const SHELF_PIC = piece('pusher-shelf');
 const loaded = (img) => img.complete && img.naturalWidth > 0;
+const BIG_DROP = 3; // this many coins pushed off within one window is a big drop
+const DROP_WINDOW_MS = 600; // coins that fall this close together count as one drop
+const CELEBRATE_GAP_MS = 1500; // a burst and plaque never stack: at most one this often
 
 export function mount(root) {
   let M = null;
@@ -42,12 +46,17 @@ export function mount(root) {
   let hoverX = W / 2;
   let flashes = []; // short gold flashes where a coin falls into the tray
   const offSpace = onSpace(() => dropAt(hoverX));
+  let dropRun = { n: 0, at: -Infinity, shown: false }; // coins pushed off in the current window
+  let lastCelebrateAt = -Infinity;
+  let plaqueTimer = 0;
 
   const canvas = h('canvas', { class: 'gs-canvas', width: W, height: H, role: 'img', 'aria-label': 'Coin Pusher play area. Tap the shelf to drop a coin.' });
   const g = canvas.getContext('2d');
   const countEl = h('span', { class: 'gs-score', text: '0' });
   const shelfEl = h('span', { class: 'gs-best', text: 'on the shelf: 0' });
   const message = h('div', { class: 'dice-message', text: 'Loading the physics…' });
+  const tray = h('span', { class: 'cp-tray', 'aria-hidden': 'true' }); // where the coins fall in: the burst starts here
+  const plaque = h('div', { class: 'cp-plaque', 'aria-hidden': 'true' });
   const resetBtn = h('button', { class: 'btn btn-ghost', type: 'button', text: 'Clear the shelf', onclick: () => clearShelf() });
   const dropBtn = h('button', { class: 'btn btn-primary big', type: 'button', text: 'Drop a coin', disabled: true, onclick: () => dropAt(hoverX) });
 
@@ -97,6 +106,23 @@ export function mount(root) {
     message.textContent = 'The shelf is clear. Keep tapping.';
   }
 
+  // A big drop: a burst from the tray and a short "N coins!" plaque. It fires once per run of coins, and never within
+  // CELEBRATE_GAP_MS of the last one, so the view does not stack.
+  function noteDrop(got) {
+    const now = performance.now();
+    if (now - dropRun.at > DROP_WINDOW_MS) dropRun = { n: 0, at: now, shown: false };
+    dropRun.n += got;
+    dropRun.at = now;
+    if (dropRun.n < BIG_DROP || dropRun.shown || now - lastCelebrateAt < CELEBRATE_GAP_MS) return;
+    dropRun.shown = true;
+    lastCelebrateAt = now;
+    chipBurst(tray, 12);
+    plaque.textContent = `${dropRun.n} coins!`;
+    plaque.classList.add('show');
+    clearTimeout(plaqueTimer);
+    plaqueTimer = setTimeout(() => plaque.classList.remove('show'), 1200);
+  }
+
   function updateCounts() {
     countEl.textContent = String(pushed);
     shelfEl.textContent = `on the shelf: ${coins.length}`;
@@ -126,6 +152,7 @@ export function mount(root) {
     if (got) {
       pushed += got;
       sfx(got >= 3 ? 'coins' : 'coin', got);
+      noteDrop(got);
       updateCounts();
     }
   }
@@ -295,7 +322,7 @@ export function mount(root) {
       { class: 'game coinpusher' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Coin Pusher' }), h('span', { class: 'muted small', text: 'Free play · no tokens' })),
       h('div', { class: 'gs-hud' }, h('div', { class: 'gs-stat' }, h('span', { class: 'label', text: 'PUSHED OFF' }), countEl), shelfEl),
-      h('div', { class: 'gs-screen' }, canvas),
+      h('div', { class: 'gs-screen' }, canvas, tray, plaque),
       message,
       h('div', { class: 'gs-actions' }, dropBtn, resetBtn),
       h('p', { class: 'hint', text: 'Tap the shelf to drop a coin where you want it. The plate pushes coins off the front edge. Nothing here uses tokens or pays out: it is just for fun.' }),
@@ -323,6 +350,7 @@ export function mount(root) {
     unmount() {
       alive = false;
       cancelAnimationFrame(raf);
+      clearTimeout(plaqueTimer);
       offSpace();
       if (M && engine) M.Engine.clear(engine);
     },
