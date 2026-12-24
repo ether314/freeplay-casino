@@ -1,3 +1,7 @@
+## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
+
+After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.
+
 ## Games lane: Deal stays on screen on a small sideways phone (2026-12-24)
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.

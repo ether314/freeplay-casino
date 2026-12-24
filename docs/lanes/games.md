@@ -921,4 +921,7 @@ covered the board).
 (47) DONE, all clean: 238 `simulate-*.mjs` pass; return-text (header, Paytable, lobby), name, title, dialog-widow and focus-return checks: 0.
 (48) DONE, no fault: `leave-check --announce` (new): 481 games put the outcome into a live region that was there before the deal, none
 chatty; 18 free mini-games take no stake.
-Next: (49) keyboard play: after Enter on the main button, is focus still in the game when the round ends?
+(49) DONE: `leave-check --focus` (new): Hi-Lo and Scratch (and Boosts) dropped keyboard focus because they hide their button; fixed
+in `js/ui.js`. 478 KEPT; roulette needs chips again and packrip waits on its card dialog, so neither is driven this way. Whole-lobby
+smoke and `money-edges` pass.
+Next: (50) the same keyboard round in Roulette and Pack Rip by hand: chips by keyboard, and focus after the card dialog closes.
