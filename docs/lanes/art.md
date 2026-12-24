@@ -17916,3 +17916,5 @@ RESULT: shipped. tools/assets/bet-stack.py rewrites every assets/machine/coin-st
 DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcardskin.css).
 
 TAKEN session 1 (2026-12-24): the Calm/Wild risk toggles on every game that has them (rendered lacquer plaques).
+2. TAKEN bold-lovelace: Gem Pairs' stage is bare velvet: lay the rendered coins, bar and gems round the card grid. Check: backdrop-ladders.py --check, screenshots at 390 and 1280.
+RESULT: shipped. tools/assets/pairs-stage-tray.py writes its own master (assets/pairs/bg-pairs-stage-2400.png); the pairs-stage ladder reads that. Slightly out of focus on purpose: sharp pieces cost 3x the bytes at the 42 dB floor. Seven copies, 276 KB in all (15 to 63 KB each); --check exits 0.
