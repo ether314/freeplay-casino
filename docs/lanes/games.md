@@ -918,4 +918,7 @@ with a generic margin rule pushed about 100 other games off by 2 to 4 px: the fu
 (45) DONE, no change: `--narrow` 481 FITS + 18 NOBET; `--meddle` 467 LOCKED, 13 SAME, 18 NOBET, 1 DIFF (crashboost cash-out timing, as before).
 (46) DONE, no change: at 375x667 only Keno's Play is below the first screen (with its Boost), which UI-W336 decided (a pinned bar
 covered the board).
-Next: (47) run every `simulate-*.mjs` and the return/name/title/dialog text checks again (running).
+(47) DONE, all clean: 238 `simulate-*.mjs` pass; return-text (header, Paytable, lobby), name, title, dialog-widow and focus-return checks: 0.
+(48) DONE, no fault: `leave-check --announce` (new): 481 games put the outcome into a live region that was there before the deal, none
+chatty; 18 free mini-games take no stake.
+Next: (49) keyboard play: after Enter on the main button, is focus still in the game when the round ends?
