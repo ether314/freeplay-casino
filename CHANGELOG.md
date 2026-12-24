@@ -1,3 +1,7 @@
+## Games lane: one board where there were stacked dark strips (2026-12-24)
+
+In about 30 games the pick buttons and the dice, coins or cards under them each sat on a dark strip of their own, with notched edges. They now share one board. Let It Ride and Edge Walk also center their note under the board.
+
 ## Games lane: tidier picker rows on wide screens (2026-12-24)
 
 On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
