@@ -59,7 +59,7 @@ const STAGES = [
   ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .bds-svg, .nh-svg, .tm-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile', 'css/glossskin.css'],
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
   ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)
-  ['.pickthree .ck-num, .pickthreeboost .ck-num', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
+  ['.pickthree .ck-num, .pickthreeboost .ck-num, .lottery .lt-draw', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
   ['.tgw-track', 'css/tugskin.css'], // Tug of War: a rendered rope and flag (css/tugskin.css)
   ['.rg-ring', 'css/dialskin.css'], // Ring Echo and Compass Pick: the Money Wheel's rendered brass rim (css/dialskin.css)
   ['.cp2-compass', 'css/dialskin.css'],
