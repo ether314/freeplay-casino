@@ -2,6 +2,10 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: rendered covers for Roulette, Plinko and Crash (2026-12-24)
+
+- The lobby cards for European Roulette and Crash (and their Boosts) were screenshots in a gold frame, and Plinko's was a small board on flat rays. All are now full rendered scenes: the game's own roulette wheel on green felt with stacked chips, a peg board with balls falling into its pockets, and a rocket climbing its curve through a night sky (`tools/assets/flagship-covers.py`; 11 to 34 KB each).
+
 ## Art lane: rendered covers for Gem Rush, Gem Rush 3D and Vault Rush (2026-12-24)
 
 - The three flagship slots have full 3D covers in the lobby: a crown on a hoard of gold coins and cut stones, a slot window with three real reel

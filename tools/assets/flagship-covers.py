@@ -9,6 +9,7 @@
 #   python3 tools/assets/flagship-covers.py --strips DIR   (once, before the gem3d render)
 #   blender -b -P tools/assets/flagship-covers.py -- --out DIR --scene gemrush [--samples 128] [--width 900]   (one run per scene)
 #   python3 tools/assets/flagship-covers.py --finish DIR     writes assets/machine/tile-{gem-rush,gem3d,vault}-cover-{200,400,600}.webp
+#                                                             and assets/tables/cover-{roulette,plinko,crash}.webp (510 by 312)
 import importlib.util
 import json
 import math
@@ -25,8 +26,8 @@ def opt(name, default):
     return argv[argv.index(name) + 1] if name in argv else default
 
 
-SCENES = {"gemrush": "tile-gem-rush-cover", "gem3d": "tile-gem3d-cover", "vault": "tile-vault-cover", "roulette": "tile-roulette-cover",
-          "plinko": "tile-plinko-cover", "crash": "tile-crash-cover"}
+SCENES = {"gemrush": "tile-gem-rush-cover", "gem3d": "tile-gem3d-cover", "vault": "tile-vault-cover"}
+TABLE_SCENES = ("roulette", "plinko", "crash")  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
 SIZES = (200, 400, 600)
 ASPECT = 600 / 368
 ORDERS = (("diamond", "ruby", "crown", "seven", "emerald", "star", "amethyst", "bars"),
@@ -71,7 +72,7 @@ if "--finish" in argv:
             pts.append((x + c * reach, y + s * reach))
         ImageDraw.Draw(layer).polygon(pts, fill=(255, 255, 255, alpha))
 
-    for scene, name in SCENES.items():
+    for scene in list(SCENES) + list(TABLE_SCENES):
         path = os.path.join(src, scene + ".png")
         if not os.path.exists(path):
             continue
@@ -88,8 +89,13 @@ if "--finish" in argv:
             for x, y, r, a in json.load(f):
                 sparkle(stars, x * w, y * h, r * w, a)
         im.alpha_composite(stars)
+        if scene in TABLE_SCENES:
+            out = os.path.join(ROOT, "assets", "tables", f"cover-{scene}.webp")
+            im.convert("RGB").resize((510, 312), Image.LANCZOS).save(out, "WEBP", quality=88, method=6, use_sharp_yuv=True)
+            print(out, os.path.getsize(out), "bytes")
+            continue
         for width in SIZES:
-            out = os.path.join(ROOT, "assets", "machine", f"{name}-{width}.webp")
+            out = os.path.join(ROOT, "assets", "machine", f"{SCENES[scene]}-{width}.webp")
             small = im.convert("RGB").resize((width, round(width / ASPECT)), Image.LANCZOS)
             small.save(out, "WEBP", quality=82 if width > 200 else 90, method=6, use_sharp_yuv=True)
             print(out, small.size, os.path.getsize(out), "bytes")

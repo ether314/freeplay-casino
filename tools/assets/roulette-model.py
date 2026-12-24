@@ -1,15 +1,15 @@
 # The roulette wheel, modeled once in Blender (art lane, 2026-12-22, the owner: "use blender to make the assets hyper realistic for the casino like
-# roulette wheel, dice and other assets"). One model gives the lobby picture (tools/assets/flagship-covers.py, scene roulette) and the game's live 3D wheel
-# (js/wheel3d.js), so they are the same wheel:
+# roulette wheel, dice and other assets"). One model gives the lobby picture and the game's live 3D wheel (js/wheel3d.js), so they are the same wheel:
 #
 #   assets/roulette/wheel.json         the wheel's shape: lathe profiles (radius, height) with the shading Blender bakes into each point, and the sizes
 #                                      of the frets, deflectors and turret arms. The game rebuilds the meshes from it, so no model file is downloaded.
 #   assets/roulette/wheel-rotor.webp   the rotor seen from above: numbered ring, pockets and the sunburst veneer cone (text set by Blender)
 #   assets/roulette/wheel-studio.webp  the room the lacquer and metal reflect (an equirectangular Cycles render, stored two stops down)
+#   assets/machine/roulette-wheel.png  the lobby tile: a Cycles render of the same wheel, 576 px, transparent (its webp copies: roulette-wheel-*.py)
 # The bowl's wood is assets/roulette/bowl.webp (tools/assets/roulette-stage.py), which the betting board's rail already loads.
 #
 # Run from the repo root (Blender 4.0, apt: blender, plus python3-numpy; needs cwebp):
-#   blender -b --python tools/assets/roulette-model.py -- [--only shape,rotor,studio] [--samples 96] [--ss 2]
+#   blender -b --python tools/assets/roulette-model.py -- [--only shape,rotor,studio,tile] [--tile PATH] [--samples 96] [--ss 2]
 # Deterministic: the noise comes from a fixed seed.
 import json
 import math
@@ -31,7 +31,8 @@ def opt(name, default):
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 OUT = os.path.join(ROOT, 'assets', 'roulette')
-ONLY = set(opt('--only', 'shape,rotor,studio').split(','))
+TILE = os.path.abspath(opt('--tile', os.path.join(ROOT, 'assets', 'machine', 'roulette-wheel.png')))
+ONLY = set(opt('--only', 'shape,rotor,studio,tile').split(','))
 SAMPLES = int(opt('--samples', '96'))
 SS = int(opt('--ss', '2'))
 TMP = tempfile.mkdtemp(prefix='wheel-')
@@ -519,6 +520,48 @@ def dressed_wheel(rotor_png):
     return s
 
 
+def tile_picture(rotor_png, out_png):
+    s = dressed_wheel(rotor_png)
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, -0.455))
+    floor = bpy.context.object
+    floor.is_shadow_catcher = True
+    floor.visible_glossy = floor.visible_diffuse = False  # it only takes the shadow: seen in the lacquer it turned the outer wall pale
+
+    def area(name, loc, size, energy, color):
+        data = bpy.data.lights.new(name, 'AREA')
+        data.size, data.energy, data.color = size, energy, color
+        o = link(bpy.data.objects.new(name, data))
+        o.location = loc
+        o.rotation_euler = (-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        o.visible_camera = False
+
+    area('key', (-6.0, -3.0, 8.0), 3.0, 560, (1.0, 0.93, 0.80))
+    area('fill', (7.0, -5.0, 4.0), 6.0, 160, (0.82, 0.90, 1.0))
+    cam_data = bpy.data.cameras.new('cam')
+    cam_data.angle = math.radians(35.6)
+    cam = link(bpy.data.objects.new('cam', cam_data))
+    cam.location = (0.0, -8.4, 12.2)
+    cam.rotation_euler = (Vector((0.0, -0.22, -0.05)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    s.camera = cam
+    s.cycles.samples = SAMPLES
+    s.cycles.sample_clamp_indirect = 6
+    s.cycles.max_bounces = 8
+    s.render.film_transparent = True
+    s.view_settings.view_transform = 'Filmic'
+    s.view_settings.look = 'Medium High Contrast'
+    s.view_settings.exposure = 0.25
+    s.render.resolution_x = s.render.resolution_y = 576 * SS
+    s.render.image_settings.file_format = 'PNG'
+    s.render.image_settings.color_mode = 'RGBA'
+    s.render.filepath = os.path.join(TMP, 'tile.png')
+    bpy.ops.render.render(write_still=True)
+    img = bpy.data.images.load(s.render.filepath)
+    img.scale(576, 576)
+    img.filepath_raw = out_png
+    img.file_format = 'PNG'
+    img.save()
+
+
 def cwebp(src, dst, *args):
     subprocess.run(['cwebp', '-quiet', *args, src, '-o', dst], check=True)
     print('wrote', os.path.relpath(dst, ROOT), os.path.getsize(dst), 'bytes')
@@ -530,7 +573,7 @@ def main():
     if 'shape' in ONLY:
         bake_shape(os.path.join(OUT, 'wheel.json'))
         print('wrote assets/roulette/wheel.json', os.path.getsize(os.path.join(OUT, 'wheel.json')), 'bytes')
-    if 'rotor' in ONLY:
+    if 'rotor' in ONLY or 'tile' in ONLY:
         rotor_atlas(rotor_png)
     if 'rotor' in ONLY:
         cwebp(rotor_png, os.path.join(OUT, 'wheel-rotor.webp'), '-q', '82', '-sharp_yuv', '-m', '6', '-resize', '768', '768')  # about 1:1 on a 3x phone
@@ -538,6 +581,9 @@ def main():
         p = os.path.join(TMP, 'studio.png')
         studio_map(p)
         cwebp(p, os.path.join(OUT, 'wheel-studio.webp'), '-q', '90', '-m', '6')
+    if 'tile' in ONLY:
+        tile_picture(rotor_png, TILE)
+        print('wrote', TILE, os.path.getsize(TILE), 'bytes')
 
 
 if __name__ == '__main__':
