@@ -24,6 +24,10 @@
 //                appears on the game's screen or in its Paytable, as "N×" or "N to 1". LISTED, OVERSTATED (a shown multiple is more than was paid), UNSTATED (no pay on the screen or in the Paytable
 //                before the first bet), else UNLISTED with the unexplained multiples: read
 //                by hand (two bets or several lines add up to a multiple no table lists). NOBET, NOWIN. Exit 1 on OVERSTATED, UNSTATED or ERROR.
+//   --table      with --listed: each paying round must be a value of the table this route and mode should pay: PAYS, BOOST_PAYS,
+//                WILD_PAYS or BOOST_WILD_PAYS, else PAY, MULTIPLES, MULTIPLE, VALUES or PRIZES with the same prefixes (ONTABLE,
+//                OFFTABLE, NOTABLE where the game has no such table, SUMS where a round adds several wins). Exit 1 on OFFTABLE.
+//   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
 // LOST line on them by hand.
@@ -37,6 +41,8 @@ for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].
 const JOBS = Math.max(1, Number(opt.jobs || 4));
 const SEEDS = Math.max(1, Number(opt.seeds || 16));
 const START = 100000000; // hundredths: a wallet large enough that no bet is refused, the long search included
+// games whose rounds add several wins (cascades): --table cannot hold one round to one value of their table
+const SUMS = new Set(['clusterpop', 'gumdropfalls', 'lucky5']);
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -91,6 +97,11 @@ async function open(browser, base, id, seed, reduced) {
   await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(reduced ? 150 : 400);
   await page.evaluate(HELPERS);
+  // --wild: many games have a second pay table behind a Calm/Wild switch; nothing else here ever plays it
+  if (opt.wild) {
+    const on = await page.evaluate(() => { const b = document.querySelector('main .game [data-risk="wild"]'); b?.click(); return b?.getAttribute('aria-checked') === 'true'; });
+    if (!on) await page.evaluate(() => { window.__nowild = true; });
+  }
   return { ctx, page, errors };
 }
 
@@ -401,6 +412,43 @@ async function listedCheck(browser, base, id) {
       if (back > 0 && d.stake > 0 && back !== d.stake) { paying++; const x = Math.round((back / d.stake) * 100) / 100; if (!paid.has(x)) paid.set(x, seed); rounds.push({ x, back, stake: d.stake, seed }); }
     }
     if (!paid.size) return { id, verdict: 'NOWIN' };
+    // --table: every paying round must be a value of the one table this route and mode should use (BOOST_WILD_PAYS for a Boost in Wild)
+    if (opt.table) {
+      // a round of these adds several wins together, so no single value of the table can be asked of it
+      if (SUMS.has(id.replace(/boost$/, ''))) return { id, verdict: 'SUMS' };
+      const prefix = (id.endsWith('boost') ? 'BOOST_' : '') + (opt.wild ? 'WILD_' : '');
+      const found = await page.evaluate(async ({ name, prefix, wild }) => {
+        let m;
+        try { m = await import(`./js/games/${name}-math.js`); } catch { return null; }
+        const out = [];
+        const walk = (x) => { if (typeof x === 'number') out.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
+        // Multiplier Duo pays a prize times a multiplier; Ring Echo pays the landing slot plus half of each neighbor
+        if (name === 'multiplierduo') {
+          const t = wild ? m[prefix.slice(0, -1)] : { prizes: m[`${prefix}PRIZES`], mults: m.MULTS };
+          for (const p of t.prizes) for (const x of t.mults) out.push(p * x);
+          return { key: `${prefix}prizes × mults`, values: [...new Set(out)], toOne: false };
+        }
+        if (name === 'ringecho') {
+          const t = m[`${prefix}VALUES`];
+          return { key: `${prefix}VALUES with echoes`, values: t.map((_, i) => m.multipleAt(i, t)), toOne: false };
+        }
+        const key = (wild ? ['PAYS', 'VALUES'] : ['PAYS', 'PAY', 'MULTIPLES', 'MULTIPLE', 'VALUES', 'PRIZES']).map((n) => prefix + n).find((k) => m[k] !== undefined);
+        if (!key) return null;
+        walk(m[key]);
+        // Nudge also pays pairs, a star in Star Double doubles the line, and a Dragon Tiger tie returns half
+        if (name === 'nudge') walk(m[key.replace('PAY', 'PAIR')]);
+        if (name === 'stardouble') out.push(...out.map((v) => v * 2));
+        const also = name === 'dragontiger' ? [0.5] : [];
+        // tables not named PAYS are written either as what comes back or as "N to 1": both readings count
+        return out.length ? { key, values: out, toOne: !key.endsWith('PAYS'), also } : null;
+      }, { name: id.replace(/boost$/, ''), prefix, wild: opt.wild });
+      if (!found) return { id, verdict: 'NOTABLE' };
+      const values = [...(found.toOne ? found.values.flatMap((v) => [v, v + 1]) : found.values), ...(found.also || [])];
+      const off = rounds.find((r) => !values.some((v) => Math.abs(r.back - Math.round(r.stake * v)) <= 1));
+      return off
+        ? { id, verdict: 'OFFTABLE', note: `seed ${off.seed}: staked ${off.stake}, got ${off.back}; ${found.key} is ${found.values.join(' ')}` }
+        : { id, verdict: 'ONTABLE', note: `${rounds.length} paying rounds in ${found.key}` };
+    }
     // the number on screen must not be more than what was paid (a multiple rounded up)
     const near = (x) => [...seen].filter((n) => Math.abs(n - x) < 0.0051);
     const short = rounds.find((r) => near(r.x).length && near(r.x).every((n) => n * r.stake - r.back > 1.0001));
@@ -415,6 +463,12 @@ async function listedCheck(browser, base, id) {
 }
 
 async function check(browser, base, id) {
+  if (opt.wild) {
+    const { ctx, page } = await open(browser, base, id, 1, true);
+    const none = await page.evaluate(() => !!window.__nowild);
+    await ctx.close();
+    if (none) return { id, verdict: 'NOWILD' };
+  }
   if (opt.money) return moneyCheck(browser, base, id);
   if (opt.listed) return listedCheck(browser, base, id);
   if (opt.break) return breakCheck(browser, base, id);
@@ -505,6 +559,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });

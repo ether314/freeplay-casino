@@ -73,10 +73,17 @@
 ## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
 
 - On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+- The other card games that deal along a wide felt row (Red Dog, Five Card, Ace Hunt and more) have the same shoe and tray.
 
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
+
+## Art lane: a treasure chest and rank coins (2026-12-24)
+
+- The daily chest is a walnut and brass chest: shut while today's is waiting, and open on gold bars, gold and silver coins once claimed, on the
+  progress page and in the lobby's opening animation.
+- Each level title on the progress page has its own struck coin, copper, silver or gold, dull until the rank is reached.
 
 ## Playing cards show again on the hosted site (2026-12-24)
 

@@ -187,6 +187,15 @@ server.listen(0, async () => {
       await page.close();
     }
   }
+  // the wide card rows carry the same pair; Video Poker's narrow row does not
+  for (const [route, want] of [['reddog', true], ['acehunt', true], ['videopoker', false]]) {
+    const page = await open(route);
+    await page.waitForFunction(() => document.querySelector('link[href="css/shoeskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/shoeskin.css did not load`));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.game .hl-row'), '::after').backgroundImage.includes('table/card-shoe.webp'));
+    if (has !== want) fail(`${route}: the card row's shoe is ${has ? 'shown' : 'missing'}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
   ok('card tables: the dealing shoe and discard tray');
 
   // Andar Bahar lies on the same cloth and rendered rail as the other card tables (css/feltskin.css)
