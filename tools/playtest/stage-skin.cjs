@@ -123,7 +123,7 @@ server.listen(0, async () => {
     const loaded = await sheets(page);
     if (!loaded.includes('feltskin')) fail(`${route}: css/feltskin.css was not loaded (${loaded.join(',') || 'none'})`);
     const r = await page.evaluate(() => {
-      const el = document.querySelector('.felt') || document.querySelector('.hl-row, .lr-table');
+      const el = document.querySelector('.felt') || document.querySelector('.hl-row');
       if (!el) return null;
       const s = getComputedStyle(el);
       return { cls: el.className, img: s.backgroundImage, rail: s.borderImageSource };

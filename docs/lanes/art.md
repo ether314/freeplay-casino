@@ -17742,3 +17742,5 @@ RESULT 2026-12-24: bg-catch is a modeled cave with soft focus on the far wall (t
 RESULT 2026-12-24 (session 1): Let It Ride's cards on the felt (css/feltskin.css); Lucky Numbers uses Keno's rendered balls (css/lotteryskin.css). TAKEN by session 1: lottery, the table games and dealer props; please leave them out of the other queue's survey. Next: the lottery's draw tray as a rendered brass chute.
 
 RESULT 2026-12-24: Let It Ride uses the shared felt. audit, contrast, landscape-check and its two game checks clean. LESSON: a taller table pushed Deal below a sideways phone's screen; run tools/ui/landscape-check.cjs when a stage grows. Survey of 12 table games found the other classic tables already on felt.
+
+RESULT 2026-12-24 (session 1): both art sessions had put Let It Ride on felt; the .lr-felt version (the other session's) stays and session 1's .lr-table rules are removed.
