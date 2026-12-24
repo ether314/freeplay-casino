@@ -184,14 +184,14 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
 
   async function animateSpin(n) {
     const idx = ORDER.indexOf(n);
+    const dur = reducedMotion() ? (wheel3d ? 300 : 250) : SPIN_MS;
+    // two short effects: the launch, and the ball's drop as the wheel comes to rest (not if the player has left the screen)
+    if (!reducedMotion()) sfx('wheel');
+    setTimeout(() => ball.isConnected && sfx('wheeldrop'), Math.max(0, dur - 350));
     if (wheel3d) {
       await wheel3d.spinTo(idx, SPIN_MS);
       return;
     }
-    const dur = reducedMotion() ? 250 : SPIN_MS;
-    if (!reducedMotion()) sfx('wheel');
-    // the ball's drop is its own short effect, as the wheel comes to rest (not if the player has left the screen)
-    setTimeout(() => ball.isConnected && sfx('wheeldrop'), Math.max(0, dur - 350));
     // reset the ball to the outer track without animating
     ball.style.transition = 'none';
     ball.style.top = '0.8%';

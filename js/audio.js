@@ -1964,7 +1964,7 @@ const SFX = {
   // anticipation (Gem Rush, art lane 2026-11-23): a riser under the last drum while it turns slowly (ms = how long it runs), then a thump
   tension(t, ms = 1000) {
     const total = Math.max(0.3, Math.min(1.4, ms / 1000));
-    tone(t, total, fxBus, { type: 'sawtooth', f: 196, slide: 784, gain: 0.06, a: total * 0.7, d: total, s: 0.25, r: 0.1, lp: 1800 });
+    tone(t, total, fxBus, { type: 'sawtooth', f: 196, slide: 784, gain: 0.06, a: total * 0.7, d: total * 0.3, s: 0.25, r: 0.1, lp: 1800 });
     for (let i = 0; i < Math.floor(total * 9); i++) tone(t + i / 9, 0.03, fxBus, { type: 'square', f: 1400 + i * 35, gain: 0.025 + i * 0.002, d: 0.02, s: 0.001, r: 0.01 });
     DRUM.kick(t + total, 0.9, fxBus);
   },
@@ -2044,15 +2044,15 @@ const SFX = {
   },
   // the free spins start: a riser into a fanfare in F
   gftrigger(t) {
-    noise(t, 0.9, fxBus, { type: 'bandpass', freq: 500, sweep: 6000, q: 1.2, gain: 0.16, a: 0.5, rev: 0.3 });
+    noise(t, 0.5, fxBus, { type: 'bandpass', freq: 500, sweep: 6000, q: 1.2, gain: 0.16, a: 0.3, rev: 0.3 });
     [65, 69, 72, 77, 81].forEach((m, i) => {
-      INST.brass(t + 0.85 + i * 0.11, m, 0.24, 0.85, fxBus);
-      INST.bell(t + 0.85 + i * 0.11, m + 12, 0.3, 0.6, fxBus);
+      INST.brass(t + 0.4 + i * 0.08, m, 0.18, 0.85, fxBus);
+      ding(t + 0.4 + i * 0.08, m + 12, 0.6);
     });
-    [65, 69, 72, 77].forEach((m) => INST.brass(t + 1.45, m + 12, 1.1, 0.95, fxBus));
-    INST.bell(t + 1.45, 101, 1.0, 0.8, fxBus);
-    DRUM.crash(t + 1.45, 0.6, fxBus);
-    DRUM.kick(t + 1.45, 0.9, fxBus);
+    [65, 69, 72, 77].forEach((m) => INST.brass(t + 0.85, m + 12, 0.75, 0.95, fxBus));
+    ding(t + 0.85, 101, 0.8);
+    splash(t + 0.85, 0.6);
+    DRUM.kick(t + 0.85, 0.9, fxBus);
   },
   // five more free spins: a short happy run
   gfretrigger(t) {
@@ -2060,7 +2060,7 @@ const SFX = {
     INST.bell(t + 0.32, 96, 0.5, 0.8, fxBus);
     [72, 76, 79].forEach((m) => INST.brass(t + 0.32, m, 0.4, 0.6, fxBus));
   },
-  // the win screen: a fanfare and a shower of coins, longer for a bigger win (tier = 0..3)
+  // the win screen: a fanfare and a shower of coins, more of them for a bigger win (tier = 0..3)
   gfbig(t, tier = 0) {
     const k = Math.max(0, Math.min(3, tier | 0));
     [65, 69, 72, 77].forEach((m, i) => {
@@ -2068,8 +2068,8 @@ const SFX = {
       INST.bell(t + i * 0.09, m + 12, 0.3, 0.6, fxBus);
     });
     [65, 69, 72, 77].forEach((m) => INST.brass(t + 0.42, m + 12, 0.9, 0.95, fxBus));
-    DRUM.crash(t + 0.42, 0.6, fxBus);
-    for (let r = 0; r <= k; r++) SFX.coins(t + 0.5 + r * 1.1, 60 + k * 16);
+    splash(t + 0.42, 0.6);
+    SFX.coins(t + 0.25, 40 + k * 22);
   },
   // one of the three stars pops in (i = 0, 1, 2)
   gfstar(t, i = 0) {
