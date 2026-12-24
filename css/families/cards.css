@@ -1,0 +1,53 @@
+/* The card family's own dressing (art lane, 2026-12-24; the family registry is js/families.js and its colours css/families.css).
+   Pictures: tools/assets/family_cards.py, shipped as assets/families/cards/{felt,back,chip,suits}.webp. Every rule is scoped to
+   main.view[data-family='cards'], so the other families and the lobby keep what they had. The table cloth, the card back, a chip on the wide
+   screens and a win sheen change; no size, padding or margin moves. The win sheen is the only motion, and reduced motion switches it off. */
+
+/* The table: the card tables' cloth (the flat felt and the card rows) is the family's quilt. The 3D Blackjack table is a picture and keeps its own.
+   It sits above feltskin's rules by specificity, and it keeps the same dark green, so the cream text on it keeps its contrast. */
+html body [data-family='cards'] .felt:not(.is3d),
+html body [data-family='cards'] .hl-row:not(.felt .hl-row) {
+  background-color: var(--fam-bg);
+  background-image: radial-gradient(ellipse at 50% 34%, rgb(255 240 200 / 0.07), rgb(0 0 0 / 0.34) 92%), url('../../assets/families/cards/felt.webp');
+  background-size: auto, 192px 192px;
+  background-repeat: no-repeat, repeat;
+  background-blend-mode: normal;
+  box-shadow: inset 0 0 0 2px rgb(var(--fam-rgb) / 0.22), inset 0 0 0 6px rgb(0 0 0 / 0.16);
+}
+
+/* The card back: the family's own (emerald, a gold frame, a medallion). card-skin.js sets the back as a custom property; this takes over the picture. */
+html body [data-family='cards'] .cs-back { background-image: url('../../assets/families/cards/back.webp') !important; }
+
+/* A chip in the bottom corner of a wide table (from 600 px, so a phone's cards never meet it). Paint only: it takes no room and catches no taps. */
+@media (min-width: 600px) {
+  html body [data-family='cards'] .felt:not(.is3d) {
+    background-image: radial-gradient(ellipse at 50% 34%, rgb(255 240 200 / 0.07), rgb(0 0 0 / 0.34) 92%), url('../../assets/families/cards/chip.webp'), url('../../assets/families/cards/felt.webp');
+    background-size: auto, 40px 40px, 192px 192px;
+    background-position: 50% 50%, right 12px bottom 10px, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
+  }
+}
+
+/* The win moment: when a round pays, four gold suits rise once over the table, for the same 0.9 s as the result glow (css/motion.css, .fx-win).
+   Only for a real win: the glow class is set by fx.js on a return above the stake. Reduced motion: no sheen at all. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-family='cards'].fx-win::after,
+  [data-family='cards'] .fx-win::after {
+    content: '';
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    width: 256px;
+    height: 64px;
+    margin: -32px 0 0 -128px;
+    background: url('../../assets/families/cards/suits.webp') center / 256px 64px no-repeat;
+    pointer-events: none;
+    z-index: 60;
+    animation: fam-cards-suits 0.9s ease-out both;
+  }
+}
+@keyframes fam-cards-suits {
+  0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+  30% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-22px) scale(1.04); }
+}
