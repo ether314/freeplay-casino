@@ -17788,3 +17788,13 @@ DONE session 1: craps stick and dice bowl (tools/assets/craps-props.py, css/crap
 TAKEN session 1 (2026-12-24): the card shoe and discard tray inside the wide card rows (.hl-row games, wide screens).
 
 QUEUE CLOSED 2026-12-24 (bold-lovelace): items 1 and 2 of "Asset queue (bold-lovelace session)" were already rendered when surveyed; item 3 (the survey) found and shipped Let It Ride's community cards, Gear Train's gears, Hint Shop's cup, Lattice Walk, Tide Pools, the daily chest and the rank coins.
+
+## Asset queue (bold-lovelace, round 2, 2026-12-24)
+
+1. Video Poker: the rendered card backs where the table shows empty outlines, and a struck brass HELD plaque for .vp-held. Check: videopoker.cjs, card-skin.cjs, 390 px screenshots.
+2. Other card tables whose .hl-card.ghost slots are always dealt: the same backs (survey each first). Check: card-skin.cjs, screenshots.
+3. The Add button's refill: a rendered coin pouch. Check: a 390 px screenshot with the balance under 100.00.
+4. Weekly challenge cards: a rendered rosette for each kind. Check: progress-check.cjs, a screenshot.
+5. Video Poker's big wins (royal flush, straight flush, four of a kind): a rendered crown on the win banner. Check: a forced hand's screenshot.
+
+TAKEN bold-lovelace (2026-12-24): items 1 and 2 (Video Poker's and the card rows' backs, the HELD plaque).
