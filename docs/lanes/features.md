@@ -260,6 +260,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Only real achievements are counted (2026-12-24).** An id in the save that matches no achievement was counted by
+  "unlocked this week" (which could exceed the total) and by the export message. Check: `ghostach`.
 - **A result card names this game's own goal (2026-12-24).** Gem Catch, Dig, Echo, High Striker and Lockpick all ended on
   "Next: Gem hunter… in Whack-a-Gem", the first locked arcade achievement in list order. The card now takes this game's
   goal first (`PLAYS_AT`, now exported by `achievements.js`), then falls back as before. Check: `ownnext`.

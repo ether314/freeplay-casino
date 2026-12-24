@@ -4407,6 +4407,20 @@ const scenarios = {
     t.check('with none left it names the next in the arcade', /^Next: ./.test(other) && !/Lockpick/.test(other), other);
   },
 
+  async ghostach(t) {
+    // An id in the save that is no achievement is counted nowhere.
+    const page = await t.page({ seed: { achievements: { 'first-round': Date.now(), ghost_one: Date.now(), ghost_two: Date.now() } } });
+    await open(page, t.base, '#/progress');
+    const text = await page.locator('.view').innerText();
+    const real = Number(/Achievements[^\d]*(\d+) of/.exec(text)?.[1]);
+    const week = Number(/(\d+) unlocked this week/.exec(text)?.[1]);
+    t.check('the week counts no more than the total, and no ghosts', real >= 1 && week === real, JSON.stringify({ real, week }));
+    await page.locator('button', { hasText: 'Export progress' }).click();
+    await page.waitForSelector('.toast');
+    const said = await page.locator('.toast', { hasText: 'saved to a file' }).textContent();
+    t.check('nor does the export message', new RegExp(`\\b${real} achievement`).test(said), `${real}: ${said}`);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
