@@ -4109,8 +4109,11 @@ const scenarios = {
       t.check(`${game}: the round waits while the dialog is open`, a === b && a.endsWith('|true'), `${a.slice(0, 90)} then ${b.slice(0, 90)}`);
       await page.locator('.modal button', { hasText: 'Close' }).click();
       if (game === 'stack') await page.locator('.mg-board').click();
-      await page.waitForTimeout(2500);
-      const c = await snap();
+      let c = await snap();
+      for (let i = 0; i < 40 && c === b; i++) { // the "Get ready" beat, then movement: slower on a busy machine
+        await page.waitForTimeout(250);
+        c = await snap();
+      }
       t.check(`${game}: and carries on once it is closed`, c !== b, `${b.slice(0, 90)} then ${c.slice(0, 90)}`);
       await page.context().close();
     }
