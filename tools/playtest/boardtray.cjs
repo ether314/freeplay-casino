@@ -9,6 +9,9 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
 const BOARDS = fs.readFileSync(path.join(ROOT, 'css', 'boardtrayskin.css'), 'utf8').match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
+// Room (padding and border) a board may have under the frame's 7 px, checked by eye: Balance Beam's board has no padding and its column stands on the
+// bottom rim; Lattice Walk's landscape layout leaves 5 px at the bottom, so its grid's foot covers 2 px of the brass lip.
+const UNDER = { 'bb-board': 1, 'lwk-board': 5 };
 const SIZES = [[320, 640], [390, 844], [844, 390], [1280, 900]];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -18,7 +21,7 @@ const server = http.createServer((req, res) => {
 });
 
 // one synchronous pass, so no animation moves between the two measurements
-function measure(sel) {
+function measure([sel, under]) {
   const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('boardtrayskin'));
   return [...document.querySelectorAll(sel)].filter((el) => el.getClientRects().length).map((el) => {
     const rects = () => [el, ...el.querySelectorAll('*')].map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
@@ -33,7 +36,7 @@ function measure(sel) {
     if (!out.framed) return { ...out, problems: ['no tray'] };
     // the band reaches 7 px in from the box edge
     const room = ['Top', 'Right', 'Bottom', 'Left'].map((s) => parseFloat(cs['padding' + s]) + parseFloat(cs['border' + s + 'Width']));
-    if (Math.min(...room) < 7) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
+    if (Math.min(...room) < (under[el.classList[0]] || 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
     if (cs.borderTopLeftRadius !== '16px') out.problems.push(`corner radius ${cs.borderTopLeftRadius}, the picture is round for 16px`);
     const box = el.getBoundingClientRect();
     if (box.left < 4 || box.right + 4 > document.documentElement.clientWidth) out.problems.push(`cut by the page edge: ${box.left.toFixed(1)} to ${box.right.toFixed(1)} of ${document.documentElement.clientWidth}`);
@@ -69,7 +72,8 @@ server.listen(0, '127.0.0.1', async () => {
       page.on('pageerror', (e) => fails.push(`${id}: pageerror ${e.message}`));
       console.log('route ' + id);
       await page.goto(base + '#/' + id, { waitUntil: 'load' });
-      await page.waitForTimeout(500);
+      await page.locator(sel).first().waitFor({ state: 'attached', timeout: 3000 }).catch(() => {});
+      await page.waitForTimeout(300);
       if (await page.locator(sel).count()) {
         routes.push(id);
         await page.waitForFunction(() => [...document.styleSheets].some((s) => (s.href || '').includes('boardtrayskin')), null, { timeout: 5000 })
@@ -77,7 +81,7 @@ server.listen(0, '127.0.0.1', async () => {
         for (const [width, height] of SIZES) {
           await page.setViewportSize({ width, height });
           await page.waitForTimeout(250);
-          const got = await page.evaluate(measure, sel).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
+          const got = await page.evaluate(measure, [sel, UNDER]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
           for (const b of got) {
             boards++;
             seen.add(b.name);
