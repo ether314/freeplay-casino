@@ -69,7 +69,8 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {
-    console.error(e);
+    console.error(e.message.split('\n')[0]);
+    console.log(JSON.stringify(report, null, 1));
     process.exitCode = 1;
   } finally {
     await browser.close();
