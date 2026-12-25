@@ -1,7 +1,7 @@
 ## Art lane: rendered win-moment pieces for each family (2026-12-25)
 
-- The win moment of each game family (cards, dice, wheel lights, reel bars, sparks and tiles) is a rendered sprite, drawn in Blender in its family's colour (`tools/assets/family-celebrations.py`, run under `flock`), instead of CSS shapes. The sizes, the timing and the reduced-motion fallback are unchanged.
-- Checked by `node tools/playtest/family-fx.cjs`, which fails when a piece's sprite is missing or is not twice its CSS box.
+- The win moment of each game family (cards, dice, wheel lights, reel bars, sparks and tiles) is a sprite rendered in Blender (`tools/assets/family-celebrations.py`, run under `flock`), in its family's colour (the die is white with black pips). A piece whose sprite has not loaded is still drawn in CSS, as before. The sizes, the timing and the reduced-motion fallback are unchanged.
+- Checked by `node tools/playtest/family-fx.cjs` and, in a browser, `node tools/playtest/family-fx-art.cjs`, which fails when a sprite does not fill its box or a blocked sprite leaves a piece undrawn.
 
 ## Games lane: Cluster Pop plays the lose sound on a lost round (2026-12-25)
 

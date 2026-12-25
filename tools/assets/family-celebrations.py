@@ -1,7 +1,8 @@
 # The win-moment pieces of the six game families (css/fx-families.css, js/fx-families.js), rendered in Blender: one sprite per piece kind,
 # in its family's colour (the die stays white with black pips, as the family's die has no colour). Original, modelled here: a card and a
-# tile with a gradient face and a gold or white rim, a die with five pips, a glowing wheel light, a reel bar with a bright middle, a
-# twelve-point spark and nothing else. No samples, no image files, no picture of anything real.
+# tile with rounded corners, a gradient face and a gold or white rim round the face, a die with five pips, a glowing wheel light, a reel
+# bar with a bright middle and a five-pointed star for the spark. No samples, no image files, no picture of anything real.
+# Each piece fills its frame, so it shows at the full size of its CSS box; the shadows and the light's glow are the stylesheet's.
 #
 #   flock /tmp/hive-blender.lock blender -b -t 2 -P tools/assets/family-celebrations.py -- --out DIR [--samples 128]
 #
@@ -11,6 +12,7 @@ import os
 import sys
 import tempfile
 
+import bmesh
 import bpy
 from mathutils import Vector
 
@@ -29,14 +31,18 @@ WHITE = "#ffffff"
 BLACK = "#0d0a08"
 GOLD_RIM = "#b08a2e"
 
+PX = 0.01  # units per sprite px of the flat pieces (card, tile, bar), so their corners and rims are given in px
+SPARK_BOX = 0.6  # the spark's CSS box in units: the camera shows exactly it, so the star sits in the box as the CSS clip-path does
+
 # kind, the family's colour (css/fx-families.css, --fxf), its sprite size in px (twice the CSS box), the ortho view width in units
+# (None: the camera is fitted to the piece, which then fills the frame)
 SPRITES = [
-    ("card", "#5fd89b", (68, 96), 1.2),
-    ("die", None, (44, 44), 1.0),
-    ("light", "#ffc247", (20, 20), 1.0),
-    ("bar", "#ff86cc", (92, 18), 1.3),
-    ("spark", "#57ccff", (24, 24), 0.62),
-    ("tile", "#b39dff", (56, 56), 1.1),
+    ("card", "#5fd89b", (68, 96), None),
+    ("die", None, (44, 44), None),
+    ("light", "#ffc247", (20, 20), None),
+    ("bar", "#ff86cc", (92, 18), None),
+    ("spark", "#57ccff", (24, 24), SPARK_BOX),
+    ("tile", "#b39dff", (56, 56), None),
 ]
 
 
@@ -72,14 +78,36 @@ def new_scene(size):
     return scene
 
 
+def bounds():
+    """The box of every mesh as the camera sees it (it looks along +Y): min x, max x, min z, max z."""
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    points = []
+    for obj in bpy.context.scene.objects:
+        if obj.type != "MESH":
+            continue
+        shown = obj.evaluated_get(graph)
+        mesh = shown.to_mesh()
+        points.extend(shown.matrix_world @ v.co for v in mesh.vertices)
+        shown.to_mesh_clear()
+    return min(p.x for p in points), max(p.x for p in points), min(p.z for p in points), max(p.z for p in points)
+
+
 def camera(scene, ortho):
     data = bpy.data.cameras.new("camera")
     data.type = "ORTHO"
+    x = z = 0.0
+    if ortho is None:
+        x0, x1, z0, z1 = bounds()
+        x, z = (x0 + x1) / 2, (z0 + z1) / 2
+        w, h = scene.render.resolution_x, scene.render.resolution_y
+        # ortho_scale spans the longer side of the picture: take the scale at which neither side of the piece is cut off
+        ortho = max(w, h) / min(w / (x1 - x0), h / (z1 - z0))
     data.ortho_scale = ortho
     cam = bpy.data.objects.new("camera", data)
     scene.collection.objects.link(cam)
     # looks along +Y from -Y: the front of each piece faces it, object Z is up in the picture
-    cam.location = (0, -10, 0)
+    cam.location = (x, -10, z)
     cam.rotation_euler = (math.radians(90), 0, 0)
     scene.camera = cam
 
@@ -186,26 +214,70 @@ def rounded_box(name, size, bevel):
     return obj
 
 
-def card_like(kind, face_stops, rim_hex):
-    """A flat card or tile: the front and back take the gradient face, the edges the rim."""
-    obj = rounded_box(kind, (0.62, 0.06, 0.88) if kind == "card" else (0.8, 0.06, 0.8), 0.02)
-    face = ramp_material(kind + "-face", face_stops, "Z")
-    rim = plain(kind + "-rim", rim_hex, 0.25)
-    obj.data.materials.append(face)
-    obj.data.materials.append(rim)
-    for p in obj.data.polygons:
-        p.material_index = 0 if abs(p.normal.y) > 0.5 else 1
+def outline(w, h, r, segments=8):
+    """A rounded rectangle's corner points (x, z), centred, going counterclockwise as the camera sees it."""
+    pts = []
+    for cx, cz, start in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        for i in range(segments + 1):
+            a = math.radians(start + 90 * i / segments)
+            pts.append((cx + r * math.cos(a), cz + r * math.sin(a)))
+    return pts
+
+
+def slab(name, size, radius, depth, face, rim=None, rim_width=0):
+    """A flat rounded rectangle, size and radius in sprite px. With a rim material, the outer rim_width px of the front and the edges
+    take it, and the face material stays inside."""
+    w, h, r, t = size[0] * PX, size[1] * PX, radius * PX, rim_width * PX
+    outer = outline(w, h, r)
+    n = len(outer)
+    front = -depth / 2
+    verts = [(x, front, z) for x, z in outer] + [(x, -front, z) for x, z in outer]
+    faces = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]  # the edges
+    faces.append(tuple(range(2 * n - 1, n - 1, -1)))  # the back
+    materials = [1 if rim else 0] * len(faces)
+    if rim:
+        verts += [(x, front, z) for x, z in outline(w - 2 * t, h - 2 * t, max(r - t, PX))]
+        faces += [(i, (i + 1) % n, 2 * n + (i + 1) % n, 2 * n + i) for i in range(n)]  # the rim's ring on the front
+        materials += [1] * n
+        faces.append(tuple(range(2 * n, 3 * n)))
+    else:
+        faces.append(tuple(range(n)))
+    materials.append(0)
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    mesh.materials.append(face)
+    if rim:
+        mesh.materials.append(rim)
+    for poly, index in zip(mesh.polygons, materials):
+        poly.material_index = index
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    mod = obj.modifiers.new("Bevel", "BEVEL")  # only the sharp edges between the front, the sides and the back
+    mod.width = 1.5 * PX
+    mod.segments = 2
+    mod.limit_method = "ANGLE"
+    return obj
+
+
+def card_like(kind, size, radius, face_stops, rim_hex):
+    """A card or tile, a little turned: the gradient face inside a rim 4 px wide (2 px of the CSS box)."""
+    obj = slab(kind, size, radius, 0.05, ramp_material(kind + "-face", face_stops, "Z"), plain(kind + "-rim", rim_hex, 0.25), 4)
     obj.rotation_euler = (math.radians(12), 0, math.radians(-9))
     return [obj]
 
 
 def make_card(colour):
-    # the CSS gradient: white over the top half, then the family colour at the foot
-    return card_like("card", [(0.0, colour), (0.48, WHITE), (1.0, WHITE)], GOLD_RIM)
+    # the CSS gradient: white over the top half, then the family colour at the foot; corners of 5 CSS px, as the box-shadow has
+    return card_like("card", (68, 96), 10, [(0.0, colour), (0.48, WHITE), (1.0, WHITE)], GOLD_RIM)
 
 
 def make_tile(colour):
-    return card_like("tile", [(0.0, colour), (0.6, WHITE), (1.0, WHITE)], WHITE)
+    return card_like("tile", (56, 56), 12, [(0.0, colour), (0.6, WHITE), (1.0, WHITE)], WHITE)
 
 
 def make_die(_colour):
@@ -255,15 +327,13 @@ def make_light(colour):
 
 
 def make_bar(colour):
-    obj = rounded_box("bar", (1.0, 0.1, 0.2), 0.045)
-    obj.data.materials.append(ramp_material("bar-face", [(0.0, colour), (0.5, WHITE), (1.0, colour)], "X", 0.35))
-    return [obj]
+    return [slab("bar", (92, 18), 6, 0.1, ramp_material("bar-face", [(0.0, colour), (0.5, WHITE), (1.0, colour)], "X", 0.35))]
 
 
 def make_spark(colour):
-    # the star of the CSS clip-path (its ten points, in per cent of the box), scaled to 0.6 units
+    # the five-pointed star of the CSS clip-path (its ten points, in per cent of the box), scaled to the box in units
     pts = [(50, 0), (61, 35), (98, 35), (68, 57), (79, 91), (50, 70), (21, 91), (32, 57), (2, 35), (39, 35)]
-    verts = [((x - 50) / 100.0 * 0.6, 0.0, (50 - y) / 100.0 * 0.6) for x, y in pts]
+    verts = [((x - 50) / 100.0 * SPARK_BOX, 0.0, (50 - y) / 100.0 * SPARK_BOX) for x, y in pts]
     mesh = bpy.data.meshes.new("spark")
     mesh.from_pydata(verts, [], [list(range(len(verts)))])
     mesh.update()
