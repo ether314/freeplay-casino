@@ -11,6 +11,12 @@ import { owedRound } from './owed.js';
 import { EDGE, STEPS, LISTS, BANDS, COUNTS, PAYS, WILD_PAYS, flipsOf, walk, bandOf, returnFor } from './tightrope-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
+const ART = 'assets/tightrope/'; // the rendered stage (tools/assets/tightrope-stage.py), 2x: the 372 px board is 744 px wide
+/** The rendered stage shows once all its pictures have loaded. Until then, or if one is missing, the CSS stage stays and no broken picture shows. */
+function artReady(stage, pictures) {
+  Promise.all(pictures.map((src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = src; })))
+    .then((loaded) => { if (loaded.every(Boolean)) stage.classList.add('trp-art'); });
+}
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 export function mount(root, ctx) {
@@ -31,8 +37,12 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const offSpace = onSpace(() => deal());
 
   const cells = Array.from({ length: 2 * EDGE + 1 }, (_, i) => h('div', { class: 'trp-cell' + (Math.abs(i - EDGE) === EDGE ? ' edge' : '') + (i === EDGE ? ' mid' : ''), 'data-pos': String(i - EDGE), 'aria-hidden': 'true' }, h('small', { text: i - EDGE > 0 ? `+${i - EDGE}` : String(i - EDGE) }), h('b', { text: '' })));
-  const walker = h('div', { class: 'trp-walker', 'aria-hidden': 'true', 'data-pos': '0' }, h('i', { class: 'trp-pole' }), h('i', { class: 'trp-coin' }));
+  // The rendered stage (tools/assets/tightrope-stage.py): its pictures replace the CSS tent, posts and coin once all three have loaded (artReady).
+  const walker = h('div', { class: 'trp-walker', 'aria-hidden': 'true', 'data-pos': '0' }, h('i', { class: 'trp-pole' }), h('i', { class: 'trp-coin' }),
+    h('img', { class: 'trp-sprite walk', src: ART + 'walker-144.webp', alt: '', 'aria-hidden': 'true', draggable: 'false' }),
+    h('img', { class: 'trp-sprite fall', src: ART + 'walker-fall-144.webp', alt: '', 'aria-hidden': 'true', draggable: 'false' }));
   const stage = h('div', { class: 'trp-stage', 'aria-hidden': 'true' }, h('i', { class: 'trp-tent' }), h('i', { class: 'trp-post l' }), h('i', { class: 'trp-post r' }), h('i', { class: 'trp-line' }), walker);
+  artReady(stage, [ART + 'backdrop-744.webp', ART + 'walker-144.webp', ART + 'walker-fall-144.webp']);
   const rope = h('div', { class: 'trp-rope' }, cells);
   const steps = h('div', { class: 'trp-steps', 'aria-hidden': 'true' });
   const counter = h('div', { class: 'trp-count', 'aria-hidden': 'true', text: 'Step: –' });
@@ -51,10 +61,8 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     cells.forEach((c, i) => { const here = i - EDGE === pos; c.classList.toggle('here', here); c.classList.toggle('fell', here && fell); c.querySelector('b').textContent = here ? (fell ? '✕' : '●') : ''; });
     // the walker stands over the same cell: the cells are 1/7 of the rope each, so its centre is (pos + EDGE + 0.5) / 7 across
     walker.dataset.pos = String(pos);
-    // a fallen walker turns 75 degrees about its foot, so its coin reaches about 31 px out from that foot: keep the foot 32 px inside the stage
-    // (the stage clips with overflow: hidden), so the coin and pole stay whole at every width
-    const x = `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`;
-    walker.style.left = !fell ? x : pos < 0 ? `max(${x}, 32px)` : `min(${x}, calc(100% - 32px))`;
+    // the position goes to the stylesheet as --trp-x: the plain CSS marker is held further in when it falls, the rendered one is not
+    walker.style.setProperty('--trp-x', `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`);
     walker.classList.toggle('fell', fell);
     walker.classList.toggle('fell-l', fell && pos < 0);
     walker.classList.toggle('fell-r', fell && pos > 0);

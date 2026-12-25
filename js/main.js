@@ -1074,6 +1074,10 @@ const balEl = h('span', { class: 'bal-num' });
 const netEl = h('span', { class: 'net' });
 function renderWallet() {
   const st = store.getState();
+  // a long balance makes the phone header tighten (css/app.css); the count passes through both ends, so the longer one decides
+  const len = Math.max(fmt(Number(balEl.dataset.v || 0)).length, fmt(st.balance).length);
+  balEl.classList.toggle('long', len >= '₿100,000.00'.length);
+  balEl.classList.toggle('xlong', len >= '₿10,000,000.00'.length);
   countUp(balEl, st.balance);
   const net = store.getSession().net;
   netEl.textContent = 'Session ' + fmtSigned(net);
@@ -1257,6 +1261,12 @@ function soundControl() {
   return wrap;
 }
 
+// "Your numbers" in the top bar: its words, or on a phone (560 px and under, css/app.css) a bar-chart icon with the words kept for screen readers
+function numbersButton() {
+  const icon = s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'numbers-ico' }, s('path', { d: 'M4 11h4v9H4zm6-7h4v16h-4zm6 10h4v6h-4z', fill: 'currentColor' }));
+  return h('button', { class: 'icon-btn numbers-btn', type: 'button', title: 'Your numbers', onclick: openNumbers }, icon, h('span', { class: 'numbers-label', text: 'Your numbers' }));
+}
+
 // ---- shell + routing ----------------------------------------------------------------------------
 const view = h('main', { class: 'view', id: 'main' });
 const app = document.getElementById('app');
@@ -1267,7 +1277,7 @@ app.append(
     h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/ui/mark.webp', alt: '', width: '40', height: '40', draggable: 'false' }), h('span', { class: 'brand-name' }, ...[...'Freeplay'].map((c, i) => h('span', { class: 'bl bl' + i, text: c })))), // light theme, 2026-12-13 (cross-lane change for the art lane): the coin mark and one colour per letter; the name still reads "Freeplay"
     h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/bullion/coin-gold.webp', alt: '', draggable: 'false' }), h('span', { class: 'sr-only', text: 'Balance ' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)), // UI-V68-1 (cross-lane change for the features lane: the balance pill has a spoken name; one line)
     soundControl(),
-    h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
+    numbersButton(),
   ),
   view,
   h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+).' }), h('p', {}, h('a', { href: '#/play-money', text: 'Play money' }))),

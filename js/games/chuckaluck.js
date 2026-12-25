@@ -1,6 +1,6 @@
 // Chuck-a-luck: bet on a number from 1 to 6, then three dice are rolled. The pays are in chuck-rules.js, and the odds and return
 // are checked in tools/simulate-chuck.mjs: 96.0000% exactly. The boost is chuckaluck-boost.js, the same screen with other pays.
-import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -38,6 +38,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   let pick = 1;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => roll());
   const payLabel = (k) => `${Number(profit[k].toFixed(2))}:1`;
 
@@ -100,7 +101,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
@@ -143,6 +144,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

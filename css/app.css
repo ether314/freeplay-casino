@@ -136,6 +136,7 @@ html { scroll-padding-top: 140px; }
 .icon-btn { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.1), rgba(255, 240, 220, 0.03)); border-radius: 12px; padding: 8px 14px; font-size: 13px; font-weight: 800; }
 /* UI-W382-1: "Your numbers" has only a faint fill, so its edge is its boundary; at 28% gold it is about 1.8:1. Other icon buttons are unchanged. */
 .icon-btn.numbers-btn { border-color: rgba(218, 178, 98, 0.6); }
+.numbers-ico { display: none; }
 @media (hover: hover) { .icon-btn:hover { filter: brightness(1.2); } }
 
 .view { max-width: 1060px; margin: 0 auto; padding: 22px clamp(16px, 3vw, 28px) 30px; min-height: 70vh; }
@@ -724,7 +725,10 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   #net { display: none; }
   .topbar { flex-wrap: wrap; row-gap: 6px; }
 
-  .icon-btn.numbers-btn { order: 9; flex: 1 0 100%; margin-left: 0; padding: 7px 12px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-align: center; border-color: rgba(227, 180, 94, 0.5); }
+  /* phone header: "Your numbers" is a 44 px icon button on the first row; its words stay for screen readers */
+  .icon-btn.numbers-btn { order: 0; flex: 0 0 44px; width: 44px; margin-left: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; position: relative; border-color: rgba(227, 180, 94, 0.5); }
+  .numbers-ico { display: block; width: 22px; height: 22px; }
+  .numbers-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .topbar .brand-name { font-size: 20px; }
   .topbar .pill { font-size: 16px; padding: 3px 12px 3px 5px; }
   .brand-name { font-size: 23px; }
@@ -3361,4 +3365,23 @@ body .game > .dr-race[data-isle] { box-sizing: border-box; width: min(520px, 100
   body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bet-line > .btn.big { padding-top: 6px; padding-bottom: 6px; line-height: 1.2; }
   body .game:is(.clusterpop, .clusterpopboost) .cp-colors { zoom: 0.8; }
   body .game:is(.clusterpop, .clusterpopboost) .dice-message { zoom: 0.8; }
+}
+
+/* phone header, 429 px and under: the brand, the balance, sound and "Your numbers" share one row, so the pill and its coin are smaller; the three buttons stay 44 px and 8 px apart */
+@media (max-width: 429px) {
+  .topbar { gap: 8px; }
+  .topbar .brand { margin-right: -6px; }
+  .topbar .pill { font-size: 13px; gap: 4px; padding: 3px 6px 3px 3px; }
+  .topbar .pill .coin-ico { width: 20px; height: 20px; }
+  .topbar .pill .bal-num { min-width: 4.4rem; }
+}
+/* 389 px and under: the side padding is 8 px (from 390 px the header keeps the 16 px phone gutter), and from 100,000.00 up (.long, set in js/main.js) the pill drops its coin; the currency sign stays */
+@media (max-width: 389px) {
+  .topbar { padding-left: 8px; padding-right: 8px; }
+  .topbar .pill:has(.bal-num.long) .coin-ico { display: none; }
+}
+/* 335 px and under: the logo link reaches 4 px into the 8 px side padding (css/theme.css had 10 px of a 16 px padding), and from 10,000,000.00 up (.xlong) the digits are smaller */
+@media (max-width: 335px) {
+  body .topbar .brand { margin-left: -4px; }
+  .topbar .pill:has(.bal-num.xlong) { font-size: 11.5px; }
 }

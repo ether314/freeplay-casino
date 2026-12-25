@@ -1,4 +1,5 @@
-// Tightrope fallen walker (about a minute): the marker that falls off either end must stay whole inside the stage. In Tightrope and Tightrope Boost, at 320 and 390 px, with reduced
+// Tightrope fallen walker (about a minute): the plain CSS marker (shown until the stage pictures load, or if one is missing) that falls off either
+// end must stay whole inside the stage; the rendered one is checked by tightrope-art.cjs. With the pictures blocked, in Tightrope and Tightrope Boost, at 320 and 390 px, with reduced
 // motion, this deals until the marker has fallen off the left end and then off the right end, and checks that the coin and the pole, measured with
 // their rotation, lie inside .trp-stage (no part of them is clipped by its overflow: hidden).
 // Usage: node tools/playtest/tightrope-fall.cjs     (from anywhere; needs Playwright with Chromium)
@@ -22,6 +23,7 @@ server.listen(0, '127.0.0.1', async () => {
     for (const [route, width] of [['tightrope', 320], ['tightrope', 390], ['tightropeboost', 320], ['tightropeboost', 390]]) {
       const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
       const page = await ctx.newPage();
+      await page.route('**/assets/tightrope/**', (r) => r.abort());
       await page.goto(base + '#/' + route, { waitUntil: 'load' });
       await page.waitForSelector('.trp-board');
       await page.waitForTimeout(400);

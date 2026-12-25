@@ -1,10 +1,19 @@
 ## Games lane: the fallen walker stays inside the stage (2026-12-25)
 
-- In Tightrope and Tightrope Boost, the marker that falls off either end is no longer cut off by the stage edge: its coin and pole stay whole at 320 and 390 px (`node tools/playtest/tightrope-fall.cjs`).
+- In Tightrope and Tightrope Boost, the plain marker shown until the stage pictures load (or if one is missing) is no longer cut off by the stage edge when it falls off either end: its coin and pole stay whole at 320 and 390 px (`node tools/playtest/tightrope-fall.cjs`).
+
+## Games lane: a rendered Tightrope stage (2026-12-25)
+
+- Tightrope and Tightrope Boost draw their stage as a rendered circus night: a striped tent with bulbs, two gold posts, a sawdust ring, and a coin-mascot walker that stands on the rope and tips off when it falls. The CSS stage stays until the pictures load. The rope, the steps and the marker positions are unchanged.
+- Not checked: a real phone's GPU and the look at 3x pixel density.
 
 ## Games lane: the Tightrope board sits inside its tray (2026-12-25)
 
 - In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
+
+## Art lane: the level-up sound stays on its own screen (2026-12-25)
+
+- Leaving a game mid-round, when paying that round raises your level, no longer plays the level-up sound on the next screen. The same goes for leaving while the sound is still waiting to play. The level-up card or notice shows as before. A player who stays hears the level-up sound as before (`tools/playtest/levelup-leave.cjs`).
 
 ## Art lane: a re-rendered big-win ribbon (2026-12-25)
 
@@ -25,6 +34,10 @@
 
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
+
+## Art lane: a one-row phone header (2026-12-25)
+
+- At 560 px and under, Your numbers is a 44 px bar-chart button in the top row instead of a row of its own; screen readers still hear "Your numbers". Under 430 px the balance pill is smaller; under 390 px the side padding is smaller too and a long balance drops the coin, and under 336 px a very long one uses smaller digits. The header stays on one row up to a balance of 10,000,000.00 from 320 px; the sound panel opens below the header at any height.
 
 ## UI lane: Mines' mine-count buttons stay above the bet bar on phones (2026-12-25)
 
