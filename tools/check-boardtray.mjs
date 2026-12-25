@@ -29,6 +29,19 @@ const pic = 'assets/pieces/board-tray.webp';
 if (!existsSync(join(ROOT, pic)) || statSync(join(ROOT, pic)).size < 500) problems.push(`${pic}: missing or too small`);
 if (!/url\('\.\.\/assets\/pieces\/board-tray\.webp'\)/.test(read('css/boardtrayskin.css'))) problems.push('css/boardtrayskin.css: the picture is not referenced');
 
+// the four boards whose pieces reach the rim take a slimmer tray that stands outside the box: its band (11 px at 20 px wide, scaled) must end
+// outside the box edge, so the outset is at least the band's thickness (Weighing Scale keeps its flat panel)
+const RIM = ['bb-board', 'frg-board', 'rdl-board', 'zz-board'];
+const slim = read('css/boardtrayskin.css').match(/^html body :is\(([^)]*)\) \{ border-image: url\('\.\.\/assets\/pieces\/board-tray\.webp'\) 40 \/ ([\d.]+)px \/ ([\d.]+)px round; \}/m);
+if (!slim) problems.push('css/boardtrayskin.css: the slim tray for the four rim boards is missing');
+else {
+  const list = slim[1].split(',').map((s) => s.trim().slice(1)).sort();
+  if (list.join(' ') !== [...RIM].sort().join(' ')) problems.push(`slim tray list differs: ${list.join(' ')}`);
+  const band = (11 * parseFloat(slim[2])) / 20;
+  const outset = parseFloat(slim[3]);
+  if (!(outset >= band)) problems.push(`slim tray reaches into the box: outset ${outset} px, band ${band.toFixed(2)} px`);
+}
+
 const entry = read('js/card-skin.js').match(/\[\s*'([^']*)',\s*'css\/boardtrayskin\.css'\s*\]/);
 if (!entry) problems.push('js/card-skin.js: css/boardtrayskin.css is not loaded');
 else if (sceneList) {
