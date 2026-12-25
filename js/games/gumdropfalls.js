@@ -717,18 +717,19 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     // Turbo shortens the win screen with everything else (0.55 of the count, the star beats and the hold); reduced motion keeps its own short count and its full reading time
     const pace = calm() ? 1 : speed();
     duckMusicFor(4200 * pace);
-    sfx('gfbig', mult >= 100 ? 3 : mult >= 50 ? 2 : mult >= 25 ? 1 : 0);
+    // the fanfare carries the stars' notes (a note of its own would be dropped while the fanfare plays)
+    sfx('gfbig', { tier: mult >= 100 ? 3 : mult >= 50 ? 2 : mult >= 25 ? 1 : 0, pace });
     const ms = calm() ? 200 : Math.min(4200, 1500 + Math.log10(Math.max(10, mult)) * 900) * pace;
     let skipped = false;
     const s = stage.getBoundingClientRect();
     const fountain = calm() ? null : fx.coins(s.width / 2, s.height * 0.96, ms + 900 * pace, mult >= 50 ? 1.6 : 1);
     // the stars follow the word: the middle one, then the left and the right, a tenth of a second apart (the reference clip)
+    // (js/audio.js's gfbig times its three notes to the same beats)
     [1, 0, 2].forEach((which, n) => {
       const t = setTimeout(() => {
         timers.delete(t);
         if (dead || overlay.hidden) return;
         stars[which].classList.add('in');
-        sfx('gfstar', n);
       }, (500 + n * 95) * pace);
       timers.add(t);
     });

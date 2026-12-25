@@ -764,9 +764,11 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       const moment = (x) => x.start + x.delay + x.contact * x.duration;
       const kindOf = (k) => sync.anims.filter((x) => x.kind === k);
       const falls = kindOf('fall'), bursts = kindOf('burst'), grows = kindOf('grow'), flies = kindOf('fly');
-      // a win screen's three stars and their three notes: the nth note belongs to the nth star to pop in (they are 95 ms apart, so
-      // they are paired by order when every note has its star, and by the nearest star otherwise)
-      const stars = kindOf('star').sort((x, y) => x.start - y.start), notes = sync.sfx.filter((e) => e.name === 'gfstar');
+      // a win screen's three stars and their three notes: the fanfare carries the notes, at the pace it was asked with (js/audio.js's
+      // gfbig), and the nth note belongs to the nth star to pop in (they are 95 ms apart, so they are paired by order when every note
+      // has its star, and by the nearest star otherwise)
+      const stars = kindOf('star').sort((x, y) => x.start - y.start);
+      const notes = sync.sfx.filter((e) => e.name === 'gfbig').flatMap((e) => [0, 1, 2].map((n) => ({ t: e.t + (500 + n * 95) * e.arg.pace })));
       const gaps = { thud: [], chime: [], pop: [], bang: [], swish: [], tick: [], star: [], step: [] };
       for (const e of sync.sfx) {
         if (e.name === 'gfdrop') {
@@ -790,14 +792,15 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         } else if (e.name === 'gffly') {
           const f = flies.find((x) => x.called >= e.t && x.called - e.t < 100);
           if (f) gaps.swish.push(e.t - moment(f));
-        } else if (e.name === 'gfstar') {
-          const own = stars.length === notes.length ? stars[notes.indexOf(e)] : stars.filter((x) => Math.abs(x.start - e.t) < 300).sort((x, y) => Math.abs(x.start - e.t) - Math.abs(y.start - e.t))[0];
-          if (own) gaps.star.push(e.t - own.start);
         } else if (e.name === 'gfmult' && e.arg === 0) {
           const f = flies.filter((x) => x.called < e.t && e.t - x.called < 1500).pop();
           if (f) gaps.tick.push(e.t - (f.start + f.duration));
         } else if (e.frame !== null) gaps.step.push(e.t - e.frame);
       }
+      notes.forEach((e, i) => {
+        const own = stars.length === notes.length ? stars[i] : stars.filter((x) => Math.abs(x.start - e.t) < 300).sort((x, y) => Math.abs(x.start - e.t) - Math.abs(y.start - e.t))[0];
+        if (own) gaps.star.push(e.t - own.start);
+      });
       const pct = (a, q) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.min(b.length - 1, Math.floor(q * b.length))] : NaN; };
       const SYNC = [['a column\'s thud against its landing', 'thud'], ['a lollipop\'s or a bomb\'s chime against its landing', 'chime'], ['the pop against the burst', 'pop'], ['a bomb\'s bang against its number growing', 'bang'], ['the swish against the number leaving', 'swish'], ['the tick against the number arriving', 'tick'], ['a star\'s note against the star popping in', 'star'], ['every other sound against the frame after it', 'step']];
       console.log('sounds against the pictures, ms (below zero: the sound is asked for first): ' + SYNC.map(([name, key]) => `${name} ${Math.round(pct(gaps[key], 0.5))} (${Math.round(Math.min(...gaps[key]))} to ${Math.round(Math.max(...gaps[key]))}, ${gaps[key].length} seen)`).join('; ') + `; ${sync.unstarted} animations never started; nine frames in ten came within ${Math.round(frameMs)} ms of the last`);

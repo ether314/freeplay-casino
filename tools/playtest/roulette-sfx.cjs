@@ -1,10 +1,11 @@
 // A roulette spin sounds as two short effects: the launch ('wheel') when the wheel starts and the ball's drop ('wheeldrop') as it
-// lands, in the 3D wheel and in the flat one (WebGL withheld). Usage: node tools/playtest/roulette-sfx.cjs   (about 30 seconds)
+// lands, in the 3D wheel and in the flat one (WebGL withheld). With reduced motion there is no launch, and the drop is still
+// heard before the result's sound. Usage: node tools/playtest/roulette-sfx.cjs   (about 30 seconds)
 const { run } = require('./sound-serve.cjs');
 
 run(async ({ browser, base, check }) => {
-  for (const flat of [false, true]) {
-    const label = flat ? 'flat wheel' : '3D wheel';
+  for (const [flat, calm] of [[false, false], [true, false], [false, true], [true, true]]) {
+    const label = (flat ? 'flat wheel' : '3D wheel') + (calm ? ', reduced motion' : '');
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -14,6 +15,7 @@ run(async ({ browser, base, check }) => {
       const get = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return /webgl/.test(type) ? null : get.call(this, type, ...rest); };
     }, flat);
+    if (calm) await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(base + '#/roulette', { waitUntil: 'load' });
     if (!flat) await page.waitForSelector('.wheel-wrap.is3d', { timeout: 20000 });
     await page.waitForTimeout(800);
@@ -26,9 +28,9 @@ run(async ({ browser, base, check }) => {
     const result = log.find((c) => c.name === 'win' || c.name === 'lose');
     const gap = launch.length && drop.length ? (drop[0].t - launch[0].t) / 1000 : 0;
     const room = drop.length ? (result.t - drop[0].t) / 1000 : 0;
-    check(launch.length === 1 && drop.length === 1, `${label}: one launch and one drop (${launch.length}, ${drop.length})`);
-    check(gap > 4.3, `${label}: the drop comes as the wheel lands, ${gap.toFixed(2)} s after the launch`);
-    check(room > 0.2, `${label}: the drop is heard before the result's sound, ${room.toFixed(2)} s`);
+    check(launch.length === (calm ? 0 : 1) && drop.length === 1, `${label}: one launch and one drop (${launch.length}, ${drop.length})`);
+    if (!calm) check(gap > 4.3, `${label}: the drop comes as the wheel lands, ${gap.toFixed(2)} s after the launch`);
+    check(room > 0.3, `${label}: the drop is heard before the result's sound, ${room.toFixed(2)} s`);
     check(errors.length === 0, `${label}: no page errors (${errors.slice(0, 2).join(' | ')})`);
     await page.close();
   }

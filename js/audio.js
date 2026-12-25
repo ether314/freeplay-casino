@@ -2063,8 +2063,12 @@ const SFX = {
     INST.bell(t + 0.32, 96, 0.5, 0.8, fxBus);
     [72, 76, 79].forEach((m) => INST.brass(t + 0.32, m, 0.4, 0.6, fxBus));
   },
-  // the win screen: a fanfare and a shower of coins, more of them for a bigger win (tier = 0..3)
-  gfbig(t, tier = 0) {
+  // the win screen: a fanfare and a shower of coins, more of them for a bigger win (tier = 0..3); with a pace (1, or less under
+  // Turbo) it also carries the three stars' notes, timed to js/games/gumdropfalls.js's pops: one effect at a time, so they are not
+  // effects of their own there
+  gfbig(t, arg = 0) {
+    const { tier = 0, pace = 0 } = typeof arg === 'object' ? arg : { tier: arg };
+    if (pace) [0, 1, 2].forEach((n) => SFX.gfstar(t + ((500 + n * 95) * pace) / 1000, n));
     const k = Math.max(0, Math.min(3, tier | 0));
     [65, 69, 72, 77].forEach((m, i) => {
       INST.brass(t + i * 0.09, m, 0.26, 0.9, fxBus);

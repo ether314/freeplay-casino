@@ -250,6 +250,31 @@ server.listen(0, '127.0.0.1', async () => {
       ok('level up: a new level plays its flourish');
     }
 
+    // ---- a level reached by a round that also earns a stinger: the flourish waits for the stinger instead of being dropped ----
+    {
+      const p3 = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      p3.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
+      await p3.goto(base + '#/dice', { waitUntil: 'load' });
+      await p3.waitForTimeout(800);
+      await p3.locator('h1').first().click(); // a gesture, so the audio runs and effects are really played
+      await p3.evaluate(async () => {
+        const A = await import('/js/audio.js'), S = await import('/js/store.js');
+        A.setSoundOn(true);
+        window.__heard = [];
+        S.placeBet(100);
+        S.payout(10000);
+        S.finishRound();
+        S.claimDailyBonus();
+        // what is playing, sampled: a dropped effect never shows here, though it is asked for
+        setInterval(() => { const now = A.effectState(); if (now && window.__heard.at(-1) !== now.name) window.__heard.push(now.name); }, 50);
+      });
+      await p3.waitForTimeout(5000);
+      const heard = await p3.evaluate(() => window.__heard);
+      if (!(heard.indexOf('jackpot') >= 0 && heard.indexOf('levelup') > heard.indexOf('jackpot'))) fail(`a level reached with a jackpot: heard ${heard.join(',')}, expected the jackpot stinger and then the flourish`);
+      await p3.close();
+      ok('level up: the flourish follows a jackpot stinger');
+    }
+
     // ---- remapping ----
     const rm = await page.evaluate(async () => {
       const A = await import('/js/audio.js');

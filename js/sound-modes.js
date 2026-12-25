@@ -14,7 +14,7 @@
 // Screens that direct their own music (Gumdrop Falls' tumble and free-spin loops, the Vault Rush machines' Hold and Win loop) are left alone. The Gem Rush machines and Girls keep
 // a tune for the whole visit, so the modes apply there (the first version of this file skipped them by mistake).
 import { getSession, getState, levelFor, subscribe } from './store.js';
-import { duckMusicFor, getMode, onSfx, setMode, sfx } from './audio.js';
+import { duckMusicFor, effectState, getMode, onSfx, setMode, sfx } from './audio.js';
 
 const OWN = /^(gumdropfalls|vaultrush)(boost)?$/; // the two that change their own loop (Gumdrop's tumble and free-spin loops, the vault's Hold and Win loop in js/fx.js)
 const PRIORITY = { jackpot: 6, bigwin: 5, bonusrush: 5, suspense: 4, highroller: 3, hotstreak: 2, lowkey: 1 };
@@ -60,6 +60,16 @@ function later(name, tier, ms) {
     sfx(name, tier);
     const len = STINGER_MS[name]?.[tier];
     if (len) duckMusicFor(len);
+  }, ms);
+  pendingStingers.add(id);
+}
+// the level-up flourish, after ms; while an effect the engine ranks above it (a megawin or jackpot stinger) still plays, it waits
+function flourish(ms) {
+  const id = setTimeout(() => {
+    pendingStingers.delete(id);
+    const now = effectState();
+    if (now && now.priority > 3) flourish(now.left * 1000 + 50); // 3 is the flourish's own rank in js/audio.js
+    else sfx('levelup');
   }, ms);
   pendingStingers.add(id);
 }
@@ -126,11 +136,8 @@ export function startSoundModes() {
   subscribe((_, remote) => {
     const now = levelFor(getState().xp);
     // a level reached in another tab sounds there; one reached by leaving a round stays silent (the card or toast is unaffected)
-    if (now > level && !remote && !leaving) {
-      // not later(): the flourish also plays on the screens whose music this file leaves alone
-      const id = setTimeout(() => { pendingStingers.delete(id); sfx('levelup'); }, 2600);
-      pendingStingers.add(id);
-    }
+    // not later(): the flourish also plays on the screens whose music this file leaves alone
+    if (now > level && !remote && !leaving) flourish(2600);
     level = now;
   });
   onSfx((name, arg) => {

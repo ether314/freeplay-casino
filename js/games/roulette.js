@@ -197,7 +197,8 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     // the result's sound would cut the drop, so it waits for it, on a device too slow to have run the timer in time as well
     const landed = async () => {
       drop();
-      await sleepHere(Math.max(0, droppedAt + 350 - performance.now()), () => alive);
+      // a plain timer: under reduced motion sleepHere would cut this wait to 60 ms, and the drop with it
+      await new Promise((r) => setTimeout(() => { if (alive) r(); }, Math.max(0, droppedAt + 350 - performance.now())));
     };
     if (wheel3d) {
       await wheel3d.spinTo(idx, SPIN_MS);
