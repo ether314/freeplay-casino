@@ -24,6 +24,6 @@
     background: url(../assets/pieces/plaque-gold.webp) center / 100% 100% no-repeat; border-color: #c8901a; color: #241a4a;
     box-shadow: 0 0 0 3px #c8901a, 0 4px 12px rgba(200, 144, 26, 0.45);
   }
-  html body .ftn-num.hit[aria-checked='true'] { box-shadow: 0 0 0 3px #c8901a, 0 0 12px rgba(255, 212, 71, 0.9); }
+  html body .ftn-num.hit[aria-checked='true'] { background: url(../assets/pieces/plaque-rose.webp) center / 100% 100% no-repeat; box-shadow: 0 0 0 3px #c8901a, 0 0 12px rgba(255, 212, 71, 0.9); }
   html body :is(.ftn-num, .ftn-kind, .anb-bet):disabled { opacity: 0.8; }
 }

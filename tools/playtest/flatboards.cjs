@@ -62,6 +62,24 @@ server.listen(0, '127.0.0.1', async () => {
       const { on, off } = await page.evaluate(rects, `${c.sheet}.css`);
       const moved = on.filter((r, i) => r !== off[i]).length;
       if (moved) fails.push(`${c.id} ${width}x${height}: ${moved} boxes moved with css/${c.sheet}.css off`);
+      // the states that share a cell must each show their own plaque (after the measure, so the DOM edits move nothing checked)
+      if (c.id === 'fantan') {
+        const st = await page.evaluate(() => {
+          const cell = document.querySelector('.ftn-num');
+          const bg = () => getComputedStyle(cell).backgroundImage;
+          cell.setAttribute('aria-checked', 'false');
+          cell.classList.add('hit');
+          const hit = bg();
+          cell.setAttribute('aria-checked', 'true');
+          const hitChecked = bg();
+          cell.classList.remove('hit');
+          const checked = bg();
+          return { hit, hitChecked, checked };
+        });
+        for (const [name, got, pic] of [['hit', st.hit, 'plaque-rose'], ['hit and checked', st.hitChecked, 'plaque-rose'], ['checked', st.checked, 'plaque-gold']]) {
+          if (!got.includes(pic)) fails.push(`${c.id} ${width}x${height}: ${name} cell shows ${got.slice(0, 80)}, not ${pic}`);
+        }
+      }
       console.log(`${c.id} ${width}x${height}: ${paint.length} cells, ${on.length} boxes, moved ${moved}`);
       await page.close();
     }

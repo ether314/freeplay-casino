@@ -70,10 +70,12 @@ function measure([sel, roomOf, lands, slimList, bare]) {
     if (cs.borderTopLeftRadius !== '16px') out.problems.push(`corner radius ${cs.borderTopLeftRadius}, the picture is round for 16px`);
     const box = el.getBoundingClientRect();
     if (box.left < (slim ? outset + 1 : 4) || box.right + (slim ? outset + 1 : 4) > document.documentElement.clientWidth) out.problems.push(`cut by the page edge: ${box.left.toFixed(1)} to ${box.right.toFixed(1)} of ${document.documentElement.clientWidth}`);
+    // each axis: a parent that clips its overflow on that axis must leave the band room (the slim tray reaches outset px out on every side)
     for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-      if (getComputedStyle(p).overflowX === 'visible') continue;
-      const c = p.getBoundingClientRect();
-      if (box.left - c.left < (slim ? outset + 1 : 4) || c.right - box.right < (slim ? outset + 1 : 4)) { out.problems.push(`cut by ${p.className || p.tagName}`); break; }
+      const ps = getComputedStyle(p), c = p.getBoundingClientRect(), need = slim ? outset + 1 : 4;
+      const cutX = ps.overflowX !== 'visible' && (box.left - c.left < need || c.right - box.right < need);
+      const cutY = ps.overflowY !== 'visible' && (box.top - c.top < need || c.bottom - box.bottom < need);
+      if (cutX || cutY) { out.problems.push(`cut by ${p.className || p.tagName}${cutY ? ' (vertically)' : ''}`); break; }
     }
     return out;
   });
