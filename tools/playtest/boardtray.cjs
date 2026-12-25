@@ -1,8 +1,8 @@
 // The puzzle boards' tray (css/boardtrayskin.css) must move nothing. On every route with one of its boards, at two phone widths, a landscape band and a
 // desktop, this plays one round, measures the board and everything in it with the sheet on and off, and checks that the frame lies inside the board's
 // padding, that nothing in the board lands on it (offsets, negative margins, scale and rotation included), that it matches the board's rounded corners
-// and is not cut off by a parent or the page edge. The five rim boards (SLIM) take a slimmer tray that must stand outside their box: its band clears
-// the box edge, so nothing inside the board can land on it.
+// and is not cut off by a parent or the page edge. The four rim boards (SLIM) take a slimmer tray that must stand outside their box; a piece may reach
+// only as far as the gap between the box and the tray band. Weighing Scale keeps its flat panel (BARE) and must have no tray.
 // Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
 const fs = require('fs');
@@ -16,7 +16,8 @@ const SLIM = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: url/m)[1].s
 // The band reaches 7 px in from the box edge. A board's padding and border give it that room, but Lattice Walk's landscape layout leaves 5 px at the
 // bottom. A piece may sit 1 px into the lip (LANDS); Star Pair's row is wider than its board, with or without the tray, and in landscape covers 2.5 px.
 const ROOM = { 'lwk-board': 5 };
-const LANDS = { 'lwk-board': 5, 'sp-board': 4.5, 'bb-board': 0, 'frg-board': 0, 'rdl-board': 0, 'wsc-board': 0, 'zz-board': 0 };
+const BARE = [...SHEET.matchAll(/^html body \.([\w-]+) \{ border-image: none; \}/gm)].map((m) => m[1]);
+const LANDS = { 'lwk-board': 5, 'sp-board': 4.5 };
 const SIZES = [[320, 640], [390, 844], [844, 390], [1280, 900]];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -26,7 +27,7 @@ const server = http.createServer((req, res) => {
 });
 
 // one synchronous pass, so no animation moves between the two measurements
-function measure([sel, roomOf, lands, slimList]) {
+function measure([sel, roomOf, lands, slimList, bare]) {
   const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('boardtrayskin'));
   return [...document.querySelectorAll(sel)].filter((el) => el.getClientRects().length).map((el) => {
     const rects = () => [el, ...el.querySelectorAll('*')].map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
@@ -38,14 +39,15 @@ function measure([sel, roomOf, lands, slimList]) {
     sheet.disabled = false;
     const out = { name: el.classList[0], moved: on.filter((r, i) => r !== off[i]).length, framed: source.includes('board-tray'), problems: [] };
     if (el.closest('.game.clusterpop, .game.clusterpopboost')) return out.framed ? { ...out, problems: ['framed twice (the slot stage has its own frame)'] } : out;
-        if (!out.framed) return { ...out, problems: ['no tray'] };
+        if (bare.includes(el.classList[0])) return out.framed ? { ...out, problems: ['has a tray, but the sheet leaves this board out'] } : out;
+    if (!out.framed) return { ...out, problems: ['no tray'] };
     const room = ['Top', 'Right', 'Bottom', 'Left'].map((s) => parseFloat(cs['padding' + s]) + parseFloat(cs['border' + s + 'Width']));
     const name = el.classList[0];
-    if (slimList.includes(name)) {
-      // the band (11 px at 20 px wide, scaled) must end outside the box: outset at least the band's thickness
-      const outset = parseFloat(cs.borderImageOutset), band = 11 * parseFloat(cs.borderImageWidth) / 20;
-      if (!(outset >= band - 0.1)) out.problems.push(`slim tray reaches into the box: outset ${outset} px, band ${band.toFixed(2)} px`);
-    } else if (Math.min(...room) < (roomOf[name] ?? 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
+    const slim = slimList.includes(name);
+    const outset = parseFloat(cs.borderImageOutset), band = (11 * parseFloat(cs.borderImageWidth)) / 20;
+    // the band (11 px at 20 px wide, scaled) must end outside the box: the outset is at least its thickness
+    if (slim && !(outset >= band - 0.1)) out.problems.push(`slim tray reaches into the box: outset ${outset} px, band ${band.toFixed(2)} px`);
+    if (!slim && Math.min(...room) < (roomOf[name] ?? 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
     // where the pieces really are: what shows of each painted one (a hidden overflow cuts it first) stays off the band
     for (const k of el.querySelectorAll('*')) {
       if (k.ownerSVGElement || k.offsetWidth < 10 || k.offsetHeight < 10) continue;
@@ -63,15 +65,15 @@ function measure([sel, roomOf, lands, slimList]) {
       if (r.right <= r.left || r.bottom <= r.top) continue;
       const b = el.getBoundingClientRect();
       const gap = Math.min(r.top - b.top, b.right - r.right, b.bottom - r.bottom, r.left - b.left);
-      if (gap < (lands[el.classList[0]] ?? 6) - 0.1) out.problems.push(`${k.classList[0] || k.tagName} lands on the tray, ${gap.toFixed(1)} px from the edge`);
+      if (gap < (slim ? -(outset - band) : (lands[el.classList[0]] ?? 6)) - 0.1) out.problems.push(`${k.classList[0] || k.tagName} lands on the tray, ${gap.toFixed(1)} px from the edge`);
     }
     if (cs.borderTopLeftRadius !== '16px') out.problems.push(`corner radius ${cs.borderTopLeftRadius}, the picture is round for 16px`);
     const box = el.getBoundingClientRect();
-    if (box.left < 4 || box.right + 4 > document.documentElement.clientWidth) out.problems.push(`cut by the page edge: ${box.left.toFixed(1)} to ${box.right.toFixed(1)} of ${document.documentElement.clientWidth}`);
+    if (box.left < (slim ? outset + 1 : 4) || box.right + (slim ? outset + 1 : 4) > document.documentElement.clientWidth) out.problems.push(`cut by the page edge: ${box.left.toFixed(1)} to ${box.right.toFixed(1)} of ${document.documentElement.clientWidth}`);
     for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
       if (getComputedStyle(p).overflowX === 'visible') continue;
       const c = p.getBoundingClientRect();
-      if (box.left - c.left < 4 || c.right - box.right < 4) { out.problems.push(`cut by ${p.className || p.tagName}`); break; }
+      if (box.left - c.left < (slim ? outset + 1 : 4) || c.right - box.right < (slim ? outset + 1 : 4)) { out.problems.push(`cut by ${p.className || p.tagName}`); break; }
     }
     return out;
   });
@@ -112,7 +114,7 @@ server.listen(0, '127.0.0.1', async () => {
         for (const [width, height] of SIZES) {
           await page.setViewportSize({ width, height });
           await page.waitForTimeout(250);
-          const got = await page.evaluate(measure, [sel, ROOM, LANDS, SLIM]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
+          const got = await page.evaluate(measure, [sel, ROOM, LANDS, SLIM, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
           for (const b of got) {
             boards++;
             seen.add(b.name);

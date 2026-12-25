@@ -12,8 +12,11 @@ body :is(.bb-board, .bds-board, .bf-board, .bhd-board, .bkt-board, .blp-board, .
 }
 /* Cluster Pop's board is a slot stage with a modeled frame of its own (css/slotskin.css): no second one under it. */
 html body .game:is(.clusterpop, .clusterpopboost) .cp-board { border-image: none; }
-/* Five boards whose own pieces reach the rim (Balance Beam's post stands on the bottom edge, Frog Pond's frog, Rolling Die's die and Zigzag's turn marks
-   are offset or scaled out to the edge, Weighing Scale's beam swings past it) get a slimmer tray that stands outside the box: a 9 px nine-slice whose band
-   is 5 px thick (11 x 9 / 20), drawn 6 px out, so the brass lip sits wholly outside the board and no piece can land on it. The box keeps its flat panel
-   and its padding; the outset moves no box (tools/playtest/boardtray.cjs). tools/check-boardtray.mjs checks the band clears the box. */
-html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 9px / 6px round; }
+/* Four boards whose own pieces reach the rim (Balance Beam's post stands on the bottom edge, Frog Pond's frog, Rolling Die's die and Zigzag's turn
+   marks are offset or scaled out to the edge) get a slimmer tray that stands outside the box: a 9 px nine-slice whose band is 5 px thick (11 x 9 / 20),
+   drawn 7 px out. The band starts 2 px clear of the box edge, so a piece may protrude that far and still clear the brass lip (tools/playtest/boardtray.cjs
+   measures it). The box keeps its flat panel and its padding; the outset moves no box. Weighing Scale's beam swings 11 to 19 px past its board, more than
+   any tray outside the box can clear, so that board keeps its flat panel (a new item: the beam inside its board). tools/check-boardtray.mjs checks the
+   band clears the box. */
+html body :is(.bb-board, .frg-board, .rdl-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 9px / 7px round; }
+html body .wsc-board { border-image: none; }
