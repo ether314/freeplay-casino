@@ -1,3 +1,8 @@
+## Games lane: Cluster Pop plays the lose sound on a lost round (2026-12-25)
+
+- A round in Cluster Pop that returns less than the stake now plays the lose sound instead of the button click. A quiet win still plays the click.
+- Checked by `node tools/check-click.mjs`, which no longer lists Cluster Pop as an open case.
+
 ## Games lane: the Tightrope board sits inside its tray (2026-12-25)
 
 - In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
