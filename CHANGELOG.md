@@ -1,3 +1,7 @@
+## UI lane: Two Dice Total stat label reads one line at 320 px (2026-12-25)
+
+- The PAYS ON A WIN stat label reads PAYS ON A WIN below 360 px, the same rule as the dice labels, so it sits on one line at 320 px (`tools/ui/stat-label-lines.cjs`, KNOWN_WRAPS now empty). Wider phones keep the full wording, with the stake note.
+
 ## UI lane: Dice Roll PROFIT label reads one line at 320 to 359 px (2026-12-25)
 
 - The PROFIT ON WIN stat label reads PROFIT below 360 px, the same rule as PAYOUT, so both labels sit on one line at 320 px and 341 px. Wider phones keep the full wording (`tools/playtest/dice-stage.cjs`).
