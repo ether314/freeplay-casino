@@ -1,13 +1,14 @@
 // Orbit Match playtest (games lane, 2026-12-08), about 50 seconds: deals 6 times on each of Orbit Match and its Boost at 390 px and checks, for each,
 // that the wallet changed by exactly what the game's own math pays for the two rings on screen (read from the slots), that the lit slots are the best
 // alignment's matches (their count is the score), and that the Paytable states the return. Then Space and reduced motion at 320 px.
-// Usage: node tools/playtest/orbitmatch.cjs [screenshotDir]      (run from the repo root; needs Playwright with Chromium)
+// Usage: node tools/playtest/orbitmatch.cjs [screenshotDir]      (runs from any directory; serves this checkout; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>reset</title>'); return; } // a bare page for resetting the wallet
-  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'orbitmatch-'));
@@ -21,7 +22,7 @@ server.listen(0, '127.0.0.1', async () => {
   const errors = [];
   const check = (c, m) => { if (!c) throw new Error(m); console.log('ok: ' + m); };
   try {
-    const math = await import(require('url').pathToFileURL(path.join(process.cwd(), 'js/games/orbitmatch-math.js')).href);
+    const math = await import(require('url').pathToFileURL(path.join(ROOT, 'js/games/orbitmatch-math.js')).href);
     const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })).newPage();
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });

@@ -1,12 +1,13 @@
 // Marble Race idle board playtest (games lane): before the first race the five marbles sit on the track in their colors, the
 // backed one is ringed, and Start race still releases the race. Checks the canvas pixels around each idle marble's spot.
-// Usage: node tools/playtest/marbles-idle.cjs      (run from the repo root; needs Playwright with Chromium)
+// Usage: node tools/playtest/marbles-idle.cjs      (runs from any directory; serves this checkout; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const COLORS = ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b58cff'];
 const server = http.createServer((req, res) => {
-  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 server.listen(0, '127.0.0.1', async () => {
@@ -23,7 +24,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('.gs-canvas');
     await page.waitForFunction(() => (document.querySelector('.marbles .dice-message') || {}).textContent?.startsWith('Back a marble'), null, { timeout: 15000 });
     await page.waitForTimeout(300);
-    // the canvas pixels in an 18 px box around each marble's idle spot, counted by how many are near that marble's color
+    // the canvas pixels in an 18 px box around each marble's idle spot, counted by how many are near that marble's color.
+    // Tolerance 70 (not 40): the light Green and Blue marbles are shaded, so most of their pixels sit far from the flat pick color.
+    // Measured on base d6c7a578b with this tolerance: 0 pixels for every marble, so the check of 10 per marble is not met without the change.
     const counts = await page.evaluate((cols) => {
       const cv = document.querySelector('.gs-canvas');
       const g = cv.getContext('2d');
