@@ -10,11 +10,11 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'paytable-look-'));
-const ROUTES = [ // every lobby game whose Paytable is the plain paytable (class "paytable" exactly), 105 of them
+const ROUTES = [ // every lobby game whose Paytable is the plain paytable (class "paytable" exactly), 104 of them
   'balancebeam', 'balloonpump', 'beadstring', 'bitflip', 'bracket', 'bracketpick', 'bridgehands', 'bucketpick', 'cardpair', 'chainreact',
   'cheapestroute', 'clusterpop', 'codebreaker', 'cointowers', 'colorruns', 'combolock', 'compasspick', 'coupondice', 'cyclecount', 'dartaim',
   'dialspread', 'dialwindow', 'dicedifference', 'dicehands', 'diceorder', 'dominochain', 'dominolinks', 'elevatorstops', 'evenoddsplit', 'fourdoors',
-  'frogpond', 'gapdice', 'gapfill', 'geartrain', 'gem3d', 'hailstone', 'hatcheck', 'headsrow', 'heapswaps', 'hintshop',
+  'frogpond', 'gapdice', 'gapfill', 'geartrain', 'hailstone', 'hatcheck', 'headsrow', 'heapswaps', 'hintshop',
   'hotcold', 'ladderclimb', 'ladderrungs', 'lanternrow', 'latincheck', 'latticewalk', 'linkup', 'longestclimb', 'lowdrop', 'luckypairs',
   'magicsquare', 'mailboxmix', 'mapcolors', 'mirrordice', 'mirrormaze', 'mirrorrun', 'multiplierduo', 'nextcard', 'nimheaps', 'oddone',
   'orbitmatch', 'pairflip', 'pairingdice', 'pairingup', 'pancakesort', 'parkinglot', 'presswin', 'respinwheel', 'ringecho', 'rollingdie',
