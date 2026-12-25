@@ -1,5 +1,5 @@
 // Checks that a plain big-win banner lets a press reach the game button beneath it (css/app.css, .bw:not(.gem-tier):not(.star-card)
-// has pointer-events: none), while the gem-tier and star-card banners, which print TAP TO CONTINUE, keep taking the tap
+// has pointer-events: none), while the gem-tier and star-card banners keep taking the tap: only the gem-tier banner prints TAP TO CONTINUE, a star-card banner (a win with a subtitle) prints no prompt
 // (css/scene.css, .bw.gem-tier .bw-amount::after). Each case shows a banner with the game's own winBanner (js/fx.js) on a game route,
 // then asks which element is under the centre of the first visible game button, and presses there with the real mouse. The press is
 // recorded in the capture phase and stopped before the game's handler runs, so no bet is placed. Exit 0 when every case holds.
