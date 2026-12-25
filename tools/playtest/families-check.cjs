@@ -3,8 +3,8 @@
 //   - every route, played at a 320 px phone: the screen names its family, the game's own dark parts get the family's
 //     tokens, the parts with no background of their own get its backdrop (no game's art is replaced), and the shared
 //     light parts keep the tokens of css/theme.css;
-//   - the one named exception: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth;
-//     every other family's cloth is assets/family/bg-<family>.webp;
+//   - the named exceptions: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth, and
+//     one stage picture under a game's own stage panel (OWN_STAGE below); every other family's cloth is assets/family/bg-<family>.webp;
 //   - the family lettering adds no sideways overflow or spilled text (measured with the family on and off);
 //   - the lobby, header, footer and a dialog keep the theme tokens, and the same holds at 390 and 1280 px.
 // Usage: node tools/playtest/families-check.cjs      (needs Playwright with Chromium)
@@ -21,6 +21,10 @@ const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
 // The only exception to the cloth rule: the wheels family's own backdrop (css/families/wheels.css), a picture under assets/families/.
 // A family listed here must still have its cloth under the path given; any other family's cloth is assets/family/bg-<family>.webp.
 const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp' };
+// The second exception: the wheels family's brass stand, a picture layered under the Lucky Wheel's stage panel (css/families/wheels.css).
+// Allowed only on that panel (`part`), only while the family is on, and only as one more layer: the art the game drew must be the same
+// once the stand is taken out of the list. Any other part that gains a picture is still a change of the game's art.
+const OWN_STAGE = { wheels: { part: '.wheel-game .wheel-screen', picture: 'families/wheels/stand.webp' } };
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
@@ -43,7 +47,7 @@ const server = http.createServer((req, res) => {
 });
 
 // In the page: what one open route looks like. `theme` is the light tokens, `id` the route.
-async function look({ id, theme, tokens, ownBackdrop }) {
+async function look({ id, theme, tokens, ownBackdrop, ownStage }) {
   const { familyOf } = await import('./js/families.js');
   const out = [];
   const view = document.querySelector('main.view');
@@ -80,8 +84,11 @@ async function look({ id, theme, tokens, ownBackdrop }) {
     parts.forEach((el, i) => {
       const own = ownBackdrop[family];
       const ours = on[i].includes('/assets/family/') || (own !== undefined && on[i].includes(`/assets/${own}`));
+      const stage = ownStage[family];
+      const stood = stage !== undefined && el.matches(stage.part) && on[i].includes(`/assets/${stage.picture}`);
       if (ours) cloth++;
-      if (ours ? off[i] !== 'none' || !on[i].includes(own !== undefined ? own : `bg-${family}.webp`) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
+      const drawn = stood ? art(on[i]).split(',').filter((u) => !u.includes(`/assets/${stage.picture}`)).join() : art(on[i]);
+      if (ours ? off[i] !== 'none' || !on[i].includes(own !== undefined ? own : `bg-${family}.webp`) : drawn !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
     });
   }
   return { out: out.slice(0, 3), isles: isles.length, cloth };
@@ -132,7 +139,7 @@ server.listen(0, '127.0.0.1', async () => {
     }
 
     const check = async (id, at) => {
-      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP });
+      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP, ownStage: OWN_STAGE });
       for (const m of r.out) fail(`${id || 'lobby'} at ${at}px: ${m}`);
       return r;
     };
