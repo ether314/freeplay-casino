@@ -68,8 +68,8 @@ def headsrow(K):
     K.camera(9.9, 44, (0, 0.1, 0.5))
     for i, side in enumerate("THHHHTHT"):
         K.coin(side, -4.05 + i * 1.16, 0.45 if i % 2 == 0 else 0.2, 0.62, "stand", 0, z=0.62)
-    K.line(-3.45, 0.2, -0.85, "#ffd34a", 3.0)
-    for x in (-3.45, 0.2):
+    K.line(-3.45, 1.15, -0.85, "#ffd34a", 3.0)
+    for x in (-3.45, 1.15):
         K.bar((x, -0.85, 0.05), (x, -0.4, 0.05), 0.1)
     for side, x in (("H", -2.6), ("H", -0.7), ("T", 2.6)):
         K.coin(side, x, -1.75, 0.55)

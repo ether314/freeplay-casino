@@ -485,7 +485,7 @@ def pairingdice(K):
         K.tray(x, y, 2.5, 1.3, "#2a0a18", 0.22)
         K.die(v, x - 0.6, y, 1.05, 10, c, z=0.63)
         K.die(v, x + 0.6, y, 1.05, -10, c, z=0.63)
-    K.plaque("3×", 0, -1.2, 1.7, 1.15, "#ffd04a")
+    K.plaque("3 PAIRS", 0, -1.2, 3.0, 1.15, "#ffd04a")
 
 
 def luckypairs(K):
