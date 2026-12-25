@@ -64,7 +64,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRow = h('div', { class: 'kn-pays' }, [[10, payMultiple(10, pay, jackpot)], [9, pay[9]], [8, pay[8]], [7, pay[7]], [6, pay[6]], [5, pay[5]], [4, pay[4]]].map(([m, p]) => h('span', { class: 'kn-pay', text: `${m} hit${m === 1 ? '' : 's'} · ${p >= 1000 ? p.toLocaleString('en-US') : p}×` })));
+  const payRow = h('div', { class: 'kn-pays' }, [[10, payMultiple(10, pay, jackpot)], [9, pay[9]], [8, pay[8]], [7, pay[7]], [6, pay[6]], [5, pay[5]], [4, pay[4]]].map(([m, p]) => h('span', { class: 'kn-pay', 'data-m': String(m), text: `${m} hit${m === 1 ? '' : 's'} · ${p >= 1000 ? p.toLocaleString('en-US') : p}×` })));
   const drawn = h('div', { class: 'kn-drawn' });
 
   function toggle(n) {
@@ -122,6 +122,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
     paint();
     drawn.replaceChildren();
     cells.forEach((c) => c && c.classList.remove('hit', 'miss', 'drawn'));
+    payRow.querySelectorAll('.kn-pay.paid').forEach((p) => p.classList.remove('paid'));
     message.className = 'dice-message';
     message.textContent = 'Drawing…';
 
@@ -147,6 +148,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
 
     if (dead) return;
     owed.pay();
+    payRow.querySelectorAll('.kn-pay').forEach((p) => p.classList.toggle('paid', ret > 0 && Number(p.dataset.m) === matches)); // the row that paid is lit
     resultGlow(root, ret, stake);
     if (matches === SPOTS) {
       sfx('big');

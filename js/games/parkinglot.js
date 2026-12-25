@@ -36,6 +36,7 @@ export function mountPark(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   const slots = Array.from({ length: SPOTS }, (_, i) => h('div', { class: 'pkl-slot', 'data-spot': String(i + 1), 'aria-hidden': 'true' }, h('small', { text: String(i + 1) }), h('b', { text: '' })));
   const cars = Array.from({ length: CARS }, (_, i) => h('div', { class: 'pkl-car', 'data-i': String(i), 'aria-hidden': 'true', text: `Car ${i + 1}` }));
+cars.forEach((c, i) => c.style.setProperty('--car', CAR_COLORS[i])); // each car's ticket emblem takes its colour (css/lotskin.css)
   const status = h('div', { class: 'pkl-status', 'aria-hidden': 'true', text: 'Cars: –' });
   const counter = h('div', { class: 'pkl-count', 'aria-hidden': 'true', text: 'Turned away: –' });
   const board = h('div', { class: 'pkl-board', role: 'img', 'aria-label': 'A street with six empty spots and six cars on their way' },
