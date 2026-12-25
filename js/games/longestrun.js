@@ -80,7 +80,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < FLIPS; i++) {
-      if (!reducedMotion() && !store.turboOn()) sfx('flip'); // one flip as each coin's reveal starts, not a tick per frame
+      if (!store.turboOn() && (!reducedMotion() || i === 0)) sfx('flip'); // one flip as each coin's reveal starts; with reduced motion, one for the round
       if (!reducedMotion()) {
         for (let t = 0; t < 4; t++) {
           coins[i].textContent = randInt(2) ? 'H' : 'T';

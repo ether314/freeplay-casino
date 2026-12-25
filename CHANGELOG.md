@@ -1,6 +1,6 @@
 ## Feel lane: coin reveals play a flip, not a tick (2026-12-25)
 
-- Each coin reveal in Coin Pattern, First Tail, Longest Run and Pick a Coin plays one short flip sound as it starts, instead of a tick on every frame. Reduced motion and Turbo play no flip (`tools/playtest/game-event-sounds.cjs`).
+- Each coin reveal in Coin Pattern, First Tail, Longest Run and Pick a Coin plays one short flip sound as it starts, instead of a tick on every frame. With reduced motion the round plays one flip as it starts, since the coins arrive at once; Turbo plays none (`tools/playtest/game-event-sounds.cjs`).
 
 ## UI lane: Dice Roll PROFIT label reads one line at 320 to 359 px (2026-12-25)
 

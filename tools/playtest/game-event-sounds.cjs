@@ -38,13 +38,14 @@ for (const [game, name] of Object.entries(REVEAL_SOUNDS)) {
   check(!/sfx\('click'\);\s*\}\s*await sleep/.test(src), `${game} clicks for each reveal`);
 }
 
-// the four coin reveals play one 'flip' at the start of each reveal, gated for reduced motion and turbo, and never a tick per frame
+// the four coin reveals play one 'flip' at the start of each reveal (one for the round with reduced motion), gated for turbo, and never a tick per frame
 const COIN_GAMES = ['coinpattern', 'firsttail', 'longestrun', 'pickcoin'];
 for (const game of COIN_GAMES) {
   const src = fs.readFileSync(path.join(GAMES, game + '.js'), 'utf8');
   check(!src.includes("sfx('tick')"), `${game} ticks for each frame of a coin reveal`);
   check((src.match(/sfx\('flip'\)/g) || []).length === 1, `${game} does not have exactly one 'flip' effect for a reveal`);
-  check(/if \(!reducedMotion\(\) && !store\.turboOn\(\)\) sfx\('flip'\);/.test(src), `${game} has no 'flip' effect at the start of each coin reveal, gated for reduced motion and turbo`);
+  const flipLine = /if \(!store\.turboOn\(\) && \(!reducedMotion\(\) \|\| i === 0\)\) sfx\('flip'\);|if \(!store\.turboOn\(\)\) sfx\('flip'\);/;
+  check(flipLine.test(src), `${game} has no 'flip' effect at the start of each coin reveal, gated for turbo, one for the round with reduced motion`);
 }
 
 const server = http.createServer((req, res) => {
@@ -152,16 +153,20 @@ server.listen(0, '127.0.0.1', async () => {
       }
     }
 
-    // coin reveals: one 'flip' for each coin (firsttail shows as many as its flips to the first tail), none with reduced motion, and no tick
-    const COIN_ROUTES = [['coinpattern', '.cp-pick', 3], ['firsttail', '.ft-pick', 1], ['longestrun', null, 4], ['pickcoin', '.pc-coin', 1]];
+    // coin reveals: one 'flip' for each coin (firsttail: each coin it shows, counted on the page), one for the round with reduced motion, and no tick
+    const COIN_ROUTES = [['coinpattern', '.cp-pick', 3], ['firsttail', '.ft-pick', null], ['longestrun', null, 4], ['pickcoin', '.pc-coin', 1]];
     for (const [route, pick, want] of COIN_ROUTES) {
       for (const motion of ['no-preference', 'reduce']) {
         const { page, context } = await open(route, motion);
         if (pick) await page.locator(`#main ${pick}`).first().click();
         const { log } = await round(page);
         const n = count(log, 'flip');
-        const ok = motion === 'reduce' ? n === 0 : route === 'firsttail' ? n >= 1 : n === want;
-        check(ok, `${route} (${motion}): a coin round logged ${log.join(',')}, wanted ${motion === 'reduce' ? 'no' : route === 'firsttail' ? 'some' : want} 'flip'`);
+        const shown = route === 'firsttail'
+          ? await page.evaluate(() => [...document.querySelectorAll('#main .ft-coin')].filter((c) => c.textContent.trim() !== '–').length)
+          : want;
+        check(shown >= 1, `${route} (${motion}): no coin shown after the round`);
+        const wanted = motion === 'reduce' ? 1 : shown;
+        check(n === wanted, `${route} (${motion}): a coin round logged ${log.join(',')}, wanted ${wanted} 'flip'`);
         check(count(log, 'tick') === 0, `${route} (${motion}): a coin round logged a tick`);
         await context.close();
       }
