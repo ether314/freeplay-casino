@@ -156,11 +156,6 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
   .sound-label { display: none; }
   .snd-panel { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
 }
-/* on phones the top bar has a second row for "Your numbers", so the panel sits below it */
-@media (max-width: 560px) {
-  .snd-panel { top: 116px; }
-}
-
 /* phones: the sound button shows a speaker in both states (the level bars need room and read as "..." next to the options button); wider screens keep the bars */
 @media (max-width: 560px) {
   .sound.on .eq { display: none; }
