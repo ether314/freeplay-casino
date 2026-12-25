@@ -156,7 +156,6 @@ export function mount(root, ctx) {
       const v = i === steps - 1 ? target : randInt(100) + 1;
       rollEl.textContent = String(v);
       placeMarker(v);
-      sfx('tick');
       await sleepHere(ROLL_MS / steps, () => alive);
     }
   }
@@ -179,6 +178,8 @@ export function mount(root, ctx) {
     const r = randInt(100) + 1;
     // UI-V3-1 (cross-lane change for the games lane): the rolling number changes about 14 times while it animates, and each change is a polite announcement. aria-busy holds them back, so a screen reader reads the final number once.
     rollEl.setAttribute('aria-busy', 'true');
+    // one dice-cup effect per throw, not a tick per frame of the count; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     // the round is decided: leaving while it plays pays it (js/games/owed.js)
     const won = isWin(mode, chance, r);
     const ret = won ? payoutFor(stake, chance, rtp) : 0;
