@@ -10,7 +10,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'paytable-look-'));
-const ROUTES = ['oddone', 'geartrain', 'balloonpump', 'dicedifference']; // games whose Paytable is a plain paytable
+const ROUTES = ['oddone', 'geartrain', 'balloonpump', 'dicedifference', 'lanternrow', 'compasspick', 'codebreaker', 'dominochain', 'tilematch']; // games whose Paytable is a plain paytable (a sample of the 106)
 const SIZES = [[320, 640], [390, 844]];
 const PLAIN = '.modal .paytable[class="paytable"]';
 server.listen(0, '127.0.0.1', async () => {
