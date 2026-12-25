@@ -47,6 +47,9 @@ server.listen(0, '127.0.0.1', async () => {
     });
     const want = lit.matches >= 4 ? [String(lit.matches)] : [];
     check(JSON.stringify(lit.paid) === JSON.stringify(want), `Keno lights exactly the row that paid (${lit.matches} matches, lit ${JSON.stringify(lit.paid)})`);
+    // the lit state, as a style: a row given .paid takes the gold band (the round above may not pay, so the rule is checked directly too)
+    const gold = await kp.evaluate(() => { const el = document.querySelector('.kn-pay'); el.classList.add('paid'); const bg = getComputedStyle(el).backgroundImage; el.classList.remove('paid'); return bg; });
+    check(gold.includes('rgb(255, 226, 122)'), 'a lit Keno pay row takes the gold band');
     await kp.screenshot({ path: path.join(outDir, 'keno-pay-390.png'), fullPage: false });
     await kp.close();
 
@@ -70,8 +73,9 @@ server.listen(0, '127.0.0.1', async () => {
     await pp.waitForTimeout(400);
     const dealt = await pp.evaluate(() => [...document.querySelectorAll('.pkl-car')].map((e) => ({ state: e.classList.contains('parked') ? 'parked' : e.classList.contains('away') ? 'away' : 'none', bg: getComputedStyle(e).backgroundImage, h: e.getBoundingClientRect().height })));
     check(dealt.every((c) => c.state !== 'none' && c.bg.includes('valet-ticket')), `every dealt car keeps its ticket and a parked or away state (${dealt.map((c) => c.state).join(',')})`);
+    // a car name that wraps to two lines was 36.8 px on base (two lines plus the old 1 px rim); the ticket has no rim, so it must not be taller
     const hs = [...new Set(dealt.map((c) => Math.round(c.h)))];
-    check(hs.length === 1 && hs[0] <= Math.round(rest.h) + 1, `car rows keep their height (${hs.join(',')} px against ${rest.h.toFixed(1)} px at rest)`);
+    check(Math.max(...hs) <= 37, `car rows do not grow past the old two-line height (${hs.join(',')} px at rest ${rest.h.toFixed(1)} px)`);
     await pp.screenshot({ path: path.join(outDir, 'parkinglot-390.png'), fullPage: false });
     await pp.close();
 
