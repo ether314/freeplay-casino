@@ -1,6 +1,6 @@
 // Dice Climb: pick how many safe rolls you will make (1 to 5). A 1 or a 2 busts; 3\u00a0to\u00a06 are safe. Win when the first k rolls
 // are all safe. Each pick pays the closest two-decimal multiple to 96%, and every pick returns exactly 96% (tools/simulate-diceclimb.mjs).
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -32,6 +32,7 @@ export function mountDiceClimb(root, ctx, { multiples, title, subtitle, note }) 
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = -1;
   const offSpace = onSpace(() => roll());
   const payOf = (k) => Number((multiples[k] - 1).toFixed(2));
@@ -108,14 +109,14 @@ export function mountDiceClimb(root, ctx, { multiples, title, subtitle, note }) 
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
           sfx('tick');
-          await sleep(ROLL_MS / 3);
+          await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }
       shown.push(face);
       dice[i].setAttribute('style', isSafe(face) ? DIE : BUST);
       dice[i].textContent = String(face);
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
       if (!isSafe(face)) break;
     }
 
@@ -156,6 +157,7 @@ export function mountDiceClimb(root, ctx, { multiples, title, subtitle, note }) 
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

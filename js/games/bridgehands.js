@@ -1,7 +1,7 @@
 // Bridge Hands: five cards are dealt from a 52-card deck, one at a time; only the suits matter. The game tallies the suits and names the shape (how the five cards split among the four
 // suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or 5-0-0-0, a flush). The shape pays; a flush is rare. Return 96.0000%, exact over all 2,598,960 hands
 // (tools/simulate-bridgehands.mjs). Shared with the player-favored Boost (js/games/bridgehands-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -100,20 +100,20 @@ export function mountHands(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, hand, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < HAND; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 320);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 320, () => !dead);
       if (dead) return;
       setCard(i, hand[i]);
       const n = suitCounts(hand.slice(0, i + 1));
       SUITS.forEach((su, k) => { tally.children[k].textContent = `${su} ${n[k]}`; });
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const shape = shapeOf(hand);
     const final = suitCounts(hand);
     SUITS.forEach((su, k) => { if (final[k] === Math.max(...final)) tally.children[k].classList.add('lit'); });
     counter.textContent = `Shape: ${shape}`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 240);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 240, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

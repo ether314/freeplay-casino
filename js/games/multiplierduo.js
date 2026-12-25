@@ -1,7 +1,7 @@
 // Multiplier Duo: a prize card and a multiplier card are turned over; the spin pays prize times multiplier. Return 96.0000%, exact over
 // all 100 pairs (tools/simulate-multiplierduo.mjs). Shared with the player-favored Boost (js/games/multiplierduo-boost.js), which only
 // raises the top prize card.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -90,17 +90,17 @@ export function mountDuo(root, ctx, { prizes: calmPrizes, wild, title, pct }) {
     const ret = returnFor(stake, p, m, prizes, mults);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     const gap = reducedMotion() ? 0 : store.turboOn() ? 220 : 520;
-    await sleep(gap);
+    await sleepHere(gap, () => !dead);
     if (dead) return;
     turn(prizeCard, fmtX(prizes[p]), prizes[p] === 0 ? 'blank' : 'up');
     prizeCard.dataset.i = String(p);
     sfx('card');
-    await sleep(gap);
+    await sleepHere(gap, () => !dead);
     if (dead) return;
     turn(multCard, fmtX(mults[m]), mults[m] >= 10 ? 'big' : mults[m] > 1 ? 'up' : 'plain');
     multCard.dataset.i = String(m);
     sfx('card');
-    await sleep(gap / 2);
+    await sleepHere(gap / 2, () => !dead);
     if (dead) return;
     const mult = multipleFor(p, m, prizes, mults);
     owed.pay();

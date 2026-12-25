@@ -10,6 +10,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const os = require('os');
 const { execFileSync } = require('child_process');
 
@@ -33,7 +34,7 @@ function measure(pngPath, box) {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   const failed = [];
   for (const VW of WIDTHS) {
     const context = await browser.newContext({ viewport: { width: VW, height: HEIGHT }, deviceScaleFactor: DPR });

@@ -52,6 +52,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); return i < 0 ? dflt : process.argv[i + 1]; };
 const flag = (name) => process.argv.includes('--' + name);
@@ -129,7 +130,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
 
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const errors = [];
   try {
     // ---- 0. the loading moment: with the sweets' pictures 1.5 s away the grid waits out of sight behind a loader, SPIN, Space and Buy

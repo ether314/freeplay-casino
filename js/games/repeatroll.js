@@ -1,7 +1,7 @@
 // Repeat Roll: roll a six-sided die until a face comes up for the second time, and pick how many rolls that takes (2\u00a0to\u00a07).
 // The count is exact: the chances are 1/6, 5/18, 5/18, 5/27, 25/324 and 5/324 (tools/simulate-repeatroll.mjs). Each pick pays
 // the closest two-decimal multiple to a 96% return, so the return is 95.93% to 96.11% depending on the pick.
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = -1; // -1 = no count chosen yet
   const offSpace = onSpace(() => roll());
   const payOf = (k) => (multiples[k] - 1).toFixed(2).replace(/0$/, '');
@@ -115,13 +116,13 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
           sfx('tick');
-          await sleep(ROLL_MS / 3);
+          await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }
       dice[i].setAttribute('style', isRepeat ? REPEAT : DIE);
       dice[i].textContent = String(face);
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
     }
 
     const won = count === chosen;
@@ -162,6 +163,7 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -1,6 +1,6 @@
 // Chuck-a-luck: bet on a number from 1 to 6, then three dice are rolled. The pays are in chuck-rules.js, and the odds and return
 // are checked in tools/simulate-chuck.mjs: 96.0000% exactly. The boost is chuckaluck-boost.js, the same screen with other pays.
-import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -25,12 +25,20 @@ export function mount(root, ctx) {
 }
 
 /** Shared by Chuck-a-luck (96%) and its player-favored variant: the same dice and matches, with the pays from `profit`. */
+// the name 'Chuck-a-luck' is one unbreakable run (css .game-head .nobr), so its plain hyphens stay in the text and the title
+// breaks only at the space before 'Boost' (at 320 px it used to break as 'Chuck-a-' and 'luck Boost')
+function titleNodes(title) {
+  const sp = title.indexOf(' ');
+  if (sp < 0) return [h('span', { class: 'nobr', text: title })];
+  return [h('span', { class: 'nobr', text: title.slice(0, sp) }), title.slice(sp)];
+}
 export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   const { store } = ctx;
   let bet = 500;
   let pick = 1;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => roll());
   const payLabel = (k) => `${Number(profit[k].toFixed(2))}:1`;
 
@@ -93,7 +101,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
@@ -126,7 +134,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
     h(
       'section',
       { class: 'game chuck' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', {}, ...titleNodes(title)), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'ck-picks' }, h('span', { class: 'label', text: 'YOUR NUMBER' }), pickBtns),
       payRow,
@@ -136,6 +144,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

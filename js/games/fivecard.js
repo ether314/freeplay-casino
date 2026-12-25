@@ -1,6 +1,6 @@
 // Five Card Deal: five cards are dealt face up from a fresh deck and paid by the best hand they make.
 // No draw and no choices. Paytable and hand ranks are in fivecard-math.js; checked in tools/simulate-fivecard.mjs: 96.1768%.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   const slots = [0, 1, 2, 3, 4].map(() => h('div', { class: 'hl-slot', style: 'width:64px;height:92px' }, h('div', { class: 'hl-card ghost', style: SIZE })));
@@ -81,8 +82,9 @@ export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
     for (let i = 0; i < 5; i++) {
       slots[i].replaceChildren(cardEl(hand[i]));
       sfx('card');
-      await sleep(DEAL_MS);
+      await sleepHere(DEAL_MS, () => !dead);
     }
+    if (dead) return;
     owed.pay();
     if (ret === 0) {
       sfx('lose');
@@ -126,6 +128,7 @@ export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

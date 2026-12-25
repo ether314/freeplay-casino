@@ -1,6 +1,6 @@
 // Six Symbols: pick one of six symbols, roll three dice with a symbol on each face. Each die showing your symbol pays 1.08:1.
 // The return is 96.13% on average (exact, tools/simulate-symbols.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -19,6 +19,7 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
   let bet = 500;
   let pick = 0;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
@@ -81,7 +82,7 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
       for (let i = 0; i < 8; i++) {
         dice.forEach((d) => d.replaceChildren(symImg(SYMBOLS[randInt(6)], '70%')));
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => dice[i].replaceChildren(symImg(SYMBOLS[f], '70%')));
@@ -124,6 +125,7 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

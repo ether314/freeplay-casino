@@ -1,6 +1,6 @@
 // Horse Race: back one of six horses. Each horse has a 1-in-6 chance to win; a winning bet returns 5.76 times the stake.
 // Return: (1/6) × 5.76 = 96.0000%, checked in tools/simulate-horses.mjs. Shares the screen with Horse Race Boost (5.12 times).
-import { h, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -30,6 +30,7 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
   let pick = 0;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => race());
 
   const lanes = COLOURS.map((c, i) => {
@@ -107,9 +108,10 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(RACE_MS + 150);
-    else await sleep(50);
+    if (!reducedMotion()) await sleepHere(RACE_MS + 150, () => !dead);
+    else await sleepHere(50, () => !dead);
 
+    if (dead) return;
     owed.pay();
     resultGlow(root, ret, stake);
     lanes.forEach((l, i) => l.lane.classList.toggle('winner', i === winner));
@@ -150,6 +152,7 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -1,0 +1,32 @@
+{
+  "bare-sleep": [
+    "js/games/majoritycoins.js",
+    "js/games/mixedcoins.js",
+    "js/games/neighbour.js",
+    "js/games/newhigh.js",
+    "js/games/nosix.js",
+    "js/games/nudge.js",
+    "js/games/odddie.js",
+    "js/games/oddthree.js",
+    "js/games/oddtotal.js",
+    "js/games/over14.js",
+    "js/games/overunder.js",
+    "js/games/pairparity.js",
+    "js/games/pickcard.js",
+    "js/games/pickcoin.js",
+    "js/games/pickcolor.js",
+    "js/games/pickrank.js",
+    "js/games/picksuit.js",
+    "js/games/pickthree.js",
+    "js/games/plus3.js",
+    "js/games/quadheads.js",
+    "js/games/reddog.js",
+    "js/games/redfive.js",
+    "js/games/repeatroll.js",
+    "js/games/rising.js",
+    "js/games/rollflip.js",
+    "js/games/roulette.js",
+    "js/games/rps.js",
+    "js/games/samecolor.js"
+  ]
+}

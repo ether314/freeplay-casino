@@ -1,7 +1,7 @@
 // Tightrope: a marker starts in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step right for heads and one left for tails. Reaching either end drops it
 // off and stops the walk; it can only fall on an odd step (3 to 13). The step it falls on, or staying on all 14, pays. Return 96.0000%, exact over all 16,384 flip lists
 // (tools/simulate-tightrope.mjs). Shared with the player-favored Boost (js/games/tightrope-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -11,6 +11,12 @@ import { owedRound } from './owed.js';
 import { EDGE, STEPS, LISTS, BANDS, COUNTS, PAYS, WILD_PAYS, flipsOf, walk, bandOf, returnFor } from './tightrope-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
+const ART = 'assets/tightrope/'; // the rendered stage (tools/assets/tightrope-stage.py), 2x: the 372 px board is 744 px wide
+/** The rendered stage shows once all its pictures have loaded. Until then, or if one is missing, the CSS stage stays and no broken picture shows. */
+function artReady(stage, pictures) {
+  Promise.all(pictures.map((src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = src; })))
+    .then((loaded) => { if (loaded.every(Boolean)) stage.classList.add('trp-art'); });
+}
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 export function mount(root, ctx) {
@@ -31,8 +37,12 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const offSpace = onSpace(() => deal());
 
   const cells = Array.from({ length: 2 * EDGE + 1 }, (_, i) => h('div', { class: 'trp-cell' + (Math.abs(i - EDGE) === EDGE ? ' edge' : '') + (i === EDGE ? ' mid' : ''), 'data-pos': String(i - EDGE), 'aria-hidden': 'true' }, h('small', { text: i - EDGE > 0 ? `+${i - EDGE}` : String(i - EDGE) }), h('b', { text: '' })));
-  const walker = h('div', { class: 'trp-walker', 'aria-hidden': 'true', 'data-pos': '0' }, h('i', { class: 'trp-pole' }), h('i', { class: 'trp-coin' }));
+  // The rendered stage (tools/assets/tightrope-stage.py): its pictures replace the CSS tent, posts and coin once all three have loaded (artReady).
+  const walker = h('div', { class: 'trp-walker', 'aria-hidden': 'true', 'data-pos': '0' }, h('i', { class: 'trp-pole' }), h('i', { class: 'trp-coin' }),
+    h('img', { class: 'trp-sprite walk', src: ART + 'walker-144.webp', alt: '', 'aria-hidden': 'true', draggable: 'false' }),
+    h('img', { class: 'trp-sprite fall', src: ART + 'walker-fall-144.webp', alt: '', 'aria-hidden': 'true', draggable: 'false' }));
   const stage = h('div', { class: 'trp-stage', 'aria-hidden': 'true' }, h('i', { class: 'trp-tent' }), h('i', { class: 'trp-post l' }), h('i', { class: 'trp-post r' }), h('i', { class: 'trp-line' }), walker);
+  artReady(stage, [ART + 'backdrop-744.webp', ART + 'walker-144.webp', ART + 'walker-fall-144.webp']);
   const rope = h('div', { class: 'trp-rope' }, cells);
   const steps = h('div', { class: 'trp-steps', 'aria-hidden': 'true' });
   const counter = h('div', { class: 'trp-count', 'aria-hidden': 'true', text: 'Step: –' });
@@ -51,7 +61,8 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     cells.forEach((c, i) => { const here = i - EDGE === pos; c.classList.toggle('here', here); c.classList.toggle('fell', here && fell); c.querySelector('b').textContent = here ? (fell ? '✕' : '●') : ''; });
     // the walker stands over the same cell: the cells are 1/7 of the rope each, so its centre is (pos + EDGE + 0.5) / 7 across
     walker.dataset.pos = String(pos);
-    walker.style.left = `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`;
+    // the position goes to the stylesheet as --trp-x: the plain CSS marker is held further in when it falls, the rendered one is not
+    walker.style.setProperty('--trp-x', `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`);
     walker.classList.toggle('fell', fell);
     walker.classList.toggle('fell-l', fell && pos < 0);
     walker.classList.toggle('fell-r', fell && pos > 0);
@@ -102,14 +113,14 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const taken = w.path.length - 1;
     for (let i = 1; i <= taken; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 260);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 260, () => !dead);
       if (dead) return;
       steps.append(h('span', { class: 'trp-step ' + (flips[i - 1] ? 'r' : 'l'), 'data-step': flips[i - 1] ? 'R' : 'L', text: flips[i - 1] ? '→' : '←' }));
       placeMarker(w.path[i], Math.abs(w.path[i]) === EDGE);
       counter.textContent = `Step: ${i}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

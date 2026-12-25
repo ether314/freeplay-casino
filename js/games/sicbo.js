@@ -1,7 +1,7 @@
 // Sic Bo: three dice, one bet per roll. Small (4 to 10), Big (11 to 17) or a single number. The rules are in sicbo-rules.js
 // and the odds are checked in tools/simulate-sicbo.mjs: Small and Big return 97.22%, a single number 92.13%.
 // The dice are rolled first, then shown in turn.
-import { h, sleep, fmt, toast, onSpace, CURRENCY } from '../ui.js';
+import { h, sleepHere, fmt, toast, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
   let bet = 500;
   let pick = 'small';
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
@@ -104,12 +105,12 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    await sleep(ROLL_MS);
+    await sleepHere(ROLL_MS, () => !dead);
     dice.forEach((x) => x.el.classList.remove('rolling'));
     setDice(d);
     const r = describeRoll(d);
     readout.textContent = `${d.join(' · ')}  =  ${r.total}${r.triple ? '  ·  triple' : ''}`;
-    await sleep(260);
+    await sleepHere(260, () => !dead);
 
     owed.pay();
     const won = ret > stake;
@@ -139,7 +140,7 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
     paint();
-    await sleep(300);
+    await sleepHere(300, () => !dead);
     betBtns.forEach((b) => b.classList.remove('hit'));
   }
 
@@ -159,6 +160,7 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
   setDice([1, 1, 1]);
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

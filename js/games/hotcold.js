@@ -1,7 +1,7 @@
 // Hot and Cold: a number from 1 to 9 is hidden. Press Deal, then pick any number: exact, hot (one away), warm (two or three away) or cold (four or more) pays by the number you picked. Each number has its own pay,
 // set so that every number returns 96.0000% (the edge numbers pay most for an exact pick), exact over the nine hidden numbers (tools/simulate-hotcold.mjs). Shared with the player-favored Boost
 // (js/games/hotcold-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -84,7 +84,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     owe(ret); // picked: leaving now pays the pick
     cells[i].classList.add('picked');
     sfx('click');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 450, () => !dead);
     if (dead) return;
     // show every number's band against the hidden number, and the hidden number itself
     cells.forEach((c, k) => {

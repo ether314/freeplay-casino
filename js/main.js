@@ -1053,7 +1053,10 @@ function showLock(r) {
     duck(false);
     if (value === 'add') {
       const gained = store.topUp();
-      if (gained) toast(`+${fmt(gained)} in tokens`);
+      if (gained) {
+        audio.sfx('coin'); // a top-up is a small win: one coin, once (the Back to lobby path stays silent)
+        toast(`+${fmt(gained)} in tokens`);
+      }
       return; // stay at the table: the bet can go again
     }
     location.hash = '#/';
@@ -1071,6 +1074,10 @@ const balEl = h('span', { class: 'bal-num' });
 const netEl = h('span', { class: 'net' });
 function renderWallet() {
   const st = store.getState();
+  // a long balance makes the phone header tighten (css/app.css); the count passes through both ends, so the longer one decides
+  const len = Math.max(fmt(Number(balEl.dataset.v || 0)).length, fmt(st.balance).length);
+  balEl.classList.toggle('long', len >= '₿100,000.00'.length);
+  balEl.classList.toggle('xlong', len >= '₿10,000,000.00'.length);
   countUp(balEl, st.balance);
   const net = store.getSession().net;
   netEl.textContent = 'Session ' + fmtSigned(net);
@@ -1132,8 +1139,7 @@ function openNumbers() {
     h('p', { class: 'muted small', text: 'Real-money sites in the UK and Ontario ban both because speed means more rounds an hour. Turning them off works right away. Turning them back on only takes effect tomorrow, so a bad session cannot talk you into it.' }),
     h('h3', { text: 'Take a break' }),
     h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, 'aria-label': 'Take a break for ' + label.toLowerCase(), onclick: () => {
-      store.startBreak(v);
-      toast('Break started');
+      toast(store.startBreak(v) ? 'Break started' : 'Your longer break still stands');
       location.hash = '#/';
       document.querySelector('.modal-backdrop')?.remove();
     } }))),
@@ -1255,6 +1261,12 @@ function soundControl() {
   return wrap;
 }
 
+// "Your numbers" in the top bar: its words, or on a phone (560 px and under, css/app.css) a bar-chart icon with the words kept for screen readers
+function numbersButton() {
+  const icon = s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'numbers-ico' }, s('path', { d: 'M4 11h4v9H4zm6-7h4v16h-4zm6 10h4v6h-4z', fill: 'currentColor' }));
+  return h('button', { class: 'icon-btn numbers-btn', type: 'button', title: 'Your numbers', onclick: openNumbers }, icon, h('span', { class: 'numbers-label', text: 'Your numbers' }));
+}
+
 // ---- shell + routing ----------------------------------------------------------------------------
 const view = h('main', { class: 'view', id: 'main' });
 const app = document.getElementById('app');
@@ -1265,7 +1277,7 @@ app.append(
     h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/ui/mark.webp', alt: '', width: '40', height: '40', draggable: 'false' }), h('span', { class: 'brand-name' }, ...[...'Freeplay'].map((c, i) => h('span', { class: 'bl bl' + i, text: c })))), // light theme, 2026-12-13 (cross-lane change for the art lane): the coin mark and one colour per letter; the name still reads "Freeplay"
     h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/bullion/coin-gold.webp', alt: '', draggable: 'false' }), h('span', { class: 'sr-only', text: 'Balance ' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)), // UI-V68-1 (cross-lane change for the features lane: the balance pill has a spoken name; one line)
     soundControl(),
-    h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
+    numbersButton(),
   ),
   view,
   h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+).' }), h('p', {}, h('a', { href: '#/play-money', text: 'Play money' }))),
@@ -1284,6 +1296,8 @@ function route(moveFocus = false) {
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
+  // every Boost route gets the gold trim (css/app.css "Boost trim"): the class goes on the view, which exists before the game's lazy module mounts
+  view.classList.toggle('boost-route', !!game && (/boost$/.test(game.id) || /Boost/.test(game.name)));
   if (game) lobby.rememberGame(game.id);
   leftGame = game ? game.id : null;
   const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : !game && id === 'play-money' ? lobby.playMoney : null;

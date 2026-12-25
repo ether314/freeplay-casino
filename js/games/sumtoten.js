@@ -1,6 +1,6 @@
 // Sum to Ten: roll a six-sided die until your rolls add up to 10 or more, and predict how many rolls that takes (2, 3, 4, or
 // 5 or more). Each pick pays the closest two-decimal multiple to 96%, so the return is 95.79% to 96.11% by pick.
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -115,7 +115,7 @@ export function mountSumToTen(root, ctx, { multiples, title, subtitle, note }) {
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
           sfx('tick');
-          await sleep(ROLL_MS / 3);
+          await sleepHere(ROLL_MS / 3, () => !dead);
           if (dead) return;
         }
       }
@@ -123,7 +123,7 @@ export function mountSumToTen(root, ctx, { multiples, title, subtitle, note }) {
       dice[i].textContent = String(face);
       total.textContent = `Total: ${running}`;
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
       if (dead) return;
     }
 

@@ -29,14 +29,39 @@
    (the Triple Seven reels are marked bare and then take the slot scene) */
 :where([data-family] [data-isle='bare']:not(:empty)) { background-image: var(--fam-backdrop); background-size: 192px 192px; }
 /* The numbers and puzzles tiles: the rendered light lilac tile (tools/assets/family_puzzles.py) on the tiles of Stack Sort's rows that
-   are not sorted yet. A row that is sorted keeps its green (css/stacksort.css), and the other numbers games keep their colour codes and
-   win tints (Mirror Run, Chain Reaction, Subset Sum and Tangle paint their tiles as their own states, so the picture would hide them).
-   Only the picture changes: the gloss over a tile (css/glossskin.css, on ::after), its size and its states stay. The tiles are not square
-   (about 24 to 35 px wide, 22 to 31 px tall), so the picture covers the tile and keeps its proportions; the edges crop, never stretch.
+   are not sorted yet. A row that is sorted keeps its green (css/stacksort.css). Only the picture changes: the gloss over a tile
+   (css/glossskin.css, on ::after), its size and its states stay. The tiles are not square (about 24 to 35 px wide, 22 to 31 px tall),
+   so the picture covers the tile and keeps its proportions; the edges crop, never stretch.
    A picture, not a motion, so reduced motion has nothing to switch off. */
 [data-family='numbers'] [data-isle]:not([data-band]) .ss-row:not(.sorted) .ss-tile:not(.empty) {
   background-image: var(--fam-tile);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+/* The arcade family's stage bezel (assets/family/arcade-frame.webp, tools/assets/family_arcade.py): drawn over the stage's own edge
+   with pointer-events none, so no box moves. Static, with no animation (tools/playtest/families-check.cjs). */
+[data-family='arcade'] .mg-stage::after { content: ''; position: absolute; inset: 0; border: 14px solid transparent; border-image: url('../assets/family/arcade-frame.webp') 24 / 14px round; pointer-events: none; }
+/* The arcade family's win moment (js/fx.js winBanner adds .bw-arcade on an arcade route, and its picture is the star medal). Colour only:
+   the rays' spin and the glow's pulse stay as css/app.css and css/motion.css set them, and reduced motion still stops them. */
+.bw.bw-arcade .bw-rays { background: repeating-conic-gradient(from 0deg, rgba(87, 204, 255, 0.5) 0 6deg, transparent 6deg 18deg); }
+.bw.bw-arcade .bw-glow { background: radial-gradient(circle, rgba(201, 239, 255, 0.6), transparent 65%); }
+.bw.bw-arcade .bw-amount { filter: drop-shadow(0 0 14px rgba(87, 204, 255, 0.8)); }
+/* Mirror Run, Chain Reaction, Subset Sum and Tangle keep their own tile colours and win tints: each symbol's colour code (the
+   background their stylesheet or js/games sets) and the lit or win gold are the tile's background, and stay so in the computed style. The picture comes as a
+   translucent layer (::before, 30% opacity, normal blend) over that background and under the tile's text and gloss, so each rendered tile is tinted about 30% toward the lilac picture. The tint is not measured for readability: the playtest checks the layer and the computed backgrounds only. The layer
+   sits at z-index -1 inside an isolated tile, so it never covers the symbol or takes a click (pointer-events none). */
+[data-family='numbers'] [data-isle]:not([data-band]) :is(.mr-tile, .crx-tile, .sb-tile, .tg-tile):not(.empty) {
+  position: relative;
+  isolation: isolate;
+}
+[data-family='numbers'] [data-isle]:not([data-band]) :is(.mr-tile, .crx-tile, .sb-tile, .tg-tile):not(.empty)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--fam-tile) center / cover no-repeat;
+  opacity: 0.3;
 }

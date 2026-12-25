@@ -1,6 +1,6 @@
 // Twin Reels: two reels on one payline. Two matching symbols pay by symbol: sevens 36:1, bars 16:1, bells 5:1, cherries 1:1.
 // Return 96%, exact over all 100 reel stops (tools/simulate-tworeel.mjs). Strips and paytable are in tworeel-math.js.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -20,6 +20,7 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
@@ -69,12 +70,12 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
         sfx('tick');
-        await sleep(TICK_MS);
+        await sleepHere(TICK_MS, () => !dead);
       }
     }
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
-    await sleep(reducedMotion() ? 0 : 250);
+    await sleepHere(reducedMotion() ? 0 : 250, () => !dead);
     owed.pay();
     if (ret === 0) {
       sfx('lose');
@@ -113,6 +114,7 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -9,6 +9,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
@@ -34,7 +35,7 @@ const CLOSE = `(() => { const d = document.querySelector('[role="dialog"]'); if 
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
-  const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
+  const b = await chromium.launch({ ...chromiumOptions({ headlessShell: true }) });
   const rows = [];
   for (const width of WIDTHS) {
     const pg = await b.newPage({ viewport: { width, height: 844 } });

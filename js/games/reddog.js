@@ -1,7 +1,7 @@
 // Red Dog: two cards face up. Same rank pays 5:1, adjacent ranks push, otherwise a third card can land between them
 // for a spread that pays by the gap. Rules and spread are in reddog-math.js; tools/simulate-reddog.mjs enumerates every
 // three-card draw: 96.0014%.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -26,6 +26,7 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost(), ghost()];
@@ -85,15 +86,15 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
     };
     reveal(0, c1);
     sfx('card');
-    await sleep(CARD_MS);
+    await sleepHere(CARD_MS, () => !dead);
     reveal(1, c2);
     sfx('card');
-    await sleep(CARD_MS);
+    await sleepHere(CARD_MS, () => !dead);
     if (third) {
-      await sleep(reducedMotion() ? 0 : 300);
+      await sleepHere(reducedMotion() ? 0 : 300, () => !dead);
       reveal(2, c3);
       sfx('card');
-      await sleep(CARD_MS);
+      await sleepHere(CARD_MS, () => !dead);
     }
     owed.pay();
     const name = { same: 'Same rank', push: 'Adjacent ranks, push', spread: 'Spread', lose: 'Outside the pair' }[res.kind];
@@ -144,6 +145,7 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

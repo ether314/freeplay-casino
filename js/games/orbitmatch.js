@@ -2,7 +2,7 @@
 // positions there is the score, which pays by a table: 2 matches 0.2x up to 6 matches 104.15x. Return 96.0004%, exact over all 16,777,216 pairs
 // of rings (tools/simulate-orbitmatch.mjs). Shared with the player-favored Boost (js/games/orbitmatch-boost.js). With reduced motion the inner ring
 // does not turn: it appears already aligned.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -98,12 +98,12 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
     innerSlots.forEach((s) => (s.className = 'ob-slot inner'));
     fill(outerSlots, outer);
     sfx('card');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 200 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 200 : 450, () => !dead);
     if (dead) return;
     fill(innerSlots, inner);
     sfx('card');
     stage.setAttribute('aria-label', `Outer ring ${outer.map((s) => WORD[s]).join(', ')}. Inner ring ${inner.map((s) => WORD[s]).join(', ')}.`);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 300 : 700);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 300 : 700, () => !dead);
     if (dead) return;
     // the inner ring turns so inner slot (i + rotation) sits under outer slot i: that is a turn of -rotation sixths, plus whole turns for show
     const extra = reducedMotion() ? 0 : 1;
@@ -114,7 +114,7 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
     innerRing.style.setProperty('--tt', dur + 's');
     innerRing.style.setProperty('--turn', `${-(top.rotation * 60) - turns * 360}deg`);
     if (!reducedMotion()) sfx('spin');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 1050 : 2050);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 1050 : 2050, () => !dead);
     if (dead) return;
     owed.pay();
     top.matches.forEach((i) => {

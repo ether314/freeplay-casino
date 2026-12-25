@@ -1,7 +1,7 @@
 // Dice Race: you and the house take turns rolling a die, and each side's rolls add up. You roll first, and the first total to
 // reach 10 wins. Pick the winner. The race is decided when it starts, then shown roll by roll. The chances are exact
 // (tools/simulate-dicerace.mjs): you win 66.09% of races, and each pick pays the closest two-decimal multiple to 96%.
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = null; // 'you' or 'house'
   const offSpace = onSpace(() => race());
   const labelOf = (k) => (k === 'you' ? 'You win' : 'House wins');
@@ -118,7 +119,7 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
         for (let t = 0; t < 2; t++) {
           die.textContent = String(randInt(FACES) + 1);
           sfx('tick');
-          await sleep(ROLL_MS / 3);
+          await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }
       die.setAttribute('style', DIE);
@@ -127,7 +128,7 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
       l.total.textContent = String(step.total);
       l.fill.style.width = `${Math.min(100, (step.total / TARGET) * 100)}%`;
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
     }
 
     const winner = result.youWon ? 'you' : 'house';
@@ -169,6 +170,7 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
