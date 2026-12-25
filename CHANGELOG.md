@@ -11,6 +11,11 @@
 
 - Yacht, Shut the Box, Fan-Tan, Andar Bahar and the dice, coin, number, graph and machine puzzle tiles now show large rendered pieces on a felt in place of a small picture of each game's panel.
 
+## Art lane: a lilac win moment for the numbers games (2026-12-25)
+
+- After a stake on a numbers game, the big-win banner's rays are lilac unless the banner has a color of its own, and a winning result on a numbers screen has a lilac rim. The pulsing glow stays gold.
+- Not checked: a real phone.
+
 ## Games lane: Space deals in Blackjack (2026-12-24)
 
 Blackjack and Blackjack Boost were the only dealing games without the Space key. Space deals a hand; it never hits, stands or doubles.
