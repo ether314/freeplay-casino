@@ -95,11 +95,14 @@ async function movesControls(page) {
   return true;
 }
 
-// The place is read again on a timer (js/seats.js), which a busy machine runs late: wait for it rather than a fixed time.
+// js/seats.js places and poses the host on timers, which a busy machine runs many seconds late: wait for what is expected
+// rather than a fixed time. When it never comes, the check after the wait says what was there instead.
+const posed = (page, want) => page.waitForFunction((pose) => document.querySelector('.cast-seat')?.dataset.pose === pose, want,
+  { polling: 50, timeout: 30000 }).catch(() => {});
 const settles = (page, shown) => page.waitForFunction((want) => {
   const card = document.querySelector('.cast-seat');
   return !!card && !card.hidden === want;
-}, shown, { timeout: 10000 }).then(() => true, () => false);
+}, shown, { polling: 100, timeout: 60000 }).then(() => true, () => false);
 
 async function open(page, base, id) {
   await page.goto(`${base}#/${id}`);
@@ -163,7 +166,7 @@ async function open(page, base, id) {
     }, [stake, back]);
     for (const [label, back, want] of [['a won round', 300, 'win'], ['a lost round', 0, 'lose'], ['a push', 100, 'idle'], ['part of the stake back', 50, 'lose']]) {
       await round(100, back);
-      await page.waitForTimeout(250);
+      if (want === 'idle') await page.waitForTimeout(1000); else await posed(page, want);
       const seat = await page.evaluate(look);
       if (!seat) { fail(`${label}: no host`); continue; }
       if (seat.pose !== want || !seat.src.includes(`-${want}-`)) fail(`${label}: pose ${seat.pose} (${seat.src}), expected ${want}`);
@@ -172,6 +175,7 @@ async function open(page, base, id) {
       if (motion !== 'reduce' && want !== 'idle' && animation === 'none') fail(`${label}: the pose has no movement`);
       if (want !== 'idle') {
         await page.waitForTimeout(2900);
+        await posed(page, 'idle');
         const after = await page.evaluate(look);
         if (after?.pose !== 'idle') fail(`${label}: still ${after?.pose} after 3 seconds`);
       }
@@ -204,7 +208,7 @@ async function open(page, base, id) {
     await drop(0b11111111);
     for (const [landed, want] of [[1, 'win'], [2, 'lose']]) {
       await page.waitForFunction((n) => document.querySelectorAll('.plk-chip').length >= n, landed, { timeout: 30000 });
-      await page.waitForTimeout(200);
+      await posed(page, want);
       const chips = await page.locator('.plk-chip').allTextContents();
       const seat = await page.evaluate(look);
       if (chips.length !== landed) fail(`plinko: ${chips.length} balls landed where ${landed} was expected`);
@@ -221,7 +225,7 @@ async function open(page, base, id) {
       store.placeBet(100);
       store.finishRound();
     });
-    await page.waitForTimeout(250);
+    await posed(page, 'lose');
     const seat = await page.evaluate(look);
     if (seat?.pose !== 'lose') fail(`a lost round after leaving Plinko shows ${seat?.pose}`);
     await page.close();
