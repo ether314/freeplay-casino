@@ -115,6 +115,10 @@ fi
 out=$(node tools/check-covers.mjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "check-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -6; }
+# the dice and coin games' covers are still the recorded table-scene renders (tools/assets/table_scene_kit.py; about a second)
+out=$(node tools/check-scene-covers.mjs 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "check-scene-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -6; }
 if [ "${1:-}" != "--covers" ]; then  # --covers (queue 229 (2)): only the cover blocks below run
 # the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)
 out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?
@@ -129,27 +133,6 @@ out=$(node tools/playtest/track-lane-width.cjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "track-lane-width" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -6; }
 fi  # end of the non-cover blocks (--covers runs only the cover blocks below)
-# dice-covers (queue 211 item 3, informational): the shipped Dice Roll cover against its own 680 by 416 master, built in a temp directory (never written into the repo), read with the same-resampler check at 138 by 84 css at DPR 2 and 3. It exits 0 and does not gate until the floor (42 dB) is met (docs/lanes/art.md, queue 209 and 210).
-dice_tmp=$(mktemp -d)
-out=$(python3 -I - "$dice_tmp" <<'PYEOF' 2>&1
-import importlib.util, subprocess, sys, os
-tmp = sys.argv[1]
-spec = importlib.util.spec_from_file_location('dc', 'tools/assets/dice-covers.py')
-dc = importlib.util.module_from_spec(spec); spec.loader.exec_module(dc)
-dc.MASTER_DIR = tmp
-dc.build('dice')
-master = os.path.join(tmp, 'master-dice.png')
-vals = []
-for d in ('2', '3'):
-    o = subprocess.run([sys.executable, '-I', 'tools/playtest/lanczos-render-check.py', 'assets/dice/cover-dice.webp', master, '138', '84', d], capture_output=True, text=True).stdout
-    vals.append(o.rsplit(': ', 1)[-1].strip())
-print('RESULT dice-covers (informational, floor 42 dB): Dice Roll at 138 by 84 css, DPR 2 ' + vals[0] + ', DPR 3 ' + vals[1])
-PYEOF
-)
-code=$?
-rm -rf "$dice_tmp"
-printf '%-22s exit %s  %s\n' "dice-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
-[ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
 # first-paint-covers (queue 218 item 1, informational): each first-paint table cover (Roulette, Plinko, Walk) read against its own decoded file after a sharp-YUV re-encode (the round trip). The floor is 40 dB; it gates nothing.
 fp_tmp=$(mktemp -d)
 out=$(python3 -I - "$fp_tmp" <<'PYEOF' 2>&1
