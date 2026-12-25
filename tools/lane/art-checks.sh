@@ -30,7 +30,7 @@ if [ "${1:-}" = "--selftest-only" ]; then
   exit "$st_code"
 fi
 # --verdict-selftest: the --blocks verdict filter run on made-up logs (tools/lane/art-verdict.py --selftest), about a second
-if [ "${1:-}" = "--verdict-selftest" ]; then exec python3 -I "$(git rev-parse --show-toplevel)/tools/lane/art-verdict.py" --selftest; fi
+if [ "${1:-}" = "--verdict-selftest" ]; then exec python3 -I "$(dirname "$0")/art-verdict.py" --selftest; fi
 checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore track-turf-light pitch-backdrop table-pool-green board-panels"
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
 if [ "${1:-}" = "--blocks" ]; then
@@ -45,7 +45,7 @@ if [ "${1:-}" = "--blocks" ]; then
   # the quick checks are read by name: a block in art_expect that printed no exit line counts as not at exit 0 (queue 232 (2))
   art_expect="$checks board-panels check-covers check-scene-covers backdrop-boxes tile-dupes track-lane-width first-paint-covers lobby-cover-boxes lobby-desktop-floor lobby-cover-boxes-1920 lobby-cover-boxes-320 lobby-cover-boxes-1920-3 lobby-cover-boxes-1280-3 selftest-owner-less json-shapes packrip-check_mascots packrip-row_hues"
   # the verdict filter is tools/lane/art-verdict.py (queue 232 (2), queue 251 (1)); the gate's own exit reaches it as a GATE_EXIT line, and it writes the exit for this shell
-  { bash "$0" --quick 2>&1; echo "GATE_EXIT $?"; } | ART_EXIT_FILE="$art_exit" ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" ART_EXPECT="$art_expect" python3 -I -u "$(git rev-parse --show-toplevel)/tools/lane/art-verdict.py" | tee "$art_file"
+  { bash "$0" --quick 2>&1; echo "GATE_EXIT $?"; } | ART_EXIT_FILE="$art_exit" ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" ART_EXPECT="$art_expect" python3 -I -u "$(dirname "$0")/art-verdict.py" | tee "$art_file"
   art_code=$(cat "$art_exit"); rm -f "$art_exit"
   exit "$art_code"
 fi
