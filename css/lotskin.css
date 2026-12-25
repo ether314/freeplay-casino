@@ -10,3 +10,45 @@ html body .pkl-slot.full[data-car='5'] { background-image: url('../assets/pieces
 html body .pkl-slot.full[data-car='6'] { background-image: url('../assets/pieces/car-6.webp'); }
 html body .pkl-slot.full b { font-size: 17px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.8); margin-top: 24%; }
 html body .pkl-slot.full small { z-index: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
+/* Parking Lot's six car rows as brass valet tickets (casino lane, 2026-12-25). The face is assets/pieces/valet-ticket.webp (tools/assets/valet-tickets.py),
+   laid over the row's old box at the same height. A small car emblem at the left takes the car's colour (--car, set by js/games/parkinglot.js);
+   a car that parked is stamped green and a car turned away red. The rows keep their height, so the board does not grow. */
+html body .pkl-cars .pkl-car {
+  position: relative;
+  padding: 3px 8px 3px 26px;
+  border: 0;
+  border-radius: 6px;
+  background: url('../assets/pieces/valet-ticket.webp') center / 100% 100% no-repeat;
+  color: #2a1a00;
+}
+html body .pkl-cars .pkl-car::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 14px;
+  height: 9px;
+  margin-top: -6px;
+  box-sizing: border-box;
+  border: 1px solid #2b1b10;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 50%), var(--car, #ffd777);
+}
+html body .pkl-cars .pkl-car::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 12px;
+  height: 4px;
+  margin-top: 0;
+  background: radial-gradient(circle at 2px 2px, #2b1b10 1.6px, transparent 2px), radial-gradient(circle at 9px 2px, #2b1b10 1.6px, transparent 2px);
+}
+html body .pkl-cars .pkl-car.parked {
+  background: linear-gradient(rgba(127, 224, 168, 0.4), rgba(127, 224, 168, 0.4)), url('../assets/pieces/valet-ticket.webp') center / 100% 100% no-repeat;
+  color: #0f3b22;
+}
+html body .pkl-cars .pkl-car.away {
+  background: linear-gradient(rgba(255, 139, 149, 0.45), rgba(255, 139, 149, 0.45)), url('../assets/pieces/valet-ticket.webp') center / 100% 100% no-repeat;
+  color: #4a0a14;
+}
