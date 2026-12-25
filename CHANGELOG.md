@@ -3,6 +3,16 @@
 - Tightrope and Tightrope Boost draw their stage as a rendered circus night: a striped tent with bulbs, two gold posts, a sawdust ring, and a coin-mascot walker that stands on the rope and tips off when it falls. The CSS stage stays until the pictures load. The rope, the steps and the marker positions are unchanged.
 - Not checked: a real phone's GPU and the look at 3x pixel density.
 
+## Games lane: the Tightrope board sits inside its tray (2026-12-25)
+
+- In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
+
+## Art lane: a re-rendered big-win ribbon (2026-12-25)
+
+- The big-win ribbon behind MEGA WIN is redrawn as folded silk with bevelled gold trim and folded tails (`tools/assets/win-ribbon.py`), at 640, 1280 and 2240 px. Its density bands are regenerated (`tools/assets/bigwin-ribbon-bands.py`). The old flat art fails the ribbon's `--check` guard (face spread 0.23, the new art 5.9).
+- The gold rule stays clear of the MEGA WIN amount at 320, 390 and 1280 px (`ROUTE=slots node tools/playtest/bigwin-rule.cjs`). That check also passed on the base before this change, so the amount layout is unchanged.
+- Not checked: a real phone or a real GPU, and the ribbon's 2x sharpness (`tools/assets/check-sharpness.cjs` was not run on it).
+
 ## UI lane: a gold trim on every Boost screen (2026-12-25)
 
 - Every Boost game screen has a gold rule under its heading and a gold edge on its bet panel. Base screens are unchanged, and no box moves.
