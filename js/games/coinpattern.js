@@ -101,16 +101,15 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < COINS; i++) {
+      if (!reducedMotion() && !store.turboOn()) sfx('flip'); // one flip as each coin's reveal starts, not a tick per frame
       if (!reducedMotion()) {
         for (let t = 0; t < 3; t++) {
           coins[i].textContent = randInt(2) ? 'H' : 'T';
-          sfx('tick');
           await sleepHere(FLIP_MS / 4, () => !dead);
         }
       }
       coins[i].setAttribute('style', flips[i] ? TAILS : HEADS);
       coins[i].textContent = flips[i] ? 'T' : 'H';
-      sfx('flip');
     }
     owed.pay();
     const label = flips.map((x) => (x ? 'T' : 'H')).join(' · ');

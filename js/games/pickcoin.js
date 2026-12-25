@@ -87,10 +87,10 @@ export function mountPickCoin(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    if (!reducedMotion() && !store.turboOn()) sfx('flip'); // one flip as the reveal starts, not a tick per frame
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         coinBtns.forEach((b) => (b.textContent = ['○', '●', '◌'][randInt(3)]));
-        sfx('tick');
         await sleepHere(70, () => !dead);
       }
     }

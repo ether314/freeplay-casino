@@ -80,16 +80,15 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < FLIPS; i++) {
+      if (!reducedMotion() && !store.turboOn()) sfx('flip'); // one flip as each coin's reveal starts, not a tick per frame
       if (!reducedMotion()) {
         for (let t = 0; t < 4; t++) {
           coins[i].textContent = randInt(2) ? 'H' : 'T';
-          sfx('tick');
           await sleepHere(FLIP_MS / 8, () => !dead);
         }
       }
       coins[i].setAttribute('style', heads[i] ? HEADS : TAILS);
       coins[i].textContent = heads[i] ? 'H' : 'T';
-      sfx('flip');
     }
     // Light up the longest run so the result is easy to read.
     let best = 0;
