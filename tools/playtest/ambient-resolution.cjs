@@ -7,7 +7,7 @@
 // Usage: node tools/playtest/ambient-resolution.cjs     (exit 0 when every size and seed is under 2 levels on average)
 // Headless, a few seconds. The decision it supports is recorded in docs/lanes/art.md, round 180, item DZ.
 let chromium;
-try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+({ chromium } = require('playwright'));
 
 const BAR = 2;
 const SIZES = [['390 by 844 at 3x', 390, 844, 3], ['390 by 844 at 2x', 390, 844, 2], ['1280 by 800 at 2x', 1280, 800, 2]];
