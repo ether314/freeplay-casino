@@ -1,6 +1,6 @@
 // Bell Bonus: three reels on one payline. Three bells trigger a free spin on the same reels (it pays as normal and cannot
 // trigger another). Return 96.03%, exact (tools/simulate-bellbonus.mjs). Paytable and reel strips are in bellbonus-math.js.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -30,6 +30,7 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => spin());
 
   const reelCells = [0, 1, 2].map(() => h('div', { class: 'bb-reel', style: REEL }, symImg(null)));
@@ -71,12 +72,12 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
         sfx('tick');
-        await sleep(TICK_MS);
+        await sleepHere(TICK_MS, () => !dead);
       }
     }
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
-    await sleep(reducedMotion() ? 0 : 250);
+    await sleepHere(reducedMotion() ? 0 : 250, () => !dead);
   }
 
   async function spin() {
@@ -102,7 +103,7 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
     if (free) {
       message.textContent = 'Three bells! Free spin…';
       sfx('bonus');
-      await sleep(reducedMotion() ? 0 : 500);
+      await sleepHere(reducedMotion() ? 0 : 500, () => !dead);
       await turn(free);
       freeNote = ' Free spin included.';
     }
@@ -144,6 +145,7 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

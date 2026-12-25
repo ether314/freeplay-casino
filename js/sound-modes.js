@@ -29,6 +29,7 @@ let losses = 0;
 let seen = null;
 let queued = false;
 let started = false;
+let leaving = false; // true while the route changes: what the old screen pays as it unmounts raises no flourish on the next one
 
 function choose() {
   const now = performance.now();
@@ -51,7 +52,7 @@ function hold(name, ms) {
 }
 // how long a stinger lasts, so the music steps back under all of it (js/fx.js already steps it back for the first two seconds of a win)
 const STINGER_MS = { jackpot: [0, 3000, 3800], megawin: [2200] };
-const pendingStingers = new Set(); // the handles of stingers still waiting to play: a screen left cancels them
+const pendingStingers = new Set(); // the handles of stingers and level-up flourishes still waiting to play: a screen left cancels them
 function later(name, tier, ms) {
   const id = setTimeout(() => {
     pendingStingers.delete(id);
@@ -124,7 +125,12 @@ export function startSoundModes() {
   let level = levelFor(getState().xp);
   subscribe((_, remote) => {
     const now = levelFor(getState().xp);
-    if (now > level && !remote) setTimeout(() => sfx('levelup'), 2600); // a level reached in another tab sounds there
+    // a level reached in another tab sounds there; one reached by leaving a round stays silent (the card or toast is unaffected)
+    if (now > level && !remote && !leaving) {
+      // not later(): the flourish also plays on the screens whose music this file leaves alone
+      const id = setTimeout(() => { pendingStingers.delete(id); sfx('levelup'); }, 2600);
+      pendingStingers.add(id);
+    }
     level = now;
   });
   onSfx((name, arg) => {
@@ -135,11 +141,14 @@ export function startSoundModes() {
     else if (name === 'tension') hold('suspense', Math.max(2000, Math.min(8000, Number(arg) || 2500)));
   });
   addEventListener('hashchange', () => {
-    // a new screen starts from its own loop: js/main.js has just called setTrack, which ended any mode
+    // js/main.js adds its router's listener after this one, so the old screen unmounts (and pays its round) while this is set
+    leaving = true;
+    setTimeout(() => { leaving = false; });
+    // a new screen starts from its own loop: js/main.js's setTrack ends any mode
     timed = null;
     steady = null;
     clearTimeout(timer);
-    cancelStingers(); // a win's fanfare belongs to the screen it was won on
+    cancelStingers(); // a win's fanfare or a level-up flourish belongs to the screen it was earned on
     seen = getSession();
   });
 }

@@ -1,7 +1,7 @@
 /* Tightrope (games lane): a circus-night stage (tent, posts, a braided rope) with a coin-mascot walker on it, a row of seven cells (-3 to +3) under it, the steps taken as arrows underneath, and the step it falls on. */
 .tightrope { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .tightrope .game-head { width: 100%; }
-.trp-board { width: 100%; max-width: 372px; padding: 0 4px 10px; border-radius: 16px; overflow: hidden; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.trp-board { width: 100%; max-width: 372px; padding: 6px; border-radius: 16px; overflow: hidden; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
 .trp-rope { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .trp-cell { position: relative; aspect-ratio: 1 / 1.2; display: flex; align-items: flex-end; justify-content: center; border-radius: 0 0 9px 9px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-top: 0; overflow: hidden; }
 .trp-cell.edge { background: rgba(255, 139, 149, 0.1); border-color: rgba(255, 139, 149, 0.4); }
@@ -21,7 +21,7 @@
 .trp-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
 .trp-riskbtn:disabled { opacity: 0.6; }
 /* The stage: a striped tent over a spotlit ring, two posts, a braided rope and the walker. Positions come from placeMarker (walker.style.left, the seven cell centres). */
-.trp-stage { position: relative; height: 128px; margin-bottom: 6px; border-radius: 12px 12px 0 0; background: radial-gradient(ellipse 70% 90% at 50% 100%, rgba(242, 199, 92, 0.22), transparent 70%), linear-gradient(180deg, #2a1433, #140a1c); overflow: hidden; }
+.trp-stage { position: relative; height: 128px; margin-bottom: 4px; border-radius: 12px 12px 0 0; background: radial-gradient(ellipse 70% 90% at 50% 100%, rgba(242, 199, 92, 0.22), transparent 70%), linear-gradient(180deg, #2a1433, #140a1c); overflow: hidden; }
 .trp-tent { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: repeating-linear-gradient(90deg, #fff4dc 0 22px, #d9383f 22px 44px); }
 .trp-tent::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 20px; background: radial-gradient(circle at 50% 0, #d9383f 9px, transparent 10px) 0 0 / 44px 20px repeat-x, radial-gradient(circle at 50% 0, #fff4dc 9px, transparent 10px) 22px 0 / 44px 20px repeat-x; }
 .trp-post { position: absolute; bottom: 0; width: 12px; height: 74px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, #8a6420, #f2c75c 45%, #7a5418); }
@@ -49,3 +49,18 @@
   .tightrope .trp-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .tightrope .bj-panel { gap: 6px; }
 }
+/* The rendered stage (tools/assets/tightrope-stage.py), on once its pictures load (artReady in js/games/tightrope.js). The rope stays CSS, so the
+   walker's marker positions do not move. The sprites' pivot is the coin's bottom at canvas (72, 108) of 144: 36 px in from the left, 18 px above the sprite's bottom. */
+.trp-sprite { position: absolute; left: -36px; bottom: -18px; width: 72px; height: 72px; transform-origin: 50% 75%; display: none; pointer-events: none; user-select: none; }
+.trp-stage.trp-art { background: url(../assets/tightrope/backdrop-744.webp) center / 100% 100% no-repeat; }
+.trp-stage.trp-art .trp-tent, .trp-stage.trp-art .trp-post, .trp-stage.trp-art .trp-coin, .trp-stage.trp-art .trp-pole { display: none; }
+.trp-stage.trp-art .trp-sprite.walk { display: block; }
+.trp-stage.trp-art .trp-walker.fell .trp-sprite.walk { display: none; }
+/* A fall only happens on an end cell, about 20 to 25 px from the stage's edge, and the fallen picture reaches 34 px past its pivot: it sits 16 px toward
+   the middle so it is not cut off. It turns over from upright about the pivot (the picture is tipped 60 degrees); a fall to the right is mirrored. */
+.trp-stage.trp-art .trp-walker.fell .trp-sprite.fall { display: block; transform: translateX(16px); animation: trp-tip-l 260ms ease-in; }
+.trp-stage.trp-art .trp-walker.fell, .trp-stage.trp-art .trp-walker.fell-r { transform: translateX(-50%); }
+.trp-stage.trp-art .trp-walker.fell-r .trp-sprite.fall { transform: translateX(-16px) scaleX(-1); animation-name: trp-tip-r; }
+@keyframes trp-tip-l { from { transform: translateX(0) rotate(60deg); } }
+@keyframes trp-tip-r { from { transform: translateX(0) scaleX(-1) rotate(60deg); } }
+@media (prefers-reduced-motion: reduce) { .trp-stage.trp-art .trp-walker.fell .trp-sprite.fall { animation: none; } }

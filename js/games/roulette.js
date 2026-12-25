@@ -1,5 +1,5 @@
 // European roulette (single zero). Straight-up pays 35:1, dozens/columns 2:1, even-money 1:1.
-import { h, s, fmt, sleep, toast, reducedMotion, CURRENCY, isModalOpen } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, CURRENCY, isModalOpen } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { createWheel3D } from '../wheel3d.js';
 import { webglAvailable } from '../three-kit.js';
@@ -197,7 +197,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     // the result's sound would cut the drop, so it waits for it, on a device too slow to have run the timer in time as well
     const landed = async () => {
       drop();
-      await sleep(Math.max(0, droppedAt + 350 - performance.now()));
+      await sleepHere(Math.max(0, droppedAt + 350 - performance.now()), () => alive);
     };
     if (wheel3d) {
       await wheel3d.spinTo(idx, SPIN_MS);
@@ -217,7 +217,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     wheel.style.transform = `rotate(${wheelAngle}deg)`;
     orbit.style.transform = `rotate(${orbitAngle}deg)`;
     ball.style.top = '8.3%';
-    await sleep(dur + 120);
+    await sleepHere(dur + 120, () => alive);
     await landed();
   }
 
