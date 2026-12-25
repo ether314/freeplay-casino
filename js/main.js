@@ -1074,6 +1074,10 @@ const balEl = h('span', { class: 'bal-num' });
 const netEl = h('span', { class: 'net' });
 function renderWallet() {
   const st = store.getState();
+  // a long balance makes the phone header tighten (css/app.css); the count passes through both ends, so the longer one decides
+  const len = Math.max(fmt(Number(balEl.dataset.v || 0)).length, fmt(st.balance).length);
+  balEl.classList.toggle('long', len >= '₿100,000.00'.length);
+  balEl.classList.toggle('xlong', len >= '₿10,000,000.00'.length);
   countUp(balEl, st.balance);
   const net = store.getSession().net;
   netEl.textContent = 'Session ' + fmtSigned(net);

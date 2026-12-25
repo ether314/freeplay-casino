@@ -156,6 +156,11 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
   .sound-label { display: none; }
   .snd-panel { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
 }
+/* phones: the panel opens under the whole header, however tall a very long balance makes it (.sound is unpositioned here, so the sticky header is the anchor) */
+@media (max-width: 560px) {
+  .topbar .sound { position: static; }
+  .topbar .snd-panel { position: absolute; top: calc(100% + 8px); }
+}
 /* phones: the sound button shows a speaker in both states (the level bars need room and read as "..." next to the options button); wider screens keep the bars */
 @media (max-width: 560px) {
   .sound.on .eq { display: none; }
