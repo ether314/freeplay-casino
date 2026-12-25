@@ -72,8 +72,9 @@ async function glow(ret) {
     return s.outlineStyle === 'none' ? '' : s.outlineColor;
   };
   fx.resultGlow(main, ret, 1);
+  await new Promise((r) => setTimeout(r, 200)); // the colour settles a moment after the class goes on
   const lit = rim();
-  await new Promise((r) => setTimeout(r, 1100)); // js/fx.js takes the class off after 900 ms
+  await new Promise((r) => setTimeout(r, 900)); // js/fx.js takes the class off after 900 ms
   return { lit, after: rim() };
 }
 
