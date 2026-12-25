@@ -72,10 +72,6 @@ server.listen(0, '127.0.0.1', async () => {
     check(decoded > 0, `the valet ticket image decodes (${decoded} px wide)`);
     check(rest.car !== '', `Parking Lot car rows carry their car colour (${rest.car})`);
     console.log(`info: parking lot car row height ${rest.h.toFixed(1)} px`);
-    await pp.locator('.chips .chip').first().click();
-    await pp.getByRole('button', { name: 'Deal' }).click();
-    await pp.waitForFunction(() => document.querySelector('.pkl-board.done'), null, { timeout: 30000 });
-    await pp.waitForTimeout(400);
     // the look of each state, read as computed style: the ticket face, the tint and the text colour
     const states = await pp.evaluate(() => {
       const el = document.querySelector('.pkl-car');
@@ -87,6 +83,10 @@ server.listen(0, '127.0.0.1', async () => {
     });
     check(states.parked.bg !== states.rest.bg && states.away.bg !== states.rest.bg && states.parked.bg !== states.away.bg, 'a parked car, a turned-away car and a car at rest each take their own ticket look');
     check(states.parked.color !== states.away.color && states.parked.color !== states.rest.color, `parked and turned-away text colours differ (${states.parked.color} / ${states.away.color})`);
+    await pp.locator('.chips .chip').first().click();
+    await pp.getByRole('button', { name: 'Deal' }).click();
+    await pp.waitForFunction(() => document.querySelector('.pkl-board.done'), null, { timeout: 30000 });
+    await pp.waitForTimeout(400);
     const dealt = await pp.evaluate(() => [...document.querySelectorAll('.pkl-car')].map((e) => ({ state: e.classList.contains('parked') ? 'parked' : e.classList.contains('away') ? 'away' : 'none', cls: e.className + ' / ' + e.textContent, bg: getComputedStyle(e).backgroundImage + '|' + getComputedStyle(e).backgroundColor, color: getComputedStyle(e).color, h: e.getBoundingClientRect().height })));
     check(dealt.every((c) => c.state !== 'none' && c.bg.includes('valet-ticket')), `every dealt car keeps its ticket and a parked or away state (${dealt.map((c) => c.state + ':' + c.cls).join(',')})`);
     check(dealt.every((c) => c.bg === states[c.state].bg && c.color === states[c.state].color), 'every dealt car wears the look of its own state');
