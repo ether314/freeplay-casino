@@ -6,7 +6,7 @@ html body .sch-row .sch-seat {
   display: grid; grid-template-rows: 62% 38%; place-items: center; border: 0; border-radius: 0; box-shadow: none; outline: 0;
   background: linear-gradient(#fff6e2, #fff6e2) 50% 26% / 78% 23% no-repeat, url('../assets/pieces/chair-empty.webp') center / contain no-repeat;
 }
-html body .sch-row .sch-seat.empty { background: url('../assets/pieces/chair-empty.webp') center / contain no-repeat; opacity: 0.85; }
+html body .sch-row .sch-seat.empty { background: url('../assets/pieces/chair-empty.webp') center / contain no-repeat; }
 html body .sch-row .sch-seat.c0 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-1.webp'); }
 html body .sch-row .sch-seat.c1 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-2.webp'); }
 html body .sch-row .sch-seat.c2 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-3.webp'); }
