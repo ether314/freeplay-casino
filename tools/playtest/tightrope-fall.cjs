@@ -1,4 +1,4 @@
-// Tightrope fallen walker (about a minute): the marker that falls off either end must stay whole inside the stage. At 320 and 390 px, with reduced
+// Tightrope fallen walker (about a minute): the marker that falls off either end must stay whole inside the stage. In Tightrope and Tightrope Boost, at 320 and 390 px, with reduced
 // motion, this deals until the marker has fallen off the left end and then off the right end, and checks that the coin and the pole, measured with
 // their rotation, lie inside .trp-stage (no part of them is clipped by its overflow: hidden).
 // Usage: node tools/playtest/tightrope-fall.cjs     (from anywhere; needs Playwright with Chromium)
@@ -19,13 +19,13 @@ server.listen(0, '127.0.0.1', async () => {
   const failures = [];
   const seen = {};
   try {
-    for (const width of [320, 390]) {
+    for (const [route, width] of [['tightrope', 320], ['tightrope', 390], ['tightropeboost', 320], ['tightropeboost', 390]]) {
       const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
       const page = await ctx.newPage();
-      await page.goto(base + '#/tightrope', { waitUntil: 'load' });
+      await page.goto(base + '#/' + route, { waitUntil: 'load' });
       await page.waitForSelector('.trp-board');
       await page.waitForTimeout(400);
-      for (let i = 0; i < 40 && !(seen[`${width}-left`] && seen[`${width}-right`]); i++) {
+      for (let i = 0; i < 40 && !(seen[`${route}-${width}-left`] && seen[`${route}-${width}-right`]); i++) {
         await page.evaluate(() => document.querySelector('.trp-board').classList.remove('done'));
         await page.getByRole('button', { name: 'Deal', exact: true }).click();
         await page.waitForFunction(() => document.querySelector('.trp-board.done') && document.querySelector('.trp-board').dataset.fell !== undefined && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
@@ -36,14 +36,14 @@ server.listen(0, '127.0.0.1', async () => {
           return { side: b.dataset.side, stage: box('.trp-stage'), coin: box('.trp-coin'), pole: box('.trp-pole'), walkerFell: document.querySelector('.trp-walker').classList.contains('fell') };
         });
         if (!r || !r.walkerFell) continue;
-        const key = `${width}-${r.side}`;
+        const key = `${route}-${width}-${r.side}`;
         if (seen[key]) continue;
         seen[key] = true;
         const coin = overflowOf(r.coin, r.stage), pole = overflowOf(r.pole, r.stage);
-        console.log(`${width} px, fell off the ${r.side}: coin pokes out by ${coin.toFixed(1)} px, pole by ${pole.toFixed(1)} px`);
-        if (coin > 0.5 || pole > 0.5) failures.push(`${width} px, fell off the ${r.side}: the coin pokes out of the stage by ${coin.toFixed(1)} px and the pole by ${pole.toFixed(1)} px`);
+        console.log(`${route} ${width} px, fell off the ${r.side}: coin pokes out by ${coin.toFixed(1)} px, pole by ${pole.toFixed(1)} px`);
+        if (coin > 0.5 || pole > 0.5) failures.push(`${route} ${width} px, fell off the ${r.side}: the coin pokes out of the stage by ${coin.toFixed(1)} px and the pole by ${pole.toFixed(1)} px`);
       }
-      for (const side of ['left', 'right']) if (!seen[`${width}-${side}`]) failures.push(`${width} px: no fall off the ${side} end in 40 deals`);
+      for (const side of ['left', 'right']) if (!seen[`${route}-${width}-${side}`]) failures.push(`${route} ${width} px: no fall off the ${side} end in 40 deals`);
       await ctx.close();
     }
   } catch (e) {
@@ -53,6 +53,6 @@ server.listen(0, '127.0.0.1', async () => {
     server.close();
   }
   if (failures.length) { console.log('FAIL: ' + failures.join('; ')); process.exit(1); }
-  console.log('ok: the fallen marker lies inside the stage at both ends, at 320 and 390 px');
+  console.log('ok: the fallen marker lies inside the stage at both ends, in Tightrope and Tightrope Boost, at 320 and 390 px');
   process.exit(0);
 });
