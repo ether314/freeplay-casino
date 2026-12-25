@@ -222,7 +222,7 @@ export function mount(root, ctx) {
     'div',
     { class: 'dice-readout' },
     h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'MULTIPLIER' }), multEl),
-    h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PAYOUT ON WIN' }), payoutEl),
+    h('div', { class: 'dice-stat' }, h('span', { class: 'label' }, h('span', { class: 'lbl-wide', text: 'PAYOUT ON WIN' }), h('span', { class: 'lbl-narrow', text: 'PAYOUT' })), payoutEl),
     h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PROFIT ON WIN' }), profitEl),
   );
 

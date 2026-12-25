@@ -1,11 +1,12 @@
 // Dice Roll's rendered stage (casino, 2026-12-24): a gilded cube tumbles while the number counts, the result window is gilded, and
 // PAYOUT ON WIN keeps its value level with MULTIPLIER and PROFIT ON WIN: the labels reserve two lines, and a label never overflows its cell.
 //
-// It proves, on #/dice and #/boostdice (Boost Dice mounts the same table) at 320 by 568 and 390 by 844 px:
+// It proves, on #/dice and #/boostdice (Boost Dice mounts the same table) at 320, 341, 359, 360, 375 and 390 px wide:
 //   - the cube is there with six faces and is still at rest;
 //   - a roll sets .rolling on the cube, the cube settles at the end and carries win or lose;
-//   - each stat label is one line at 390 (two at most at 320), its text fits its stat cell, and the three values share one top edge;
-//     at 320 the one-line requirement of REVIEW.md:123 is NOT met (PAYOUT ON WIN takes two lines): it is printed as a KNOWN line, not a pass;
+//   - the PAYOUT label is one line at every width measured (PAYOUT ON WIN from 360 px, PAYOUT below that: REVIEW.md:123), its text
+//     fits its stat cell, and the three values share one top edge;
+//   - PROFIT ON WIN and MULTIPLIER are checked for fitting their cells only; a line count above one is printed as KNOWN, not asserted;
 //   - the page does not scroll sideways.
 //
 // Usage: node tools/playtest/dice-stage.cjs   (run from the repo root; needs Playwright with Chromium; about twenty seconds). Exit 0 when every check holds.
@@ -30,7 +31,8 @@ server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   try {
-    for (const [route, w, hgt] of [['#/dice', 320, 568], ['#/dice', 390, 844], ['#/boostdice', 320, 568], ['#/boostdice', 390, 844]]) {
+    const shots = [[320, 568], [341, 568], [359, 640], [360, 640], [375, 667], [390, 844]];
+    for (const [route, [w, hgt]] of [...shots.map((s) => ['#/dice', s]), ...shots.map((s) => ['#/boostdice', s])]) {
       const tag = `${route.slice(2)} ${w}px`;
       const page = await browser.newPage({ viewport: { width: w, height: hgt } });
       const errors = [];
@@ -49,6 +51,7 @@ server.listen(0, '127.0.0.1', async () => {
         const stats = [...document.querySelectorAll('.game.dice .dice-stat')];
         return stats.map((st) => {
           const label = st.querySelector('.label');
+          // the visible text: a label may hold a wide and a narrow span, and innerText skips the hidden one
           const value = st.querySelector('strong');
           const r = document.createRange();
           r.selectNodeContents(label);
@@ -58,15 +61,16 @@ server.listen(0, '127.0.0.1', async () => {
           const box = st.getBoundingClientRect();
           const inner = box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
           const textW = r.getBoundingClientRect().width;
-          return { text: label.textContent, lines: lineTops.size, valueTop: Math.round(value.getBoundingClientRect().top), textW: Math.round(textW * 10) / 10, inner: Math.round(inner * 10) / 10 };
+          return { text: label.innerText.trim(), lines: lineTops.size, valueTop: Math.round(value.getBoundingClientRect().top), textW: Math.round(textW * 10) / 10, inner: Math.round(inner * 10) / 10 };
         });
       });
-      const payout = labels.find((l) => l.text === 'PAYOUT ON WIN');
-      // at 390 the label is one line; at 320 it wraps to two lines (REVIEW.md:123 open), and the two-line reserve keeps the values aligned
-      check(!!payout && (w < 390 ? payout.lines <= 2 : payout.lines === 1), `${tag}: PAYOUT ON WIN is ${w < 390 ? 'at most two lines' : 'one line'} (${payout ? payout.lines : 'missing'})`);
-      if (w < 390) known(`${tag}: PAYOUT ON WIN is ${payout ? payout.lines : '?'} lines, not one (REVIEW.md:123 stays open at 320 px: the label wraps in its ${payout ? payout.inner : '?'}px cell)`);
-      check(!!payout && payout.textW <= payout.inner, `${tag}: PAYOUT ON WIN fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
+      // the PAYOUT label reads PAYOUT ON WIN from 360 px and PAYOUT below it (the long label wraps in its cell before 360 px)
+      const payoutText = w < 360 ? 'PAYOUT' : 'PAYOUT ON WIN';
+      const payout = labels.find((l) => l.text.startsWith('PAYOUT'));
+      check(!!payout && payout.text === payoutText && payout.lines === 1, `${tag}: ${payoutText} is one line (reads "${payout ? payout.text : 'missing'}", ${payout ? payout.lines : '?'} lines)`);
+      check(!!payout && payout.textW <= payout.inner, `${tag}: ${payoutText} fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
       for (const l of labels) check(l.textW <= l.inner, `${tag}: ${l.text} fits its stat cell (text ${l.textW}px, cell ${l.inner}px)`);
+      for (const l of labels) if (l !== payout && l.lines > 1) known(`${tag}: ${l.text} is ${l.lines} lines (outside this item; REVIEW.md:123 covers the labels)`);
       const tops = labels.map((l) => l.valueTop);
       check(tops.length === 3 && Math.max(...tops) - Math.min(...tops) <= 1, `${tag}: the three values share a top edge (${tops.join(', ')})`);
 
