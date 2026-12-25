@@ -2,7 +2,7 @@
 // desktop, this plays one round, measures the board and everything in it with the sheet on and off, and checks that the frame lies inside the board's
 // padding, that nothing in the board lands on it (offsets, negative margins, scale and rotation included), that it matches the board's rounded corners
 // and is not cut off by a parent or the page edge. The four rim boards (SLIM) take a slimmer tray that must stand outside their box; a piece may reach
-// only as far as the gap between the box and the tray band. Weighing Scale takes the slim tray too, and its beam must stay inside the box at the widest swing the game sends (14 degrees; css/scaleskin.css holds it to 6).
+// only as far as the gap between the box and the tray band. Weighing Scale takes the slim tray too, and its beam must stay inside the box at the widest swing the game sends (14 degrees; css/scaleskin.css scales it to 6).
 // Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
 const fs = require('fs');
@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-// the beam at the widest tilt the game sends (css/scaleskin.css clamps it): it must stay inside the board box, so the tray outside the box clears it
+// the beam at the widest tilt the game sends (css/scaleskin.css scales it): it must stay inside the board box, so the tray outside the box clears it
 function beamSwing() {
   const beam = document.querySelector('.wsc-beam'), board = document.querySelector('.wsc-board');
   if (!beam || !board || !beam.getClientRects().length) return [];

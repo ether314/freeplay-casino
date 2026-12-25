@@ -16,5 +16,5 @@ html body .game:is(.clusterpop, .clusterpopboost) .cp-board { border-image: none
    marks are offset or scaled out to the edge, and Weighing Scale's beam) get a slimmer tray that stands outside the box: a 9 px nine-slice whose band is 5 px thick (11 x 9 / 20),
    drawn 7 px out. The band starts 2 px clear of the box edge, so a piece may protrude that far and still clear the brass lip (tools/playtest/boardtray.cjs
    measures it). The box keeps its flat panel and its padding; the outset moves no box. Weighing Scale's beam stays inside its box because css/scaleskin.css
-   holds its swing to 6 degrees and narrows its arms. tools/check-boardtray.mjs checks the band clears the box. */
+   scales its swing to 6 degrees at the game's widest tilt and narrows its arms. tools/check-boardtray.mjs checks the band clears the box. */
 html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 9px / 7px round; }

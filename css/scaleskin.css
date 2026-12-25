@@ -4,8 +4,9 @@ html body .wsc-beam { height: 13px; background: url('../assets/pieces/mb-rail.we
 html body .wsc-post { width: 9px; margin-left: -4.5px; background: url('../assets/pieces/rail-brass.webp') center / 100% 100% no-repeat !important; }
 html body .wsc-pan { border: 0 !important; border-radius: 0 !important; padding: 8px 10px 34px !important; align-content: flex-end; justify-content: center; min-height: 100px; background: url('../assets/pieces/scale-pan.webp') center bottom / 100% auto no-repeat !important; }
 /* The beam now stands inside its board, which takes the slim tray outside the box (css/boardtrayskin.css). The game sends a tilt of up to 14 degrees;
-   the beam and its post turn together and hold to 6 degrees here, its arms sit 22 px in from each side, and the landscape band gives the top 4 px more,
+   the beam and its post turn together at 0.43 of it, so the widest swing (14 degrees) reaches 6 degrees and every smaller tip keeps its own angle
+   (a clamp would show the same beam for every tip past about 13). Its arms sit 22 px in from each side, and the landscape band gives the top 4 px more,
    so the swing stays inside the box at every width. The post stays upright, and the weights, totals and the tilt's direction are the game's. */
-html body .wsc-beam { margin: 6px 22px 8px; transform: rotate(clamp(-6deg, var(--tilt), 6deg)); }
-html body .wsc-post { transform: rotate(calc(clamp(-6deg, var(--tilt), 6deg) * -1)); }
+html body .wsc-beam { margin: 6px 22px 8px; transform: rotate(calc(var(--tilt) * 0.43)); }
+html body .wsc-post { transform: rotate(calc(var(--tilt) * -0.43)); }
 @media (orientation: landscape) and (max-height: 430px) { html body .weighingscale .wsc-board { padding-top: 10px; } }
