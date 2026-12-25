@@ -1,8 +1,9 @@
 // The game families: one registry that says which family every game route belongs to. css/families.css gives each family its
 // own colour tokens, lettering accent and table backdrop, inside the game's own dark parts only (the parts js/theme.js marks
 // with data-isle). The lobby, header, footer, dialogs and the shared light controls keep the tokens of css/theme.css.
-// Each list is in lobby order (the seats beside the tables take turns down it, js/cast.js). A route is listed once, by its base id: "<id>boost" is in the family of <id>. tools/playtest/families-check.cjs fails on a
-// lobby route with no family and on an id listed here that is not a route.
+// A route is listed once, by its base id: "<id>boost" is in the family of <id>. tools/playtest/families-check.cjs fails on a
+// lobby route with no family and on an id listed here that is not a route. Each list is in lobby order: the seats beside the
+// tables take turns down it (js/cast.js).
 
 const LIST = {
   cards: `blackjack letitride hilo dragontiger baccarat threecard fivecard reddog samecolor acehunt suithunt rising bridgehands cardpair nextcard
