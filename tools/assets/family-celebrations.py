@@ -148,8 +148,8 @@ def ramp_material(name, stops, component, roughness=0.3):
     return mat
 
 
-def spark_material(name, colour, stops=((0.0, None), (0.55, None), (0.9, WHITE), (1.0, WHITE))):
-    """A white-hot centre fading to the family colour at the rim: a spherical gradient on the object's generated coordinates, centred."""
+def spark_material(name, colour):
+    """A white-hot centre fading to the family colour at the points: a spherical gradient on the star's generated coordinates."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -159,11 +159,11 @@ def spark_material(name, colour, stops=((0.0, None), (0.55, None), (0.9, WHITE),
     emit.inputs["Strength"].default_value = 5.0
     gen = nt.nodes.new("ShaderNodeTexCoord")
     mapping = nt.nodes.new("ShaderNodeMapping")
-    mapping.inputs["Location"].default_value = (-0.5, -0.5, -0.5)
+    mapping.inputs["Location"].default_value = (-0.5, -0.5, 0.0)
     grad = nt.nodes.new("ShaderNodeTexGradient")
     grad.gradient_type = "SPHERICAL"
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    set_stops(ramp, [(pos, colour if hex_ is None else hex_) for pos, hex_ in stops])
+    set_stops(ramp, [(0.0, colour), (0.55, colour), (0.9, WHITE), (1.0, WHITE)])
     nt.links.new(gen.outputs["Generated"], mapping.inputs["Vector"])
     nt.links.new(mapping.outputs["Vector"], grad.inputs["Vector"])
     nt.links.new(grad.outputs["Fac"], ramp.inputs["Fac"])
@@ -227,11 +227,29 @@ def make_die(_colour):
     return parts
 
 
+def bulb_material(name, colour):
+    """A lit glass bulb: white where the surface faces the camera, the family colour at its rim (Layer Weight's facing)."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit = nt.nodes.new("ShaderNodeEmission")
+    emit.inputs["Strength"].default_value = 6.0
+    facing = nt.nodes.new("ShaderNodeLayerWeight")
+    facing.inputs["Blend"].default_value = 0.5
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    set_stops(ramp, [(0.0, WHITE), (0.35, WHITE), (0.75, colour), (1.0, colour)])
+    nt.links.new(facing.outputs["Facing"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], emit.inputs["Color"])
+    nt.links.new(emit.outputs[0], out.inputs["Surface"])
+    return mat
+
+
 def make_light(colour):
-    # one lit bulb: a white-hot centre fading to the family colour at its rim (the same radial gradient as the spark)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.42, location=(0, 0, 0), segments=32, ring_count=16)
     bulb = bpy.context.active_object
-    bulb.data.materials.append(spark_material("light-bulb", colour, ((0.45, None), (0.8, WHITE), (1.0, WHITE))))
+    bulb.data.materials.append(bulb_material("light-bulb", colour))
     bpy.ops.object.shade_smooth()
     return [bulb]
 
