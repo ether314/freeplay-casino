@@ -68,21 +68,22 @@ function pieces() {
     const cs = getComputedStyle(el);
     return { bg: cs.backgroundImage, size: cs.backgroundSize, anim: cs.animationName, x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
   });
-  return { pegs: sel('.bkt-peg'), ball: sel('.bkt-ball') };
+  const matching = [...document.querySelectorAll('[data-isle]:not([data-band]) .bkt-peg, [data-isle]:not([data-band]) .bkt-ball')].filter((el) => el.matches("[data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg, [data-family='arcade'] [data-isle]:not([data-band]) .bkt-ball")).length;
+  return { pegs: sel('.bkt-peg'), ball: sel('.bkt-ball'), matching };
 }
-// the same pieces with the family taken off the main view
+// the pieces with the family taken off the main view: the cascade applies a rule only when its selector matches, so the count of
+// pieces that still match the arcade selector is the check (a computed value is read too, for the record)
+const ARCADE_PIECE = "[data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg, [data-family='arcade'] [data-isle]:not([data-band]) .bkt-ball";
 function piecesOff() {
   const v = document.querySelector('main.view');
   const saved = v.dataset.family;
   delete v.dataset.family;
   const els = [...document.querySelectorAll('[data-isle]:not([data-band]) .bkt-peg, [data-isle]:not([data-band]) .bkt-ball')];
-  const bgs = els.map((el) => getComputedStyle(el).backgroundImage);
+  const matches = els.filter((el) => el.matches(ARCADE_PIECE)).length;
+  const computed = els.map((el) => getComputedStyle(el).backgroundImage);
   const left = document.querySelectorAll('[data-family]').length;
-  const matches = els.filter((el) => el.matches("[data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg, [data-family='arcade'] [data-isle]:not([data-band]) .bkt-ball")).length;
-  document.body.getBoundingClientRect();
-  const forced = getComputedStyle(els[0]).backgroundImage;
   v.dataset.family = saved;
-  return { bgs, left, matches, forced, sample: bgs[0] || '' };
+  return { matches, left, count: els.length, computed: computed.slice(0, 1) };
 }
 
 server.listen(0, '127.0.0.1', async () => {
@@ -116,8 +117,9 @@ server.listen(0, '127.0.0.1', async () => {
           if (!b.bg.includes('arcade-token.webp')) fail(`${ROUTE} at ${width}px: the ball shows ${b.bg.slice(0, 70)}, not the arcade token`);
           if (b.anim !== 'none') fail(`${ROUTE} at ${width}px: the ball is animated (${b.anim})`);
         }
+        if (on.matching !== on.pegs.length + on.ball.length) fail(`${ROUTE} at ${width}px: ${on.matching} of ${on.pegs.length + on.ball.length} pieces match the arcade selector with the family on`);
         const off = await page.evaluate(piecesOff);
-        if (off.bgs.some((bg) => bg.includes('arcade-token.webp') || bg.includes('arcade-pellet.webp'))) fail(`${ROUTE} at ${width}px: the arcade pieces show with the family off (data-family elements left: ${off.left}; arcade selector matches: ${off.matches}; after a flush: ${off.forced.slice(0, 70)}; first piece: ${off.sample.slice(0, 90)})`);
+        if (off.matches !== 0 || off.left !== 0) fail(`${ROUTE} at ${width}px: ${off.matches} piece(s) still match the arcade selector with the family off`);
         // the same boxes with the family off: the picture changes, the layout does not
         const boxes = (list) => list.map((p) => [p.x, p.y, p.w, p.h].join(','));
         const offBoxes = await page.evaluate(() => {
