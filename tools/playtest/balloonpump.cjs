@@ -60,6 +60,24 @@ server.listen(0, '127.0.0.1', async () => {
       check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /24 equally/.test(ptx) && /You go for/.test(ptx) && /22 pumps/.test(ptx), 'the Paytable states the ' + v.pct + '% return for every target');
       await page.keyboard.press('Escape');
     }
+    // a lost round plays 'lose' once and no click on the pop: the only clicks are the pump ticks, one per 4 pumps
+    await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
+    await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
+    await page.goto(base + '#/balloonpump', { waitUntil: 'load' });
+    await page.waitForSelector('.blp-board');
+    await page.waitForTimeout(400);
+    let lostRound = null;
+    for (let i = 0; i < 30 && !lostRound; i++) {
+      await page.evaluate(() => { window.__sfxLog = []; });
+      await page.getByRole('button', { name: 'Deal', exact: true }).click();
+      await page.waitForFunction(() => !document.querySelector('.blp-target').disabled, null, { timeout: 8000 });
+      await page.locator('.blp-target[data-target="5"]').click(); // the 22-pump target loses on any pop up to 22
+      await page.waitForFunction(() => document.querySelector('.blp-board.done'), null, { timeout: 8000 });
+      const rr = await readOf(page);
+      const names = await page.evaluate(() => window.__sfxLog.map((e) => e.name));
+      if (rr.win === '0') lostRound = { pumps: rr.pumps, clicks: names.filter((n) => n === 'click').length, loses: names.filter((n) => n === 'lose').length };
+    }
+    check(lostRound && lostRound.clicks === Math.floor(lostRound.pumps / 4) && lostRound.loses === 1, 'a lost round plays lose once and no click on the pop' + (lostRound ? ` (pumps ${lostRound.pumps}, clicks ${lostRound.clicks}, lose ${lostRound.loses})` : ' (no lost round in 30 deals)'));
     // leaving mid-round returns the stake
     await page.goto(base + '#/balloonpump', { waitUntil: 'load' });
     await page.waitForSelector('.blp-board');
