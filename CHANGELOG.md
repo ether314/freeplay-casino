@@ -22,6 +22,10 @@
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
 
+## Art lane: a one-row phone header (2026-12-25)
+
+- At 560 px and under, Your numbers is a 44 px bar-chart button in the top row instead of a row of its own; screen readers still hear "Your numbers". Under 430 px the balance pill is smaller; under 390 px the side padding is smaller too and a long balance drops the coin, and under 336 px a very long one uses smaller digits. The header stays on one row up to a balance of 10,000,000.00 from 320 px; the sound panel opens below the header at any height.
+
 ## UI lane: Mines' mine-count buttons stay above the bet bar on phones (2026-12-25)
 
 - At 390 by 844, 390 by 740 and 360 by 800 (the sizes checked), the 3, 5 and 10 mines buttons of Mines and Mines Boost are no longer hidden under the bet bar when the page opens. On phones up to 900 px tall the bet bar is shorter and the line under the title is not shown.
