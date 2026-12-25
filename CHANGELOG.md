@@ -1,3 +1,7 @@
+## UI lane: a gold trim on every Boost screen (2026-12-25)
+
+- Every Boost game screen has a gold rule under its heading and a gold edge on its bet panel. Base screens are unchanged, and no box moves.
+
 ## Art lane: a rendered Plinko board (2026-12-24)
 
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.

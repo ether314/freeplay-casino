@@ -2,8 +2,9 @@
 //
 //   node tools/playtest/boost-trim.cjs
 //
-// For the Boost and base pairs Hat Check and Dice Hands, at 390 and 1280 px wide, it proves:
-//   - BOOST ON: the view carries boost-route on a Boost route and not on its base route, and the heading row shows a gold box-shadow there only.
+// For the Boost and base pairs Hat Check, Dice Hands and European Roulette, at 390 and 1280 px wide, it proves:
+//   - BOOST ON: the view carries boost-route on a Boost route and not on its base route, and the heading row shows a gold box-shadow there only, and the bet panel a gold outline there only.
+//   - DOCK SHADOW: the bet panel keeps its own box-shadow with the trim on (European Roulette Boost at 390 px is a sticky dock).
 //   - NO LAYOUT MOVE: the heading and the bet panel keep the same rectangle with the class on and with it off (the trim is shadow only).
 //   - NO PAGE ERROR.
 // Exit 1 on any failure. About 30 seconds.
@@ -23,7 +24,7 @@ const failures = [];
 const fail = (m) => { failures.push(m); console.log('FAIL ' + m); };
 const ok = (m) => console.log('ok   ' + m);
 
-const PAIRS = [['hatcheckboost', 'hatcheck'], ['dicehandsboost', 'dicehands']];
+const PAIRS = [['hatcheckboost', 'hatcheck'], ['dicehandsboost', 'dicehands'], ['rouletteboost', 'roulette']];
 
 server.listen(0, async () => {
   const port = server.address().port;
@@ -44,6 +45,7 @@ server.listen(0, async () => {
             headBox: r(head),
             panelBox: r(panel),
             panelShadow: panel ? getComputedStyle(panel).boxShadow : null,
+            panelOutline: panel ? getComputedStyle(panel).outlineStyle : null,
           };
         });
         for (const [id, isBoost] of [[boost, true], [base, false]]) {
@@ -58,8 +60,8 @@ server.listen(0, async () => {
           if (isBoost && (m.headShadow === 'none' || !m.headShadow)) fail(`${tag}: the heading row has no gold trim`);
           if (!isBoost && m.headShadow !== 'none') fail(`${tag}: a base screen has a trim (${m.headShadow})`);
           if (m.panelBox) {
-            if (isBoost && (m.panelShadow === 'none' || !m.panelShadow)) fail(`${tag}: the bet panel has no gold edge`);
-            if (!isBoost && m.panelShadow !== 'none') fail(`${tag}: a base bet panel has an edge (${m.panelShadow})`);
+            if (isBoost && m.panelOutline !== 'solid') fail(`${tag}: the bet panel has no gold edge`);
+            if (!isBoost && m.panelOutline !== 'none') fail(`${tag}: a base bet panel has an edge (${m.panelOutline})`);
           }
           if (isBoost) {
             // the same screen with the class taken off: the boxes must not move
@@ -69,6 +71,9 @@ server.listen(0, async () => {
             else ok(`${tag}: heading box unchanged by the trim`);
             if (JSON.stringify(off.panelBox) !== JSON.stringify(m.panelBox)) fail(`${tag}: the bet panel moves with the trim`);
             else if (m.panelBox) ok(`${tag}: bet panel box unchanged by the trim`);
+            // the phone dock keeps its drop shadow with the trim on (a sticky dock on a 560 px screen has one)
+            if (m.panelBox && off.panelShadow !== m.panelShadow) fail(`${tag}: the trim changes the bet panel shadow (${off.panelShadow} to ${m.panelShadow})`);
+            else if (m.panelBox) ok(`${tag}: bet panel shadow unchanged by the trim`);
           }
         }
         if (errs.length) fail(`${boost}@${w}px: page errors: ${errs.join(' | ')}`);
