@@ -1,6 +1,6 @@
 // Plays European Roulette (one spot, Spin) and Pick a Three of Ten (three numbers, Draw) for 8 rounds each. Usage: node tools/playtest/roulette-pick.cjs
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = '/home/user/freeplay-casino';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {

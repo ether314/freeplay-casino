@@ -8,7 +8,8 @@ const srv = http.createServer((q, s) => {
 }).listen(0);
 (async () => {
   const { chromium } = require('playwright');
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const { chromiumOptions } = require('../chromium.cjs');
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const out = {};
   for (const w of [320, 390, 1280]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });

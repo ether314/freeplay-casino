@@ -1,6 +1,6 @@
 // Top Die: roll three six-sided dice and predict the highest face (1 to 6). Each pick pays the closest two-decimal multiple to
 // a 96% return, so the return is 95.92% to 96.06% depending on the pick. The chances are exact (tools/simulate-topdie.mjs).
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -31,6 +31,7 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = -1; // -1 = no face chosen yet
   const offSpace = onSpace(() => roll());
@@ -104,13 +105,13 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
           sfx('tick');
-          await sleep(ROLL_MS / 3);
+          await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }
       dice[i].setAttribute('style', rolls[i] === top ? TOP : DIE);
       dice[i].textContent = String(rolls[i]);
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
     }
 
     const won = ret > 0;
@@ -151,6 +152,7 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

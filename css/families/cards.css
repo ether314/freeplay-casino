@@ -1,0 +1,46 @@
+/* The card family's own dressing (art lane, 2026-12-24; the family registry is js/families.js and its colours css/families.css).
+   Pictures: tools/assets/family_cards.py, shipped as assets/families/cards/{back,suits}.webp. Every rule is scoped to
+   main.view[data-family='cards'], so the other families and the lobby keep what they had. The card back, a gold trim on the flat felt and a
+   win sheen change; no size, padding or margin moves, and no game's own picture is replaced. The win sheen is the only motion, and reduced
+   motion switches it off. */
+
+/* The trim: a gold hairline just inside the flat felt's rail. A box-shadow, so no game's picture is replaced (families-check.cjs keeps every
+   game's own art). The trim is added to the felt's own shadow list (css/feltskin.css, `html body .felt:not(.is3d)`, which outranks app.css's
+   `.felt` shadow), so the depth shadow and the inset vignette stay; this rule has higher specificity, so it must repeat them. The table cloth
+   itself stays the game's: a family cloth over a flat felt would replace that art, which the family rules
+   forbid, so it waits for a decision on those rules. The 3D Blackjack table is a picture and keeps its own. */
+html body [data-family='cards'] .felt:not(.is3d) {
+  box-shadow:
+    inset 0 0 0 2px rgb(var(--fam-rgb) / 0.22),
+    inset 0 0 0 6px rgb(0 0 0 / 0.16),
+    inset 0 16px 28px rgba(0, 0, 0, 0.42),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.26),
+    0 26px 32px -10px rgba(30, 10, 40, 0.55);
+}
+
+/* The card back: the family's own (emerald, a gold frame, a medallion). card-skin.js sets the back as a custom property; this takes over the picture. */
+html body [data-family='cards'] .cs-back:not(.ghost) { background-image: url('../../assets/families/cards/back.webp') !important; }
+
+/* The win moment: when a round pays, four gold suits rise once over the table, for the same 0.9 s as the result glow (css/motion.css, .fx-win).
+   Only for a real win: the glow class is set by fx.js on a return above the stake. Reduced motion: no sheen at all. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-family='cards'].fx-win::after,
+  [data-family='cards'] .fx-win::after {
+    content: '';
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    width: 256px;
+    height: 64px;
+    margin: -32px 0 0 -128px;
+    background: url('../../assets/families/cards/suits.webp') center / 256px 64px no-repeat;
+    pointer-events: none;
+    z-index: 60;
+    animation: fam-cards-suits 0.9s ease-out both;
+  }
+}
+@keyframes fam-cards-suits {
+  0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+  30% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-22px) scale(1.04); }
+}

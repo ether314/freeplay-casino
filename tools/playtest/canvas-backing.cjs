@@ -10,7 +10,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 let chromium;
-try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+({ chromium } = require('playwright'));
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const ROUTES = (process.env.ROUTES || 'blackjack,crash,marbles,wheel').split(',').map((r) => r.trim()).filter(Boolean);

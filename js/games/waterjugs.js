@@ -1,7 +1,7 @@
 // Water Jugs: a 3-unit jug and a 5-unit jug start empty; six moves are drawn at random (fill a jug, empty a jug, pour one into the other) and the total water left pays. Totals of 1 and 7 are
 // very rare; 4 cannot happen in six moves. Return 96.0000%, exact over all 46,656 move lists (tools/simulate-waterjugs.mjs). Shared with the player-favored Boost
 // (js/games/waterjugs-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -122,7 +122,7 @@ export function mountJugs(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw([0, 0]);
     for (let i = 0; i < MOVES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 420);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 420, () => !dead);
       if (dead) return;
       pills.forEach((p, k) => p.classList.toggle('now', k === i));
       pills[i].classList.add('on');
@@ -133,7 +133,7 @@ export function mountJugs(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       sfx('click');
     }
     pills.forEach((p) => p.classList.remove('now'));
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

@@ -2,8 +2,9 @@
 // third card you ride or withdraw the first bet; after the fourth card, the second bet. The third bet always stays. The best
 // five-card hand pays every bet that stayed; a withdrawn bet returns its stake. The rules and the pays are in letitride-math.js,
 // and tools/simulate-letitride.mjs checks the return under the house's suggested strategy (96.6597% on the base).
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { winBanner } from '../fx.js';
+import { coinFountain } from '../fx-fountain.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -115,12 +116,12 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
     for (let i = 0; i < 3; i++) {
       if (!reducedMotion()) {
         sfx('tick');
-        await sleep(ROLL_MS / 2);
+        await sleepHere(ROLL_MS / 2, () => !dead);
         if (dead) return;
       }
       showCard(player[i], cards[i]);
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
       if (dead) return;
     }
 
@@ -139,7 +140,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       paint();
       showCard(community[0], cards[3]);
       sfx('flip');
-      await sleep(ROLL_MS);
+      await sleepHere(ROLL_MS, () => !dead);
       if (dead) return;
       const suggestion = ridesSecond(cards.slice(0, 4)) ? 'ride' : 'withdraw';
       state = 'second';
@@ -152,7 +153,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       paint();
       showCard(community[1], cards[4]);
       sfx('flip');
-      await sleep(ROLL_MS);
+      await sleepHere(ROLL_MS, () => !dead);
       if (dead) return;
       resolve();
     }
@@ -175,7 +176,10 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       sfx('cashout');
       message.className = 'dice-message win';
       message.textContent = `${handName}. You win ${fmt(ret - wager)}.`;
-      coinShower(80);
+      // the fountain rises under the result line and the balance; a small win (under five times the total wager, three stakes) gets a shorter run
+      const small = ret < 5 * wager;
+      const balance = document.querySelector('.bal-num')?.closest('.pill');
+      coinFountain([message, balance], small ? { count: 30, ms: 2400 } : { count: 80, ms: 5200 });
       if (ret >= 10 * wager) winBanner('LET IT RIDE', ret - wager);
     } else if (ret === wager) {
       sfx('click');

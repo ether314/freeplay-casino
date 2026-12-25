@@ -13,6 +13,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { spawnSync, execSync } = require('child_process');
 const { chromium } = require(execSync('npm root -g').toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, s) => {
@@ -173,7 +174,7 @@ print(json.dumps(out))
 
 srv.listen(0, '127.0.0.1', async () => {
   const port = srv.address().port;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const seen = new Map(); // key -> { item, where }
   const pageErrors = [];
   const notLoaded = []; // queue 572: a reel picture with no chosen candidate at read time (see DRAWN)

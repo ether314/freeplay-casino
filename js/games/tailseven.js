@@ -1,6 +1,6 @@
 // Tails and Even: flip a coin and roll a die. Tails with an even face pays 2.84:1; anything else loses. Return 96%, exact over all
 // twelve combinations (tools/simulate-tailseven.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => play());
 
@@ -82,7 +83,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
       for (let i = 0; i < 8; i++) {
         dieEl.textContent = FACES[randInt(6)];
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     dieEl.textContent = FACES[face - 1];
@@ -122,6 +123,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

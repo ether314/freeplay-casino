@@ -1,7 +1,7 @@
 // Dart Aim: a dartboard of three rings cut into 12 wedges. Press Deal, then choose where to aim: the Center, the Middle or the Edge. The dart lands in a random wedge; how many wedges count as the bull, the middle ring and the outer
 // ring depends on the aim (an aim at the center keeps the dart near it). Each ring pays 3.84 / its wedges, so every aim returns exactly 96.0000% (tools/simulate-dartaim.mjs). Shared with the player-favored Boost
 // (js/games/dartaim-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -108,7 +108,7 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     board.dataset.aim = String(a);
     const ret = returnFor(stake, a, n, pays);
     owe(ret);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 450, () => !dead);
     if (dead) return;
     const mid = (R[ring][0] + R[ring][1]) / 2;
     const ang = ((n + 0.5) / WEDGES) * Math.PI * 2 - Math.PI / 2;
@@ -121,7 +121,7 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     cells.filter((c) => Number(c.dataset.ring) === ring).forEach((c) => c.classList.add('ringhit'));
     cells.find((c) => Number(c.dataset.ring) === ring && Number(c.dataset.n) === n).classList.add('hit');
     sfx('click');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 400);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 400, () => !dead);
     if (dead) return;
     const pay = pays[a][ring];
     owed.pay();

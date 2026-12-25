@@ -1,0 +1,40 @@
+/* The plain Paytable dialog as a gold-banded prize card (casino lane, 2026-12-25). js/card-skin.js loads this sheet on demand when a plain
+   paytable (class="paytable" exactly, in a dialog) opens. The own-design paytables keep their sheets: Gem Rush (css/theme.css section 9),
+   Pack Rip (section 10) and the others with a second class. The header is a gold band, the rows are banded, the top prize row is lit, and each
+   symbol picture sits in a brass frame. */
+.modal .paytable[class="paytable"] {
+  border: 2px solid #c8901a;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf4, #fff6dc);
+  box-shadow: inset 0 0 0 3px #fff6d0, inset 0 0 0 4px #e0a52a, 0 3px 10px rgba(110, 60, 0, 0.22);
+  overflow: hidden;
+}
+.modal .paytable[class="paytable"] table { margin: 0; border-collapse: separate; border-spacing: 0; }
+.modal .paytable[class="paytable"] thead th {
+  background: linear-gradient(180deg, #ffe27a 0%, #f2b52b 55%, #d9901a 100%);
+  color: #4a2600;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  padding: 8px 10px;
+  border-bottom: 2px solid #8a5200;
+}
+.modal .paytable[class="paytable"] tbody tr { border-bottom: 1px solid rgba(138, 82, 0, 0.22); }
+.modal .paytable[class="paytable"] tbody tr:last-child { border-bottom: 0; }
+.modal .paytable[class="paytable"] tbody tr:nth-child(odd) { background: rgba(242, 165, 22, 0.09); }
+.modal .paytable[class="paytable"] tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 201, 40, 0.42), rgba(255, 201, 40, 0.12)); }
+.modal .paytable[class="paytable"] tbody tr:first-child td:last-child { color: #8a5200; }
+.modal .paytable[class="paytable"] td { color: #2a1a4a; }
+.modal .paytable[class="paytable"] img:not(.pt-sprite) {
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 10px;
+  background: radial-gradient(circle, #fffdf6 55%, #f0d58a 100%);
+  box-shadow: inset 0 0 0 2px #c8901a, 0 2px 4px rgba(90, 50, 0, 0.3);
+}
+@media (max-width: 360px) {
+  .modal .paytable[class="paytable"] thead th { font-size: 11px; letter-spacing: 0; padding: 6px 4px; }
+  .modal .paytable[class="paytable"] td, .modal .paytable[class="paytable"] th { padding-left: 3px; padding-right: 3px; }
+}

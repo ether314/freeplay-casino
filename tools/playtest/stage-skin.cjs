@@ -1064,7 +1064,7 @@ server.listen(0, async () => {
     ok(`lobby: ${drawn} small-slot cards wear their world's cover (${seen.size} different)`);
     if (only) await finish();
   }
-  // ---- the lobby: each dice game's card shows its rendered cover (js/slot-covers.js, tools/assets/dice-covers.py) ----
+  // ---- the lobby: each dice game's card shows its rendered cover (js/slot-covers.js, tools/assets/dice-cover-scenes.py) ----
   lobbyDice: {
     if (skip('lobbyDice')) break lobbyDice;
     const page = await open('', 1280, 900);
@@ -1089,7 +1089,7 @@ server.listen(0, async () => {
     ok(`lobby: ${n} dice cards (${seen.size} games and their Boosts) show a rendered cover`);
     if (only) await finish();
   }
-  // ---- the lobby: each coin game's card shows its rendered cover (js/slot-covers.js, tools/assets/coin-covers.py) ----
+  // ---- the lobby: each coin game's card shows its rendered cover (js/slot-covers.js, tools/assets/coin-cover-scenes.py) ----
   lobbyCoins: {
     if (skip('lobbyCoins')) break lobbyCoins;
     const page = await open('', 1280, 900);

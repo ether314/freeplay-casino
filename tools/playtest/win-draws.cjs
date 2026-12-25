@@ -8,6 +8,7 @@
 // Exits 0 whether or not the target was seen; the report is the result.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, s) => {
@@ -23,7 +24,7 @@ const MAX_MS = +(process.env.MAX_MS || 480000), WAIT_MS = +(process.env.WAIT_MS 
 const WIN_FILE = /-(win|halo|burst)(-(288|128|192|64))?\.webp/;
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   for (const id of IDS) {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR });
     const pg = await ctx.newPage();
