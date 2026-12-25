@@ -6,6 +6,7 @@
 //   - under reduced motion celebrate() adds nothing and never touches the document (the fallback is the static glow);
 //   - every piece kind has a CSS rule, every animation it names is defined, the layer takes no pointer events and is hidden
 //     under prefers-reduced-motion, and the stylesheet is linked from index.html;
+//   - each piece kind is a rendered WebP, assets/family/fx-<kind>.webp, twice the size of its CSS box, and the stylesheet draws it from there;
 //   - the watcher in js/fx.js sends a family route to celebrate(), keeps the coin shower only for routes with no family, and
 //     still reads reducedMotion() for the celebration.
 // Usage: node tools/playtest/family-fx.cjs   (exit 0 when every check passes)
@@ -17,6 +18,16 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
+
+// [width, height] in pixels of a WebP file (simple lossy, lossless or extended), or null when it is not one
+function webpSize(buf) {
+  if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const type = buf.toString('ascii', 12, 16);
+  if (type === 'VP8 ') return [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff];
+  if (type === 'VP8L') { const b = buf.readUInt32LE(21); return [(b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1]; }
+  if (type === 'VP8X') return [1 + buf.readUIntLE(24, 3), 1 + buf.readUIntLE(27, 3)];
+  return null;
+}
 
 (async () => {
   const fx = await import(pathToFileURL(path.join(ROOT, 'js', 'fx-families.js')).href);
@@ -92,6 +103,21 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
   check(/if \(family && tier && \(tier === 'small' \|\| !bigShown\)\) celebrate\(document\.getElementById\('main'\), family, tier, reducedMotion\(\)\);/.test(fxjs), 'js/fx.js does not send a family route to celebrate() with reducedMotion()');
   check(/if \(!family\) \{\s*coinShower\(/.test(fxjs), 'js/fx.js keeps the coin shower for family routes');
   check(/ret >= stake \* 30 \? 'mega' : ret >= stake \* 10 \? 'big' : 'small'/.test(fxjs), 'js/fx.js does not map 3x/10x/30x to small/big/mega');
+
+  // 7. the sprites: each piece kind is drawn from its own rendered WebP, assets/family/fx-<kind>.webp, at twice its CSS box
+  //    (so it stays sharp on a 2x screen), and the stylesheet names that file
+  for (const f of families) {
+    const kind = SPEC[f] && SPEC[f].piece;
+    if (!kind) continue;
+    const file = `assets/family/fx-${kind}.webp`;
+    if (!fs.existsSync(path.join(ROOT, file))) { problems.push(`${file} is missing: the ${f} win moment has no rendered sprite`); continue; }
+    const size = webpSize(fs.readFileSync(path.join(ROOT, file)));
+    const box = css.match(new RegExp(`\\.fxf-${kind} \\{[^}]*?width:\\s*(\\d+)px;\\s*height:\\s*(\\d+)px`));
+    check(box, `css/fx-families.css has no width and height for .fxf-${kind}`);
+    check(size, `${file} is not a WebP file`);
+    if (box && size) check(size[0] === 2 * Number(box[1]) && size[1] === 2 * Number(box[2]), `${file} is ${size.join('x')} px, not twice the ${box[1]}x${box[2]} box of .fxf-${kind}`);
+    check(css.includes(`url(../${file})`), `css/fx-families.css does not draw .fxf-${kind} from ${file}`);
+  }
 
   if (problems.length) {
     console.log(`family-fx: ${problems.length} problem(s)`);
