@@ -14,6 +14,7 @@ server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const out = {};
+  const fails = [];
   try {
     for (const id of ['horses', 'horsesboost']) {
       const errors = [];
@@ -22,6 +23,33 @@ server.listen(0, '127.0.0.1', async () => {
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
       await page.goto(base + '#/' + id, { waitUntil: 'load' });
       await page.waitForTimeout(800);
+      // Phone (390 by 844): the grandstand band shows above the lanes, and the Race button still ends above the 844 px fold.
+      const phone = await page.evaluate(() => {
+        const track = document.querySelector('.hr-track');
+        const cs = getComputedStyle(track, '::before');
+        const race = [...document.querySelectorAll('button')].find((b) => /^\s*Race\s*$/.test(b.textContent));
+        return {
+          shown: cs.display !== 'none' && cs.content !== 'none',
+          h: parseFloat(cs.height),
+          bg: cs.backgroundImage,
+          raceBottom: race ? race.getBoundingClientRect().bottom : null,
+          trackBottom: track.getBoundingClientRect().bottom,
+          messageBottom: document.querySelector(".dice-message").getBoundingClientRect().bottom,
+          picksTop: document.querySelector(".hr-picks").getBoundingClientRect().top,
+          picksBottom: document.querySelector(".hr-picks").getBoundingClientRect().bottom,
+          laneH: track.querySelector(".hr-lane").getBoundingClientRect().height,
+          laneTop: track.querySelector(".hr-lane").getBoundingClientRect().top,
+          pickH: document.querySelector(".hr-pick").getBoundingClientRect().height,
+          pickRows: new Set([...document.querySelectorAll(".hr-pick")].map((b) => Math.round(b.getBoundingClientRect().top))).size,
+          titleBottom: document.querySelector(".game-head").getBoundingClientRect().bottom,
+          hrScreenTop: document.querySelector(".hr-screen").getBoundingClientRect().top,
+        };
+      });
+      if (!phone.shown) fails.push(`${id}: the grandstand band is hidden on a 390 px phone`);
+      if (phone.shown && (phone.h < 32 || phone.h > 40)) fails.push(`${id}: the phone band is ${phone.h} px tall, want 32 to 40`);
+      if (phone.shown && !phone.bg.includes('race-stage-phone')) fails.push(`${id}: the phone band is not the race-stage-phone picture`);
+      if (phone.raceBottom === null || phone.raceBottom > 844) fails.push(`${id}: the Race button ends at ${phone.raceBottom} px, below the 844 px fold`);
+      out[id + "-phone"] = phone;
       const msgs = [];
       for (let i = 0; i < 12; i++) {
         await page.locator('button', { hasText: /^\s*Clear\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
@@ -37,4 +65,5 @@ server.listen(0, '127.0.0.1', async () => {
     }
   } finally { await browser.close(); server.close(); }
   console.log(JSON.stringify(out, null, 1));
+  if (fails.length) { console.log("FAIL\n" + fails.join("\n")); process.exit(1); }
 });
