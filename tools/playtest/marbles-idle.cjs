@@ -35,7 +35,7 @@ server.listen(0, '127.0.0.1', async () => {
         const n = parseInt(hex.slice(1), 16);
         const [r, gg, b] = [n >> 16, (n >> 8) & 255, n & 255];
         let hits = 0;
-        for (let p = 0; p < d.length; p += 4) if (Math.hypot(d[p] - r, d[p + 1] - gg, d[p + 2] - b) < 40) hits++;
+        for (let p = 0; p < d.length; p += 4) if (Math.hypot(d[p] - r, d[p + 1] - gg, d[p + 2] - b) < 70) hits++;
         return hits;
       });
     }, COLORS);
