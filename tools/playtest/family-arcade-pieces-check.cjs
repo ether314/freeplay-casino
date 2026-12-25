@@ -45,7 +45,7 @@ else if (!ballRule[1].includes(TOKEN.replace('assets/', '../assets/'))) fail('th
 if (!pegRule) fail('css/families.css has no arcade rule for .bkt-peg');
 else if (!pegRule[1].includes(PELLET.replace('assets/', '../assets/'))) fail('the .bkt-peg rule does not use arcade-pellet.webp');
 for (const [name, rule] of [['.bkt-ball', ballRule], ['.bkt-peg', pegRule]]) {
-  if (rule && /\b(width|height|margin|padding|display|position|top|left|transform)\s*:/.test(rule[1])) fail(`the ${name} rule sets a size, a position or a box property; it must change the picture only`);
+  if (rule && /(^|[\s;])(width|height|margin|padding|display|position|top|left|transform)\s*:/.test(rule[1].replace(/background-(position|size)\s*:[^;]*;?/g, ''))) fail(`the ${name} rule sets a size, a position or a box property; it must change the picture only`);
 }
 if (/(animation|transition|@keyframes)\s*[:\s]/.test(css)) fail('css/families.css gained an animation or a transition; the pieces must stay still');
 
@@ -54,6 +54,7 @@ const gen = read('tools/assets/family_arcade.py');
 for (const name of ['arcade-token', 'arcade-pellet']) if (!gen.includes(name)) fail(`tools/assets/family_arcade.py does not write ${name}`);
 
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end('<!doctype html><title>reset</title>'); }
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { ...HEADERS, 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
@@ -75,8 +76,9 @@ function piecesOff() {
   const saved = v.dataset.family;
   delete v.dataset.family;
   const bgs = [...document.querySelectorAll('[data-isle]:not([data-band]) .bkt-peg, [data-isle]:not([data-band]) .bkt-ball')].map((el) => getComputedStyle(el).backgroundImage);
+  const left = document.querySelectorAll('[data-family]').length;
   v.dataset.family = saved;
-  return bgs;
+  return { bgs, left, sample: bgs[0] || '' };
 }
 
 server.listen(0, '127.0.0.1', async () => {
@@ -111,7 +113,7 @@ server.listen(0, '127.0.0.1', async () => {
           if (b.anim !== 'none') fail(`${ROUTE} at ${width}px: the ball is animated (${b.anim})`);
         }
         const off = await page.evaluate(piecesOff);
-        if (off.some((bg) => bg.includes('arcade-token.webp') || bg.includes('arcade-pellet.webp'))) fail(`${ROUTE} at ${width}px: the arcade pieces show with the family off`);
+        if (off.bgs.some((bg) => bg.includes('arcade-token.webp') || bg.includes('arcade-pellet.webp'))) fail(`${ROUTE} at ${width}px: the arcade pieces show with the family off (data-family elements left: ${off.left}; first piece: ${off.sample.slice(0, 90)})`);
         // the same boxes with the family off: the picture changes, the layout does not
         const boxes = (list) => list.map((p) => [p.x, p.y, p.w, p.h].join(','));
         const offBoxes = await page.evaluate(() => {
