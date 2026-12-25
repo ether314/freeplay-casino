@@ -576,10 +576,13 @@ async function soundCheck(browser, base, id) {
       await page.evaluate(async () => { const s = await import('/js/store.js'); s.setSetting('quietToasts', true); window.__sfxLog = []; });
       if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
       await sleep(30);
-      // the leave time is read in the same call as the hash change: a deal timer that fires between two calls (still on the
-      // stay screen) would otherwise count as a sound after leaving
-      const t0 = await page.evaluate((go) => { const t = performance.now(); if (go) location.hash = '#/'; return t; }, leave);
-      await sleep(leave ? 2500 : 4000);
+      // the hash change, then a settle for the route and its unmount: a deal timer that fires in the gap before the route
+      // changes still sounds on the stay screen, so the count starts after the settle. A deal that keeps ticking after
+      // leaving (a sleep with no leave guard) still sounds inside the 2.3 s that follow
+      if (leave) await page.evaluate(() => { location.hash = '#/'; });
+      await sleep(leave ? 200 : 0);
+      const t0 = await page.evaluate(() => performance.now());
+      await sleep(leave ? 2300 : 4000);
       const names = await page.evaluate((t) => window.__sfxLog.filter((e) => e.t >= t).map((e) => [e.name, Math.round(e.t - t)]), t0);
       return { names, errors };
     } finally { await ctx.close(); }
