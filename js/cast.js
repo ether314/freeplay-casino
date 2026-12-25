@@ -126,14 +126,15 @@ export function castImage(id, pose = 'idle', size = 320) {
 }
 
 // Who hosts which family of games (casino-cast-tables): three faces each, a dealer or host first. They take turns down the
-// family's list in js/families.js, and a game's Boost takes another turn, so neighbouring tables show different faces.
+// family's list in js/families.js, which is in lobby order, and a Boost the list does not name takes another turn, so tiles
+// that sit side by side in the lobby nearly always have different hosts (tools/playtest/cast-seats.cjs counts them).
 export const SEATS = {
   cards: ['marisol', 'tomas', 'spade'],
-  dice: ['olu', 'kenji', 'rollo'],
-  wheels: ['helena', 'ayesha', 'kenji'],
+  dice: ['olu', 'rollo', 'kenji'],
+  wheels: ['ayesha', 'kenji', 'helena'],
   slots: ['priya', 'quinn', 'stacks'],
-  arcade: ['quinn', 'ayesha', 'marisol'],
-  numbers: ['tomas', 'helena', 'priya'],
+  arcade: ['quinn', 'marisol', 'ayesha'],
+  numbers: ['helena', 'tomas', 'priya'],
 };
 
 /** The cast id seated at a game route, or null for the lobby and the other pages. */

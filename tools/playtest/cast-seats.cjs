@@ -1,6 +1,6 @@
 // The seats beside the tables (casino-cast-tables): js/seats.js and seatFor in js/cast.js. It serves the repo on a free port and checks:
 //   - the seating plan: every game route has a host, neighbours down a family's list differ, a Boost differs from its base game,
-//     and all eight dealers and hosts are seated somewhere;
+//     all eight dealers and hosts are seated somewhere, and at most one in fifty pairs of neighbouring lobby tiles shares one;
 //   - at 1440 and 1280 px, on a route of each family: the host is shown with a loaded picture, inside the window, over no control
 //     and no part of the game's screen, and no control moved to make room;
 //   - a won round shows the win pose, a lost one the lose pose, a push neither, and each goes back to rest;
@@ -46,6 +46,12 @@ async function plan() {
     });
   }
   for (const c of CAST) if (c.kind === 'person' && !used.has(c.id)) fail(`${c.id} is never seated`);
+  // the lobby's order, from the list js/main.js builds the tiles from
+  const lobby = [...fs.readFileSync(path.join(ROOT, 'js', 'main.js'), 'utf8').matchAll(/\{ id: '([a-z0-9]+)'/g)].map((m) => m[1]).filter(seatFor);
+  const same = lobby.filter((id, i) => i && seatFor(id) === seatFor(lobby[i - 1])).length;
+  console.log(`lobby order: ${same} of ${lobby.length - 1} neighbouring games share a host`);
+  if (lobby.length < 400) fail(`only ${lobby.length} games read from js/main.js`);
+  if (same > lobby.length / 50) fail(`${same} neighbouring lobby games share a host`);
   for (const route of ['', 'progress', 'arcade', 'nosuchgame']) if (seatFor(route) !== null) fail(`'${route}' has a host`);
   return seatFor;
 }
@@ -100,9 +106,6 @@ async function open(page, base, id) {
       await page.goto(base);
       await page.waitForSelector('a.tile');
       routes = await page.$$eval('a.tile', (all) => [...new Set(all.map((a) => a.getAttribute('href').slice(2)))]);
-      const same = routes.filter((id, i) => i && seatFor(id) && seatFor(id) === seatFor(routes[i - 1])).length;
-      console.log(`lobby order: ${same} of ${routes.length - 1} neighbouring tiles share a host`);
-      if (same > routes.length / 8) fail(`${same} neighbouring lobby tiles share a host`);
     }
     for (const id of routes) {
       await open(page, base, id);
