@@ -1,0 +1,126 @@
+// The numbers family's board corners (css/families.css, --fam-corner: assets/family/corner-numbers.webp on each corner of the walnut-and-brass
+// tray). On every numbers route that shows one of the tray's boards, at a phone width and a desktop width, after one dealt round, checks:
+//   - every such board has the rosette on all four corners (its ::after paints the picture four times), the ::after is absolute and
+//     pointer-events none, and the board is position: relative to hold it;
+//   - the rosette is not a click target: a point on each corner reaches the board's own element or a piece of it, never the ::after
+//     (elementFromPoint is taken with the ::after hidden and shown, and the hit must not change);
+//   - nothing moves: the board and everything in it keep their boxes with css/families.css off and on (the sheet also carries the tokens and
+//     backdrops, which change no box);
+//   - with the family taken off the screen (main.view[data-family] removed), no board shows the rosette.
+// The check fails if no numbers route shows a board: a route that shows none proves nothing.
+// Usage: node tools/playtest/numbers-corners.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
+const SHEET = read('css/boardtrayskin.css');
+const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
+const BARE = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: none; \}/m)[1].split(',').map((s) => s.trim().slice(1));
+const TRAY = BOARDS.filter((b) => !BARE.includes(b.slice(1)));
+const NUMBERS = read('js/families.js').match(/numbers: `([^`]*)`/)[1].trim().split(/\s+/);
+const SIZES = [[390, 844], [1280, 900]];
+const PIC = 'corner-numbers.webp';
+const problems = [];
+const fail = (m) => { if (problems.length < 80) problems.push(m); };
+
+const picPath = path.join(ROOT, 'assets', 'family', PIC);
+if (!fs.existsSync(picPath)) fail(`assets/family/${PIC} is missing`);
+else if (fs.statSync(picPath).size >= 2048) fail(`assets/family/${PIC} is ${fs.statSync(picPath).size} bytes, the corner is meant to stay under 2 KB`);
+
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+// one synchronous pass, so no animation moves between the measurements
+function measure([sel]) {
+  const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('families.css'));
+  const out = [];
+  for (const el of document.querySelectorAll(sel)) {
+    if (!el.getClientRects().length) continue;
+    const rects = () => [el, ...el.querySelectorAll('*')].map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
+    const after = getComputedStyle(el, '::after');
+    const pic = (after.backgroundImage.match(/corner-numbers/g) || []).length;
+    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, boardPosition: getComputedStyle(el).position, problems: [] };
+    // the four corners: a point just inside each corner must reach the board or its own content, never the ornament
+    const r = el.getBoundingClientRect();
+    const corners = [[r.left + 9, r.top + 9], [r.right - 9, r.top + 9], [r.left + 9, r.bottom - 9], [r.right - 9, r.bottom - 9]];
+    const hits = (on) => { if (sheet) sheet.disabled = !on; return corners.map(([x, y]) => { const h = document.elementFromPoint(x, y); return h ? h.className + '|' + h.tagName : 'none'; }); };
+    const hitsOn = hits(true);
+    const hitsOff = hits(false);
+    sheet && (sheet.disabled = false);
+    rec.hitsSame = hitsOn.join() === hitsOff.join();
+    const on = rects();
+    if (sheet) sheet.disabled = true;
+    const off = rects();
+    if (sheet) sheet.disabled = false;
+    rec.moved = on.filter((v, i) => v !== off[i]).length;
+    out.push(rec);
+  }
+  return out;
+}
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  const sel = BOARDS.join(', ');
+  const ids = (process.env.GAMES || NUMBERS.join(',')).split(',').filter(Boolean);
+  const queue = [...ids];
+  const routes = [];
+  let measured = 0;
+  const work = async () => {
+    for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+      page.on('pageerror', (e) => fail(`${id}: pageerror ${e.message}`));
+      await page.goto(base + '#/' + id, { waitUntil: 'load' });
+      await page.locator(sel).first().waitFor({ state: 'attached', timeout: 3000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      if (await page.locator(sel).count()) {
+        routes.push(id);
+        await page.locator('.game .chips button').nth(1).click({ timeout: 500 }).catch(() => {});
+        await page.locator('.game button.btn-primary, .mg button.btn-primary').first().click({ timeout: 500 }).catch(() => {});
+        await page.waitForTimeout(1500);
+        await page.waitForFunction(() => [...document.styleSheets].some((s) => (s.href || '').includes('families.css')), null, { timeout: 5000 })
+          .catch(() => fail(`${id}: css/families.css is not loaded`));
+        for (const [width, height] of SIZES) {
+          await page.setViewportSize({ width, height });
+          await page.waitForTimeout(250);
+          const family = await page.evaluate(() => document.querySelector('main.view, .view')?.dataset.family || '');
+          if (family !== 'numbers') fail(`${id}: the screen is marked "${family}", not numbers`);
+          const got = await page.evaluate(measure, [sel]);
+          for (const b of got) {
+            measured++;
+            if (b.pic !== 4) b.problems.push(`${b.pic} corner pictures, want 4`);
+            if (b.position !== 'absolute') b.problems.push(`ornament position ${b.position}`);
+            if (b.pointer !== 'none') b.problems.push(`ornament pointer-events ${b.pointer}`);
+            if (b.boardPosition !== 'relative') b.problems.push(`board position ${b.boardPosition}`);
+            if (!b.hitsSame) b.problems.push('a corner point hits another element with the sheet on than off');
+            if (b.moved) b.problems.push(`${b.moved} boxes moved with the sheet on`);
+            for (const p of b.problems) fail(`${id} ${width}x${height} .${b.name}: ${p}`);
+          }
+          if (width === SIZES[0][0] && got.length) {
+            // the control: the same board with the family taken off the screen shows no rosette
+            const saved = await page.evaluate(() => { const v = document.querySelector('main.view, .view'); const f = v ? v.dataset.family : undefined; if (v) delete v.dataset.family; return f; });
+            await page.waitForTimeout(100);
+            const off = await page.evaluate(measure, [sel]);
+            for (const b of off) if (b.pic) fail(`${id}: .${b.name} shows the rosette with the family off the screen`);
+            await page.evaluate((f) => { const v = document.querySelector('main.view, .view'); if (v && f) v.dataset.family = f; }, saved);
+          }
+        }
+      }
+      await page.close();
+    }
+  };
+  await Promise.all(Array.from({ length: Number(process.env.JOBS) || 6 }, work));
+  await browser.close();
+  server.close();
+  for (const f of problems) console.log('FAIL ' + f);
+  console.log(`numbers routes with a tray board (${routes.length} of ${ids.length}): ${routes.sort().join(',')}`);
+  console.log(`numbers corners: ${measured} measurements, ${problems.length} failures`);
+  process.exit(problems.length || !measured ? 1 : 0);
+});
