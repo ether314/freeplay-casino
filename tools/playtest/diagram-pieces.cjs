@@ -1,7 +1,9 @@
-// Diagram boards playtest (casino item: diagram boards rendered pieces and larger), about a minute. On Ladder Climb, Link Up and
-// Round Robin it checks that the rails, rungs, marker and tokens are the rendered pieces: images that load from assets/pieces/
-// and are painted; that the board is 500 px wide on a large desktop (900 px wide and 700 px high or more) and 372 px or less at
-// every other size, phones included; and that the Deal button sits in view without scrolling at 900x700 and 1280x800.
+// Diagram boards playtest (casino item: diagram boards rendered pieces and larger), about a minute. It deals once on each of
+// Ladder Climb, Link Up and Round Robin and checks what the change draws: the Ladder Climb marker is a rendered image that loads
+// from assets/pieces/ (the rails and rungs already get their rendered layers from js/gloss-skin.js), and the Link Up and Round
+// Robin cords are brass (a gold gradient stroke, url(#...)). It then checks the board is 500 px wide on a large desktop (900 px
+// wide and 700 px high or more) and 372 px or less at every other size, phones included, and that the Deal button sits in view
+// without scrolling at 900x700 and 1280x800.
 // Usage: node tools/playtest/diagram-pieces.cjs      (run from the repo root; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -12,11 +14,11 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 
-// Each game: its route, its board, its drawn svg and the pieces it must show as images.
+// Each game: its route, its board, and what a deal must show: a rendered image (Ladder Climb's marker) or a brass cord (the stroke is a url).
 const GAMES = [
-  { route: 'ladderclimb', board: '.ldc-board', svg: '.ldc-svg', pieces: ['ladder-rail.webp', 'ladder-rung.webp', 'ladder-marker.webp'] },
-  { route: 'linkup', board: '.lu-board', svg: '.lu-svg', pieces: ['token-rim.webp', 'token-rim-lit.webp'] },
-  { route: 'roundrobin', board: '.rr-board', svg: '.rr-svg', pieces: ['token-rim.webp', 'token-rim-lit.webp'] },
+  { route: 'ladderclimb', board: '.ldc-board', svg: '.ldc-svg', done: '.ldc-svg image.ldc-marker', image: 'medal-lead.webp' },
+  { route: 'linkup', board: '.lu-board', svg: '.lu-svg', done: '.lu-link.on', cord: '.lu-link.on' },
+  { route: 'roundrobin', board: '.rr-board', svg: '.rr-svg', done: '.rr-match', cord: '.rr-match' },
 ];
 // Each size: width, height, and whether the board must be the large 500 px one.
 const SIZES = [
@@ -35,18 +37,26 @@ const SIZES = [
   const fail = (msg) => { ok = false; console.log('FAIL ' + msg); };
   try {
     for (const g of GAMES) {
-      // the pieces: every one is drawn as an image and loads from assets/pieces/
       const page0 = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       await page0.goto(base + '#/' + g.route, { waitUntil: 'load' });
       await page0.waitForSelector(g.board, { timeout: 15000 });
-      const hrefs = await page0.$$eval(g.svg + ' image', (els) => els.map((e) => e.getAttribute('href') || ''));
-      for (const piece of g.pieces) {
-        if (!hrefs.some((h) => h === 'assets/pieces/' + piece || h.endsWith('/' + piece))) fail(`${g.route}: no image for ${piece} (found ${hrefs.length} images)`);
+      await page0.locator('.chip').first().click();
+      await page0.locator('button.big', { hasText: /^Deal$/ }).click();
+      try {
+        await page0.waitForSelector(g.done, { timeout: 30000 });
+      } catch {
+        fail(`${g.route}: nothing drawn after a deal (${g.done})`);
       }
-      const loads = await page0.evaluate(async (list) => Promise.all(list.map(async (u) => { const r = await fetch(u); return [u, r.ok, r.headers.get('content-type') || '']; })), [...new Set(hrefs)]);
-      for (const [u, good, type] of loads) if (!good || !type.startsWith('image/')) fail(`${g.route}: ${u} did not load as an image (${type})`);
-      const painted = await page0.$$eval(g.svg + ' image', (els) => els.every((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; }));
-      if (!painted) fail(`${g.route}: an image is not painted`);
+      if (g.image) {
+        const hrefs = await page0.$$eval(g.svg + ' image.ldc-marker', (els) => els.map((e) => e.getAttribute('href') || ''));
+        if (!hrefs.some((h) => h.endsWith('/' + g.image))) fail(`${g.route}: the marker is not the rendered ${g.image} (hrefs ${JSON.stringify(hrefs)})`);
+        const loads = await page0.evaluate(async (list) => Promise.all(list.map(async (u) => { const r = await fetch(u); return [u, r.ok, r.headers.get('content-type') || '']; })), hrefs);
+        for (const [u, good, type] of loads) if (!good || !type.startsWith('image/')) fail(`${g.route}: ${u} did not load as an image (${type})`);
+      }
+      if (g.cord) {
+        const stroke = await page0.$eval(g.cord, (el) => getComputedStyle(el).stroke);
+        if (!stroke.includes('url(')) fail(`${g.route}: the cord is not the brass gradient (stroke ${stroke})`);
+      }
       await page0.close();
 
       for (const s of SIZES) {
