@@ -1,7 +1,7 @@
 // Bit Flip Lights: a 3x3 grid of lights, all off. Four presses are drawn at random; a press flips that light and the lights above, below, left and right of it. The number of lights on
 // at the end pays; all dark and one or eight lights on are rare. Return 96.0000%, exact over all 6,561 press lists (tools/simulate-bitflip.mjs). Shared with the player-favored Boost
 // (js/games/bitflip-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -105,7 +105,7 @@ export function mountFlip(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(0);
     for (let i = 0; i < PRESSES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 480);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 480, () => !dead);
       if (dead) return;
       pills.forEach((p, k) => p.classList.toggle('now', k === i));
       pills[i].classList.add('on');
@@ -116,7 +116,7 @@ export function mountFlip(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       sfx('click');
     }
     pills.forEach((p) => p.classList.remove('now'));
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     draw(mask);
     owed.pay();

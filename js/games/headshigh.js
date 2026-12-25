@@ -1,6 +1,6 @@
 // Heads and High: flip a coin and roll a die. Heads with a 4, 5 or 6 pays 2.84:1; anything else loses. Return 96%, exact over all twelve
 // combinations (tools/simulate-headshigh.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountHeadsandHigh(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => play());
 
   const coinEl = h('div', { class: 'coin3d', style: 'width:96px;height:96px' }, h('div', { class: 'coin-face front', style: 'font-size:40px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:40px', text: 'T' }));
@@ -81,10 +82,11 @@ export function mountHeadsandHigh(root, ctx, { pay, title, subtitle, note }) {
       for (let i = 0; i < 8; i++) {
         dieEl.textContent = FACES[randInt(6)];
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     dieEl.textContent = FACES[face - 1];
+    if (dead) return;
     owed.pay();
     const label = `${heads ? 'Heads' : 'Tails'} · ${face}`;
     if (!won) {
@@ -121,6 +123,7 @@ export function mountHeadsandHigh(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -1,6 +1,6 @@
 // Seven or Eleven: roll two dice. A total of 7 or 11 pays 3.32:1; anything else loses. Return 96%, exact over all 36 rolls
 // (tools/simulate-sevenoreleven.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -28,6 +28,7 @@ export function mountSevenorEleven(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
@@ -77,7 +78,7 @@ export function mountSevenorEleven(root, ctx, { pay, title, subtitle, note }) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
@@ -118,6 +119,7 @@ export function mountSevenorEleven(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

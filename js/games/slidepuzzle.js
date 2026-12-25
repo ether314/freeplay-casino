@@ -2,7 +2,7 @@
 // sliding one tile into the blank at a time. The fewest moves (0 to 21) pay by band: a nearly solved board and a very hard one are rarest and pay most. Return 96.0000%, exact over
 // all 360 arrangements (tools/simulate-slidepuzzle.mjs). Shared with the player-favored Boost (js/games/slidepuzzle-boost.js). The player picks Calm or Wild: two pay tables with
 // the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -109,19 +109,19 @@ export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, start, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw([0, 0, 0, 0, 0, 0]);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     draw(start);
     sfx('card');
     const need = movesFor(start);
     board.dataset.start = start.join('');
     message.textContent = need === 0 ? 'Already solved!' : `Solving in ${MOVE_LABEL(need)}…`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 220 : 600);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 220 : 600, () => !dead);
     if (dead) return;
     let cur = start.slice();
     let made = 0;
     for (const j of solve(start)) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 150);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 150, () => !dead);
       if (dead) return;
       const prevBlank = cur.indexOf(0);
       cur = slide(cur, j);
@@ -130,7 +130,7 @@ export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, p
       draw(cur, prevBlank); // the tile that just slid now stands where the blank was
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     draw(cur);
     const band = bandOf(need);

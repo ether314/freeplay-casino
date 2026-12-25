@@ -289,20 +289,28 @@ export const artRoulette = () => h('div', { 'aria-hidden': 'true', class: 'art a
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
 const RECENT_KEY = 'freeplay.recent';
 const RECENT_MAX = 4;
+// When storage refuses the write, the list is kept here for the visit. A read merges it with the saved list: this page's list first (its newest
+// game leads), then the saved games it does not have, so a game another tab saved still shows. The tabs share no order, so the merge is not a timeline.
+let recentUnsaved = null;
 export function recentIds() {
+  let saved = [];
   try {
     const ids = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-    return Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
+    saved = Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
   } catch {
-    return [];
+    saved = [];
   }
+  if (!recentUnsaved) return saved;
+  return [...new Set([...recentUnsaved, ...saved])].slice(0, RECENT_MAX);
 }
 export function rememberGame(id) {
+  const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
   try {
-    const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
     localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+    recentUnsaved = null;
   } catch {
-    /* storage blocked: the row just does not appear */
+    /* storage blocked: the list is kept in this page's memory, so the row still shows it for the visit */
+    recentUnsaved = ids;
   }
 }
 
@@ -567,10 +575,13 @@ export function mount(root, ctx) {
     );
   }
 
+  // A shortcut's picture: the game's cover in a small fixed box (css/theme.css, .art-thumb). Decorative: the link is named by its text.
+  const artThumb = (g) => h('div', { class: 'art-thumb', 'aria-hidden': 'true' }, g.art());
+
   // A featured game for the day: the same pick all day, a different one tomorrow. It is only a shortcut to a game.
   const featured = () => {
     const f = games[Math.floor(Date.now() / 86400000) % games.length];
-    return h('a', { class: 'featured', href: '#/' + f.id, 'aria-label': 'Featured: ' + f.name + '. Today’s feature' /* UI-W409-1: distinct from the tile for this game in a links list */ },h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
+    return h('a', { class: 'featured', href: '#/' + f.id, 'aria-label': 'Featured: ' + f.name + '. Today’s feature' /* UI-W409-1: distinct from the tile for this game in a links list */ }, artThumb(f), h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
   };
 
   const mascot = (cls) => h('img', { class: cls, src: 'assets/ui/mascot.webp', srcset: 'assets/ui/mascot-330.webp 330w, assets/ui/mascot.webp 550w', sizes: cls === 'claim-mascot' ? '102px' : '(max-width: 640px) 155px, 258px', alt: '', draggable: 'false' });
@@ -740,7 +751,7 @@ export function mount(root, ctx) {
         'div',
         { class: 'jump' },
         h('span', { class: 'label', text: 'JUMP BACK IN' }),
-        h('div', { class: 'jump-list', role: 'group', 'aria-label': 'Recently played' /* UI-W404-2: the list is named */ }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favored' })))),
+        h('div', { class: 'jump-list', role: 'group', 'aria-label': 'Recently played' /* UI-W404-2: the list is named */ }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, artThumb(g), h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favored' })))),
       )
     : null;
 

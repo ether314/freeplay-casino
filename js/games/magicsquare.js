@@ -2,7 +2,7 @@
 // numbers add to 15, and every magic line is outlined in gold. The number of magic lines (0 to 8) pays; eight is a true magic square, 8 arrangements in 362,880. Return 96.0000%,
 // exact over all 362,880 arrangements (tools/simulate-magicsquare.mjs). Shared with the player-favored Boost (js/games/magicsquare-boost.js). The player picks Calm or Wild: two pay tables
 // with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -123,12 +123,12 @@ export function mountMagic(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(grid, 0);
     for (let i = 0; i < CELLS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 55 : 140);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 55 : 140, () => !dead);
       if (dead) return;
       draw(grid, i + 1);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const lines = magicLines(grid);
     const k = lines.length;

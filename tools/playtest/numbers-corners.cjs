@@ -2,11 +2,13 @@
 // tray). On every numbers route that shows one of the tray's boards, at phone widths (320 and 390 px) and a desktop width, after one dealt round, checks:
 //   - every such board has the rosette on all four corners (its ::after paints the picture four times), the ::after is absolute and
 //     pointer-events none, and the board is position: relative to hold it;
+//   - the rosette lies under everything in the board (z-index -1 inside an isolated board), so it covers no piece or label;
 //   - the rosette is not a click target: a point on each corner reaches the board's own element or a piece of it, never the ::after
 //     (elementFromPoint is taken with the ::after hidden and shown, and the hit must not change);
 //   - nothing moves: the board and everything in it keep their boxes with css/families.css off and on (the sheet also carries the tokens and
 //     backdrops, which change no box);
 //   - with the family taken off the screen (main.view[data-family] removed), no board shows the rosette.
+// The rosette rules' board list must be the tray's board list (css/boardtrayskin.css), the slim-tray rim boards included.
 // The check fails if no numbers route shows a board: a route that shows none proves nothing.
 // Usage: node tools/playtest/numbers-corners.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
@@ -18,8 +20,9 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
 const SHEET = read('css/boardtrayskin.css');
 const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
-const BARE = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: none; \}/m)[1].split(',').map((s) => s.trim().slice(1));
-const TRAY = BOARDS.filter((b) => !BARE.includes(b.slice(1)));
+// a board the sheet leaves without a tray (a `border-image: none` list) wears no rosette either; the sheet may have no such list
+const BARE = [...SHEET.matchAll(/^html body :is\(([^)]*)\) \{ border-image: none; \}/gm)].flatMap((m) => m[1].split(',').map((s) => s.trim()));
+const TRAY = BOARDS.filter((b) => !BARE.includes(b));
 const NUMBERS = read('js/families.js').match(/numbers: `([^`]*)`/)[1].trim().split(/\s+/);
 const SIZES = [[320, 640], [390, 844], [1280, 900]];
 const PIC = 'corner-numbers.webp';
@@ -29,6 +32,9 @@ const fail = (m) => { if (problems.length < 80) problems.push(m); };
 const picPath = path.join(ROOT, 'assets', 'family', PIC);
 if (!fs.existsSync(picPath)) fail(`assets/family/${PIC} is missing`);
 else if (fs.statSync(picPath).size >= 2048) fail(`assets/family/${PIC} is ${fs.statSync(picPath).size} bytes, the corner is meant to stay under 2 KB`);
+
+const LISTS = [...read('css/families.css').matchAll(/^\[data-family='numbers'\] :is\(([^)]*)\)/gm)].map((m) => m[1].split(',').map((s) => s.trim()).sort().join(' '));
+if (LISTS.length !== 2 || LISTS.some((l) => l !== [...TRAY].sort().join(' '))) fail(`css/families.css: the rosette rules (${LISTS.length}, want 2) do not list the same boards as the tray (css/boardtrayskin.css)`);
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -51,7 +57,8 @@ function measure([sel]) {
     set(true);
     const after = getComputedStyle(el, '::after');
     const pic = (after.backgroundImage.match(/corner-numbers/g) || []).length;
-    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, boardPosition: getComputedStyle(el).position, problems: [] };
+    const own = getComputedStyle(el);
+    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, problems: [] };
     // the four corners: a point just inside each corner must reach the same element with the rosette on or off
     const r = el.getBoundingClientRect();
     const corners = [[r.left + 9, r.top + 9], [r.right - 9, r.top + 9], [r.left + 9, r.bottom - 9], [r.right - 9, r.bottom - 9]];
@@ -103,6 +110,7 @@ server.listen(0, '127.0.0.1', async () => {
             if (b.position !== 'absolute') b.problems.push(`ornament position ${b.position}`);
             if (b.pointer !== 'none') b.problems.push(`ornament pointer-events ${b.pointer}`);
             if (b.boardPosition !== 'relative') b.problems.push(`board position ${b.boardPosition}`);
+            if (b.layer !== '-1' || b.isolation !== 'isolate') b.problems.push(`ornament can cover pieces: z-index ${b.layer}, board isolation ${b.isolation}`);
             if (!b.hitsSame) b.problems.push('a corner point hits another element with the sheet on than off');
             if (b.moved) b.problems.push(`${b.moved} boxes moved with the sheet on`);
             for (const p of b.problems) fail(`${id} ${width}x${height} .${b.name}: ${p}`);

@@ -3,7 +3,7 @@
 // gold, not green. It fails on a page that still has the flat board, the white dots or the green button. Usage: node tools/playtest/plinko-look.cjs
 const http = require('http'), fs = require('fs'), path = require('path');
 // Playwright by name (the sandbox sets NODE_PATH), else the host's install
-const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('/opt/node22/lib/node_modules/playwright'); } })();
+const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
