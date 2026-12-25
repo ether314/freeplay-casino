@@ -61,7 +61,8 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     cells.forEach((c, i) => { const here = i - EDGE === pos; c.classList.toggle('here', here); c.classList.toggle('fell', here && fell); c.querySelector('b').textContent = here ? (fell ? '✕' : '●') : ''; });
     // the walker stands over the same cell: the cells are 1/7 of the rope each, so its centre is (pos + EDGE + 0.5) / 7 across
     walker.dataset.pos = String(pos);
-    walker.style.left = `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`;
+    // the position goes to the stylesheet as --trp-x: the plain CSS marker is held further in when it falls, the rendered one is not
+    walker.style.setProperty('--trp-x', `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`);
     walker.classList.toggle('fell', fell);
     walker.classList.toggle('fell-l', fell && pos < 0);
     walker.classList.toggle('fell-r', fell && pos > 0);

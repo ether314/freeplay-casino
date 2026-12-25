@@ -20,7 +20,7 @@
 .trp-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
 .trp-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
 .trp-riskbtn:disabled { opacity: 0.6; }
-/* The stage: a striped tent over a spotlit ring, two posts, a braided rope and the walker. Positions come from placeMarker (walker.style.left, the seven cell centres). */
+/* The stage: a striped tent over a spotlit ring, two posts, a braided rope and the walker. Positions come from placeMarker (--trp-x, the seven cell centres). */
 .trp-stage { position: relative; height: 128px; margin-bottom: 4px; border-radius: 12px 12px 0 0; background: radial-gradient(ellipse 70% 90% at 50% 100%, rgba(242, 199, 92, 0.22), transparent 70%), linear-gradient(180deg, #2a1433, #140a1c); overflow: hidden; }
 .trp-tent { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: repeating-linear-gradient(90deg, #fff4dc 0 22px, #d9383f 22px 44px); }
 .trp-tent::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 20px; background: radial-gradient(circle at 50% 0, #d9383f 9px, transparent 10px) 0 0 / 44px 20px repeat-x, radial-gradient(circle at 50% 0, #fff4dc 9px, transparent 10px) 22px 0 / 44px 20px repeat-x; }
@@ -28,7 +28,7 @@
 .trp-post.l { left: 4px; }
 .trp-post.r { right: 4px; }
 .trp-line { position: absolute; left: 0; right: 0; bottom: 56px; height: 9px; background: repeating-linear-gradient(-45deg, #c9a46a 0 4px, #8a6a3a 4px 8px, #e0bf85 8px 11px); border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
-.trp-walker { position: absolute; bottom: 61px; width: 0; height: 0; transform: translateX(-50%); transform-origin: 50% 100%; transition: left 240ms ease-in-out, transform 260ms ease-in; }
+.trp-walker { position: absolute; left: var(--trp-x, 50%); bottom: 61px; width: 0; height: 0; transform: translateX(-50%); transform-origin: 50% 100%; transition: left 240ms ease-in-out, transform 260ms ease-in; }
 .trp-pole { position: absolute; left: -26px; top: -14px; width: 52px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #d9383f, #fff4dc 50%, #d9383f); transform: translateY(-50%); }
 .trp-coin { position: absolute; left: -14px; bottom: 0; width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6cc, #f2c75c 55%, #b07d1e); box-shadow: 0 0 0 2px #7a5418, 0 3px 6px rgba(0, 0, 0, 0.4); }
 .trp-coin::before, .trp-coin::after { content: ''; position: absolute; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: #3a2508; }
@@ -37,6 +37,10 @@
 .trp-walker.fell { transform: translateX(-50%) rotate(-75deg); }
 .trp-walker.fell-r { transform: translateX(-50%) rotate(75deg); }
 .trp-walker.fell .trp-coin { filter: grayscale(0.4); }
+/* The plain marker turns 75 degrees about its foot, so its coin reaches about 31 px out from that foot: its foot stays 32 px inside the stage, which
+   clips. The rendered fall picture makes its own room (below), so this stops applying once the pictures are on. */
+.trp-stage:not(.trp-art) .trp-walker.fell-l { left: max(var(--trp-x), 32px); }
+.trp-stage:not(.trp-art) .trp-walker.fell-r { left: min(var(--trp-x), calc(100% - 32px)); }
 @media (prefers-reduced-motion: reduce) { .trp-walker { transition: none; } }
 @media (orientation: landscape) and (max-height: 430px) {
   .tightrope { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
