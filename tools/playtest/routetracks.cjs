@@ -13,6 +13,12 @@ const LOUNGE = 'Velvet Table';
 // the routes that may stay on the lounge loop, each with its reason (item 177). None now (items 177 to 180 gave every route a loop):
 // a route that starts Velvet Table fails the sweep, so a new route must get a family or be added here with its reason.
 const DECIDED_LOUNGE = {};
+// a Boost plays its base game's loop (item casino-route-songs). A pair that differs is listed with its reason here, never silently:
+// Slots draws a random Gem Rush tune each time it opens, so its Boost keeps the Gem Rush loop by design; Rolling Die Boost
+// (Rolling Die and its Boost both sit in PUZZLE_ROUTES in js/audio-extra.js, so they share one quiet loop.)
+const BOOST_DECIDED = {
+  slotsboost: 'base Slots picks a random Gem Rush tune (trackFor), so this Boost keeps Gem Rush',
+};
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -64,8 +70,13 @@ server.listen(0, '127.0.0.1', async () => {
     report.noTrack = (byTrack.none || []).sort();
     report.undecided = report.onLounge.filter((id) => !(id in DECIDED_LOUNGE));
     report.decidedLounge = Object.keys(DECIDED_LOUNGE).filter((id) => report.onLounge.includes(id));
+    // every Boost whose base game is in the lobby must play the base game's loop (unless recorded in BOOST_DECIDED)
+    report.boostMismatch = Object.keys(report.routes)
+      .filter((id) => id.endsWith('boost') && report.routes[id.slice(0, -5)] !== undefined && !(id in BOOST_DECIDED))
+      .filter((id) => report.routes[id] !== report.routes[id.slice(0, -5)])
+      .map((id) => `${id} (${report.routes[id]}) != ${id.slice(0, -5)} (${report.routes[id.slice(0, -5)]})`);
     report.total = ids.length;
-    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0;
+    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {
