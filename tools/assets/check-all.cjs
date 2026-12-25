@@ -16,6 +16,10 @@
 //   --quick       about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the banner at seven widths, the 3D reels only, eight contrast routes
 //   --jobs=N      how many steps run at once (default 2; 1 runs them in turn, as this script did before). The steps that sample an animation over time (the
 //                 reels, the bulb ring) always run alone, so the timing they measure is not shared with another step.
+//   --only=A,B    run only the named steps (their names as the steps list and --list print them), in the list's own order; combines with --quick.
+//                 A name that is not in this run's list exits 2 before any guard starts. Use it to split a run into calls that each finish
+//                 inside the sandbox's 540 s limit: each call prints its own verdict line and its own "guards" total.
+//   --list        print the step names this run would use (after --quick, if given) and exit 0, without running anything
 //   --at=REV      run the guard on a snapshot of REV (a commit, branch or tag) in a temporary git worktree, and remove it when done. The checkout you run from
 //                 is not read, so you can keep working and shipping while the guard runs. Without it, the guard reads the working tree.
 // Exit code 1 if any guard fails; on a failure the tail of that guard's output is printed. Run it from the repo root. Needs Playwright with Chromium.
@@ -28,6 +32,9 @@ const args = process.argv.slice(2);
 const quick = args.includes('--quick');
 const jobsArg = args.find((a) => a.startsWith('--jobs='));
 const jobs = jobsArg ? Math.max(1, Math.floor(Number(jobsArg.slice('--jobs='.length))) || 1) : 2;
+const onlyArg = args.find((a) => a.startsWith('--only='));
+const only = onlyArg ? onlyArg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean) : null;
+const listOnly = args.includes('--list');
 const atArg = args.find((a) => a.startsWith('--at='));
 const at = atArg ? atArg.slice('--at='.length) : null;
 
@@ -90,7 +97,7 @@ const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1435,gemhd:1600,gem3d:1410,blac
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
-const steps = [
+let steps = [
   { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
   { name: 'banner', script: '../playtest/banner.cjs', args: [] }, // the lobby's featured banner at seven widths: nothing cut, 44 px controls, it moves, rests and pauses (about a minute, on the quick run too)
@@ -142,6 +149,21 @@ const steps = [
   ...(quick ? [] : [{ name: 'lobby-320', script: 'check-contrast.cjs', args: ['--width=320', '--height=12000', '-'] }]),
   ...(quick ? [] : [{ name: 'lobby-768', script: 'check-contrast.cjs', args: ['--width=768', '--height=12000', '-'] }]),
 ];
+
+// --list prints this run's step names; --only keeps the named steps, in the list's order, and refuses a name this run does not have
+if (listOnly) {
+  for (const s of steps) console.log(s.name);
+  process.exit(0);
+}
+if (only) {
+  const names = steps.map((s) => s.name);
+  const unknown = only.filter((n) => !names.includes(n));
+  if (!only.length || unknown.length) {
+    console.error(`--only: ${unknown.length ? 'unknown step ' + unknown.join(', ') : 'no step named'}; this run has: ${names.join(', ')}`);
+    process.exit(2);
+  }
+  steps = steps.filter((s) => only.includes(s.name));
+}
 
 // one step: its output is collected and printed as soon as it finishes, so a long guard shows its progress
 function runStep(step) {
