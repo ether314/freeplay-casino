@@ -63,6 +63,7 @@ const STAGES = [
   ['.br-bar, .elv-rider, .wjg-pill, .bf-pill, .sg2-move, .cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band, .sbx-pay, .yht-pay', 'css/lampskin.css'], // the box that has just paid, lit like a lamp (css/lampskin.css)
   ['.yht-pay', 'css/betplaqueskin.css'], // Yacht's unlit pay row as lacquer-and-brass plaques (css/betplaqueskin.css); a lit .hit box keeps css/lampskin.css
   ['.modal .paytable[class="paytable"]', 'css/paytable.css'], // the plain Paytable dialog as a gold-banded prize card (css/paytable.css)
+  ['.kn-pays', 'css/paytable.css'], // Keno's pay row as gold-banded prize cards, the paid row lit (css/paytable.css)
   ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)
   ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt, .hl-row', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
