@@ -1,7 +1,7 @@
 // Frog Pond: a frog on the bank makes four hops of one or two pads each. Press Deal, choose a pad you think the frog will land on (pads 1, 2, 6, 7 or 8), and watch it hop. A pad landed on in w of the 16 equally likely hop sequences
 // pays 15.36 / w, so every pad returns exactly 96.0000% (tools/simulate-frogpond.mjs); pads 3, 4 and 5 would not pay an exact hundredth, so no bet is taken on them. Shared with the player-favored Boost
 // (js/games/frogpond-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -92,13 +92,13 @@ export function mountPond(root, ctx, { pays, title, pct }) {
     const ret = returnFor(stake, n, i, pays);
     owe(ret);
     for (const k of lands) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 330);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 330, () => !dead);
       if (dead) return;
       place(k);
       pads[k].classList.add('landed');
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 300, () => !dead);
     if (dead) return;
     const win = lands.includes(OFFERED[i]);
     owed.pay();

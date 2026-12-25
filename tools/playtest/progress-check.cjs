@@ -136,6 +136,70 @@ async function main() {
   const setterGone = await loadModule(JSON.stringify({ ...base, xp: 0 }));
   check('the round-limit setter is gone', typeof setterGone.setRoundCap === 'undefined', typeof setterGone.setRoundCap);
 
+  // 5b. A new break never shortens the one running. The clock is faked, so both sides of midnight can be tried at any hour.
+  const SystemDate = Date;
+  const clockAt = (h, m) => {
+    const d = new SystemDate();
+    d.setHours(h, m, 0, 0);
+    return d.getTime();
+  };
+  let clock = clockAt(10, 0);
+  globalThis.Date = class extends SystemDate {
+    constructor(...args) {
+      super(...(args.length ? args : [clock]));
+    }
+    static now() {
+      return clock;
+    }
+  };
+  try {
+    const open = () => loadModule(JSON.stringify({ ...base, xp: 0 }));
+    const until = (store) => store.lockReason().until;
+
+    const day = await open();
+    const dayStarted = day.startBreak('day');
+    const midnight = until(day);
+    const halfHour = day.startBreak(30);
+    check(
+      '30 minutes chosen during a rest-of-today break leaves the rest of today running',
+      dayStarted === true && halfHour === false && midnight === clockAt(24, 0) && until(day) === midnight,
+      JSON.stringify({ dayStarted, halfHour, midnight, until: until(day) }),
+    );
+
+    clock = clockAt(23, 0);
+    const twoHours = await open();
+    twoHours.startBreak(120); // ends at 01:00 tomorrow
+    const dayAfter = twoHours.startBreak('day'); // ends at midnight, which is sooner
+    check(
+      'near midnight, rest of today does not cut a 2 hour break short',
+      dayAfter === false && until(twoHours) === clock + 120 * 60000,
+      JSON.stringify({ dayAfter, until: until(twoHours), want: clock + 120 * 60000 }),
+    );
+
+    const dayThen = await open();
+    dayThen.startBreak('day');
+    const longer = dayThen.startBreak(120);
+    check(
+      'near midnight, 2 hours chosen during a rest-of-today break runs on past midnight',
+      longer === true && until(dayThen) === clock + 120 * 60000,
+      JSON.stringify({ longer, until: until(dayThen), want: clock + 120 * 60000 }),
+    );
+
+    // another tab saved a break and this tab has not heard of it yet: there is no storage event here
+    const stale = await open();
+    const theirs = clock + 5 * 3600000;
+    mem.set(KEY, JSON.stringify({ ...base, xp: 0, breakUntil: theirs }));
+    const over = stale.startBreak(30);
+    const saved = JSON.parse(mem.get(KEY)).breakUntil;
+    check(
+      'a longer break saved by another tab is not overwritten',
+      over === false && until(stale) === theirs && saved === theirs,
+      JSON.stringify({ over, saved, theirs }),
+    );
+  } finally {
+    globalThis.Date = SystemDate;
+  }
+
   // 6. A save from before the lifetime stats and arcade XP keeps what it had and gets zeros for the new counters.
   const older = await load(
     JSON.stringify({ balance: 5000, xp: 120, stats: { rounds: 9 }, arcade: { best: { whack: 300 }, plays: 4 } }),
@@ -259,6 +323,76 @@ async function main() {
       merged.games.dice.rounds === 7 &&
       merged.balance === 5000,
     JSON.stringify({ ok: result.ok, xp: merged.xp, stats: merged.stats, plays: merged.arcade.plays, games: merged.games, balance: merged.balance }),
+  );
+
+  // 12a. Wagered and won are one record: an import takes them whole from the side that wagered more, per game and in the
+  // lifetime stats, so the net between them is one a browser really had. The rounds and biggest wins still take the larger.
+  const pairA = await loadModule(
+    JSON.stringify({
+      ...base,
+      stats: { ...base.stats, wagered: 1000, won: 200, rounds: 10 },
+      games: { whack: { rounds: 10, wagered: 1000, won: 200, biggest: 300 }, dice: { rounds: 4, wagered: 100, won: 50, biggest: 40 } },
+    }),
+  );
+  pairA.importProgress({
+    format: pairA.PROGRESS_FORMAT,
+    version: 1,
+    arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    stats: { wagered: 900, won: 900, rounds: 9 },
+    games: { whack: { rounds: 9, wagered: 900, won: 900, biggest: 100 }, dice: { rounds: 2, wagered: 300, won: 0, biggest: 10 } },
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const pairM = pairA.getState();
+  check(
+    'an import takes wagered and won as one pair from the side that wagered more, never a mix of the two',
+    pairM.games.whack.wagered === 1000 &&
+      pairM.games.whack.won === 200 &&
+      pairM.games.whack.rounds === 10 &&
+      pairM.games.whack.biggest === 300 &&
+      pairM.games.dice.wagered === 300 &&
+      pairM.games.dice.won === 0 &&
+      pairM.games.dice.rounds === 4 &&
+      pairM.stats.wagered === 1000 &&
+      pairM.stats.won === 200 &&
+      pairM.stats.rounds === 10,
+    JSON.stringify({ games: pairM.games, wagered: pairM.stats.wagered, won: pairM.stats.won }),
+  );
+  const pairB = await loadModule(JSON.stringify({ ...base, stats: { ...base.stats, wagered: 100, won: 50, rounds: 3 }, games: { whack: { rounds: 3, wagered: 100, won: 50, biggest: 5 } } }));
+  pairB.importProgress({
+    format: pairB.PROGRESS_FORMAT,
+    version: 1,
+    arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    stats: { wagered: 900, won: 100, rounds: 2 },
+    games: { whack: { rounds: 2, wagered: 900, won: 100, biggest: 0 } },
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const pairBm = pairB.getState();
+  check(
+    'an import with more wagered takes the whole pair, including the lower won',
+    pairBm.games.whack.wagered === 900 && pairBm.games.whack.won === 100 && pairBm.stats.wagered === 900 && pairBm.stats.won === 100 && pairBm.stats.rounds === 3,
+    JSON.stringify({ games: pairBm.games, wagered: pairBm.stats.wagered, won: pairBm.stats.won }),
+  );
+  // a wagered tie is settled by rounds as they were before the import: the file has more rounds, so its won is taken
+  const pairT = await loadModule(JSON.stringify({ ...base, stats: { ...base.stats, wagered: 500, won: 100, rounds: 10 } }));
+  pairT.importProgress({
+    format: pairT.PROGRESS_FORMAT,
+    version: 1,
+    arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    stats: { wagered: 500, won: 900, rounds: 20 },
+    games: {},
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const pairTm = pairT.getState();
+  check(
+    'a wagered tie takes the won of the side with more rounds before the import, and the rounds still take the larger',
+    pairTm.stats.wagered === 500 && pairTm.stats.won === 900 && pairTm.stats.rounds === 20,
+    JSON.stringify({ wagered: pairTm.stats.wagered, won: pairTm.stats.won, rounds: pairTm.stats.rounds }),
   );
 
   // 12b. A file carries the mini-game XP total, the days each game was last played and today's pick. Its XP is not counted as

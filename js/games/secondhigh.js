@@ -1,7 +1,7 @@
 // Second Highest: four dice are rolled, one at a time, and the roll is paid by the second highest face.
 // The hand pays; the top two dice are lit gold. Return 96.0000%, exact over all 1,296 rolls (tools/simulate-secondhigh.mjs). Shared with the player-favored Boost
 // (js/games/secondhigh-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -96,17 +96,17 @@ export function mountSecond(root, ctx, { pays: calmPays, wild: wildPays, title, 
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     if (!reducedMotion() && !store.turboOn()) sfx('dice'); // one per throw; in a blur the result's effect plays alone
     for (let i = 0; i < DICE; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 300, () => !dead);
       if (dead) return;
       show(i, dice[i]);
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 320, () => !dead);
     if (dead) return;
     const hand = handOf(dice);
     const lit = scoringAt(dice);
     for (const i of lit) tiles[i].classList.add('scoring');
     handEl.textContent = `Hand: ${HANDS[hand]}`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

@@ -1,7 +1,7 @@
 // Room Booking: five bookings land on an 8-hour day, then the booking desk sorts them into rooms (two bookings share a room only if they do not overlap). The fewest rooms
 // that will do, 1 to 5, decides the pay: one room is very rare and pays 46.84x, the common three pay 0.5x, five pay 5.46x. Return 96.0000%, exact over all 1,889,568 booking
 // sets (tools/simulate-roombooking.mjs). Shared with the player-favored Boost (roombooking-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -105,17 +105,17 @@ export function mountBooking(root, ctx, { pays: calmPays, wild: wildPays, title,
       bar.dataset.slot = String(ids[i]);
       bar.style.left = (a / HOURS) * 100 + '%';
       bar.style.width = ((e - a) / HOURS) * 100 + '%';
-      if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 40 : 150); if (dead) return; }
+      if (!reducedMotion()) { sfx('card'); await sleepHere(store.turboOn() ? 40 : 150, () => !dead); if (dead) return; }
     }
     board.setAttribute('aria-label', `Bookings, as start to end hour: ${ids.map((id) => `${SLOTS[id][0]} to ${SLOTS[id][1]}`).join('; ')}.`);
     const busyHours = busyByHour(ids);
     const need = roomsNeeded(ids);
     // 2. the booking desk sorts them into rooms: each bar slides to its room's row
     const room = assignRooms(ids);
-    if (!reducedMotion()) await sleep(store.turboOn() ? 60 : 300);
+    if (!reducedMotion()) await sleepHere(store.turboOn() ? 60 : 300, () => !dead);
     if (dead) return;
     bars.forEach((b, i) => { b.style.transition = reducedMotion() ? 'none' : `top ${store.turboOn() ? 200 : 520}ms ease`; b.style.top = room[i] * ROW + 'px'; b.dataset.room = String(room[i]); });
-    if (!reducedMotion()) { sfx('click'); await sleep(store.turboOn() ? 260 : 700); if (dead) return; }
+    if (!reducedMotion()) { sfx('click'); await sleepHere(store.turboOn() ? 260 : 700, () => !dead); if (dead) return; }
     // 3. the busiest hours are marked: that is the number of rooms needed
     depthRow.querySelectorAll('span').forEach((s, t) => { s.textContent = String(busyHours[t]); s.classList.toggle('max', busyHours[t] === need); });
     owed.pay();

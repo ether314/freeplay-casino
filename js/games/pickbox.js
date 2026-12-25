@@ -1,6 +1,6 @@
 // Pick a Box: six sealed boxes, each hiding a multiple of the stake (0×, 0.96×, 1.92× or 2.88×). The prizes are shuffled
 // when you deal, so the pick only reveals a result that was already decided. Checked in tools/simulate-pickbox.mjs: 96%.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -82,8 +82,8 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
     for (const j of order) {
       boxes[j].dataset.open = '1';
       boxes[j].replaceChildren(h('span', { class: 'sc-symbol' + (prizes[j] > 0 ? ' pb-hit' : ' pb-miss'), text: label(prizes[j]) }));
-      if (j === i && !reducedMotion()) await sleep(REVEAL_MS * 3);
-      else if (!reducedMotion()) await sleep(REVEAL_MS);
+      if (j === i && !reducedMotion()) await sleepHere(REVEAL_MS * 3, () => !dead);
+      else if (!reducedMotion()) await sleepHere(REVEAL_MS, () => !dead);
       if (dead) return;
     }
     owed.pay();

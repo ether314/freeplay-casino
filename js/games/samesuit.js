@@ -1,6 +1,6 @@
 // Same Suit: two cards dealt face up. A matching suit pays 3.08:1; otherwise the stake is lost. Return 96%, exact over all
 // 2,652 ordered pairs (tools/simulate-samesuit.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -32,6 +32,7 @@ export function mountSameSuit(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
@@ -84,11 +85,11 @@ export function mountSameSuit(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     slots[1] = cardEl(c2);
     show();
     sfx('card');
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     owed.pay();
     if (!won) {
       sfx('lose');
@@ -125,6 +126,7 @@ export function mountSameSuit(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
