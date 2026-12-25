@@ -1,9 +1,9 @@
 // Diagram boards playtest (casino item: diagram boards rendered pieces and larger), about a minute. It deals once on each of
 // Ladder Climb, Link Up and Round Robin and checks what the change draws: the Ladder Climb marker is a rendered image that loads
 // from assets/pieces/ (the rails and rungs already get their rendered layers from js/gloss-skin.js), and the Link Up and Round
-// Robin cords are brass (a gold gradient stroke, url(#...)). It then checks the board is 500 px wide on a large desktop (900 px
-// wide and 700 px high or more) and 372 px or less at every other size, phones included, and that the Deal button sits in view
-// without scrolling at 900x700 and 1280x800.
+// Robin cords are brass (a gold gradient stroke, url(#...)). It then checks the board is about 500 px wide at 1280x800 (419 px at
+// 900x700, where the game column is that narrow) and 372 px or less at every other size, phones included, and that the Deal
+// button sits in view without scrolling at 900x700 and 1280x800.
 // Usage: node tools/playtest/diagram-pieces.cjs      (run from the repo root; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
