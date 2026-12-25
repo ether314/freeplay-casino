@@ -6,8 +6,8 @@
 // root-relative browser URLs inside page.evaluate, which is not a Node module path.
 // A bare package name resolves through NODE_PATH; the hive sandbox sets it. On a host without it, set NODE_PATH yourself.
 // The same shape holds for a browser: a launch with executablePath set to an absolute path (for example
-// '/opt/pw-browsers/chromium') works on one host only. The bug class is "hardcoded-absolute-browser-path"; every script launches
-// through chromiumOptions() from tools/chromium.cjs, which takes PW_CHROMIUM or Playwright's own install. This flags an
+// '/opt/pw-browsers/chromium') works on one host only. The bug class is "hardcoded-absolute-browser-path"; a script that sets a
+// browser path launches through chromiumOptions() from tools/chromium.cjs, which takes PW_CHROMIUM or Playwright's own install. This flags an
 // executablePath literal that starts with a slash, on one line or wrapped across lines.
 // Usage: node tools/check-requires.mjs   (exit 1 on a finding)
 import fs from 'node:fs';

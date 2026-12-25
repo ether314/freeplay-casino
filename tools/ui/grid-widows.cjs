@@ -36,7 +36,7 @@ const srv = http.createServer((q, r) => {
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
-  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions({ headlessShell: true, legacyExe: process.env.CHROMIUM }), args: ['--no-sandbox'] });
   let bad = 0;
   for (const g of GRIDS.filter((x) => IDS.includes(x.id))) {
     for (const w of WIDTHS) {

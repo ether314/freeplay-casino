@@ -115,7 +115,7 @@ if (LOBBY) ids = ['lobby'];
   await new Promise((res) => srv.listen(0, '127.0.0.1', res));
   const base = `http://127.0.0.1:${srv.address().port}/`;
   try {
-    browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
+    browser = await chromium.launch({ ...chromiumOptions({ headlessShell: true }), args: ['--no-sandbox'] });
     let screens = 0;
     let paytables = 0;
     let noPaytable = 0;

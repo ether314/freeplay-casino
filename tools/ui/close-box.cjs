@@ -35,7 +35,7 @@ const CLOSE = `(() => { const d = document.querySelector('[role="dialog"]'); if 
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
-  const b = await chromium.launch({ ...chromiumOptions() });
+  const b = await chromium.launch({ ...chromiumOptions({ headlessShell: true }) });
   const rows = [];
   for (const width of WIDTHS) {
     const pg = await b.newPage({ viewport: { width, height: 844 } });
