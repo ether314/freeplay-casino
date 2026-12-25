@@ -62,6 +62,8 @@ server.listen(0, '127.0.0.1', async () => {
         if (m.right > width || m.left < 0 || m.scroll > 0) bad.push(`${at}: header spills (left ${m.left}, right ${m.right}, scroll ${m.scroll})`);
         } else if (m.spread <= 6) bad.push(`${at}: meant to force two rows, but the header is one`);
         if (m.labelW === null || m.labelW > 1) bad.push(`${at}: the words show or are gone (label ${m.labelW} px)`);
+        // from 390 px the header keeps the 16 px phone gutter tools/ui/audit.cjs asks for (1.5 px of rounding, as there); narrower phones give up half of it to fit one row
+        if (width >= 390 && (m.left < 14.5 || m.right > width - 14.5)) bad.push(`${at}: header passes the 16 px gutter (left ${m.left.toFixed(0)}, right ${(width - m.right).toFixed(0)} from the edge)`);
         await page.locator('.sound-more').click();
         const gap = await page.evaluate(() => document.querySelector('.snd-panel').getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom);
         if (gap < -1 || gap > 16) bad.push(`${at}: the sound panel opens ${gap.toFixed(0)} px from the header`);
