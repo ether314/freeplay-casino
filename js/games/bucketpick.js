@@ -124,7 +124,7 @@ export function mountBuckets(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[b]) : 'No prize';
     const line = `The ball landed in bucket ${landed + 1}${win ? ', your bucket' : ', not your bucket ' + (b + 1)}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

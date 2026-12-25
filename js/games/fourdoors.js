@@ -122,7 +122,7 @@ export function mountFour(root, ctx, { pays, title, pct }) {
     const payText = r.win ? 'Pays ' + fmtX(pays[choice]) : 'No prize';
     const line = `The prize was behind door ${prize + 1}`;
     if (!r.win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

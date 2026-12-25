@@ -157,7 +157,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
       message.className = 'dice-message lose';
       message.textContent = 'No pair among the three. Not this time.';
     } else if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `A pair of ${WORD[s]}s pays ${payWord(pays[s])}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

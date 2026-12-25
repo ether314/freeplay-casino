@@ -51,13 +51,20 @@ function hold(name, ms) {
 }
 // how long a stinger lasts, so the music steps back under all of it (js/fx.js already steps it back for the first two seconds of a win)
 const STINGER_MS = { jackpot: [0, 3000, 3800], megawin: [2200] };
+const pendingStingers = new Set(); // the handles of stingers still waiting to play: a screen left cancels them
 function later(name, tier, ms) {
-  setTimeout(() => {
+  const id = setTimeout(() => {
+    pendingStingers.delete(id);
     if (OWN.test(routeId())) return;
     sfx(name, tier);
     const len = STINGER_MS[name]?.[tier];
     if (len) duckMusicFor(len);
   }, ms);
+  pendingStingers.add(id);
+}
+function cancelStingers() {
+  for (const id of pendingStingers) clearTimeout(id);
+  pendingStingers.clear();
 }
 
 function settle() {
@@ -132,6 +139,7 @@ export function startSoundModes() {
     timed = null;
     steady = null;
     clearTimeout(timer);
+    cancelStingers(); // a win's fanfare belongs to the screen it was won on
     seen = getSession();
   });
 }

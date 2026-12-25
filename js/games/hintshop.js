@@ -121,7 +121,7 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[hint]) : 'No prize';
     const line = `The die shows ${face + 1}${win ? ', your guess' : ', not ' + (g + 1)}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

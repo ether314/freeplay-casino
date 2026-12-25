@@ -133,7 +133,7 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = cleared === 0 ? 'Nothing popped' : `${cleared} cells popped in ${steps.length} ${steps.length === 1 ? 'pop' : 'pops'}${cleared === CELLS ? ', the whole row' : ''}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

@@ -134,7 +134,7 @@ export function mountBeads(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = o.period === 1 ? 'Every bead the same color' : `Repeats every ${o.period} beads, ${o.mirror ? 'with a mirror' : 'no mirror'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

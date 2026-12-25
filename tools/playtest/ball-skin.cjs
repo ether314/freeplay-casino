@@ -5,8 +5,9 @@
 //   CONTROL=1 node tools/playtest/ball-skin.cjs      blocks the two sheets, so the games paint their own gradients; the check must FAIL
 //
 // It proves, on the real pages, by watching the canvas as the games draw (a hook on drawImage reads back the pixels it just painted):
-//   - THE SPHERE IS DRAWN ON EACH BALL: dropped balls and racing marbles each get two layers from their sheet at the ball's own radius (6.5 and 8 px), the shading with the
-//     "overlay" blend and the highlight on top.
+//   - THE SPHERE IS DRAWN ON EACH BALL: dropped balls get two layers from their sheet at the ball's own radius (6.5 px), the shading with the "overlay" blend and the
+//     highlight on top; racing marbles are the glass cat's eye picture (assets/pieces/cats-eye.webp) on each marble, and with that picture blocked they fall back to
+//     the lit sphere (assets/balls/marble.webp) at 8 px, checked the same way.
 //   - IT LOOKS LIT: on the painted ball the upper-left half is lighter than the lower-right half, and a near-white highlight spot sits on it.
 //   - THE BALLS KEEP THEIR HUE: Pachinko's balls are random hues and Marble Race's five are the pick colors, so the balls drawn in one frame are not all alike.
 //   - THE GAMES STILL PLAY: a ball is dropped and counted, a race runs, no page error; the sheets answer 200 and weigh under 4 KB each; Dice loads neither.
@@ -42,6 +43,7 @@ const HOOK = () => {
   const orig = CanvasRenderingContext2D.prototype.drawImage;
   CanvasRenderingContext2D.prototype.drawImage = function (img, ...a) {
     const out = orig.call(this, img, ...a);
+    if (img instanceof HTMLImageElement && /cats-eye\.webp/.test(img.src) && a.length === 8) window.__eyes = (window.__eyes || 0) + 1;
     try {
       if (img instanceof HTMLImageElement && /assets\/balls\//.test(img.src) && a.length === 8 && window.__balls.length < 400) {
         const [sx, , sw, sh, dx, dy, dw, dh] = a;
@@ -73,14 +75,15 @@ const HOOK = () => {
 server.listen(0, async () => {
   const port = server.address().port;
   const browser = await chromium.launch();
-  async function open(route, w, block) {
+  async function open(route, w, block, noEye) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
     page.errs = [];
     page.hits = {};
     page.on('pageerror', (e) => page.errs.push(String(e).slice(0, 160)));
     page.on('response', (r) => { page.hits[r.url().replace(/^https?:\/\/[^/]+/, '')] = r.status(); });
-    if (block || CONTROL) await page.route(/assets\/balls\//, (r) => r.abort());
+    if (block || CONTROL) await page.route(/assets\/(balls\/|pieces\/cats-eye)/, (r) => r.abort());
+    else if (noEye) await page.route(/assets\/pieces\/cats-eye/, (r) => r.abort());
     await page.addInitScript(HOOK);
     await page.goto(`http://localhost:${port}/#/${route}`);
     if (route === 'dice') { await page.waitForTimeout(800); return page; }
@@ -128,12 +131,26 @@ server.listen(0, async () => {
     await page.locator('.mb-pick').first().click();
     await page.getByRole('button', { name: 'Start race', exact: true }).first().click();
     await page.waitForTimeout(2500);
-    await summary(page, 'marble.webp', 8, 'Marble Race');
     if (page.errs.length) fail(`Marble Race page errors: ${page.errs.join(' | ')}`); else ok('Marble Race: no page errors');
-    const key = Object.keys(page.hits).find((k) => k.endsWith('assets/balls/marble.webp'));
-    const size = fs.existsSync(path.join(ROOT, 'assets/balls/marble.webp')) ? fs.statSync(path.join(ROOT, 'assets/balls/marble.webp')).size : 99999;
+    // the marbles are the glass cat's eyes (assets/pieces/cats-eye.webp, js/games/marbles.js) once that picture has loaded: the check is the eye, drawn on the
+    // racing marbles, and its picture answers 200 at a sane weight. The lit sphere is checked on its own below, with the eye blocked
+    const eyes = await page.evaluate(() => window.__eyes || 0);
+    if (eyes >= 6) ok(`Marble Race: the glass cat's eye is drawn on ${eyes} marble draws`); else fail(`Marble Race: the cat's eye was drawn only ${eyes} times`);
+    const key = Object.keys(page.hits).find((k) => k.endsWith('assets/pieces/cats-eye.webp'));
+    const size = fs.existsSync(path.join(ROOT, 'assets/pieces/cats-eye.webp')) ? fs.statSync(path.join(ROOT, 'assets/pieces/cats-eye.webp')).size : 99999;
     if (CONTROL) { if (!key || page.hits[key] !== 200) ok('(control) the sheet was blocked'); else fail('the sheet loaded in the control'); }
-    else if (key && page.hits[key] === 200 && size < 4096) ok(`marble.webp answers 200 and weighs ${(size / 1024).toFixed(1)} KB`); else fail(`marble.webp: ${key && page.hits[key]}, ${size} bytes`);
+    else if (key && page.hits[key] === 200 && size < 32768) ok(`cats-eye.webp answers 200 and weighs ${(size / 1024).toFixed(1)} KB`); else fail(`cats-eye.webp: ${key && page.hits[key]}, ${size} bytes`);
+    await page.context().close();
+  }
+  {
+    // the fallback: the cat's eye is blocked, so each marble is the lit sphere of assets/balls/marble.webp, and it must be lit like the other balls
+    const page = await open('marbles', 390, false, true);
+    await page.waitForFunction(() => { const b = [...document.querySelectorAll('button')].find((x) => (x.textContent || '').trim() === 'Start race'); return !!b; }, null, { timeout: 30000 });
+    await page.locator('.mb-pick').first().click();
+    await page.getByRole('button', { name: 'Start race', exact: true }).first().click();
+    await page.waitForTimeout(2500);
+    if (page.errs.length) fail(`Marble Race (eye blocked) page errors: ${page.errs.join(' | ')}`); else ok('Marble Race (eye blocked): no page errors');
+    await summary(page, 'marble.webp', 8, 'Marble Race (eye blocked, the lit sphere fallback)');
     await page.context().close();
   }
   {

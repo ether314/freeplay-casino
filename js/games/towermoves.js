@@ -155,7 +155,7 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = need === 0 ? 'Already built' : `Solved in ${need} move${need === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

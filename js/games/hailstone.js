@@ -136,7 +136,7 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pay = tables()[bandIdx];
     const lineText = `${start} falls to 1 in ${steps} step${steps === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${lineText}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
