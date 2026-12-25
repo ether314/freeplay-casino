@@ -7,6 +7,10 @@
 
 - In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
 
+## Art lane: the level-up sound stays on its own screen (2026-12-25)
+
+- Leaving a game mid-round, when paying that round raises your level, no longer plays the level-up sound on the next screen. The same goes for leaving while the sound is still waiting to play. The level-up card or notice shows as before. A player who stays hears the level-up sound as before (`tools/playtest/levelup-leave.cjs`).
+
 ## Art lane: a re-rendered big-win ribbon (2026-12-25)
 
 - The big-win ribbon behind MEGA WIN is redrawn as folded silk with bevelled gold trim and folded tails (`tools/assets/win-ribbon.py`), at 640, 1280 and 2240 px. Its density bands are regenerated (`tools/assets/bigwin-ribbon-bands.py`). The old flat art fails the ribbon's `--check` guard (face spread 0.23, the new art 5.9).
