@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
 import { drawSphere, spriteCanvas } from '../ball-sprite.js';
+import { pieceUrl } from '../families.js';
 
 const W = 360;
 const H = 540;
@@ -189,7 +190,7 @@ export function mount(root) {
     // pins
     // each pin is a brass nail head (art lane, assets/pieces/pk-pin.webp) with its own small shadow, drawn from one sprite made once per pixel
     // ratio; a lit stud stands in until the picture loads
-    const pinPic = spriteCanvas('assets/pieces/pk-pin.webp', Math.round(PIN_R * 2.3 * dpr));
+    const pinPic = spriteCanvas(pieceUrl('pellet', 'assets/pieces/pk-pin.webp'), Math.round(PIN_R * 2.3 * dpr));
     if (!pinSprite || pinSprite.dpr !== dpr || (pinPic && !pinSprite.rendered)) {
       const size = Math.ceil(PIN_R * 2 + 6);
       const c = document.createElement('canvas');
@@ -246,7 +247,7 @@ export function mount(root) {
       // a lit-sphere look (art lane): a soft highlight up and to the left, and a shaded lower edge
       const bx = b.body.position.x;
       const by = b.body.position.y;
-      if (drawSphere(g, 'assets/balls/chrome.webp', bx, by, BALL_R)) continue; // the rendered sphere's light over the ball's color (js/ball-sprite.js); the gradient below is the fallback
+      if (drawSphere(g, pieceUrl('token', 'assets/balls/chrome.webp'), bx, by, BALL_R)) continue; // the rendered sphere's light over the ball's color (js/ball-sprite.js); the gradient below is the fallback
       const sheen = g.createRadialGradient(bx - BALL_R * 0.35, by - BALL_R * 0.4, 0.4, bx, by, BALL_R);
       sheen.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
       sheen.addColorStop(0.4, 'rgba(255, 255, 255, 0.14)');

@@ -1,3 +1,7 @@
+## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
+
+- Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
+
 ## Games lane: Dice Roll plays one dice effect per throw (2026-12-25)
 
 - The single-die Dice Roll plays the dice-cup sound once when a throw starts, instead of a tick on each frame of the count. It is silent under reduced motion and Turbo, as the other dice games are (`tools/playtest/game-event-sounds.cjs`).
