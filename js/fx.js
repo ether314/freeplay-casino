@@ -264,11 +264,21 @@ export function streamers(count = 70) {
   })(t0);
 }
 
+// The numbers family's colour for a big-win banner: its rgb (css/families.css, --fam-rgb, read from the open screen's
+// main.view[data-family]) as the "r, g, b" that the rays take. Null on every other family, so they keep the gold.
+function numbersTone() {
+  const view = document.querySelector('main.view');
+  if (!view || view.dataset.family !== 'numbers') return null;
+  const rgb = getComputedStyle(view).getPropertyValue('--fam-rgb').trim();
+  return rgb ? rgb.split(/\s+/).join(', ') : null;
+}
+
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount, tone = null, sub = null) {
   lastBigAt = performance.now();
   sfx('big');
   duckMusicFor(2000); // the music steps back so the fanfare reads over it
+  const famTone = tone ? null : numbersTone(); // a numbers game's banner takes the family's colour unless the game passes its own
   const amt = h('div', { class: 'bw-amount', text: fmt(0) });
   let timer = 0;
   const close = () => {
@@ -278,7 +288,8 @@ export function winBanner(title, amount, tone = null, sub = null) {
   };
   const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
-  if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
+  if (tone || famTone) el.style.setProperty('--tone', tone || famTone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
+  if (famTone) el.dataset.family = 'numbers'; // css/families.css paints the rays of this banner in the numbers colour
   if (!reducedMotion()) {
     document.body.classList.add('shake');
     setTimeout(() => document.body.classList.remove('shake'), 520);
