@@ -18,13 +18,18 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
 const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
-// The only exception to the cloth rule: the wheels family's own backdrop (css/families/wheels.css), a picture under assets/families/.
-// A family listed here must still have its cloth under the path given; any other family's cloth is assets/family/bg-<family>.webp.
-const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp' };
+// The only exceptions to the cloth rule: the wheels family's own backdrop (css/families/wheels.css) and the dice family's own tray
+// (css/families/dice.css), pictures under assets/families/. A family listed here must still have its cloth under the path given;
+// any other family's cloth is assets/family/bg-<family>.webp.
+const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp', dice: 'families/dice/tray.webp' };
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
 const fail = (m) => { if (problems.length < 60) problems.push(m); };
+// The dice family's own pictures must exist, and its sheet must name only files that exist (a missing picture would be a silent fallback).
+for (const f of ['tray', 'material', 'rail', 'pips']) if (!fs.existsSync(path.join(ROOT, `assets/families/dice/${f}.webp`))) fail(`missing assets/families/dice/${f}.webp`);
+for (const u of read('css/families/dice.css').matchAll(/url\('([^']+)'\)/g)) if (!fs.existsSync(path.resolve(ROOT, 'css/families', u[1]))) fail(`css/families/dice.css names ${u[1]}, which is not there`);
+if (!/css\/families\/dice\.css/.test(read('index.html'))) fail('index.html does not load css/families/dice.css');
 
 // The tokens the light parts must keep, read from the text of css/theme.css, so a rule that leaked onto :root is caught too.
 const rootBlock = read('css/theme.css').match(/\n:root \{([\s\S]*?)\n\}/);
