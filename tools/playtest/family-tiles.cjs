@@ -6,7 +6,7 @@
 //   - with the family taken off the screen, no tile shows the picture;
 //   - the tile picture is served as WebP.
 // It also checks Mirror Run, Chain Reaction, Subset Sum and Tangle at the same widths: each shown tile carries the picture as a
-// translucent layer (::before) that takes no clicks, and keeps its own background (the colour codes, the lit and win gold) with the family on or off.
+// translucent layer (::before) that takes no clicks, and keeps its own computed background (the colour codes, the lit and win gold) with the family on or off. The rendered tint is not measured here.
 // The check fails if no tile is found: a route that renders no tile proves nothing. Usage: node tools/playtest/family-tiles.cjs
 // (needs Playwright with Chromium).
 const http = require('http');
@@ -169,6 +169,13 @@ server.listen(0, '127.0.0.1', async () => {
           }
           if (g.win) {
             await page.evaluate(() => { const b = document.querySelector('.tg-board'); if (b) { b.classList.add('done'); b.dataset.inv = '0'; } });
+            const win = await page.evaluate(gameTiles, g.tile);
+            if (!win.length) fail(`${g.route} at ${width}px (win): no tile found after the win state: the check proved nothing`);
+            for (const t of win) {
+              gameFound++;
+              if (!t.bgImage.includes('rgb(255, 233, 168)') || !t.bgImage.includes('rgb(242, 199, 92)')) fail(`${g.route} at ${width}px (win): a tile background is ${t.bgImage.slice(0, 80)}, not the win gold`);
+              const p = layerProblem(t); if (p) fail(`${g.route} at ${width}px (win): ${p}`);
+            }
             const offWin = await page.evaluate(familyOffDiff, g.tile);
             if (offWin.diff) fail(`${g.route} at ${width}px (win): ${offWin.diff} tile background(s) change with the family off`);
           }

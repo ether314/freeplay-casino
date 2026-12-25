@@ -40,8 +40,8 @@
   background-repeat: no-repeat;
 }
 /* Mirror Run, Chain Reaction, Subset Sum and Tangle keep their own tile colours and win tints: each symbol's colour code (the
-   background their stylesheet or js/games sets) and the lit or win gold are the tile's background, and stay so. The picture comes as a
-   translucent layer (::before, 30% opacity, normal blend) under the tile's text and gloss, so the colours still read at 320 px. The layer
+   background their stylesheet or js/games sets) and the lit or win gold are the tile's background, and stay so in the computed style. The picture comes as a
+   translucent layer (::before, 30% opacity, normal blend) over that background and under the tile's text and gloss, so each rendered tile is tinted about 30% toward the lilac picture. The tint is not measured for readability: the playtest checks the layer and the computed backgrounds only. The layer
    sits at z-index -1 inside an isolated tile, so it never covers the symbol or takes a click (pointer-events none). */
 [data-family='numbers'] [data-isle]:not([data-band]) :is(.mr-tile, .crx-tile, .sb-tile, .tg-tile):not(.empty) {
   position: relative;
