@@ -99,7 +99,9 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     const stake = game ? game.stake : bet;
     const net = lost ? -stake : Math.round(stake * m) - stake;
     profitEl.textContent = (net < 0 ? '−' : '+') + fmt(Math.abs(net));
-    profitEl.classList.toggle('lose', lost);
+    profitEl.classList.toggle('lose', lost); // test hook; the colour is set below, not in css/mines.css or css/dice.css
+    // dark red, 6.4:1 on the light page (WCAG AA); the pink used for dice messages is 1.9:1 here
+    profitEl.style.color = lost ? '#b3261e' : '';
     tiles.forEach((t, i) => {
       t.disabled = !live || (game && game.picked.has(i));
     });
