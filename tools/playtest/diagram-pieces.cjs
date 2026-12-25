@@ -44,7 +44,8 @@ const SIZES = [
       await page0.locator('.chip').first().click();
       await page0.locator('button.big', { hasText: /^Deal$/ }).click();
       try {
-        await page0.waitForSelector(g.done, { timeout: 30000 });
+        // 'attached', not the default 'visible': a flat or upright cord has an empty box, so Playwright never counts it as visible.
+        await page0.waitForSelector(g.done, { state: 'attached', timeout: 30000 });
       } catch {
         fail(`${g.route}: nothing drawn after a deal (${g.done})`);
       }
