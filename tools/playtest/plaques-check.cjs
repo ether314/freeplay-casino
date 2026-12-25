@@ -80,8 +80,9 @@ server.listen(0, '127.0.0.1', async () => {
     const states = await pp.evaluate(() => {
       const el = document.querySelector('.pkl-car');
       const out = {};
-      for (const s of ['parked', 'away']) { el.classList.add(s); const cs = getComputedStyle(el); out[s] = { bg: cs.backgroundImage + '|' + cs.backgroundColor, color: cs.color }; el.classList.remove(s); }
-      const cs = getComputedStyle(el); out.rest = { bg: cs.backgroundImage + '|' + cs.backgroundColor, color: cs.color };
+      // the reduced-motion rule leaves a 0.01 ms colour transition that a read in the same frame still sees at its start: finish it first
+      for (const s of ['parked', 'away']) { el.classList.add(s); el.getAnimations().forEach((a) => a.finish()); const cs = getComputedStyle(el); out[s] = { bg: cs.backgroundImage + '|' + cs.backgroundColor, color: cs.color }; el.classList.remove(s); }
+      el.getAnimations().forEach((a) => a.finish()); const cs = getComputedStyle(el); out.rest ={ bg: cs.backgroundImage + '|' + cs.backgroundColor, color: cs.color };
       return out;
     });
     check(states.parked.bg !== states.rest.bg && states.away.bg !== states.rest.bg && states.parked.bg !== states.away.bg, 'a parked car, a turned-away car and a car at rest each take their own ticket look');
