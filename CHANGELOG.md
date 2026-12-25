@@ -2,6 +2,11 @@
 
 - Every Boost game screen has a gold rule under its heading and a gold edge on its bet panel. Base screens are unchanged, and no box moves.
 
+## UI lane: taps pass through a plain big-win banner (2026-12-25)
+
+- A plain big-win banner no longer covers the game beneath it, so a press reaches the next button during a 10x round. The banner still closes itself after 3.8 s. The gem-tier banner, which says TAP TO CONTINUE, still takes the tap. A star-card banner (a win with a star subtitle, including a star-only win on other machines) also still takes the tap, but it prints no prompt. A tap meant to dismiss a plain banner can now land on a game button.
+- Not checked: a real phone's touch behavior under the banner.
+
 ## Art lane: a rendered Plinko board (2026-12-24)
 
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
