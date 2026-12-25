@@ -1,7 +1,7 @@
 // Plays Horse Race and Horse Race Boost: each round backs the next horse, sets a stake and races. 12 rounds each, reports messages and errors.
 // Usage: node tools/playtest/horses.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
