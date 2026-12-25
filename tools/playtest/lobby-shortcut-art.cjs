@@ -43,7 +43,13 @@ const measure = (el) => {
     moving: thumb ? thumb.getAnimations({ subtree: true }).filter((an) => an.playState === 'running').length : -1,
     height: Math.round(own.height),
     // the chip's category stays on one line ("PLAYER-FAVORED" must not break at its hyphen, UI-1687)
-    catLines: el.querySelector('.jump-cat') ? el.querySelector('.jump-cat').getClientRects().length && Math.round(box(el.querySelector('.jump-cat')).height / parseFloat(getComputedStyle(el.querySelector('.jump-cat')).fontSize)) : 0,
+    catLines: (() => {
+      const cat = el.querySelector('.jump-cat');
+      if (!cat) return 0;
+      const range = document.createRange();
+      range.selectNodeContents(cat);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    })(),
   };
 };
 
