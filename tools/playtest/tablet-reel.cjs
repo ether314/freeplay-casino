@@ -11,6 +11,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
 const BASELINE = process.env.BASELINE === '1', BASELINE_SIDE = process.env.BASELINE === 'side';   // BASELINE=side serves the page without the sideways clauses only (queue 573 item 121)
@@ -42,7 +43,7 @@ const [W_LO, W_HI] = SIDE ? [+(process.env.WLO || 480), +(process.env.WHI || 900
 const widths = []; for (let w = W_LO; w < W_HI; w += WSTEP) widths.push(w); widths.push(W_HI);
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const jobs = []; for (const id of IDS) for (const W of widths) for (const d of DS) jobs.push({ id, W, d });
   const rows = []; let n = 0;
   const run = async ({ id, W, d }) => {
