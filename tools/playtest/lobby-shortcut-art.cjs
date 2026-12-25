@@ -42,6 +42,8 @@ const measure = (el) => {
     covered: !!t && texts.some((x) => x.r.left < t.right - 0.5 && x.r.right > t.left + 0.5 && x.r.top < t.bottom - 0.5 && x.r.bottom > t.top + 0.5),
     moving: thumb ? thumb.getAnimations({ subtree: true }).filter((an) => an.playState === 'running').length : -1,
     height: Math.round(own.height),
+    // the chip's category stays on one line ("PLAYER-FAVORED" must not break at its hyphen, UI-1687)
+    catLines: el.querySelector('.jump-cat') ? el.querySelector('.jump-cat').getClientRects().length && Math.round(box(el.querySelector('.jump-cat')).height / parseFloat(getComputedStyle(el.querySelector('.jump-cat')).fontSize)) : 0,
   };
 };
 
@@ -66,6 +68,7 @@ const measure = (el) => {
       const m = await chip.evaluate(measure);
       check(m.hidden && m.fills && m.size[0] >= 36 && m.size[0] <= 60 && m.size[1] >= 22 && m.size[1] <= 36, `${width}: chip "${m.name}" shows its cover in a small box`, JSON.stringify(m));
       check(!m.spills && !m.covered && m.moving === 0, `${width}: chip "${m.name}" keeps its text clear and its picture still`, JSON.stringify(m));
+      check(m.catLines === 1, `${width}: chip "${m.name}" keeps its category on one line`, JSON.stringify(m));
     }
 
     const f = await page.$eval('.featured', measure);

@@ -291,14 +291,11 @@ body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-messag
 .jump-chip { border: 1.5px solid var(--card-line); background: #fff; color: var(--ink); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.1); }
 .jump-chip .jump-cat { color: var(--ink2); }
 @media (hover: hover) { .jump-chip:hover { background: var(--kit-tint); border-color: var(--kit-line); } }
-.jump-chip { padding: 5px 14px 5px 8px; }
-.jump-chip > .art-thumb { align-self: center; }
-/* two chips to a row on a phone: the picture spans the name and the category */
+.jump-chip { align-items: center; padding: 5px 14px 5px 8px; }
+/* two chips to a row on a phone: the picture sits above the name and the category, so neither loses width to it ("PLAYER-FAVORED" would break) */
 @media (max-width: 480px) {
-  .jump-list > .jump-chip { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: 7px; padding: 5px 8px 5px 7px; }
-  .jump-list > .jump-chip > .art-thumb { grid-column: 1; grid-row: span 2; width: 40px; height: 26px; border-radius: 7px; }
-  .jump-list > .jump-chip > .art-thumb .art { zoom: 0.135; }
-  .jump-list > .jump-chip > .jump-name, .jump-list > .jump-chip > .jump-cat { grid-column: 2; }
+  .jump-list > .jump-chip { flex-direction: column; flex-wrap: nowrap; justify-content: center; row-gap: 3px; padding: 7px 5px 6px; border-radius: 18px; text-align: center; }
+  .jump-list > .jump-chip > .jump-cat { flex-basis: auto; }
 }
 .view .pg-card { background: #fff; border: 1.5px solid var(--card-line); box-shadow: var(--card-shadow); border-radius: 22px; }
 .section-head { margin-top: 8px; }
