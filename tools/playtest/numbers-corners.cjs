@@ -1,5 +1,5 @@
 // The numbers family's board corners (css/families.css, --fam-corner: assets/family/corner-numbers.webp on each corner of the walnut-and-brass
-// tray). On every numbers route that shows one of the tray's boards, at a phone width and a desktop width, after one dealt round, checks:
+// tray). On every numbers route that shows one of the tray's boards, at phone widths (320 and 390 px) and a desktop width, after one dealt round, checks:
 //   - every such board has the rosette on all four corners (its ::after paints the picture four times), the ::after is absolute and
 //     pointer-events none, and the board is position: relative to hold it;
 //   - the rosette is not a click target: a point on each corner reaches the board's own element or a piece of it, never the ::after
@@ -21,7 +21,7 @@ const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => 
 const BARE = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: none; \}/m)[1].split(',').map((s) => s.trim().slice(1));
 const TRAY = BOARDS.filter((b) => !BARE.includes(b.slice(1)));
 const NUMBERS = read('js/families.js').match(/numbers: `([^`]*)`/)[1].trim().split(/\s+/);
-const SIZES = [[390, 844], [1280, 900]];
+const SIZES = [[320, 640], [390, 844], [1280, 900]];
 const PIC = 'corner-numbers.webp';
 const problems = [];
 const fail = (m) => { if (problems.length < 80) problems.push(m); };
