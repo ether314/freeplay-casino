@@ -3385,3 +3385,9 @@ body .game > .dr-race[data-isle] { box-sizing: border-box; width: min(520px, 100
   body .topbar .brand { margin-left: -4px; }
   .topbar .pill:has(.bal-num.xlong) { font-size: 11.5px; }
 }
+
+/* Diagram boards on large desktop screens (Ladder Climb, Link Up, Round Robin): the board grows from 372 px to 500 px, and
+   phone and landscape layouts keep their size. The selectors name the game too, so they beat the 372 px rule in each game's sheet. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .ladderclimb .ldc-board, .linkup .lu-board, .roundrobin .rr-board { max-width: 500px; }
+}

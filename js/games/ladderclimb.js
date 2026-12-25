@@ -10,6 +10,7 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { owedRound } from './owed.js';
 import { RAILS, LEVELS, LADDERS, SETS, COUNTS, PAYS, WILD_PAYS, pathOf, returnFor } from './ladderclimb-math.js';
 import { needStyle } from '../style-on-demand.js';
+import { PIECES } from './board-art.js';
 
 await needStyle('css/ladderclimb.css'); // this game's sheet loads with the game, not with every page
 
@@ -70,7 +71,8 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     if (walk.length) {
       svg.append(svgEl('polyline', { class: 'ldc-walk', points: walk.map(([x, y]) => `${x},${y}`).join(' ') }));
       const [x, y] = walk[walk.length - 1];
-      svg.append(svgEl('circle', { class: 'ldc-marker', cx: x, cy: y, r: 9, fill: '#f2c75c' }));
+      svg.append(svgEl('circle', { class: 'ldc-marker-base', cx: x, cy: y, r: 9, fill: '#f2c75c' }));
+      svg.append(svgEl('image', { class: 'ldc-marker', href: PIECES + 'medal-lead.webp', x: x - 10, y: y - 10, width: 20, height: 20 }));
     }
   }
 

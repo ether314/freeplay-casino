@@ -3,8 +3,9 @@
 .linkup .game-head { width: 100%; }
 .lu-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
 .lu-svg { display: block; width: 100%; height: auto; }
-.lu-link { stroke: rgba(255, 255, 255, 0.5); stroke-width: 2.5; stroke-linecap: round; }
-.lu-link.on { stroke: #f2c75c; stroke-width: 4; }
+/* Cords are brass: a dim brass cord for a link outside the lit group, the gold gradient (lu-gold, js/games/board-art.js) for the lit group. */
+.lu-link { stroke: rgba(233, 196, 106, 0.55); stroke-width: 3; stroke-linecap: round; }
+.lu-link.on { stroke: url(#lu-gold); stroke-width: 4.5; }
 .lu-pt circle { stroke: #1b1230; stroke-width: 2; }
 .lu-pt text { fill: #1b1230; font-family: var(--display); font-size: 16px; font-weight: 800; }
 .lu-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }

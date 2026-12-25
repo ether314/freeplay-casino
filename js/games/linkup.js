@@ -11,6 +11,7 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { owedRound } from './owed.js';
 import { POINTS, LINKS, SETS, PAIRS, COUNTS, SIZES, PAYS, WILD_PAYS, groupsOf, returnFor } from './linkup-math.js';
 import { needStyle } from '../style-on-demand.js';
+import { goldDefs } from './board-art.js';
 
 await needStyle('css/linkup.css'); // this game's sheet loads with the game, not with every page
 
@@ -61,7 +62,7 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   /** Draw the points and the links drawn so far (indexes into PAIRS); with `groups`, shade each group and light the biggest. */
   function draw(links, groups) {
-    svg.replaceChildren();
+    svg.replaceChildren(goldDefs('lu-gold', [[0, '#b8862e'], [0.5, '#ffe08a'], [1, '#c99a3d']]));
     const shade = new Map();
     if (groups) groups.forEach((g, gi) => g.forEach((p) => shade.set(p, gi)));
     for (const i of links) {
