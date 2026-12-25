@@ -36,7 +36,7 @@
 //   --narrow     instead of leaving, play one round on a 320px phone and check the screen it leaves: no sideways scroll, nothing in the
 //                game off the side, no line of text cut off (OVERFLOW).
 //   --sound      instead of leaving, leave a deal mid-animation (right after the stake) and check no sound follows on the next screen
-//                (OK; SOUNDED when a sound is logged after leaving; QUIET when the deal's own first seconds make no sound, read by hand).
+//                (OK; SOUNDED when a sound is logged after leaving; QUIET when the deal makes no later sound to stop, so the route is not verified).
 //   --announce   instead of leaving, play one round and check a screen reader hears the outcome: a live region that was on the screen
 //                before the deal (so it is announced) holds new words about the result afterwards (HEARD; QUIET when none does; CHATTY when a region gets more than 12 changes in the round)
 //   --focus      instead of leaving, start a round with Enter on the main button and check the keyboard is still in the game when the
@@ -565,8 +565,9 @@ async function announceCheck(browser, base, id) {
 }
 
 // --sound: does a deal left mid-animation stay quiet on the next screen? The control stays on the route and must hear a sound (js/audio.js
-// sfx) in the deal's first seconds; the leave run goes to the lobby right after the stake is taken and must log no sound after that
-// (SOUNDED when one does). QUIET when the control hears nothing, so there is no sound to check (read by hand). Free play, nothing is paid.
+// sfx) later than the point of leaving; the leave run goes to the lobby right after the stake is taken and must log no sound once the
+// route has changed (SOUNDED when one does). Both runs listen for the same 4 s. QUIET when the control hears nothing past that point,
+// so leaving proves nothing about the route. Free play, nothing is paid.
 async function soundCheck(browser, base, id) {
   const sounds = async (leave) => {
     const { ctx, page, errors } = await open(browser, base, id, 1, false);
@@ -576,14 +577,15 @@ async function soundCheck(browser, base, id) {
       await page.evaluate(async () => { const s = await import('/js/store.js'); s.setSetting('quietToasts', true); window.__sfxLog = []; });
       if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
       await sleep(30);
-      // the hash change, then a settle for the route and its unmount: a deal timer that fires in the gap before the route
-      // changes still sounds on the stay screen, so the count starts after the settle. A deal that keeps ticking after
-      // leaving (a sleep with no leave guard) still sounds inside the 2.3 s that follow
-      if (leave) await page.evaluate(() => { location.hash = '#/'; });
-      await sleep(leave ? 200 : 0);
-      const t0 = await page.evaluate(() => performance.now());
-      await sleep(leave ? 2300 : 4000);
-      const names = await page.evaluate((t) => window.__sfxLog.filter((e) => e.t >= t).map((e) => [e.name, Math.round(e.t - t)]), t0);
+      // the router's own hashchange listener was added first, so this one runs after the old route is unmounted: a deal timer that
+      // fired before that, and whatever leaving itself plays, is not counted, and everything later is
+      const t0 = await page.evaluate((go) => new Promise((done) => {
+        if (!go) { done(performance.now()); return; }
+        window.addEventListener('hashchange', () => done(performance.now()), { once: true });
+        location.hash = '#/';
+      }), leave);
+      await sleep(4000);
+      const names = await page.evaluate((t) => window.__sfxLog.filter((e) => e.t > t).map((e) => [e.name, Math.round(e.t - t)]), t0);
       return { names, errors };
     } finally { await ctx.close(); }
   };
@@ -592,7 +594,8 @@ async function soundCheck(browser, base, id) {
   if (stay.errors.length) return { id, verdict: 'ERROR', note: stay.errors[0].slice(0, 160) };
   const left = await sounds(true);
   if (left.errors.length) return { id, verdict: 'ERROR', note: left.errors[0].slice(0, 160) };
-  if (stay.names.length === 0) return { id, verdict: 'QUIET', note: 'the deal made no sound in 4 s, so there is none to check' };
+  // a sound within 50 ms of the leave point could fall before the route changes, so it cannot show a missing guard
+  if (!stay.names.some(([, ms]) => ms >= 50)) return { id, verdict: 'QUIET', note: 'the deal made no sound from 50 ms to 4 s, so leaving has none to stop' };
   if (left.names.length > 0) return { id, verdict: 'SOUNDED', note: `after leaving: ${left.names.map(([n, ms]) => `${n} +${ms}ms`).join(', ')}` };
   return { id, verdict: 'OK', note: `control: ${[...new Set(stay.names.map(([n]) => n))].join(', ')}` };
 }
