@@ -1,3 +1,8 @@
+## Games lane: a rendered Tightrope stage (2026-12-25)
+
+- Tightrope and Tightrope Boost draw their stage as a rendered circus night: a striped tent with bulbs, two gold posts, a sawdust ring, and a coin-mascot walker that stands on the rope and tips off when it falls. The CSS stage stays until the pictures load. The rope, the steps and the marker positions are unchanged.
+- Not checked: a real phone's GPU and the look at 3x pixel density.
+
 ## Games lane: the Tightrope board sits inside its tray (2026-12-25)
 
 - In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
