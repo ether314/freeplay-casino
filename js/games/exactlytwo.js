@@ -1,6 +1,6 @@
 // Exactly Two: flip three coins. Exactly two heads pays 1.56:1; any other count loses. Return 96%, exact over all eight outcomes
 // (tools/simulate-exactlytwo.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountExactlyTwo(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => flip());
 
   const coinEls = [0, 1, 2].map(() => h('div', { class: 'coin3d', style: 'width:96px;height:96px' }, h('div', { class: 'coin-face front', style: 'font-size:40px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:40px', text: 'T' })));
@@ -78,7 +79,8 @@ export function mountExactlyTwo(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(FLIP_MS);
+    if (!reducedMotion()) await sleepHere(FLIP_MS, () => !dead);
+    if (dead) return;
     owed.pay();
     const label = results.map((r) => (r ? 'H' : 'T')).join(' ');
     const heads = headCount(results[0], results[1], results[2]);
@@ -116,6 +118,7 @@ export function mountExactlyTwo(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

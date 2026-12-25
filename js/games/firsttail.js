@@ -1,6 +1,6 @@
 // First Tail: pick the flip on which the first tail lands. Up to six fair coins are flipped, stopping at the first tail. A
 // pick of flip n wins 0.96 × 2^n − 1 to 1 on the stake, so every pick returns 96.00%, exact (tools/simulate-firsttail.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = 0; // 0 = no flip chosen yet
   const offSpace = onSpace(() => flip());
 
@@ -105,7 +106,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
         for (let t = 0; t < 3; t++) {
           coins[i].textContent = randInt(2) ? 'H' : 'T';
           sfx('tick');
-          await sleep(FLIP_MS / 4);
+          await sleepHere(FLIP_MS / 4, () => !dead);
         }
       }
       coins[i].setAttribute('style', flips[i] ? TAILS : HEADS);
@@ -113,6 +114,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
       sfx('flip');
     }
     for (let i = shown; i < FLIPS; i++) coins[i].textContent = '–';
+    if (dead) return;
     owed.pay();
     const label = flips.slice(0, shown).map((x) => (x ? 'T' : 'H')).join(' ');
     if (first === 0) {
@@ -155,6 +157,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
