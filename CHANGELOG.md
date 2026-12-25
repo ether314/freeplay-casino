@@ -5,7 +5,7 @@
 
 ## UI lane: Mines' mine-count buttons stay above the bet bar on phones (2026-12-25)
 
-- On a phone up to 900 px tall, the 3, 5 and 10 mines buttons of Mines and Mines Boost are no longer hidden under the bet bar when the page opens. The bet bar is shorter and the line under the title is left out there.
+- At 390 by 844, 390 by 740 and 360 by 800 (the sizes checked), the 3, 5 and 10 mines buttons of Mines and Mines Boost are no longer hidden under the bet bar when the page opens. On phones up to 900 px tall the bet bar is shorter and the line under the title is not shown.
 
 ## Games lane: the reality check waits for a Crash round (2026-12-24)
 
