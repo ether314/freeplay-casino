@@ -78,7 +78,7 @@ server.listen(0, '127.0.0.1', async () => {
           // a ball in the air draws the balls: tap the board and press the play button where the game has one, then read what was drawn
           await page.mouse.move(width / 2, 300).catch(() => {});
           await page.mouse.click(width / 2, 300).catch(() => {});
-          await page.locator('button.btn-primary:not([disabled])').first().click({ timeout: 1500 }).catch(() => {});
+          await page.locator('button.btn-primary.big:not([disabled])').first().click({ timeout: 1500 }).catch(() => {});
           await page.waitForTimeout(1200);
           const drawn = [...new Set(await page.evaluate(() => window.__drawn || []))].map((s) => s.replace(/^.*?(assets\/)/, '$1'));
           if (!drawn.length) fail(`${route} at ${width}px: the canvas drew no loaded picture`);
