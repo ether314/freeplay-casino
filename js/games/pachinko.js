@@ -6,7 +6,7 @@ import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
 import { drawSphere, spriteCanvas } from '../ball-sprite.js';
-import { pieceUrl } from '../families.js';
+import { familyPicture, pieceUrl } from '../families.js';
 
 const W = 360;
 const H = 540;
@@ -237,6 +237,7 @@ export function mount(root) {
     g.fillRect(0, BIN_TOP, W, 3);
 
     // balls
+    const token = familyPicture('token'); // the arcade family's token on its route, the lit sphere elsewhere
     for (const b of balls) {
       g.fillStyle = b.c;
       g.shadowColor = b.c;
@@ -248,7 +249,12 @@ export function mount(root) {
       // a lit-sphere look (art lane): a soft highlight up and to the left, and a shaded lower edge
       const bx = b.body.position.x;
       const by = b.body.position.y;
-      if (drawSphere(g, pieceUrl('token', 'assets/balls/chrome.webp'), bx, by, BALL_R)) continue; // the rendered sphere's light over the ball's color (js/ball-sprite.js); the gradient below is the fallback
+      // the token is one picture, not a two-layer sphere sheet: drawn whole, over the ball's colored glow
+      if (token) {
+        g.drawImage(token, bx - BALL_R, by - BALL_R, BALL_R * 2, BALL_R * 2);
+        continue;
+      }
+      if (drawSphere(g, 'assets/balls/chrome.webp', bx, by, BALL_R)) continue; // the rendered sphere's light over the ball's color (js/ball-sprite.js); the gradient below is the fallback
       const sheen = g.createRadialGradient(bx - BALL_R * 0.35, by - BALL_R * 0.4, 0.4, bx, by, BALL_R);
       sheen.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
       sheen.addColorStop(0.4, 'rgba(255, 255, 255, 0.14)');
