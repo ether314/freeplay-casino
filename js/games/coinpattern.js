@@ -1,6 +1,6 @@
 // Coin Pattern: pick one of the eight ways three coins can fall in order. If the three flips match your pattern exactly, it pays
 // 6.68 to 1 on the stake. Return 96.00%, exact over every pattern (tools/simulate-coinpattern.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = -1; // -1 = no pattern chosen yet
   const offSpace = onSpace(() => flip());
 
@@ -104,7 +105,7 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
         for (let t = 0; t < 3; t++) {
           coins[i].textContent = randInt(2) ? 'H' : 'T';
           sfx('tick');
-          await sleep(FLIP_MS / 4);
+          await sleepHere(FLIP_MS / 4, () => !dead);
         }
       }
       coins[i].setAttribute('style', flips[i] ? TAILS : HEADS);
@@ -149,6 +150,7 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

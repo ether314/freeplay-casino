@@ -65,3 +65,9 @@
   background: var(--fam-tile) center / cover no-repeat;
   opacity: 0.3;
 }
+/* The arcade family's playful pieces (tools/assets/family_arcade.py): on Bucket Pick, the ball is a rendered gold-rimmed token and each peg a cyan
+   pellet with a pink core (assets/family/arcade-token.webp, arcade-pellet.webp). Only the picture changes: the ball keeps its size, its drop
+   (css/bucketpick.css moves it with left and top) and the peg positions, and nothing animates, so reduced motion has nothing to switch off.
+   The pegs' box shadow (css/pegskin.css) stays. Canvas games (Plinko, Coin Pusher, Pachinko, Gem Breaker) draw their own pieces in js/ and are not changed here. */
+[data-family='arcade'] [data-isle]:not([data-band]) .bkt-ball { background-image: url('../assets/family/arcade-token.webp'); background-size: contain; background-position: center; background-repeat: no-repeat; }
+[data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg { background-image: url('../assets/family/arcade-pellet.webp'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }

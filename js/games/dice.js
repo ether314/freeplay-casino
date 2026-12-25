@@ -3,7 +3,7 @@
 // The rule is simple: pick a win chance from 1% to 98%. Under mode wins when the roll is at or below the chance,
 // over mode wins when the roll is above 100 minus the chance. Either way the payout is 96 / chance, so the
 // return to player is 96% for every chance you can pick. Rolls use the same crypto RNG as the other games.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -157,7 +157,7 @@ export function mount(root, ctx) {
       rollEl.textContent = String(v);
       placeMarker(v);
       sfx('tick');
-      await sleep(ROLL_MS / steps);
+      await sleepHere(ROLL_MS / steps, () => alive);
     }
   }
 
@@ -215,7 +215,7 @@ export function mount(root, ctx) {
 
     busy = false;
     paint();
-    await sleep(120);
+    await sleepHere(120, () => alive);
   }
 
   const readout = h(

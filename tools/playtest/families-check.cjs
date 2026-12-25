@@ -3,7 +3,8 @@
 //   - every route, played at a 320 px phone: the screen names its family, the game's own dark parts get the family's
 //     tokens, the parts with no background of their own get its backdrop (no game's art is replaced), and the shared
 //     light parts keep the tokens of css/theme.css;
-//   - the one named exception: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth;
+//   - the named exceptions: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth, and its own
+//     pieces on a game's part (OWN_PIECES below: the arcade family's Bucket Pick pegs and ball);
 //     every other family's cloth is assets/family/bg-<family>.webp;
 //   - the family lettering adds no sideways overflow or spilled text (measured with the family on and off);
 //   - the lobby, header, footer and a dialog keep the theme tokens, and the same holds at 390 and 1280 px.
@@ -21,6 +22,9 @@ const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
 // The only exception to the cloth rule: the wheels family's own backdrop (css/families/wheels.css), a picture under assets/families/.
 // A family listed here must still have its cloth under the path given; any other family's cloth is assets/family/bg-<family>.webp.
 const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp' };
+// The other named exception: a family's own pieces on a game's part (the arcade family's Bucket Pick pegs and ball, assets/family/arcade-pellet.webp and
+// arcade-token.webp). Only these classes, and only a picture from that family's assets/family/<family>- files; tools/playtest/family-arcade-pieces-check.cjs checks them.
+const OWN_PIECES = { arcade: ['bkt-peg', 'bkt-ball'] };
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
@@ -43,7 +47,7 @@ const server = http.createServer((req, res) => {
 });
 
 // In the page: what one open route looks like. `theme` is the light tokens, `id` the route.
-async function look({ id, theme, tokens, ownBackdrop }) {
+async function look({ id, theme, tokens, ownBackdrop, ownPieces }) {
   const { familyOf } = await import('./js/families.js');
   const out = [];
   const view = document.querySelector('main.view');
@@ -79,6 +83,8 @@ async function look({ id, theme, tokens, ownBackdrop }) {
     const art = (v) => (v.match(/url\([^)]*\)/g) || []).join();
     parts.forEach((el, i) => {
       const own = ownBackdrop[family];
+      const piece = (ownPieces[family] || []).some((c) => el.classList.contains(c)) && on[i].includes(`/assets/family/${family}-`);
+      if (piece) return;
       const ours = on[i].includes('/assets/family/') || (own !== undefined && on[i].includes(`/assets/${own}`));
       if (ours) cloth++;
       if (ours ? off[i] !== 'none' || !on[i].includes(own !== undefined ? own : `bg-${family}.webp`) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
@@ -132,7 +138,7 @@ server.listen(0, '127.0.0.1', async () => {
     }
 
     const check = async (id, at) => {
-      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP });
+      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP, ownPieces: OWN_PIECES });
       for (const m of r.out) fail(`${id || 'lobby'} at ${at}px: ${m}`);
       return r;
     };

@@ -1,7 +1,7 @@
 // Roll and Flip: a die is rolled, and that many coins are flipped. Pick all heads, or at least one tail. The outcome is decided
 // when the roll starts and shown one step at a time. The chance of all heads is 21/128 (tools/simulate-rollflip.mjs), and each
 // pick pays the closest two-decimal multiple to 96%.
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -37,6 +37,7 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = null;
   const offSpace = onSpace(() => roll());
 
@@ -111,18 +112,18 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
       for (let t = 0; t < 2; t++) {
         die.textContent = String(randInt(DIE_FACES) + 1);
         sfx('tick');
-        await sleep(ROLL_MS / 3);
+        await sleepHere(ROLL_MS / 3, () => !dead);
       }
     }
     die.setAttribute('style', DIE);
     die.textContent = String(n);
     sfx('flip');
-    await sleep(ROLL_MS / 2);
+    await sleepHere(ROLL_MS / 2, () => !dead);
     for (let i = 0; i < n; i++) {
       coins[i].setAttribute('style', flips[i] ? HEADS : TAILS);
       coins[i].textContent = flips[i] ? 'H' : 'T';
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
     }
 
     const won = ret > 0;
@@ -164,6 +165,7 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

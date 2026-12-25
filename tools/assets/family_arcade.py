@@ -1,14 +1,16 @@
-# The arcade family's art (css/families.css, js/fx.js winBanner): two original WebP files under assets/family/.
+# The arcade family's art (css/families.css, js/fx.js winBanner): four original WebP files under assets/family/.
 #   arcade-frame.webp   a 96 x 96 bezel for the arcade stage: a navy rim with a gold edge, a cyan line and a ring of lit bulbs.
 #                       It is sliced 24 px at each corner (border-image), so the corners stay whole and the edges repeat.
 #   arcade-prize.webp   a 384 x 384 star medal: the big-win picture on the arcade family's win moment.
+#   arcade-token.webp   a 64 x 64 playful token (gold rim, cyan ring, pink face, gold star): Bucket Pick's ball.
+#   arcade-pellet.webp  a 32 x 32 glossy cyan pellet with a pink core: Bucket Pick's pegs.
 # Deterministic (no randomness), NumPy and Pillow only, drawn in code; no sample, no existing art.
 #
 # Run from the repo root:  python3 tools/assets/family_arcade.py
 import os
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 OUT = 'assets/family'
 FRAME = 96   # the bezel tile
@@ -85,9 +87,44 @@ def prize():
     return img.resize((384, 384), Image.LANCZOS)
 
 
+def token():
+    # drawn at four times the size and reduced, as the prize is; the gloss is a soft white light over the upper left of the face
+    s = 256
+    k = s / 2
+    img = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse([2, 2, s - 2, s - 2], fill=(255, 206, 96, 255))     # gold rim
+    draw.ellipse([18, 18, s - 18, s - 18], fill=(87, 204, 255, 255))  # cyan ring
+    draw.ellipse([34, 34, s - 34, s - 34], fill=(255, 134, 204, 255))  # pink face
+    draw.polygon(star(k, k + 4, 52, 22), fill=(255, 206, 96, 255))    # gold star in the middle
+    draw.polygon(star(k, k + 4, 30, 12), fill=(255, 236, 170, 255))   # its lit core
+    gloss = Image.new('L', (s, s), 0)
+    ImageDraw.Draw(gloss).ellipse([56, 46, 146, 112], fill=160)
+    gloss = gloss.filter(ImageFilter.GaussianBlur(10))
+    white = Image.new('RGBA', (s, s), (255, 255, 255, 255))
+    white.putalpha(gloss)
+    img = Image.alpha_composite(img, white)
+    return img.resize((64, 64), Image.LANCZOS)
+
+
+def pellet():
+    s = 128
+    img = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    draw.ellipse([4, 4, s - 4, s - 4], fill=(87, 204, 255, 255))      # cyan bead
+    draw.ellipse([34, 34, s - 34, s - 34], fill=(255, 134, 204, 255))  # pink core
+    gloss = Image.new('L', (s, s), 0)
+    ImageDraw.Draw(gloss).ellipse([26, 22, 56, 46], fill=200)
+    gloss = gloss.filter(ImageFilter.GaussianBlur(4))
+    white = Image.new('RGBA', (s, s), (255, 255, 255, 255))
+    white.putalpha(gloss)
+    img = Image.alpha_composite(img, white)
+    return img.resize((32, 32), Image.LANCZOS)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for name, img in [('arcade-frame', frame()), ('arcade-prize', prize())]:
+    for name, img in [('arcade-frame', frame()), ('arcade-prize', prize()), ('arcade-token', token()), ('arcade-pellet', pellet())]:
         path = f'{OUT}/{name}.webp'
         img.save(path, 'WEBP', quality=90, method=6)
         print(path, os.path.getsize(path))
