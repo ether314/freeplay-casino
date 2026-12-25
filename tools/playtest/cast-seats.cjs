@@ -6,7 +6,8 @@
 //   - a won round shows the win pose, a lost one the lose pose, a push neither, and each goes back to rest;
 //   - with two Plinko balls in flight each landing is judged by its own ball, and balls paid on leaving reach no later table;
 //   - the win pose moves only when motion is allowed;
-//   - at 320, 390 and 1024 px there is no room, so no host is shown and the page does not scroll sideways;
+//   - at 320, 390 and 1024 px there is no room, so no host is shown, the page does not scroll sideways, and at 320 and 390 no
+//     picture of the cast is fetched, before or after a stake;
 //   - the lobby has no host.
 // Usage: node tools/playtest/cast-seats.cjs      (needs Playwright with Chromium)
 //   SEATS_GAMES=dice,slots | all   the routes for the desktop check (default: one or more of each family)
@@ -233,11 +234,23 @@ async function open(page, base, id) {
 
   for (const width of [320, 390, 1024]) {
     const page = await newPage(width, 800);
+    const fetched = [];
+    page.on('request', (r) => { if (r.url().includes('/assets/cast/')) fetched.push(r.url().split('/').pop()); });
     for (const id of DEFAULT.split(',')) {
       await open(page, base, id);
       if (await page.evaluate(look)) fail(`${id} at ${width}: a host is shown where there is no room`);
       const wide = await page.evaluate(() => [...document.querySelectorAll('.cast-seat')].some((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth));
       if (wide) fail(`${id} at ${width}: the host widens the page`);
+    }
+    if (width < 700) {
+      await open(page, base, 'dice');
+      await page.evaluate(async () => {
+        const store = await import('./js/store.js');
+        store.placeBet(100);
+        store.finishRound();
+      });
+      await page.waitForTimeout(1000);
+      if (fetched.length) fail(`at ${width}: pictures fetched for a host nobody sees: ${[...new Set(fetched)].slice(0, 4).join(', ')}`);
     }
     await page.close();
   }

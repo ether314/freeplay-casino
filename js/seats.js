@@ -1,5 +1,6 @@
 // A dealer or host beside each table (casino-cast-tables). The card hangs on <body>, in the empty margin beside the game's
-// screen: it moves nothing, takes no pointer, and is hidden where that margin is too narrow (every phone). Its pose follows
+// screen: it moves nothing, takes no pointer, and is hidden where that margin is too narrow (every phone); a card that is not
+// shown fetches no picture. Its pose follows
 // the round the store has just closed, the same way js/fx.js reads a result. A game with several rounds in flight at once
 // (Plinko's balls) sends a 'freeplay:round' event with the closing round's own { stake, ret } before it closes it, because the
 // session's totals also hold the stakes still in play. Who sits where is js/cast.js.
@@ -9,6 +10,7 @@ import { getSession, subscribe } from './store.js';
 const GAP = 10; // clear space between the screen's content, the card and the window edge
 const NARROWEST = 96;
 const WIDEST = 184;
+const SMALLEST_PAGE = 700; // under this window width (every phone held upright) no screen is read for room
 const DROP = 56; // below the screen's top edge: beside the table, not the heading
 const HOLD_MS = 2600; // how long a win or loss shows before the host is at rest again
 const ROLE = { dealer: 'Your dealer', host: 'Your host', mascot: 'Table mascot' };
@@ -21,12 +23,13 @@ let queued = 0;
 const route = () => location.hash.replace(/^#\//, '');
 
 function draw() {
-  const { who, pose, img, width } = seat;
+  const { el, who, pose, img, width } = seat;
+  el.dataset.pose = pose;
+  if (el.hidden) return;
   const size = width * WINDOW_TO_PICTURE * devicePixelRatio > 168 ? 320 : 160;
   const src = castImage(who.id, pose, size);
   if (img.getAttribute('src') !== src) img.setAttribute('src', src);
   img.alt = who.alt[pose];
-  seat.el.dataset.pose = pose;
 }
 
 function setPose(pose) {
@@ -38,7 +41,7 @@ function setPose(pose) {
 
 // the other two pictures are fetched at the first stake, so the reaction does not arrive blank
 function preload() {
-  if (!seat || seat.ready) return;
+  if (!seat || seat.ready || seat.el.hidden) return;
   seat.ready = true;
   const size = Number(/-(\d+)\.webp$/.exec(seat.img.getAttribute('src'))?.[1]) || 320;
   for (const pose of ['win', 'lose']) new Image().src = castImage(seat.who.id, pose, size);
@@ -48,6 +51,7 @@ function make(who) {
   const el = document.createElement('figure');
   el.className = 'cast-seat';
   el.dataset.cast = who.id;
+  el.dataset.pose = 'idle';
   el.hidden = true;
   const frame = document.createElement('div');
   frame.className = 'cast-seat-window';
@@ -98,9 +102,9 @@ function place() {
   if (!seat || !view) return;
   const screen = view.firstElementChild;
   const { el } = seat;
-  if (!screen || screen.classList.contains('load-failed')) { el.hidden = true; return; }
-  const at = reach(view);
   const page = document.documentElement.clientWidth;
+  if (page < SMALLEST_PAGE || !screen || screen.classList.contains('load-failed')) { el.hidden = true; return; }
+  const at = reach(view);
   const onRight = page - at.right - 2 * GAP;
   const onLeft = at.left - 2 * GAP;
   const side = onRight >= NARROWEST ? 'right' : onLeft >= NARROWEST ? 'left' : null;
@@ -108,13 +112,14 @@ function place() {
   const width = Math.floor(Math.min(WIDEST, side === 'right' ? onRight : onLeft));
   el.hidden = false;
   el.style.width = `${width}px`;
-  if (seat.width !== width) { seat.width = width; draw(); }
+  seat.width = width;
   const height = el.offsetHeight;
   const top = Math.min(screen.getBoundingClientRect().top + DROP, at.bottom - height);
   if (top < at.top) { el.hidden = true; return; }
   el.dataset.side = side;
   el.style.left = `${Math.round((side === 'right' ? at.right + GAP : at.left - GAP - width) + scrollX)}px`;
   el.style.top = `${Math.round(top + scrollY)}px`;
+  draw(); // only a card that is shown fetches its picture
 }
 
 // a game's screen changes many times a second while it plays: the place is read again at most four times a second
@@ -130,7 +135,7 @@ function sit() {
   clearTimeout(rest);
   seat?.el.remove();
   seat = who ? make(who) : null;
-  if (seat) { draw(); place(); }
+  if (seat) place();
 }
 
 export function startSeats() {
