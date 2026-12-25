@@ -9,8 +9,10 @@
 // Games that already had a bare sleep when this check was added are listed in check-deal-leave.baseline.json. The baseline can only
 // shrink: a new game, or an old one that gains a bare sleep, fails. Fixing a listed game means changing its sleeps to sleepHere and
 // removing its line from the baseline.
-// Status: this check runs by hand (`node tools/check-deal-leave.mjs`). It is not yet wired into CI or tools/lane/ship.cjs, so until an
-// operator adds it, nothing blocks a new bare sleep automatically. The unmount() search counts braces and ignores strings and comments.
+// Status: run by tools/check-lane.mjs --quick (with its self-test, tools/check-deal-leave-selftest.mjs), so the lane check fails on a
+// new bare sleep. The baseline is empty: every game now uses sleepHere. The unmount() search counts braces and ignores strings and comments.
+// The bug class "deal-sleep-runs-after-leave" (a deal that awaits a bare sleep or timer with no mount-level flag) is the same shape
+// as "round-animation-continues-after-leave", and this check is its guard.
 // Usage: node tools/check-deal-leave.mjs [root]   (root defaults to this repo; exit 1 on a finding)
 import fs from 'node:fs';
 import path from 'node:path';
