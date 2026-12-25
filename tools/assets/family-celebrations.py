@@ -228,15 +228,12 @@ def make_die(_colour):
 
 
 def make_light(colour):
+    # one lit bulb: a white-hot centre fading to the family colour at its rim (the same radial gradient as the spark)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.42, location=(0, 0, 0), segments=32, ring_count=16)
-    glow = bpy.context.active_object
-    glow.data.materials.append(plain("light-glow", colour, emit=5.0))
+    bulb = bpy.context.active_object
+    bulb.data.materials.append(spark_material("light-bulb", colour))
     bpy.ops.object.shade_smooth()
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.22, location=(0, 0, 0), segments=32, ring_count=16)
-    core = bpy.context.active_object
-    core.data.materials.append(plain("light-core", WHITE, emit=12.0))
-    bpy.ops.object.shade_smooth()
-    return [glow, core]
+    return [bulb]
 
 
 def make_bar(colour):
