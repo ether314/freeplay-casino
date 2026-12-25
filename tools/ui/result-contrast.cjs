@@ -15,6 +15,7 @@ const height = Number(opt('--height', '844')); // UI-W380-3: the viewport height
 // UI-W359-1: the full run defaults to 16 tries, because keno and horses reached only one outcome in 8 tries (both pass at 16).
 const tries = Number(opt('--tries', id === 'all' ? '16' : '8'));
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const { execFileSync } = require('child_process');
 const report = opt('--report', '');
 // --ids all runs every game in turn (one child process each) and writes the lines to --report.
@@ -78,7 +79,7 @@ async function step(page, [kind, arg]) {
 (async () => {
   const game = GAMES[id];
   if (!game) { console.log(`SKIP ${id}: no round defined`); process.exit(2); }
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const seen = new Map();
   let failing = 0;
   for (let n = 0; n < tries && seen.size < 2; n++) {

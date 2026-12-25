@@ -12,6 +12,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execSync, spawnSync } = require('child_process');
 const { chromium } = require(execSync('npm root -g').toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const MASTER = path.join(ROOT, 'assets', 'machine', 'gemrush-plaque.png');
 const MASTER_BOOST = path.join(ROOT, 'assets', 'machine', 'gemrush-plaque-boost.webp');  // the Boost plate has no PNG master: its lossy webp is the reference (queue 638 item 2)
@@ -51,7 +52,7 @@ srv.listen(0, '127.0.0.1', async () => {
   const port = srv.address().port;
   const [size, dpr] = VIEW.split('@');
   const [W, H] = size.split('x');
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const ctx = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: +dpr });
   const pg = await ctx.newPage();
   const errors = [];
