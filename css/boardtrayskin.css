@@ -3,8 +3,8 @@
    made by tools/assets/board-tray.py. It is a nine-slice border image: the picture is 120 px square with 40 px corners and edge tiles, drawn 20 px wide
    and 4 px outside the box. The band in it is 11 px thick, so it reaches 7 px in from the box edge: the 1 px border and 6 px, the smallest padding of
    these boards but one: Lattice Walk in landscape has 5 px at the bottom, so the foot of its grid covers 2 px of the brass lip. A few pieces also sit on
-   the lip (1 px; Star Pair's tiles, in a row wider than its board, 2.5 px in landscape). Four of the five boards whose pieces reach the rim take a slimmer tray outside the box (the
-   last rule); Weighing Scale keeps its flat panel (a follow-up item). The corners are round in the picture (20 px: the boards' 16 px plus the 4 px outset). Only
+   the lip (1 px; Star Pair's tiles, in a row wider than its board, 2.5 px in landscape). The five boards whose pieces reach the rim take a slimmer tray outside the box (the
+   last rule). The corners are round in the picture (20 px: the boards' 16 px plus the 4 px outset). Only
    border-image is set: border widths and padding stay as each game set them, so nothing moves (tools/playtest/boardtray.cjs measures that, and where
    the pieces land). Loaded by js/card-skin.js when the first of these boards appears. */
 body :is(.bb-board, .bds-board, .bf-board, .bhd-board, .bkt-board, .blp-board, .br-board, .brk-board, .cb-board, .cc-board, .clk-board, .cot-board, .cp-board, .cpd-board, .cpn-board, .cr-board, .crx-board, .dfd-board, .dhd-board, .dml-board, .dor-board, .ds-board, .dta-board, .dwn-board, .elv-board, .eos-board, .fdr-board, .frg-board, .gap-board, .gt-board, .hch-board, .hcl-board, .hnt-board, .hp-board, .hrw-board, .hs-board, .lc-board, .ldc-board, .lgc-board, .lnt-board, .low-board, .lsp-board, .lu-board, .lwk-board, .mbx-board, .mc-board, .mir-board, .mm-board, .mr-board, .ms-board, .nh-board, .nxc-board, .odd-board, .pfl-board, .pk-board, .pkl-board, .prd-board, .prw-board, .pu-board, .rb-board, .rdc-board, .rdl-board, .rkn-board, .rng-board, .rr-board, .rsl-board, .rsw-board, .sb-board, .sbd-board, .sch-board, .scx-board, .sed-board, .sg-board, .sg2-board, .shg-board, .sm-board, .sp-board, .spd-board, .spl-board, .ss-board, .tdg-board, .tdr-board, .tf-board, .tg-board, .tgw-board, .th-board, .tm-board, .tmt-board, .tp-board, .trk-board, .trp-board, .twn-board, .urn-board, .wjg-board, .wsc-board, .zz-board) {
@@ -12,11 +12,9 @@ body :is(.bb-board, .bds-board, .bf-board, .bhd-board, .bkt-board, .blp-board, .
 }
 /* Cluster Pop's board is a slot stage with a modeled frame of its own (css/slotskin.css): no second one under it. */
 html body .game:is(.clusterpop, .clusterpopboost) .cp-board { border-image: none; }
-/* Four boards whose own pieces reach the rim (Balance Beam's post stands on the bottom edge, Frog Pond's frog, Rolling Die's die and Zigzag's turn
-   marks are offset or scaled out to the edge) get a slimmer tray that stands outside the box: a 9 px nine-slice whose band is 5 px thick (11 x 9 / 20),
+/* Five boards whose own pieces reach the rim (Balance Beam's post stands on the bottom edge, Frog Pond's frog, Rolling Die's die, Zigzag's turn
+   marks are offset or scaled out to the edge, and Weighing Scale's beam) get a slimmer tray that stands outside the box: a 9 px nine-slice whose band is 5 px thick (11 x 9 / 20),
    drawn 7 px out. The band starts 2 px clear of the box edge, so a piece may protrude that far and still clear the brass lip (tools/playtest/boardtray.cjs
-   measures it). The box keeps its flat panel and its padding; the outset moves no box. Weighing Scale's beam swings 11 to 19 px past its board, more than
-   any tray outside the box can clear, so that board keeps its flat panel (a new item: the beam inside its board). tools/check-boardtray.mjs checks the
-   band clears the box. */
-html body :is(.bb-board, .frg-board, .rdl-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 9px / 7px round; }
-html body .wsc-board { border-image: none; }
+   measures it). The box keeps its flat panel and its padding; the outset moves no box. Weighing Scale's beam stays inside its box because css/scaleskin.css
+   scales its swing to 6 degrees at the game's widest tilt and narrows its arms. tools/check-boardtray.mjs checks the band clears the box. */
+html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 9px / 7px round; }

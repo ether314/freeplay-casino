@@ -2,7 +2,7 @@
 // desktop, this plays one round, measures the board and everything in it with the sheet on and off, and checks that the frame lies inside the board's
 // padding, that nothing in the board lands on it (offsets, negative margins, scale and rotation included), that it matches the board's rounded corners
 // and is not cut off by a parent or the page edge. The four rim boards (SLIM) take a slimmer tray that must stand outside their box; a piece may reach
-// only as far as the gap between the box and the tray band. Weighing Scale keeps its flat panel (BARE) and must have no tray.
+// only as far as the gap between the box and the tray band. Weighing Scale takes the slim tray too, and its beam must stay inside the box at the widest swing the game sends (14 degrees; css/scaleskin.css scales it to 6).
 // Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
 const fs = require('fs');
@@ -25,6 +25,23 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);
 });
+
+// the beam at the widest tilt the game sends (css/scaleskin.css scales it): it must stay inside the board box, so the tray outside the box clears it
+function beamSwing() {
+  const beam = document.querySelector('.wsc-beam'), board = document.querySelector('.wsc-board');
+  if (!beam || !board || !beam.getClientRects().length) return [];
+  const prior = beam.style.cssText, out = [];
+  beam.style.transition = 'none';
+  const b = board.getBoundingClientRect();
+  for (const deg of ['14deg', '-14deg']) {
+    beam.style.setProperty('--tilt', deg);
+    const r = beam.getBoundingClientRect();
+    const gap = Math.min(r.top - b.top, b.bottom - r.bottom, r.left - b.left, b.right - r.right);
+    if (gap < 0) out.push('beam swings ' + (-gap).toFixed(1) + ' px past the board at ' + deg);
+  }
+  beam.style.cssText = prior;
+  return out;
+}
 
 // one synchronous pass, so no animation moves between the two measurements
 function measure([sel, roomOf, lands, slimList, bare]) {
@@ -117,6 +134,7 @@ server.listen(0, '127.0.0.1', async () => {
           await page.setViewportSize({ width, height });
           await page.waitForTimeout(250);
           const got = await page.evaluate(measure, [sel, ROOM, LANDS, SLIM, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
+          for (const p of await page.evaluate(beamSwing).catch(() => [])) fails.push(`${id} ${width}x${height} .wsc-beam: ${p}`);
           for (const b of got) {
             boards++;
             seen.add(b.name);
