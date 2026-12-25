@@ -143,27 +143,30 @@ export function startSeats() {
   if (!view) return;
   let seen = getSession();
   let settling = false;
+  let closed = { rounds: seen.rounds, wagered: seen.wagered }; // the session as the last round closed
   let own = null; // the figures the game sent for the rounds closing now; two that close together are judged as one
   addEventListener('freeplay:round', ({ detail }) => {
     own = { stake: (own?.stake ?? 0) + detail.stake, ret: (own?.ret ?? 0) + detail.ret };
   });
   subscribe(() => {
     const now = getSession();
+    // a stake put down after a round closes belongs to the next round, even when it beats the reading of the result
+    if (now.rounds !== closed.rounds) closed = { rounds: now.rounds, wagered: now.wagered };
     if (now.wagered > seen.wagered && now.rounds === seen.rounds) { preload(); setPose('idle'); } // a new stake is down
     if (settling || now.rounds === seen.rounds) return;
     settling = true;
-    // a round's payout can land just after the round closes, so the result is read a moment later (js/fx.js does the same)
+    // a payout made just after the round closes has to land first, so the result is read one tick later (as js/fx.js does)
     setTimeout(() => {
       settling = false;
-      const closed = own;
+      const sent = own;
       own = null;
       const end = getSession();
       if (end.rounds === seen.rounds) return; // settled by leaving its screen: the next table has nothing to react to
-      const { stake, ret } = closed ?? { stake: end.wagered - seen.wagered, ret: end.won - seen.won };
-      seen = end;
+      const { stake, ret } = sent ?? { stake: closed.wagered - seen.wagered, ret: end.won - seen.won };
+      seen = { ...end, wagered: closed.wagered };
       setPose(ret > stake ? 'win' : ret < stake ? 'lose' : 'idle');
       schedule();
-    }, 60);
+    }, 0);
   });
   addEventListener('hashchange', () => {
     seen = getSession();

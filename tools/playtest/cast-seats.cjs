@@ -5,6 +5,7 @@
 //     and no part of the game's screen, and no control moved to make room;
 //   - on those screens, scrolled in steps to the bottom, the host is never painted over a control of the sticky header;
 //   - a won round shows the win pose, a lost one the lose pose, a push neither, and each goes back to rest;
+//   - a next stake put down right after a round closes is not counted against that round, nor lost from its own;
 //   - with two Plinko balls in flight each landing is judged by its own ball, and balls paid on leaving reach no later table;
 //   - the win pose moves only when motion is allowed;
 //   - at 320, 390 and 1024 px there is no room, so no host is shown, the page does not scroll sideways, and at 320 and 390 no
@@ -223,6 +224,45 @@ async function open(page, base, id) {
     await page.waitForSelector('a.tile');
     await page.waitForTimeout(400);
     if (await page.locator('.cast-seat').count()) fail('the lobby has a host');
+    await page.close();
+  }
+
+  // the next press comes quickly: the stake is down in the same turn as the close, or 20 ms after it
+  for (const gap of [null, 20]) {
+    const page = await newPage(1440, 900);
+    await open(page, base, 'dice');
+    const label = gap === null ? 'a stake in the same turn as the close' : `a stake ${gap} ms after the close`;
+    // every pose the host takes is recorded, because the new stake may put it back to rest at once
+    const record = async (play, want, never) => {
+      await posed(page, 'idle');
+      await page.evaluate(() => {
+        const card = document.querySelector('.cast-seat');
+        window.__poses = [];
+        window.__watch?.disconnect();
+        window.__watch = new MutationObserver(() => window.__poses.push(card.dataset.pose));
+        window.__watch.observe(card, { attributeFilter: ['data-pose'] });
+      });
+      await page.evaluate(play, gap);
+      await page.waitForFunction((pose) => window.__poses.includes(pose), want, { polling: 50, timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      const poses = await page.evaluate(() => window.__poses);
+      if (!poses.includes(want) || poses.includes(never)) fail(`${label}: poses '${poses.join(' ')}', expected ${want} and never ${never}`);
+    };
+    // 100 staked, 150 back: a win, which the next stake of 100 must not turn into a loss
+    await record(async (ms) => {
+      const store = await import('./js/store.js');
+      store.placeBet(100);
+      store.payout(150);
+      store.finishRound();
+      if (ms === null) store.placeBet(100);
+      else await new Promise((r) => setTimeout(() => r(store.placeBet(100)), ms));
+    }, 'win', 'lose');
+    // that stake is still down, and only 50 of it comes back: a loss
+    await record(async () => {
+      const store = await import('./js/store.js');
+      store.payout(50);
+      store.finishRound();
+    }, 'lose', 'win');
     await page.close();
   }
 
