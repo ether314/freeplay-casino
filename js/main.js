@@ -1053,7 +1053,10 @@ function showLock(r) {
     duck(false);
     if (value === 'add') {
       const gained = store.topUp();
-      if (gained) toast(`+${fmt(gained)} in tokens`);
+      if (gained) {
+        audio.sfx('coin'); // a top-up is a small win: one coin, once (the Back to lobby path stays silent)
+        toast(`+${fmt(gained)} in tokens`);
+      }
       return; // stay at the table: the bet can go again
     }
     location.hash = '#/';
