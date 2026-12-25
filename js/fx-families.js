@@ -1,7 +1,8 @@
-// The win moment of each game family (js/families.js), drawn in CSS (css/fx-families.css): one kind of piece per family, in three
-// sizes. small = three to ten times the stake, big = ten to thirty times, mega = thirty times or more (js/fx.js picks the size).
+// The win moment of each game family (js/families.js): one kind of piece per family, in three sizes. Each piece is a rendered sprite
+// (assets/family/fx-<kind>.webp, css/fx-families.css) moved by CSS. small = three to ten times the stake, big = ten to thirty times,
+// mega = thirty times or more (js/fx.js picks the size).
 // cards: a fan of cards; dice: dice that tumble in; wheels: a light that chases round a ring; slots: bars that rise off the reels;
-// arcade: sparks that burst out; numbers: tiles that flip. No picture and no sound: js/fx.js keeps its own banner and sound.
+// arcade: sparks that burst out; numbers: tiles that flip. No sound: js/fx.js keeps its own banner and sound.
 // The layer covers the stage only, takes no pointer events and is removed after about 1.6 s, so a control under it still works.
 // Under reduced motion celebrate() adds nothing: the stage keeps its static glow (.fx-win) and the banner stays as it was.
 // planFor() is pure, so tools/playtest/family-fx.cjs imports this file in node without a browser.

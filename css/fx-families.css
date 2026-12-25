@@ -1,4 +1,5 @@
-/* The win moment of each game family (js/fx-families.js). The pieces are drawn in CSS: no picture, no sound.
+/* The win moment of each game family (js/fx-families.js). Each piece is a rendered sprite, assets/family/fx-<kind>.webp (made by
+   tools/assets/family-celebrations.py, at twice the box below); the motion is CSS. No sound.
    The layer takes its box from the stage (set inline), sits over it with no pointer events, and js/fx-families.js removes it after
    1.6 s. [data-tier] sets --k, the distance scale: small, big, mega. Reduced motion: the layer is not shown at all. */
 
@@ -15,8 +16,8 @@
 .fxf-piece { position: absolute; display: block; opacity: 0; will-change: transform, opacity; }
 
 /* cards: a fan of cards that opens from the result line and fades */
-.fxf-card { width: 34px; height: 48px; margin: -24px 0 0 -17px; border-radius: 5px; border: 2px solid #b08a2e;
-  background: linear-gradient(160deg, #fff 0 52%, var(--fxf)); box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+.fxf-card { width: 34px; height: 48px; margin: -24px 0 0 -17px;
+  background: url(../assets/family/fx-card.webp) center / 100% 100% no-repeat;
   animation: fxf-card 1.3s ease-out both; }
 @keyframes fxf-card {
   0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
@@ -25,8 +26,8 @@
 }
 
 /* dice: dice that tumble in from above and bounce away */
-.fxf-die { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 5px; border: 1.5px solid #c9b48a;
-  background: radial-gradient(circle, #222 0 2px, transparent 2.6px) center / 100% 100% no-repeat, #fff;
+.fxf-die { width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  background: url(../assets/family/fx-die.webp) center / 100% 100% no-repeat;
   animation: fxf-die 1.2s cubic-bezier(0.3, 0.1, 0.6, 1) both; }
 @keyframes fxf-die {
   0% { opacity: 0; transform: translate(0, -120px) rotate(0deg); }
@@ -35,7 +36,8 @@
 }
 
 /* wheels: one light after another round a ring, each lit for a moment */
-.fxf-light { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--fxf);
+.fxf-light { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: url(../assets/family/fx-light.webp) center / 100% 100% no-repeat;
   box-shadow: 0 0 8px var(--fxf), 0 0 16px #fff; animation: fxf-light 1.1s ease-out both; }
 @keyframes fxf-light {
   0% { opacity: 0; transform: scale(0.6); }
@@ -45,8 +47,8 @@
 }
 
 /* slots: bars that rise off the reels */
-.fxf-bar { width: 46px; height: 9px; margin: -4px 0 0 -23px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--fxf), #fff 50%, var(--fxf)); box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+.fxf-bar { width: 46px; height: 9px; margin: -4px 0 0 -23px;
+  background: url(../assets/family/fx-bar.webp) center / 100% 100% no-repeat;
   animation: fxf-bar 1s ease-out both; }
 @keyframes fxf-bar {
   0% { opacity: 0; transform: translate(0, 0); }
@@ -55,8 +57,8 @@
 }
 
 /* arcade: sparks that burst out of the centre */
-.fxf-spark { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: radial-gradient(circle, #fff 0 30%, var(--fxf) 31%);
-  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+.fxf-spark { width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  background: url(../assets/family/fx-spark.webp) center / 100% 100% no-repeat;
   animation: fxf-spark 0.9s ease-out both; }
 @keyframes fxf-spark {
   0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
@@ -65,8 +67,8 @@
 }
 
 /* numbers: tiles that flip over and settle */
-.fxf-tile { width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 6px; border: 2px solid #fff;
-  background: linear-gradient(160deg, #fff 0 40%, var(--fxf)); box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+.fxf-tile { width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  background: url(../assets/family/fx-tile.webp) center / 100% 100% no-repeat;
   animation: fxf-tile 1.1s ease-in-out both; }
 @keyframes fxf-tile {
   0% { opacity: 0; transform: rotateX(0deg) scale(0.6); }

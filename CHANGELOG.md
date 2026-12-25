@@ -1,3 +1,8 @@
+## Art lane: rendered win-moment pieces for each family (2026-12-25)
+
+- The win moment of each game family (cards, dice, wheel lights, reel bars, sparks and tiles) is a rendered sprite, drawn in Blender in its family's colour (`tools/assets/family-celebrations.py`, run under `flock`), instead of CSS shapes. The sizes, the timing and the reduced-motion fallback are unchanged.
+- Checked by `node tools/playtest/family-fx.cjs`, which fails when a piece's sprite is missing or is not twice its CSS box.
+
 ## Games lane: Cluster Pop plays the lose sound on a lost round (2026-12-25)
 
 - A round in Cluster Pop that returns less than the stake now plays the lose sound instead of the button click. A round that returns exactly the stake (a push) still plays the click.
