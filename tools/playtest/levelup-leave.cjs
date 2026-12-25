@@ -94,6 +94,23 @@ const deal = (page, go) => page.evaluate((go) => {
         check(`${route}: a level reached on the next screen plays there`, (await level(page)) > after && later === 1, `level ${await level(page)}, ${later} flourishes`);
       });
     }
+    // the big-win banner's count-up ticks (js/sound-modes.js) are a stinger too: a screen left within their 450 ms wait drops them
+    const countups = (page) => page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'countup').length);
+    await run('dice: big-win count-up stay', 'dice', async (page) => {
+      await page.evaluate(async () => (await import('/js/audio.js')).sfx('big'));
+      await page.waitForTimeout(900);
+      const n = await countups(page);
+      check('dice: a big-win count-up plays for a player who stays', n === 1, `${n} count-ups`);
+    });
+    await run('dice: big-win count-up leave', 'dice', async (page) => {
+      await page.evaluate(async () => {
+        (await import('/js/audio.js')).sfx('big');
+        location.hash = '#/';
+      });
+      await page.waitForTimeout(900);
+      const n = await countups(page);
+      check('dice: a big-win count-up still waiting is dropped when the screen is left', n === 0, `${n} count-ups`);
+    });
     check('no page errors', report.errors.length === 0, report.errors.slice(0, 3).join(' | '));
   } finally {
     await browser.close();
