@@ -579,7 +579,7 @@ async function soundCheck(browser, base, id) {
       const t0 = await page.evaluate(() => performance.now());
       if (leave) await page.evaluate(() => { location.hash = '#/'; });
       await sleep(leave ? 2500 : 4000);
-      const names = await page.evaluate((t) => window.__sfxLog.filter((e) => e.t >= t).map((e) => e.name), t0);
+      const names = await page.evaluate((t) => window.__sfxLog.filter((e) => e.t >= t).map((e) => [e.name, Math.round(e.t - t)]), t0);
       return { names, errors };
     } finally { await ctx.close(); }
   };
@@ -589,8 +589,8 @@ async function soundCheck(browser, base, id) {
   const left = await sounds(true);
   if (left.errors.length) return { id, verdict: 'ERROR', note: left.errors[0].slice(0, 160) };
   if (stay.names.length === 0) return { id, verdict: 'QUIET', note: 'the deal made no sound in 4 s, so there is none to check' };
-  if (left.names.length > 0) return { id, verdict: 'SOUNDED', note: `after leaving: ${[...new Set(left.names)].join(', ')}` };
-  return { id, verdict: 'OK', note: `control: ${[...new Set(stay.names)].join(', ')}` };
+  if (left.names.length > 0) return { id, verdict: 'SOUNDED', note: `after leaving: ${left.names.map(([n, ms]) => `${n} +${ms}ms`).join(', ')}` };
+  return { id, verdict: 'OK', note: `control: ${[...new Set(stay.names.map(([n]) => n))].join(', ')}` };
 }
 
 // --focus: a keyboard player presses Enter on Deal; the button is usually disabled for the round, and Chrome then drops focus to <body>.
