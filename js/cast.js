@@ -1,8 +1,10 @@
 // The Freeplay cast (art lane, casino-cast-core, 2026-12-24): eight adult dealers and hosts and three mascots beside the coin. Every
 // character is original, drawn in Blender from tools/assets/cast.py, and none is based on a real person. Each has three poses (idle,
-// win, lose) as WebP at 320 and 160 px under assets/cast/, and alt text for each pose. This file is only the registry: nothing places
-// the cast on a screen yet (casino-cast-tables does that), so no page imports it.
+// win, lose) as WebP at 320 and 160 px under assets/cast/, and alt text for each pose. This file is the registry and the seating plan;
+// js/seats.js puts the person on the screen.
 // The ids match tools/assets/cast.py; tools/playtest/cast-check.cjs checks the two agree and that every picture exists.
+
+import { FAMILIES, familyOf } from './families.js';
 
 export const POSES = ['idle', 'win', 'lose'];
 export const SIZES = [160, 320];
@@ -121,4 +123,29 @@ export function castImage(id, pose = 'idle', size = 320) {
   if (!POSES.includes(pose)) throw new RangeError(`unknown pose: ${pose}`);
   if (!SIZES.includes(size)) throw new RangeError(`unknown size: ${size}`);
   return `assets/cast/${id}-${pose}-${size}.webp`;
+}
+
+// Who hosts which family of games (casino-cast-tables): three faces each, a dealer or host first. They take turns down the
+// family's list in js/families.js, and a game's Boost takes another turn, so neighbouring tables show different faces.
+export const SEATS = {
+  cards: ['marisol', 'tomas', 'spade'],
+  dice: ['olu', 'kenji', 'rollo'],
+  wheels: ['helena', 'ayesha', 'kenji'],
+  slots: ['priya', 'quinn', 'stacks'],
+  arcade: ['quinn', 'ayesha', 'marisol'],
+  numbers: ['tomas', 'helena', 'priya'],
+};
+
+/** The cast id seated at a game route, or null for the lobby and the other pages. */
+export function seatFor(route) {
+  const family = familyOf(route);
+  if (!family) return null;
+  const list = FAMILIES[family];
+  let at = list.indexOf(route);
+  let turn = 0;
+  if (at < 0) { // a Boost the list does not name sits by its base game
+    at = list.indexOf(route.slice(0, -5));
+    turn = 2;
+  }
+  return SEATS[family][(at + turn) % SEATS[family].length];
 }

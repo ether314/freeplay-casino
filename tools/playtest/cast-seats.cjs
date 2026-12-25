@@ -1,0 +1,196 @@
+// The seats beside the tables (casino-cast-tables): js/seats.js and seatFor in js/cast.js. It serves the repo on a free port and checks:
+//   - the seating plan: every game route has a host, neighbours down a family's list differ, a Boost differs from its base game,
+//     and all eight dealers and hosts are seated somewhere;
+//   - at 1440 and 1280 px, on a route of each family: the host is shown with a loaded picture, inside the window, over no control
+//     and no part of the game's screen, and no control moved to make room;
+//   - a won round shows the win pose, a lost one the lose pose, a push neither, and each goes back to rest;
+//   - the win pose moves only when motion is allowed;
+//   - at 320, 390 and 1024 px there is no room, so no host is shown and the page does not scroll sideways;
+//   - the lobby has no host.
+// Usage: node tools/playtest/cast-seats.cjs      (needs Playwright with Chromium)
+//   SEATS_GAMES=dice,slots | all   the routes for the desktop check (default: one or more of each family)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { pathToFileURL } = require('url');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const DEFAULT = 'blackjack,videopoker,dice,craps,roulette,wheel,slots,triple,plinko,mines,keno,whack';
+
+const problems = [];
+const fail = (m) => { if (problems.length < 60) problems.push(m); };
+
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+async function plan() {
+  const load = (f) => import(pathToFileURL(path.join(ROOT, 'js', f)).href);
+  const { CAST, SEATS, seatFor, castById } = await load('cast.js');
+  const { FAMILIES } = await load('families.js');
+  const used = new Set();
+  for (const [family, list] of Object.entries(FAMILIES)) {
+    if (!SEATS[family]) { fail(`family ${family} has no seats`); continue; }
+    if (castById(SEATS[family][0]).kind !== 'person') fail(`family ${family} is not led by a dealer or host`);
+    list.forEach((id, i) => {
+      const who = seatFor(id);
+      if (!castById(who)) { fail(`${id}: no such host '${who}'`); return; }
+      used.add(who);
+      if (i && seatFor(list[i - 1]) === who) fail(`${list[i - 1]} and ${id} have the same host`);
+      const boost = `${id}boost`;
+      if (!id.endsWith('boost') && !list.includes(boost) && seatFor(boost) === who) fail(`${boost} has the same host as ${id}`);
+    });
+  }
+  for (const c of CAST) if (c.kind === 'person' && !used.has(c.id)) fail(`${c.id} is never seated`);
+  for (const route of ['', 'progress', 'arcade', 'nosuchgame']) if (seatFor(route) !== null) fail(`'${route}' has a host`);
+  return seatFor;
+}
+
+// In the page: where the host is, and what it might be in the way of.
+function look() {
+  const card = document.querySelector('.cast-seat');
+  if (!card || card.hidden || !card.offsetWidth) return null;
+  const c = card.getBoundingClientRect();
+  const img = card.querySelector('img');
+  const over = [];
+  const hit = (r) => r.width > 1 && r.height > 1 && r.left < c.right - 1 && r.right > c.left + 1 && r.top < c.bottom - 1 && r.bottom > c.top + 1;
+  const name = (el) => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '');
+  for (const el of document.querySelectorAll('button, a[href], input, select, textarea, [role="button"], canvas, main.view img, main.view svg')) {
+    if (card.contains(el) || getComputedStyle(el).visibility === 'hidden' || getComputedStyle(el).pointerEvents === 'none') continue;
+    if (hit(el.getBoundingClientRect())) over.push(name(el));
+  }
+  const screen = document.querySelector('main.view').firstElementChild.getBoundingClientRect();
+  if (hit(screen)) over.push('the game screen');
+  return {
+    who: card.dataset.cast, pose: card.dataset.pose, src: img.getAttribute('src'), alt: img.alt, loaded: img.complete && img.naturalWidth > 0,
+    left: c.left, right: c.right, page: document.documentElement.clientWidth, over, pointer: getComputedStyle(card).pointerEvents,
+  };
+}
+const controls = () => [...document.querySelectorAll('main.view button, main.view input, main.view select, main.view a[href]')]
+  .map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join(','); }).join(';');
+
+async function open(page, base, id) {
+  await page.goto(`${base}#/${id}`);
+  await page.waitForFunction(() => document.querySelector('main.view')?.firstElementChild?.querySelector('h1, button'), null, { timeout: 15000 });
+  await page.waitForTimeout(700);
+}
+
+(async () => {
+  const seatFor = await plan();
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  const errors = [];
+  const newPage = async (width, height, motion = 'no-preference') => {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: motion });
+    page.on('pageerror', (e) => errors.push(e.message));
+    return page;
+  };
+  let routes = (process.env.SEATS_GAMES || DEFAULT).split(',').filter(Boolean);
+  const shown = [];
+  const hidden = [];
+
+  for (const [width, height] of [[1440, 900], [1280, 800]]) {
+    const page = await newPage(width, height);
+    if (routes[0] === 'all') {
+      await page.goto(base);
+      await page.waitForSelector('a.tile');
+      routes = await page.$$eval('a.tile', (all) => [...new Set(all.map((a) => a.getAttribute('href').slice(2)))]);
+      const same = routes.filter((id, i) => i && seatFor(id) && seatFor(id) === seatFor(routes[i - 1])).length;
+      console.log(`lobby order: ${same} of ${routes.length - 1} neighbouring tiles share a host`);
+      if (same > routes.length / 8) fail(`${same} neighbouring lobby tiles share a host`);
+    }
+    for (const id of routes) {
+      await open(page, base, id);
+      const seat = await page.evaluate(look);
+      if (!seat) { hidden.push(`${id}@${width}`); continue; }
+      shown.push(`${id}@${width}`);
+      const at = `${id} at ${width}`;
+      if (seat.who !== seatFor(id)) fail(`${at}: seated ${seat.who}, the plan says ${seatFor(id)}`);
+      if (!seat.loaded) fail(`${at}: the picture ${seat.src} did not load`);
+      if (!seat.alt) fail(`${at}: no alt text`);
+      if (seat.over.length) fail(`${at}: the host covers ${[...new Set(seat.over)].slice(0, 4).join(', ')}`);
+      if (seat.left < 0 || seat.right > seat.page) fail(`${at}: the host leaves the window (${seat.left} to ${seat.right} of ${seat.page})`);
+      if (seat.pointer !== 'none') fail(`${at}: the host takes the pointer`);
+      const before = await page.evaluate(controls);
+      await page.addStyleTag({ content: '.cast-seat { display: none !important }' }).then(async (tag) => {
+        if ((await page.evaluate(controls)) !== before) fail(`${at}: the host moved a control`);
+        await tag.evaluate((el) => el.remove());
+      });
+    }
+    await page.close();
+  }
+  if (!process.env.SEATS_GAMES && hidden.length) fail(`no host where there is room: ${hidden.join(' ')}`);
+  console.log(`desktop: a host on ${shown.length} screens, no room on ${hidden.length}${hidden.length ? `: ${hidden.slice(0, 40).join(' ')}` : ''}`);
+
+  // the reaction, through the store every game settles its rounds with
+  for (const motion of ['no-preference', 'reduce']) {
+    const page = await newPage(1440, 900, motion);
+    await open(page, base, 'dice');
+    const round = (stake, back) => page.evaluate(async ([s, b]) => {
+      const store = await import('./js/store.js');
+      if (!store.placeBet(s)) throw new Error('bet refused');
+      if (b) store.payout(b);
+      store.finishRound();
+    }, [stake, back]);
+    for (const [label, back, want] of [['a won round', 300, 'win'], ['a lost round', 0, 'lose'], ['a push', 100, 'idle'], ['part of the stake back', 50, 'lose']]) {
+      await round(100, back);
+      await page.waitForTimeout(250);
+      const seat = await page.evaluate(look);
+      if (!seat) { fail(`${label}: no host`); continue; }
+      if (seat.pose !== want || !seat.src.includes(`-${want}-`)) fail(`${label}: pose ${seat.pose} (${seat.src}), expected ${want}`);
+      const animation = await page.evaluate(() => getComputedStyle(document.querySelector('.cast-seat img')).animationName);
+      if (motion === 'reduce' && animation !== 'none') fail(`${label}: the host moves under reduced motion (${animation})`);
+      if (motion !== 'reduce' && want !== 'idle' && animation === 'none') fail(`${label}: the pose has no movement`);
+      if (want !== 'idle') {
+        await page.waitForTimeout(2900);
+        const after = await page.evaluate(look);
+        if (after?.pose !== 'idle') fail(`${label}: still ${after?.pose} after 3 seconds`);
+      }
+    }
+    await page.goto(`${base}#/`);
+    await page.waitForSelector('a.tile');
+    await page.waitForTimeout(400);
+    if (await page.locator('.cast-seat').count()) fail('the lobby has a host');
+    await page.close();
+  }
+
+  for (const width of [320, 390, 1024]) {
+    const page = await newPage(width, 800);
+    for (const id of DEFAULT.split(',')) {
+      await open(page, base, id);
+      if (await page.evaluate(look)) fail(`${id} at ${width}: a host is shown where there is no room`);
+      const wide = await page.evaluate(() => [...document.querySelectorAll('.cast-seat')].some((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth));
+      if (wide) fail(`${id} at ${width}: the host widens the page`);
+    }
+    await page.close();
+  }
+
+  // a window made narrow and wide again
+  const page = await newPage(1440, 900);
+  await open(page, base, 'blackjack');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.waitForTimeout(700);
+  if (await page.evaluate(look)) fail('the host stays after the window is narrowed');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(700);
+  if (!(await page.evaluate(look))) fail('the host does not come back when the window is widened');
+  await page.close();
+
+  if (errors.length) fail(`page errors: ${[...new Set(errors)].slice(0, 3).join(' | ')}`);
+  await browser.close();
+  server.close();
+  if (problems.length) {
+    for (const p of problems) console.log(`FAIL ${p}`);
+    console.log(`cast seats: ${problems.length} problem(s)`);
+    process.exit(1);
+  }
+  console.log('cast seats: OK');
+})().catch((err) => {
+  console.log(`FAIL ${err && err.stack ? err.stack.split('\n').slice(0, 4).join(' / ') : err}`);
+  process.exit(1);
+});
