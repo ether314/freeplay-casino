@@ -117,3 +117,6 @@ body .game .dice-stat > strong:is(.dice-payout, .dice-profit) { font-size: min(2
 @media (max-width: 420px) { .game.dice .dice-stat .label { letter-spacing: 0.04em; font-size: 11px; } .game.dice .dice-roll { min-width: 0; } } /* the number window has no 220 px floor here: cube + gap + window was 336 px on a 320 px screen */
 body .game.dice .dice-stat .label .lbl-narrow { display: none; }
 @media (max-width: 359px) { body .game.dice .dice-stat .label .lbl-wide { display: none; } body .game.dice .dice-stat .label .lbl-narrow { display: inline; } }
+/* PAYS ON A WIN (FOR A ₿1 STAKE) wraps to two lines in its stat cell at 320 px (stat-label-lines.cjs on base): up to 359 px the label reads PAYS ON A WIN, the same breakpoint as the dice labels; the stake note stays on wider phones. */
+body .game.twodice .dice-stat .label .lbl-narrow, body .game.twodiceboost .dice-stat .label .lbl-narrow { display: none; }
+@media (max-width: 359px) { body .game.twodice .dice-stat .label .lbl-wide, body .game.twodiceboost .dice-stat .label .lbl-wide { display: none; } body .game.twodice .dice-stat .label .lbl-narrow, body .game.twodiceboost .dice-stat .label .lbl-narrow { display: inline; } }
