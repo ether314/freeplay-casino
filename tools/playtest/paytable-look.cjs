@@ -1,6 +1,6 @@
-// Paytable look check (casino lane, 2026-12-25), about a minute: opens the plain Paytable on Video Poker, Slots and Keno at 320 and 390 px and
-// checks that css/paytable.css is loaded, the header is a gold band, the symbol pictures carry the brass frame, and the table fits its card
-// with no sideways scroll. Routes with no plain Paytable are reported and skipped; the run fails if no plain Paytable was checked at all.
+// Paytable look check (casino lane, 2026-12-25), about a minute: opens the plain Paytable on each route in ROUTES (games whose Paytable is a
+// plain paytable) at 320 and 390 px and checks that css/paytable.css is loaded, the header is a gold band, the symbol pictures carry the brass
+// frame (when the table has a picture), and the table fits its card with no sideways scroll. A missing Paytable button or dialog is a failure.
 // Usage: node tools/playtest/paytable-look.cjs [screenshotDir]   (run from the repo root; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
@@ -27,7 +27,8 @@ server.listen(0, '127.0.0.1', async () => {
         const pg = await ctx.newPage();
         pg.on('pageerror', (e) => errors.push(String(e.message)));
         await pg.goto(base + '#/' + id, { waitUntil: 'load' });
-        await pg.getByText('Paytable', { exact: true }).first().click().catch(() => {});
+        const opened = await pg.getByText('Paytable', { exact: true }).first().click().then(() => true, () => false);
+        if (!opened) { failed = true; console.log(`FAIL ${id} at ${W}: the Paytable button was not found or clicked`); await pg.close(); continue; }
         await pg.waitForTimeout(1500);
         const r = await pg.evaluate((sel) => {
           const t = document.querySelector(sel);
@@ -39,14 +40,16 @@ server.listen(0, '127.0.0.1', async () => {
           return {
             sheet: !!document.querySelector('link[href*="paytable.css"]'),
             band: th ? getComputedStyle(th).backgroundImage.includes('gradient') : false,
-            frame: img ? getComputedStyle(img).boxShadow !== 'none' : true,
+            frame: img ? getComputedStyle(img).boxShadow !== 'none' : null, // null: no picture on this table, so the frame is not checked
             fits: tbl.right <= card.right + 1 && tbl.left >= card.left - 1 && t.scrollWidth <= t.clientWidth + 1,
           };
         }, PLAIN);
-        if (!r) { console.log(`-- ${id} at ${W}: no plain Paytable, skipped`); await pg.close(); continue; }
+        if (!r) { failed = true; console.log(`FAIL ${id} at ${W}: no plain Paytable dialog opened`); await pg.close(); continue; }
         checked++;
         await pg.screenshot({ path: path.join(outDir, `paytable-${id}-${W}.png`) });
-        const bad = Object.entries(r).filter(([k, v]) => k !== 'sheet' && !v).map(([k]) => k);
+        const bad = Object.entries(r).filter(([k, v]) => k !== 'sheet' && k !== 'frame' && !v).map(([k]) => k);
+        if (r.frame === false) bad.push('frame');
+        if (r.frame === null) console.log(`note: ${id} at ${W}: no picture in the table, brass frame not checked`);
         if (!r.sheet || bad.length) { failed = true; console.log(`FAIL ${id} at ${W}: sheet=${r.sheet} failing=${bad.join(',') || 'none'}`); }
         else console.log(`ok: ${id} at ${W}: gold band, brass frames and fit`);
         await pg.close();
