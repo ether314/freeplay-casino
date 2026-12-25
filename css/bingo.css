@@ -37,12 +37,15 @@
    Both boxes carry data-isle="solid" in js/games/bingo.js: js/theme.js marks a part once, when it is added, so without it a window that is
    turned between the two layouts would keep the first layout's marks. */
 .bg-stage { width: min(420px, 100%); box-sizing: border-box; display: grid; gap: 6px; justify-items: center; padding: 2px 8px; border: 10px solid transparent; border-image: url('../assets/pieces/bingo-hall.webp') 46 fill stretch; background: #1a0b3a; }
-.bg-stage .gs-hud { align-items: center; }
+.bg-stage .gs-hud { align-items: center; gap: 8px; }
+.game.bingo .bg-stage .gs-stat .label { letter-spacing: 0.04em; }
 .bg-stage .gs-stat:not(.gs-stat-right) { display: flex; align-items: baseline; gap: 8px; }
 .bg-stage .gs-best { line-height: 1.2; }
 .bg-console { width: min(420px, 100%); box-sizing: border-box; display: grid; gap: 6px; justify-items: center; padding: 4px 14px 10px; border-radius: 18px; background: linear-gradient(180deg, #2a1666, #140a3a) #1d0f4a; border: 2px solid rgba(247, 201, 72, 0.55); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45); }
 /* The smallest phones: a thinner frame with no side padding, so the card's squares stay at least 44 px wide at 320 px. */
 @media (max-width: 380px) { .bg-stage { padding: 2px 0; border-width: 6px; } .bg-stage > .gs-hud, .bg-stage > .bg-caller, .bg-stage > .dice-message { width: min(380px, calc(100% - 12px)); } }
+/* Under 360 px the label and the number do not fit one line beside the best score, so the label sits over the number again. */
+@media (max-width: 359px) { .bg-stage .gs-stat:not(.gs-stat-right) { display: grid; gap: 2px; } }
 
 /* The short landscape grids (the same four windows as css/app.css and the rule above): no stage frame or console panel is drawn there. The two
    boxes are dropped from the box tree (display: contents) so their parts keep their grid places, and each part gets its own dark backing. */

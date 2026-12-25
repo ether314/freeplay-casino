@@ -2,7 +2,8 @@
 // buttons sit on one console under it, instead of loose sibling slabs. The stage's backdrop is the rendered lacquer-and-brass picture
 // assets/pieces/bingo-hall.webp, and it must load. The stage, console and backdrop are checked at 390 by 844 px, where Call must also end above
 // the 844 px fold. At 320 by 568 the card's squares must be at least 44 px wide. Turning the window between 390 by 844 and 844 by 390, both
-// ways, must leave the score, the message and the toggle readable (contrast at least 4.5 to their backing). The game's own draw is used.
+// ways, must leave the score, the message and the toggle readable (contrast at least 4.5 to their backing). The game's own draw is used;
+// only the score texts are then overwritten with long values, to see that the score row does not grow.
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/bingo-hall.cjs   (about 20 seconds)
 const http = require('http');
 const fs = require('fs');
@@ -95,6 +96,16 @@ server.listen(0, '127.0.0.1', async () => {
     const first = await page.evaluate(layout);
     if (first.callBottom > 844) failures.push(`Call ends at ${first.callBottom} px, below the 844 px fold`);
     if (first.unreadable.length) failures.push(`unreadable at 390 by 844: ${first.unreadable.join(', ')}`);
+    const rows = await page.evaluate(() => {
+      const hud = document.querySelector('.game.bingo .gs-hud');
+      const before = hud.getBoundingClientRect().height;
+      hud.querySelector('.gs-score').textContent = '75';
+      const [best, wins] = hud.querySelectorAll('.gs-best');
+      best.textContent = 'Quickest bingo 75';
+      wins.textContent = 'Bingos 100';
+      return [before, hud.getBoundingClientRect().height];
+    });
+    if (rows[1] > rows[0] + 1) failures.push(`score row grows from ${rows[0]} to ${rows[1]} px with long scores`);
     const tall = { width: 390, height: 844 };
     const wide = { width: 844, height: 390 };
     for (const [from, to] of [[tall, wide], [wide, tall]]) {
