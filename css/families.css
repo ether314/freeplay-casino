@@ -3,7 +3,14 @@
    ([data-isle]), never on a shared control with a dark band of its own ([data-band]), so the lobby, header, footer, dialogs
    and light controls keep the tokens of css/theme.css. Colour and lettering only: nothing moves, so reduced motion has
    nothing to switch off. Backdrops: tools/assets/family-backdrops.py. tools/playtest/families-check.cjs checks all of this.
-   For a game's own rules: --fam-accent, --fam-soft, --fam-deep, --fam-bg, --fam-rgb, --fam-letter, --fam-backdrop, --fam-tile. */
+   For a game's own rules: --fam-accent, --fam-soft, --fam-deep, --fam-bg, --fam-rgb, --fam-letter, --fam-backdrop, --fam-tile.
+
+   Named exception (owner's delegated decision, 2026-12-25; the check is OWN_CLOTH in tools/playtest/families-check.cjs): the card family's
+   cloth (assets/families/cards/felt.webp, set in css/families/cards.css) lies over a card route's flat felt, .felt:not(.is3d), and replaces
+   that felt's own art. The alternative (b) was a low-alpha soft-light overlay on a layer that uses neither ::before nor ::after; it was not
+   taken, because a pseudo-element layer is not free on the felt (its labels and the shoe use those slots, css/shoeskin.css and
+   css/feltskin.css). Nothing else takes a game's art this way: the 3D Blackjack table, the other families and the lobby keep theirs.
+   The contrast audit (node tools/ui/audit.cjs contrast) covers every card-family route, not only the five named in css/families/cards.css. */
 
 [data-family='cards'] { --fam-accent: #5fd89b; --fam-soft: #c8f5dd; --fam-deep: #1f6b47; --fam-bg: #0b2a1e; --fam-rgb: 95 216 155; --fam-letter: 'Cinzel', 'Trajan Pro', Georgia, serif; --fam-backdrop: url('../assets/family/bg-cards.webp'); }
 [data-family='dice'] { --fam-accent: #ff9084; --fam-soft: #ffd5cc; --fam-deep: #8a2f2b; --fam-bg: #2b0d15; --fam-rgb: 255 144 132; --fam-letter: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; --fam-backdrop: url('../assets/family/bg-dice.webp'); }

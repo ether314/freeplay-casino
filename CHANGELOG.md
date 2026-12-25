@@ -2,6 +2,18 @@
 
 - The PAYS ON A WIN stat label reads PAYS ON ₿1 WIN below 360 px, so it sits on one line at 320 px and keeps the ₿1 stake its figure is for (`tools/ui/stat-label-lines.cjs`, KNOWN_WRAPS now empty). Wider phones keep the full wording, with the stake note.
 
+## Games lane: Dice Race plays one dice effect per race (2026-12-25)
+
+- Dice Race and Dice Race Boost play the dice-cup sound once when a race starts, instead of a tick on each die roll step. It is silent under reduced motion and Turbo (`tools/playtest/game-event-sounds.cjs`).
+
+## Feel lane: coin reveals play a flip, not a tick (2026-12-25)
+
+- Each coin reveal in Coin Pattern, First Tail, Longest Run and Pick a Coin plays one short flip sound as it starts, instead of a tick on every frame. With reduced motion the round plays one flip as it starts, since the coins arrive at once; Turbo plays none (`tools/playtest/game-event-sounds.cjs`).
+
+## Games lane: Dice Roll plays one dice effect per throw (2026-12-25)
+
+- The single-die Dice Roll plays the dice-cup sound once when a throw starts, instead of a tick on each frame of the count. It is silent under reduced motion and Turbo, as the other dice games are (`tools/playtest/game-event-sounds.cjs`).
+
 ## UI lane: Dice Roll PROFIT label reads one line at 320 to 359 px (2026-12-25)
 
 - The PROFIT ON WIN stat label reads PROFIT below 360 px, the same rule as PAYOUT, so both labels sit on one line at 320 px and 341 px. Wider phones keep the full wording (`tools/playtest/dice-stage.cjs`).
@@ -13,6 +25,11 @@
 ## Feel lane: the big-win count-up stays with its screen (2026-12-25)
 
 - Leaving a screen within half a second of a big-win banner no longer plays the count-up ticks on the next screen. A player who stays hears them as before (`tools/playtest/levelup-leave.cjs`).
+
+## Art lane: the card family's table cloth and a chip from 600 px (2026-12-25)
+
+- The card games' flat felts (baccarat, dragon tiger, hi-lo, three card poker and the other card tables) take the card family's rendered cloth, and a gold chip sits in the bottom corner of a table from 600 px wide. Blackjack's 3D table keeps its own art. The cloth is a named exception in `css/families.css` (owner's decision, 2026-12-25).
+- Checked by `node tools/playtest/family-cards-check.cjs` (each picture must load from the stylesheet's path), `node tools/playtest/families-check.cjs`, the smoke test on the card routes and `node tools/ui/audit.cjs contrast` on all 46 card-family routes.
 
 ## Art lane: rendered win-moment pieces for each family (2026-12-25)
 

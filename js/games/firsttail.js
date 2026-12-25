@@ -102,16 +102,15 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < shown; i++) {
+      if (!store.turboOn() && (!reducedMotion() || i === 0)) sfx('flip'); // one flip as each coin's reveal starts; with reduced motion, one for the round
       if (!reducedMotion()) {
         for (let t = 0; t < 3; t++) {
           coins[i].textContent = randInt(2) ? 'H' : 'T';
-          sfx('tick');
           await sleepHere(FLIP_MS / 4, () => !dead);
         }
       }
       coins[i].setAttribute('style', flips[i] ? TAILS : HEADS);
       coins[i].textContent = flips[i] ? 'T' : 'H';
-      sfx('flip');
     }
     for (let i = shown; i < FLIPS; i++) coins[i].textContent = '–';
     if (dead) return;
