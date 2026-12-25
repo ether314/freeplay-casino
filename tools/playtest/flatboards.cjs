@@ -64,16 +64,18 @@ server.listen(0, '127.0.0.1', async () => {
       if (moved) fails.push(`${c.id} ${width}x${height}: ${moved} boxes moved with css/${c.sheet}.css off`);
       // the states that share a cell must each show their own plaque (after the measure, so the DOM edits move nothing checked)
       if (c.id === 'fantan') {
-        const st = await page.evaluate(() => {
+        // the cells have a transition on every property, so a read right after a change can still show the old picture: wait for it
+        const st = await page.evaluate(async () => {
           const cell = document.querySelector('.ftn-num');
-          const bg = () => getComputedStyle(cell).backgroundImage;
+          const settle = () => Promise.all(cell.getAnimations().map((a) => a.finished.catch(() => {})));
+          const bg = async () => { await settle(); return getComputedStyle(cell).backgroundImage; };
           cell.setAttribute('aria-checked', 'false');
           cell.classList.add('hit');
-          const hit = bg();
+          const hit = await bg();
           cell.setAttribute('aria-checked', 'true');
-          const hitChecked = bg();
+          const hitChecked = await bg();
           cell.classList.remove('hit');
-          const checked = bg();
+          const checked = await bg();
           return { hit, hitChecked, checked };
         });
         for (const [name, got, pic] of [['hit', st.hit, 'plaque-rose'], ['hit and checked', st.hitChecked, 'plaque-rose'], ['checked', st.checked, 'plaque-gold']]) {
