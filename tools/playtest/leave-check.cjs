@@ -571,7 +571,9 @@ async function soundCheck(browser, base, id) {
   const sounds = async (leave) => {
     const { ctx, page, errors } = await open(browser, base, id, 1, false);
     try {
-      await page.evaluate(() => { window.__sfxLog = []; });
+      // a round that settles on leaving can unlock an achievement, whose toast chimes on the next screen: the player's quiet-toasts
+      // setting keeps that chime out, so only the deal's own sounds are counted
+      await page.evaluate(async () => { const s = await import('/js/store.js'); s.setSetting('quietToasts', true); window.__sfxLog = []; });
       if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
       await sleep(30);
       const t0 = await page.evaluate(() => performance.now());
