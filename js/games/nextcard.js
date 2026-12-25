@@ -117,7 +117,7 @@ export function mountNext(root, ctx, { table, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(payFor(f, c, table)) : 'No prize';
     const line = `The cards: ${f + 1}, then ${nx + 1}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
