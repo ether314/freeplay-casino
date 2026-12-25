@@ -30,6 +30,13 @@ for (const game of [...DICE_GAMES, 'headsrow']) {
   check(src.includes(game === 'headsrow' ? "sfx('coin')" : "sfx('dice')"), `${game} has no effect of its own for the throw`);
 }
 
+// the single-die Dice game plays one dice-cup effect for its throw, not a tick for each frame of the count; gated for reduced motion and turbo
+{
+  const src = fs.readFileSync(path.join(GAMES, 'dice.js'), 'utf8');
+  check(!src.includes("sfx('tick')"), 'dice.js plays a tick for each frame of the roll');
+  check(src.includes("if (!reducedMotion() && !store.turboOn()) sfx('dice');"), 'dice.js has no dice effect for the throw, gated for reduced motion and turbo');
+}
+
 // the card, tile, ball, roll and pull games give each reveal its own effect, not the button click
 const REVEAL_SOUNDS = { cardpair: 'card', tilematch: 'tick', urndraw: 'chip', rollingdie: 'stop', tugofwar: 'tick' };
 for (const [game, name] of Object.entries(REVEAL_SOUNDS)) {
@@ -119,6 +126,14 @@ server.listen(0, '127.0.0.1', async () => {
         check(count(log, 'dice') === (motion === 'reduce' ? 0 : 1), `${route} (${motion}): a throw logged ${log.join(',')}`);
         await context.close();
       }
+    }
+
+    // the single-die Dice game: one dice effect for the throw and no tick per frame of the count; none with reduced motion
+    for (const motion of ['no-preference', 'reduce']) {
+      const { page, context } = await open('dice', motion);
+      const { log } = await round(page);
+      check(count(log, 'dice') === (motion === 'reduce' ? 0 : 1) && count(log, 'tick') === 0, `dice (${motion}): a throw logged ${log.join(',')}`);
+      await context.close();
     }
 
     // coins: one sound for each that lands; none with reduced motion, where they arrive at once
