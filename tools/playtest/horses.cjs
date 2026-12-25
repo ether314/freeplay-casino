@@ -33,12 +33,23 @@ server.listen(0, '127.0.0.1', async () => {
           h: parseFloat(cs.height),
           bg: cs.backgroundImage,
           raceBottom: race ? race.getBoundingClientRect().bottom : null,
+          trackBottom: track.getBoundingClientRect().bottom,
+          messageBottom: document.querySelector(".dice-message").getBoundingClientRect().bottom,
+          picksTop: document.querySelector(".hr-picks").getBoundingClientRect().top,
+          picksBottom: document.querySelector(".hr-picks").getBoundingClientRect().bottom,
+          laneH: track.querySelector(".hr-lane").getBoundingClientRect().height,
+          laneTop: track.querySelector(".hr-lane").getBoundingClientRect().top,
+          pickH: document.querySelector(".hr-pick").getBoundingClientRect().height,
+          pickRows: new Set([...document.querySelectorAll(".hr-pick")].map((b) => Math.round(b.getBoundingClientRect().top))).size,
+          titleBottom: document.querySelector(".game-head").getBoundingClientRect().bottom,
+          hrScreenTop: document.querySelector(".hr-screen").getBoundingClientRect().top,
         };
       });
       if (!phone.shown) fails.push(`${id}: the grandstand band is hidden on a 390 px phone`);
       if (phone.shown && (phone.h < 32 || phone.h > 40)) fails.push(`${id}: the phone band is ${phone.h} px tall, want 32 to 40`);
       if (phone.shown && !phone.bg.includes('race-stage-phone')) fails.push(`${id}: the phone band is not the race-stage-phone picture`);
       if (phone.raceBottom === null || phone.raceBottom > 844) fails.push(`${id}: the Race button ends at ${phone.raceBottom} px, below the 844 px fold`);
+      out[id + "-phone"] = phone;
       const msgs = [];
       for (let i = 0; i < 12; i++) {
         await page.locator('button', { hasText: /^\s*Clear\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
