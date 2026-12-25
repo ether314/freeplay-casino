@@ -1,0 +1,96 @@
+// The arcade family's playful pieces on the canvas games (js/families.js pieceUrl and familyPicture): on Plinko the pegs are the
+// rendered pellet and the ball the rendered token, on Coin Pusher the coins are the token, on Pachinko the pins are the pellet and
+// the balls the token, and on Gem Breaker the ball is the token (assets/family/arcade-token.webp, arcade-pellet.webp). Checks:
+//   - static: both WebP files exist, js/families.js exports pieceUrl and familyPicture, and the four games import them;
+//   - browser, on each of the four routes at 320, 390 and 1280 px with reduced motion: the game draws the family's picture
+//     (a drawImage call with a loaded arcade-token or arcade-pellet image), and does not draw the picture it replaces
+//     (plk-ball, plk-peg-brass, pk-pin, coin.webp, chrome.webp) on an arcade route.
+// Serves the repo on a free port under the hosted headers. Usage: node tools/playtest/family-arcade-canvas-pieces-check.cjs
+// (needs Playwright with Chromium). The browser part fails if a route draws nothing: a route that draws no pieces proves nothing.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
+const ROUTES = ['plinko', 'coinpusher', 'pachinko', 'gembreaker'];
+const WIDTHS = [320, 390, 1280];
+const TOKEN = 'assets/family/arcade-token.webp';
+const PELLET = 'assets/family/arcade-pellet.webp';
+// the game pictures an arcade route must not draw in place of the family's
+const REPLACED = ['assets/pieces/plk-peg-brass.webp', 'assets/pieces/plk-ball.webp', 'assets/pieces/pk-pin.webp', 'assets/coinpusher/coin.webp', 'assets/balls/chrome.webp'];
+const EXPECT = {
+  plinko: [PELLET, TOKEN],
+  coinpusher: [TOKEN],
+  pachinko: [PELLET, TOKEN],
+  gembreaker: [TOKEN],
+};
+
+const problems = [];
+const fail = (m) => { if (problems.length < 60) problems.push(m); };
+
+// 1. the files and the code
+for (const f of [TOKEN, PELLET]) if (!fs.existsSync(path.join(ROOT, f))) fail(`${f} is missing`);
+const fam = read('js/families.js');
+if (!/export const pieceUrl\b/.test(fam)) fail('js/families.js does not export pieceUrl');
+if (!/export function familyPicture\b/.test(fam)) fail('js/families.js does not export familyPicture');
+const gameFiles = { plinko: 'js/games/plinko.js', coinpusher: 'js/games/coinpusher.js', pachinko: 'js/games/pachinko.js', gembreaker: 'js/games/gembreaker.js' };
+for (const [id, f] of Object.entries(gameFiles)) {
+  if (!/from ['"]\.\.\/families\.js['"]/.test(read(f))) fail(`${f} (${id}) does not import the family pictures from ../families.js`);
+}
+
+const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); return res.end('<!doctype html><title>reset</title>'); }
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { ...HEADERS, 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+// Before the page's scripts run: record the source of every loaded image a canvas draws
+const RECORD = () => {
+  window.__drawn = [];
+  const orig = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (img, ...rest) {
+    if (img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0) {
+      const src = img.getAttribute('src') || '';
+      if (src) window.__drawn.push(src);
+    }
+    return orig.call(this, img, ...rest);
+  };
+};
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' });
+    await page.addInitScript(RECORD);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const route of ROUTES) {
+        try {
+          await page.goto(`${base}reset-wallet`, { waitUntil: 'load' }).catch(() => {});
+          await page.goto(`${base}#/${route}`, { waitUntil: 'load' });
+          await page.waitForTimeout(1500);
+          const drawn = [...new Set(await page.evaluate(() => window.__drawn || []))].map((s) => s.replace(/^.*?(assets\/)/, '$1'));
+          if (!drawn.length) fail(`${route} at ${width}px: the canvas drew no loaded picture`);
+          for (const want of EXPECT[route]) if (!drawn.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family picture ${want} is not drawn`);
+          for (const bad of REPLACED) if (drawn.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn on the arcade route`);
+        } catch (e) {
+          fail(`${route} at ${width}px: ${e.message.split('\n')[0]}`);
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  if (problems.length) {
+    console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
+    process.exit(1);
+  }
+  console.log(`family-arcade-canvas-pieces-check: ok (${ROUTES.join(', ')} at ${WIDTHS.join(', ')} px; the family's token and pellet are drawn)`);
+});
