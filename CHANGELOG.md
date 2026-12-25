@@ -3,6 +3,10 @@
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
 
+## UI lane: Mines' mine-count buttons stay above the bet bar on phones (2026-12-25)
+
+- On a phone up to 900 px tall, the 3, 5 and 10 mines buttons of Mines and Mines Boost are no longer hidden under the bet bar when the page opens. The bet bar is shorter and the line under the title is left out there.
+
 ## Games lane: the reality check waits for a Crash round (2026-12-24)
 
 - In Crash and Crash Boost, a reality check that falls due while the multiplier is climbing now opens when the round ends, so it no longer covers Cash out.

@@ -37,6 +37,7 @@ server.listen(0, '127.0.0.1', async () => {
         await page.waitForTimeout(900);
         for (const state of ['rest', 'live', 'scrolled']) {
           if (state === 'live') await page.click('.game.mines .bet-line .chip, .game.mines .chips .chip').then(() => page.click('.game.mines .bet-line .btn-primary:visible'));
+          if (state === 'live') await page.evaluate(() => window.scrollTo(0, 0));
           if (state === 'scrolled') await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
           await page.waitForTimeout(300);
           const data = await page.evaluate(() => {
@@ -45,7 +46,13 @@ server.listen(0, '127.0.0.1', async () => {
             if (!dock) return { error: 'no bet dock' };
             const top = dock.getBoundingClientRect().top;
             const height = (s) => { const e = game.querySelector(s); return e ? Math.round(e.getBoundingClientRect().height) : 0; };
+            const line = game.querySelector('.bet-line');
+            const controls = [...line.children].filter((e) => e.getBoundingClientRect().width > 2);
+            const middles = controls.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
             return {
+              oneRow: Math.max(...middles) - Math.min(...middles) < 4,
+              overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              small: Math.min(...[...line.querySelectorAll('button')].filter((b) => b.offsetWidth).map((b) => Math.min(b.offsetWidth, b.offsetHeight))),
               sizes: ['.game-head', '.mn-readout', '.mn-grid', '.dice-message', '.dice-modes', '.bj-panel', '.chips', '.bet-line'].map((s) => `${s} ${height(s)}`).join(', '),
               rows: [...game.querySelectorAll('.dice-modes .dice-mode')].map((b) => {
                 const r = b.getBoundingClientRect();
@@ -57,6 +64,9 @@ server.listen(0, '127.0.0.1', async () => {
           const tag = `${vp.width}x${vp.height} ${route} ${state}`;
           if (data.error) { failures.push(`${tag}: ${data.error}`); continue; }
           report.push(`${tag} sizes: ${data.sizes}`);
+          if (data.overflow > 0) failures.push(`${tag}: the page scrolls sideways by ${data.overflow} px`);
+          if (data.small < 44) failures.push(`${tag}: a bet line button is ${data.small} px, under the 44 px tap size`);
+          report.push(`${tag} bet line ${data.oneRow ? 'one row' : 'wrapped'}`);
           if (data.rows.length !== 3) failures.push(`${tag}: expected 3 mine-count buttons, found ${data.rows.length}`);
           for (const r of data.rows) {
             const clear = r.bottom <= r.dockTop && r.hitsButton;
