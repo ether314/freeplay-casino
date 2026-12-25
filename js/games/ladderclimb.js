@@ -1,7 +1,7 @@
 // Ladder Climb: five rails, six levels of rungs (never two side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right
 // is rarest. Return 96.0000%, exact over all 262,144 ladders (tools/simulate-ladderclimb.mjs). Shared with the player-favored Boost (js/games/ladderclimb-boost.js). The player picks Calm or
 // Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -119,18 +119,18 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(ladder, 0, [], -1);
     for (let l = 1; l <= LEVELS; l++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 85);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 85, () => !dead);
       if (dead) return;
       draw(ladder, l, [], -1);
     }
     sfx('card');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const path = pathOf(ladder);
     const walk = [[RX(0), TOP]];
     draw(ladder, LEVELS, walk, -1);
     for (let l = 0; l < LEVELS; l++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 140);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 140, () => !dead);
       if (dead) return;
       walk.push([RX(path[l]), LY(l)]);
       if (path[l + 1] !== path[l]) { walk.push([RX(path[l + 1]), LY(l)]); sfx('click'); }
@@ -138,7 +138,7 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     }
     walk.push([RX(path[LEVELS]), BOTTOM]);
     const end = path[LEVELS];
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 200, () => !dead);
     if (dead) return;
     owed.pay();
     draw(ladder, LEVELS, walk, end);

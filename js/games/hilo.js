@@ -1,7 +1,7 @@
 // High-Low: a card is shown. Call higher or lower for the next card. Ranks run Ace (1) to King (13), drawn with replacement.
 // A tie (same rank) pushes and returns the stake. The payout is set from the exact odds so that every call returns 96%
 // with ties counted in: payout = (0.96 − P(tie)) / P(win).
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -140,11 +140,11 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
       text = `${RANKS[r2 - 1]}. Not this time.`;
     }
     owe(ret); // drawn: leaving while the card turns pays it
-    if (!reducedMotion()) await sleep(PAUSE_MS / 2);
+    if (!reducedMotion()) await sleepHere(PAUSE_MS / 2, () => !dead);
     if (dead) return;
     nextSlot.replaceChildren(cardEl(r2, suit, 'flip-in'));
     sfx('card');
-    if (!reducedMotion()) await sleep(PAUSE_MS / 2);
+    if (!reducedMotion()) await sleepHere(PAUSE_MS / 2, () => !dead);
     if (dead) return;
     owed.pay();
     resultGlow(root, ret, stake);

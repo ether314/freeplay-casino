@@ -1,7 +1,7 @@
 // Code Breaker: a secret code and a guess of three pegs each, four colors (each also a shape and a number), both drawn at random. The guess is scored with black marks (right color,
 // right place) and white marks (right color, wrong place), and the outcome pays: cracking the code (three blacks) is rarest and pays most. Return 96.0000%, exact over all 4,096
 // pairs (tools/simulate-codebreaker.mjs). Shared with the player-favored Boost (js/games/codebreaker-boost.js). The player picks Calm or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -122,7 +122,7 @@ export function mountCode(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const shownGuess = [null, null, null];
     draw([-1, -1, -1], shownGuess, { black: 0, white: 0 });
     for (let i = 0; i < PEGS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 200);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 200, () => !dead);
       if (dead) return;
       shownGuess[i] = guess[i];
       draw([-1, -1, -1], shownGuess, { black: 0, white: 0 });
@@ -130,7 +130,7 @@ export function mountCode(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     }
     const shownSecret = [-1, -1, -1];
     for (let i = 0; i < PEGS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 110 : 300);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 110 : 300, () => !dead);
       if (dead) return;
       shownSecret[i] = secret[i];
       draw(shownSecret, shownGuess, { black: 0, white: 0 });
@@ -140,14 +140,14 @@ export function mountCode(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const marks = { black: 0, white: 0 };
     for (const kind of ['black', 'white']) {
       while (marks[kind] < sc[kind]) {
-        await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 180);
+        await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 180, () => !dead);
         if (dead) return;
         marks[kind]++;
         draw(secret, guess, marks);
         sfx('click');
       }
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const o = outcomeOf(sc);
     owed.pay();
