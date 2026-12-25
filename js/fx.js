@@ -680,10 +680,11 @@ new MutationObserver((records) => {
 // Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
 // chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab.
 // On a game or mini-game screen (.game-head or .mg-head) it shows the compact chip instead: a small coin, level and title,
-// and a short shower. It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
+// and a short shower, under the sticky top bar. A game screen has no chime, so a game's own result effect is never doubled
+// (there is no priority queue for sound). It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
 export function levelReveal(level, title, newTitle, calm = false, nextXp = null) {
   if (document.querySelector('.bw') || (lastBigAt > 0 && performance.now() - lastBigAt < 2500)) return false; // lastBigAt starts at 0: no banner yet
-  // a game or mini-game screen gets the compact chip: a small coin at the header, clear of the bet and HUD controls (it takes no taps)
+  // a game or mini-game screen gets the compact chip: a small coin under the top bar (it takes no taps but its close button)
   const compact = !!document.querySelector('.game-head, .mg-head');
   document.querySelector('.lvl-reveal')?.remove();
   const close = h('button', { class: 'lvl-close', type: 'button', 'aria-label': 'Close', text: '×' });
@@ -707,10 +708,17 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   };
   close.addEventListener('click', dismiss);
   document.addEventListener('keydown', onKey, true);
+  if (compact) {
+    // start under the sticky top bar, not the toast offset (the toast's --toast-top lives on another element)
+    const bar = document.querySelector('.topbar');
+    if (bar) card.style.top = Math.ceil(bar.getBoundingClientRect().bottom) + 8 + 'px';
+  }
   document.body.append(card);
   if (!calm) confetti(compact ? 18 : 48); // a short shower on the compact chip
-  if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
-  lastUnlockChimeAt = performance.now();
+  if (!compact) { // the chime is for the full card; a game screen keeps its own sounds alone
+    if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
+    lastUnlockChimeAt = performance.now();
+  }
   timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
   return true;
 }

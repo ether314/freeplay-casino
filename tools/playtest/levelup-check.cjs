@@ -60,7 +60,7 @@ server.listen(0, '127.0.0.1', async () => {
     report.cases.afterClose = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
     await context.close();
 
-    // game and mini-game screens: the compact chip, one coin, one chime, no full card
+    // game and mini-game screens: the compact chip under the top bar, no chime (a game keeps its own sounds), no full card
     for (const [name, route, width] of [['game320', '#/dice', 320], ['game390', '#/blackjack', 390], ['mini390', '#/whack', 390]]) {
       ({ context, page } = await open(false, route, width));
       report.cases[name] = await grant(page, `levelup-check-${name}`, 25);
@@ -68,7 +68,8 @@ server.listen(0, '127.0.0.1', async () => {
         const r = document.querySelector('.lvl-reveal');
         if (!r) return null;
         const b = r.getBoundingClientRect();
-        return { left: Math.round(b.left), right: Math.round(b.right), top: Math.round(b.top), bottom: Math.round(b.bottom), vw: innerWidth };
+        const t = document.querySelector('.topbar')?.getBoundingClientRect();
+        return { left: Math.round(b.left), right: Math.round(b.right), top: Math.round(b.top), bottom: Math.round(b.bottom), vw: innerWidth, barBottom: t ? Math.round(t.bottom) : null };
       });
       await context.close();
     }
@@ -81,8 +82,9 @@ server.listen(0, '127.0.0.1', async () => {
       && c.quiet.reveals === 0 && c.quiet.chimes === 0
       && c.reduced.reveals === 1 && c.reduced.calm && c.reduced.confetti === 0
       && c.afterClose === 0
-      && ['game320', 'game390', 'mini390'].every((k) => c[k].reveals === 1 && c[k].compact && c[k].chimes === 1 && !c[k].title
-        && c[k].boxes && c[k].boxes.left >= 0 && c[k].boxes.right <= c[k].boxes.vw)
+      && ['game320', 'game390', 'mini390'].every((k) => c[k].reveals === 1 && c[k].compact && c[k].chimes === 0 && !c[k].title
+        && c[k].boxes && c[k].boxes.left >= 0 && c[k].boxes.right <= c[k].boxes.vw
+        && (c[k].boxes.barBottom === null || c[k].boxes.top >= c[k].boxes.barBottom))
       && c.levelTwo.compact === false && c.newTitle.compact === false;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
