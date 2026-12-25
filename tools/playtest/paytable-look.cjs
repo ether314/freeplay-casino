@@ -10,7 +10,22 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'paytable-look-'));
-const ROUTES = ['oddone', 'geartrain', 'balloonpump', 'dicedifference', 'lanternrow', 'compasspick', 'codebreaker', 'dominochain', 'tilematch']; // games whose Paytable is a plain paytable (a sample of the 106)
+const ROUTES = [ // every lobby game whose Paytable is the plain paytable (class "paytable" exactly), 105 of them
+  'balancebeam', 'balloonpump', 'beadstring', 'bitflip', 'bracket', 'bracketpick', 'bridgehands', 'bucketpick', 'cardpair', 'chainreact',
+  'cheapestroute', 'clusterpop', 'codebreaker', 'cointowers', 'colorruns', 'combolock', 'compasspick', 'coupondice', 'cyclecount', 'dartaim',
+  'dialspread', 'dialwindow', 'dicedifference', 'dicehands', 'diceorder', 'dominochain', 'dominolinks', 'elevatorstops', 'evenoddsplit', 'fourdoors',
+  'frogpond', 'gapdice', 'gapfill', 'geartrain', 'gem3d', 'hailstone', 'hatcheck', 'headsrow', 'heapswaps', 'hintshop',
+  'hotcold', 'ladderclimb', 'ladderrungs', 'lanternrow', 'latincheck', 'latticewalk', 'linkup', 'longestclimb', 'lowdrop', 'luckypairs',
+  'magicsquare', 'mailboxmix', 'mapcolors', 'mirrordice', 'mirrormaze', 'mirrorrun', 'multiplierduo', 'nextcard', 'nimheaps', 'oddone',
+  'orbitmatch', 'pairflip', 'pairingdice', 'pairingup', 'pancakesort', 'parkinglot', 'presswin', 'respinwheel', 'ringecho', 'rollingdie',
+  'roombooking', 'ropeknots', 'ropeslides', 'roundrobin', 'rundice', 'scratchsix', 'sealedbid', 'seatingchart', 'secondhigh', 'slidepuzzle',
+  'spreaddice', 'stablematch', 'stacksort', 'subsetsum', 'sumedge', 'switchgrid', 'symmetrygrid', 'tangle', 'threedoors', 'tidepools',
+  'tightrope', 'tileflip', 'tilematch', 'tilespiral', 'towermoves', 'trackpick', 'treasuredig', 'treeheight', 'tugofwar', 'twinwheels',
+  'urndraw', 'vaultrush', 'waterjugs', 'weighingscale', 'zigzag',
+];
+// PT_BATCH=i/n runs the i-th of n equal slices of ROUTES (0-based), to keep each sandbox run under its time limit; unset runs them all
+const [BATCH_I, BATCH_N] = (process.env.PT_BATCH || "0/1").split("/").map(Number);
+const PICKED = ROUTES.slice(Math.ceil(ROUTES.length * BATCH_I / BATCH_N), Math.ceil(ROUTES.length * (BATCH_I + 1) / BATCH_N));
 const SIZES = [[320, 640], [390, 844]];
 const PLAIN = '.modal .paytable[class="paytable"]';
 server.listen(0, '127.0.0.1', async () => {
@@ -23,7 +38,7 @@ server.listen(0, '127.0.0.1', async () => {
     fs.mkdirSync(outDir, { recursive: true });
     for (const [W, H] of SIZES) {
       const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
-      for (const id of ROUTES) {
+      for (const id of PICKED) {
         const pg = await ctx.newPage();
         pg.on('pageerror', (e) => errors.push(String(e.message)));
         await pg.goto(base + '#/' + id, { waitUntil: 'load' });
@@ -60,7 +75,7 @@ server.listen(0, '127.0.0.1', async () => {
     await browser.close();
     server.close();
   }
-  if (!checked) { failed = true; console.log('FAIL: no plain Paytable found on any route'); }
+  if (!checked && PICKED.length) { failed = true; console.log('FAIL: no plain Paytable found on any route'); }
   if (errors.length) { failed = true; console.log('page errors: ' + errors.slice(0, 5).join(' | ')); }
   process.exit(failed ? 1 : 0);
 });
