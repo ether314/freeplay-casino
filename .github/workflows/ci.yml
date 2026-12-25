@@ -63,6 +63,9 @@ jobs:
             node "tools/check-$check.mjs"
           done
 
+      - name: A lost round plays the lose sound, not the click
+        run: node tools/check-click.mjs
+
       - name: Lane tooling tests
         run: |
           node tools/lane/keepalive-test.cjs
