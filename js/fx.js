@@ -4,6 +4,7 @@ import { h, fmt, countUp, reducedMotion } from './ui.js';
 import { sfx, setTrack, onSfx, duckMusicFor } from './audio.js';
 import { subscribe, getSession } from './store.js';
 import { familyOf } from './families.js';
+import { celebrate } from './fx-families.js';
 
 // ---- ambient floating gold dust behind everything ----
 let ambientOn = false;
@@ -385,14 +386,22 @@ subscribe(() => {
     // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
     // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
     if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
-    // a win of three times the stake or more, under ten times, throws a small burst of coins (item 172)
-    if (stake > 0 && ret >= stake * 3 && ret < stake * 10) chipBurst(document.getElementById('main'));
-    if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
+    // the win moment is the route's family's own (js/fx-families.js): small from three times the stake, big from ten, mega from thirty.
+    // A game that showed its own big win just now keeps it, so the family moment is not stacked on top of it.
+    const family = familyOf(location.hash.replace(/^#\//, ''));
+    const tier = stake > 0 && ret >= stake * 3 ? (ret >= stake * 30 ? 'mega' : ret >= stake * 10 ? 'big' : 'small') : null;
+    const bigShown = performance.now() - lastBigAt <= 300;
+    if (family && tier && (tier === 'small' || !bigShown)) celebrate(document.getElementById('main'), family, tier, reducedMotion());
+    // a route with no family keeps the shared chip burst (item 172) and the coin shower below
+    else if (tier === 'small') chipBurst(document.getElementById('main'));
+    if (stake > 0 && ret >= stake * 10 && !bigShown) {
       // thirty times the stake or more is a mega win, the same as the slot machines show
       const mega = ret >= stake * 30;
-      coinShower(mega ? 150 : 80);
-      if (mega) confetti(140);
-      else streamers(70);
+      if (!family) {
+        coinShower(mega ? 150 : 80);
+        if (mega) confetti(140);
+        else streamers(70);
+      }
       winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
