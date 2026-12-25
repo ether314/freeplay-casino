@@ -1,3 +1,9 @@
+## Art lane: a re-rendered big-win ribbon (2026-12-25)
+
+- The big-win ribbon behind MEGA WIN is redrawn as folded silk with bevelled gold trim and folded tails (`tools/assets/win-ribbon.py`), at 640, 1280 and 2240 px. Its density bands are regenerated (`tools/assets/bigwin-ribbon-bands.py`). The old flat art fails the ribbon's `--check` guard (face spread 0.23, the new art 5.9).
+- The gold rule stays clear of the MEGA WIN amount at 320, 390 and 1280 px (`ROUTE=slots node tools/playtest/bigwin-rule.cjs`). That check also passed on the base before this change, so the amount layout is unchanged.
+- Not checked: a real phone or a real GPU, and the ribbon's 2x sharpness (`tools/assets/check-sharpness.cjs` was not run on it).
+
 ## UI lane: a gold trim on every Boost screen (2026-12-25)
 
 - Every Boost game screen has a gold rule under its heading and a gold edge on its bet panel. Base screens are unchanged, and no box moves.
