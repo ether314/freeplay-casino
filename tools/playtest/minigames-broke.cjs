@@ -1,7 +1,7 @@
 // Free mini-games with a purse under ₿1.00 (casino empty-purse handling, 2026-12-25). The nine mini-games stake nothing, so a purse under
 // MIN_BET must not stop their Start button: the 'broke' lock is not shown. A break the player asked for still closes them, with the
-// 'You are on a break' dialog. For each game this check opens a fresh browser profile and presses Start twice: once with ₿50.00 (no
-// dialog may show) and once during a break set through the page's storage event (the break dialog must show).
+// 'You are on a break' dialog. For each game this check opens a fresh browser profile and presses Start twice: once with a purse of ₿0.50 (50 cents,
+// under MIN_BET; no dialog may show, and the round must start) and once during a break set through the page's storage event (the break dialog must show).
 //
 // Usage: node tools/playtest/minigames-broke.cjs     (any working directory; needs Playwright with Chromium; about a minute)
 // Exit 0 when every game holds both checks, 1 otherwise.
@@ -54,15 +54,21 @@ server.listen(0, '127.0.0.1', async () => {
   let failed = 0;
   try {
     for (const id of GAMES) {
-      // A purse under ₿1.00 must not block Start: no broke dialog may open.
+      // A purse of 50 cents (balance 50 in the store's cents, under MIN_BET 100) must not block Start: no broke dialog may open
+      // and the round must start, so the start overlay hides.
       const low = await openGame(browser, base, id, { balance: 50 });
       try {
         await low.page.getByRole('button', { name: 'Start', exact: true }).first().click({ timeout: 8000 });
         await low.page.waitForTimeout(800);
         const broke = await dialogShown(low.page, 'Out of crypto tokens');
         if (broke) throw new Error('the broke dialog opened on Start');
+        const started = await low.page.waitForFunction(() => {
+          const o = document.querySelector('.mg-overlay');
+          return !!o && o.hidden;
+        }, null, { timeout: 6000 }).then(() => true, () => false);
+        if (!started) throw new Error('the round did not start: the start overlay is still open');
         if (low.errors.length) throw new Error(`page errors: ${low.errors.slice(0, 2).join('; ')}`);
-        console.log(`ok   ${id}: no broke dialog on Start with ₿50.00`);
+        console.log(`ok   ${id}: round starts on Start with a ₿0.50 purse, no broke dialog`);
       } catch (e) {
         failed += 1;
         console.log(`FAIL ${id} (low purse): ${e.message}`);

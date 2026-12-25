@@ -40,7 +40,7 @@ const REASON = {
   dialog: 'Stopped because a dialog opened',
   hidden: 'Stopped because you left the tab',
   off: 'Turbo and Auto spins were switched off',
-  break: 'Stopped because a break started',
+  break: 'Stopped because you are on a break',
   blocked: 'Could not start the next spin',
 };
 
