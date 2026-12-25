@@ -34,7 +34,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 let chromium;
-try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+({ chromium } = require('playwright'));
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const SOFT = 0.9;

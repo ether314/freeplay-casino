@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 let chromium;
-try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+({ chromium } = require('playwright'));
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const mode = process.argv[2];

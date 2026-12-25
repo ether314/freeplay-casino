@@ -40,7 +40,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
   const owed = owedRound(); // what a live round still owes (js/games/owed.js)
   let bet = 500;
   let mines = 3;
-  let game = null; // { stake, mines: Set, picked: Set, over: bool }
+  let game = null; // { stake, mines: Set, picked: Set, over: bool, busted: bool }
   const offSpace = onSpace(() => (game && !game.over ? cashOut() : start()));
 
   const tiles = [];
@@ -94,7 +94,14 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     const k = game ? game.picked.size : 0;
     const m = game ? multAfter(k, mines, rtp) : 1;
     multEl.textContent = times(m);
-    profitEl.textContent = '+' + fmt(Math.round((game ? game.stake : bet) * m) - (game ? game.stake : bet));
+    // a round that ended on a mine shows the stake lost (until the next round starts), not the pre-mine profit
+    const lost = !!game && game.busted === true;
+    const stake = game ? game.stake : bet;
+    const net = lost ? -stake : Math.round(stake * m) - stake;
+    profitEl.textContent = (net < 0 ? '−' : '+') + fmt(Math.abs(net));
+    profitEl.classList.toggle('lose', lost); // test hook; the colour is set below, not in css/mines.css or css/dice.css
+    // dark red, 6.4:1 on the light page (WCAG AA); the pink used for dice messages is 1.9:1 here
+    profitEl.style.color = lost ? '#b3261e' : '';
     tiles.forEach((t, i) => {
       t.disabled = !live || (game && game.picked.has(i));
     });
@@ -116,7 +123,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
-    game = { stake: bet, mines: placeMines(mines), picked: new Set(), over: false, mineCount: mines };
+    game = { stake: bet, mines: placeMines(mines), picked: new Set(), over: false, busted: false, mineCount: mines };
     owe(bet);
     tiles.forEach((t) => {
       t.className = 'mn-cell';
@@ -131,6 +138,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     if (!game || game.over || game.picked.has(i)) return;
     if (game.mines.has(i)) {
       game.over = true;
+      game.busted = true;
       sfx('bust');
       tiles[i].classList.add('boom');
       tiles[i].setAttribute('aria-label', (tiles[i].getAttribute('aria-label') || 'Cell ' + (i + 1)) + ', mine'); // UI-V116-1 (cross-lane change for the games lane): the bust tile says it is a mine

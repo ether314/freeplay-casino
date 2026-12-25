@@ -1,7 +1,7 @@
 // "Vault Rush": 5x3, 10 lines, wild crown, plus bonus coins. 6+ coins start Hold & Win:
 // coins lock, 3 respins, every new coin resets the respins, fill all 15 cells for the GRAND.
 // Math lives in holdwin-math.js (exact, see tools/simulate-holdwin.mjs).
-import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast, sleep } from '../ui.js';
+import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast, sleepHere } from '../ui.js';
 import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -91,7 +91,7 @@ export function mount(root, ctx) {
 
   /** Plays a drawn feature on the board. Returns { total, grand }, or null if the player left (it is paid already). */
   async function playBonus({ start, result }, bet) {
-    const wait = (ms) => sleep(ms).then(() => alive);
+    const wait = (ms) => sleepHere(ms, () => alive).then(() => alive);
     cellEls.forEach((c) => {
       c.className = 'hw-cell';
       c.replaceChildren();
@@ -197,7 +197,7 @@ export function mount(root, ctx) {
       kit.winLines.textContent = `${coins.length} bonus coins! Hold & Win starts…`;
       spinBtn.textContent = 'BONUS';
       sfx('bonus');
-      await sleep(1500);
+      await sleepHere(1500, () => alive);
       if (!alive) return { spun: false };
       const bonus = await playBonus(drawn, bet);
       if (!bonus) return { spun: false };

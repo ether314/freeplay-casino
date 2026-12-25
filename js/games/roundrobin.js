@@ -1,7 +1,7 @@
 // Round Robin: five players meet every other player once, ten matches, each won by either player with equal chance. The table is judged by the best score and how many
 // players share it: a lone champion, a lone leader, ties, or everyone level on 2-2. Return 96.0000%, exact over all 1,024 sets of results (tools/simulate-roundrobin.mjs).
 // Shared with the player-favored Boost (js/games/roundrobin-boost.js). The player picks Calm or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -125,13 +125,13 @@ export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw([]);
     for (let i = 0; i < MATCHES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 230, () => !dead);
       if (dead) return;
       counter.textContent = `Matches: ${i + 1} of ${MATCHES}`;
       draw(winners.slice(0, i + 1));
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const wins = winsOf(bits);
     const leaders = leadersOf(wins);

@@ -2,7 +2,7 @@
 // The default IDS covers every Draw route, including Ace Hunt and Top Card and their boosts. Usage: node tools/playtest/draw-flow.cjs,
 // or IDS=suithunt,aceorking node tools/playtest/draw-flow.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = '/home/user/freeplay-casino';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer((req, res) => {

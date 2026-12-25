@@ -1,6 +1,6 @@
 // Just One Big: roll two dice. Exactly one showing 5 or 6 pays 1.16:1; anything else loses. Return 96%, exact over all 36 rolls
 // (tools/simulate-justonebig.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountJustOneBig(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => roll());
 
   const diceEls = [0, 1].map(() => h('div', { class: 'ck-die', text: FACES[0] }));
@@ -77,10 +78,11 @@ export function mountJustOneBig(root, ctx, { pay, title, subtitle, note }) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
+    if (dead) return;
     owed.pay();
     const label = `${faces[0]} · ${faces[1]}`;
     if (!won) {
@@ -115,6 +117,7 @@ export function mountJustOneBig(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

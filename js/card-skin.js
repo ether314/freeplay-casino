@@ -61,6 +61,8 @@ const STAGES = [
   ['.kn-screen', 'css/kenoblowerskin.css'], // the ball blower beside the Keno board on a wide screen (css/kenoblowerskin.css)
   ['.bg-card', 'css/bingocageskin.css'], // the brass bingo cage beside the card on a wide screen (css/bingocageskin.css)
   ['.br-bar, .elv-rider, .wjg-pill, .bf-pill, .sg2-move, .cr-band, .gt-band, .hs-band, .mc-band, .mm-band, .rb-band, .tp-band, .sbx-pay, .yht-pay', 'css/lampskin.css'], // the box that has just paid, lit like a lamp (css/lampskin.css)
+  ['.yht-pay', 'css/betplaqueskin.css'], // Yacht's unlit pay row as lacquer-and-brass plaques (css/betplaqueskin.css); a lit .hit box keeps css/lampskin.css
+  ['.modal .paytable[class="paytable"]', 'css/paytable.css'], // the plain Paytable dialog as a gold-banded prize card (css/paytable.css)
   ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)
   ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt, .hl-row', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
@@ -75,7 +77,8 @@ const STAGES = [
   ['.mg, .arcade-stars', 'css/starskin.css'], // the arcade's stars, struck in gold and pewter (css/starskin.css)
   ['.tf-board, .scx-board, .tdg-board, .sp-board, .bf-grid, .lwk-cell', 'css/tileartskin.css'], // rendered pieces on six tile games (css/tileartskin.css)
   ['.cp-board, .pfl-board, .crx-tile, .mr-tile, .dml-end', 'css/shapegemskin.css'], // cut stones for the shape pieces of five tile games (css/shapegemskin.css)
-  ['.dm-row, .md-row, .dice-track', 'css/plaqueskin.css'], // ivory dominoes, casino plaques, Dice Roll's brass rail (css/plaqueskin.css)
+  ['.dm-row, .md-row, .dice-track, .dml-row', 'css/plaqueskin.css'], // ivory dominoes, casino plaques, Dice Roll's brass rail, Domino Links' dominoes (css/plaqueskin.css)
+  ['.ftn-board, .ftn-kinds, .anb-picks', 'css/betboardskin.css'], // Fan-Tan's number board and bets, Andar Bahar's picks: felt in walnut, lacquer plaques (css/betboardskin.css)
   ['.game, .mg, .pg-page, .pg-strip, .claim, .toast', 'css/toast-art.css'], // the pictures on reward pop-ups, fetched before any round
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)

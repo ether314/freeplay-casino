@@ -1,6 +1,6 @@
 // Triple Heads: three coins are flipped. Three heads pays 6.68:1; anything else loses. Return 96%, exact over all eight outcomes
 // (tools/simulate-tripleheads.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -27,6 +27,7 @@ export function mountTripleHeads(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => flip());
 
@@ -77,7 +78,7 @@ export function mountTripleHeads(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(FLIP_MS);
+    if (!reducedMotion()) await sleepHere(FLIP_MS, () => !dead);
     owed.pay();
     const label = results.map((r) => (r ? 'H' : 'T')).join(' ');
     if (!won) {
@@ -114,6 +115,7 @@ export function mountTripleHeads(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

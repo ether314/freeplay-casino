@@ -25,6 +25,13 @@ export function mount(root, ctx) {
 }
 
 /** Shared by Chuck-a-luck (96%) and its player-favored variant: the same dice and matches, with the pays from `profit`. */
+// the name 'Chuck-a-luck' is one unbreakable run (css .game-head .nobr), so its plain hyphens stay in the text and the title
+// breaks only at the space before 'Boost' (at 320 px it used to break as 'Chuck-a-' and 'luck Boost')
+function titleNodes(title) {
+  const sp = title.indexOf(' ');
+  if (sp < 0) return [h('span', { class: 'nobr', text: title })];
+  return [h('span', { class: 'nobr', text: title.slice(0, sp) }), title.slice(sp)];
+}
 export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   const { store } = ctx;
   let bet = 500;
@@ -126,7 +133,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
     h(
       'section',
       { class: 'game chuck' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', {}, ...titleNodes(title)), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'ck-picks' }, h('span', { class: 'label', text: 'YOUR NUMBER' }), pickBtns),
       payRow,

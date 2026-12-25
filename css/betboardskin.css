@@ -1,0 +1,29 @@
+/* Fan-Tan's number board and kinds of bet, and Andar Bahar's bet picks (css/fantan.css, css/andarbahar.css): a felt layout in a walnut frame, each bet a
+   lacquered plaque from assets/pieces (the renders css/plaqueskin.css uses). The frame is an inset shadow, so no box moves. The role colors stay: W green,
+   P blue, L grey (the border rings), the hit number rose with a gold glow, the checked bet gold with a ring. Markup, odds and handlers are unchanged.
+   Loaded by js/card-skin.js when one of these boards appears. */
+@media (forced-colors: none) {
+  html body :is(.ftn-board, .ftn-kinds, .anb-picks) {
+    background: radial-gradient(ellipse at 50% 30%, #2f7a52, #1d4d36 70%, #133124);
+    border-color: #6b4423;
+    box-shadow: inset 0 0 0 3px #6b4423, inset 0 0 0 4px #c8942c, inset 0 0 16px rgba(0, 0, 0, 0.4);
+  }
+  html body :is(.ftn-num, .ftn-kind, .anb-bet) {
+    background: url(../assets/pieces/plaque-ivory.webp) center / 100% 100% no-repeat;
+    border-color: #6b4423;
+    color: #241a4a;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  }
+  html body .ftn-num[data-role='W'] { background: url(../assets/pieces/plaque-ivory.webp) center / 100% 100% no-repeat; border-color: #3f9e5c; color: #14532b; }
+  html body .ftn-num[data-role='P'] { background: url(../assets/pieces/plaque-silver.webp) center / 100% 100% no-repeat; border-color: #6f8fd8; color: #1d3a85; }
+  html body .ftn-num[data-role='L'] { background: url(../assets/pieces/plaque-pewter.webp) center / 100% 100% no-repeat; border-color: #8a8070; color: #2c2438; }
+  html body .ftn-num.hit { background: url(../assets/pieces/plaque-rose.webp) center / 100% 100% no-repeat; border-color: #c8901a; color: #241a4a; box-shadow: 0 0 10px rgba(255, 212, 71, 0.9); }
+  html body .anb-bet[data-bet='andar'] { border-color: #e59aa2; }
+  html body .anb-bet[data-bet='bahar'] { border-color: #9ab4ee; }
+  html body :is(.ftn-num, .ftn-kind, .anb-bet)[aria-checked='true'] {
+    background: url(../assets/pieces/plaque-gold.webp) center / 100% 100% no-repeat; border-color: #c8901a; color: #241a4a;
+    box-shadow: 0 0 0 3px #c8901a, 0 4px 12px rgba(200, 144, 26, 0.45);
+  }
+  html body .ftn-num.hit[aria-checked='true'] { background: url(../assets/pieces/plaque-rose.webp) center / 100% 100% no-repeat; box-shadow: 0 0 0 3px #c8901a, 0 0 12px rgba(255, 212, 71, 0.9); }
+  html body :is(.ftn-num, .ftn-kind, .anb-bet):disabled { opacity: 0.8; }
+}

@@ -1,7 +1,7 @@
 // Tightrope: a marker starts in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step right for heads and one left for tails. Reaching either end drops it
 // off and stops the walk; it can only fall on an odd step (3 to 13). The step it falls on, or staying on all 14, pays. Return 96.0000%, exact over all 16,384 flip lists
 // (tools/simulate-tightrope.mjs). Shared with the player-favored Boost (js/games/tightrope-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -102,14 +102,14 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const taken = w.path.length - 1;
     for (let i = 1; i <= taken; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 260);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 260, () => !dead);
       if (dead) return;
       steps.append(h('span', { class: 'trp-step ' + (flips[i - 1] ? 'r' : 'l'), 'data-step': flips[i - 1] ? 'R' : 'L', text: flips[i - 1] ? '→' : '←' }));
       placeMarker(w.path[i], Math.abs(w.path[i]) === EDGE);
       counter.textContent = `Step: ${i}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
