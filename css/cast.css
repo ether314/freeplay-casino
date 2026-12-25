@@ -1,6 +1,7 @@
 /* The host beside a table (js/seats.js). Light white and gold like the page around it; it hangs on <body> in the margin,
-   so no rule here may move a game's own parts. It takes no pointer: whatever is under it still works. */
-.cast-seat { position: absolute; top: 0; left: 0; z-index: 5; margin: 0; pointer-events: none; user-select: none; text-align: center; }
+   so no rule here may move a game's own parts. It takes no pointer: whatever is under it still works. It paints under
+   #app (z-index 1), so that the sticky header passes over it as the page scrolls. */
+.cast-seat { position: absolute; top: 0; left: 0; z-index: 0; margin: 0; pointer-events: none; user-select: none; text-align: center; }
 .cast-seat-window {
   position: relative;
   aspect-ratio: 232 / 254;

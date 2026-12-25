@@ -3,6 +3,7 @@
 //     all eight dealers and hosts are seated somewhere, and at most one in fifty pairs of neighbouring lobby tiles shares one;
 //   - at 1440 and 1280 px, on a route of each family: the host is shown with a loaded picture, inside the window, over no control
 //     and no part of the game's screen, and no control moved to make room;
+//   - on those screens, scrolled in steps to the bottom, the host is never painted over a control of the sticky header;
 //   - a won round shows the win pose, a lost one the lose pose, a push neither, and each goes back to rest;
 //   - with two Plinko balls in flight each landing is judged by its own ball, and balls paid on leaving reach no later table;
 //   - the win pose moves only when motion is allowed;
@@ -96,6 +97,37 @@ async function movesControls(page) {
   return true;
 }
 
+// In the page: scrolls in steps to the bottom and reports how often a header control and the host shared a spot, and which
+// of those controls the host was painted over. The card takes no pointer, so it is given one while elementFromPoint looks.
+async function underHeader() {
+  const card = document.querySelector('.cast-seat');
+  const style = document.head.appendChild(document.createElement('style'));
+  style.textContent = '.cast-seat, .cast-seat * { pointer-events: auto !important }';
+  const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+  const max = document.documentElement.scrollHeight - innerHeight;
+  let met = 0;
+  const over = new Set();
+  for (let y = 0; ; y = Math.min(y + 20, max)) {
+    scrollTo({ top: y, behavior: 'instant' });
+    await frame();
+    const c = card.getBoundingClientRect();
+    for (const el of document.querySelectorAll('.topbar button, .topbar a[href], .topbar input, .topbar select, .topbar [role="button"], .topbar .pill')) {
+      const r = el.getBoundingClientRect();
+      const left = Math.max(r.left, c.left);
+      const right = Math.min(r.right, c.right);
+      const top = Math.max(r.top, c.top);
+      const bottom = Math.min(r.bottom, c.bottom);
+      if (right - left <= 2 || bottom - top <= 2) continue;
+      met++;
+      if (card.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2))) over.add(el.textContent.trim() || el.className);
+    }
+    if (y >= max) break;
+  }
+  style.remove();
+  scrollTo({ top: 0, behavior: 'instant' });
+  return { met, over: [...over] };
+}
+
 // js/seats.js places and poses the host on timers, which a busy machine runs many seconds late: wait for what is expected
 // rather than a fixed time. When it never comes, the check after the wait says what was there instead.
 const posed = (page, want) => page.waitForFunction((pose) => document.querySelector('.cast-seat')?.dataset.pose === pose, want,
@@ -125,6 +157,7 @@ async function open(page, base, id) {
   let routes = (process.env.SEATS_GAMES || DEFAULT).split(',').filter(Boolean);
   const shown = [];
   const hidden = [];
+  let met = 0; // times the scrolled host and a header control shared a spot
 
   for (const [width, height] of [[1440, 900], [1280, 800]]) {
     const page = await newPage(width, height);
@@ -149,10 +182,15 @@ async function open(page, base, id) {
       if (seat.left < 0 || seat.right > seat.page) fail(`${at}: the host leaves the window (${seat.left} to ${seat.right} of ${seat.page})`);
       if (seat.pointer !== 'none') fail(`${at}: the host takes the pointer`);
       if (await movesControls(page)) fail(`${at}: the host moved a control`);
+      const header = await page.evaluate(underHeader);
+      met += header.met;
+      if (header.over.length) fail(`${at}: scrolled, the host is painted over the header's ${header.over.join(', ')}`);
     }
     await page.close();
   }
   if (!process.env.SEATS_GAMES && hidden.length) fail(`no host where there is room: ${hidden.join(' ')}`);
+  if (!process.env.SEATS_GAMES && !process.env.SEATS_SHARD && !met) fail('scrolling never brought the host and a header control together');
+  console.log(`header: the host and a header control shared a spot ${met} times while scrolling`);
   console.log(`desktop: a host on ${shown.length} screens, no room on ${hidden.length}${hidden.length ? `: ${hidden.slice(0, 40).join(' ')}` : ''}`);
 
   // the reaction, through the store every game settles its rounds with
