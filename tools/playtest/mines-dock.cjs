@@ -1,7 +1,8 @@
 // Checks the Mines mine-count buttons (the three .dice-mode buttons: 3, 5 and 10 mines) sit wholly above the sticky bet dock at rest,
 // at phone sizes 390 by 844, 390 by 740 and 360 by 800, on both #/mines and #/minesboost. A button is judged clear when its bottom edge is
 // above the dock's top edge and elementFromPoint at its centre returns the button itself (not the dock or another layer). After a scroll to
-// the end of the page each button must be clear too. Both states of the dock are checked: before a round (Start) and during one (Cash out).
+// the end of the page each button must be clear too. The dock is checked before a round (Start), with
+// a large stake, and during a round (Cash out).
 // Serves the repo on a free port for the run only. Exits 1 on any covered button.
 // Usage: node tools/playtest/mines-dock.cjs   (about 20 seconds)
 const http = require('http');
@@ -35,7 +36,11 @@ server.listen(0, '127.0.0.1', async () => {
         page.on('pageerror', (e) => errors.push(`${vp.width}x${vp.height} ${route}: ${e.message}`));
         await page.goto(base + route, { waitUntil: 'load' });
         await page.waitForTimeout(900);
-        for (const state of ['rest', 'live', 'scrolled']) {
+        for (const state of ['rest', 'big stake', 'live', 'scrolled']) {
+          if (state === 'big stake') {
+            for (let i = 0; i < 8; i++) await page.click('.game.mines .chips .chip:last-child');
+            await page.evaluate(() => window.scrollTo(0, 0));
+          }
           if (state === 'live') await page.click('.game.mines .bet-line .chip, .game.mines .chips .chip').then(() => page.click('.game.mines .bet-line .btn-primary:visible'));
           if (state === 'live') await page.evaluate(() => window.scrollTo(0, 0));
           if (state === 'scrolled') await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -50,6 +55,7 @@ server.listen(0, '127.0.0.1', async () => {
             const controls = [...line.children].filter((e) => e.getBoundingClientRect().width > 2);
             const middles = controls.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
             return {
+              stake: game.querySelector('.bet-amount').textContent,
               oneRow: Math.max(...middles) - Math.min(...middles) < 4,
               overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
               small: Math.min(...[...line.querySelectorAll('button')].filter((b) => b.offsetWidth).map((b) => Math.min(b.offsetWidth, b.offsetHeight))),
@@ -63,7 +69,7 @@ server.listen(0, '127.0.0.1', async () => {
           });
           const tag = `${vp.width}x${vp.height} ${route} ${state}`;
           if (data.error) { failures.push(`${tag}: ${data.error}`); continue; }
-          report.push(`${tag} sizes: ${data.sizes}`);
+          report.push(`${tag} sizes: ${data.sizes}, stake ${data.stake}`);
           if (data.overflow > 0) failures.push(`${tag}: the page scrolls sideways by ${data.overflow} px`);
           if (data.small < 44) failures.push(`${tag}: a bet line button is ${data.small} px, under the 44 px tap size`);
           report.push(`${tag} bet line ${data.oneRow ? 'one row' : 'wrapped'}`);

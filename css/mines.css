@@ -35,4 +35,6 @@
   body .game.mines .dice-bet-tools { gap: 4px; }
   body .game.mines .dice-bet-tools .btn { min-width: 44px; min-height: 44px; padding: 8px 6px; }
   body .game.mines .bet-line > .btn-primary { min-height: 48px; padding: 8px 10px; font-size: 18px; }
+  /* during a round the stake tools are disabled, and the wider "Cash out" would wrap the line: they are left out until the round ends */
+  body .game.mines:has(.mn-grid.live) .dice-bet-tools { display: none; }
 }
