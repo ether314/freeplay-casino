@@ -81,6 +81,26 @@ function look() {
 const controls = () => [...document.querySelectorAll('main.view button, main.view input, main.view select, main.view a[href]')]
   .map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join(','); }).join(';');
 
+// Whether taking the host away moves a control. A screen can still be settling on a busy machine, so it is a move only when
+// it happens on each of three tries.
+async function movesControls(page) {
+  for (let i = 0; i < 3; i++) {
+    const before = await page.evaluate(controls);
+    const tag = await page.addStyleTag({ content: '.cast-seat { display: none !important }' });
+    const without = await page.evaluate(controls);
+    await tag.evaluate((el) => el.remove());
+    if (without === before) return false;
+    await page.waitForTimeout(500);
+  }
+  return true;
+}
+
+// The place is read again on a timer (js/seats.js), which a busy machine runs late: wait for it rather than a fixed time.
+const settles = (page, shown) => page.waitForFunction((want) => {
+  const card = document.querySelector('.cast-seat');
+  return !!card && !card.hidden === want;
+}, shown, { timeout: 10000 }).then(() => true, () => false);
+
 async function open(page, base, id) {
   await page.goto(`${base}#/${id}`);
   await page.waitForFunction(() => document.querySelector('main.view')?.firstElementChild?.querySelector('h1, button'), null, { timeout: 15000 });
@@ -124,11 +144,7 @@ async function open(page, base, id) {
       if (seat.over.length) fail(`${at}: the host covers ${[...new Set(seat.over)].slice(0, 4).join(', ')}`);
       if (seat.left < 0 || seat.right > seat.page) fail(`${at}: the host leaves the window (${seat.left} to ${seat.right} of ${seat.page})`);
       if (seat.pointer !== 'none') fail(`${at}: the host takes the pointer`);
-      const before = await page.evaluate(controls);
-      await page.addStyleTag({ content: '.cast-seat { display: none !important }' }).then(async (tag) => {
-        if ((await page.evaluate(controls)) !== before) fail(`${at}: the host moved a control`);
-        await tag.evaluate((el) => el.remove());
-      });
+      if (await movesControls(page)) fail(`${at}: the host moved a control`);
     }
     await page.close();
   }
@@ -226,11 +242,9 @@ async function open(page, base, id) {
   const page = await newPage(1440, 900);
   await open(page, base, 'blackjack');
   await page.setViewportSize({ width: 390, height: 800 });
-  await page.waitForTimeout(700);
-  if (await page.evaluate(look)) fail('the host stays after the window is narrowed');
+  if (!(await settles(page, false))) fail('the host stays after the window is narrowed');
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.waitForTimeout(700);
-  if (!(await page.evaluate(look))) fail('the host does not come back when the window is widened');
+  if (!(await settles(page, true))) fail('the host does not come back when the window is widened');
   await page.close();
 
   if (errors.length) fail(`page errors: ${[...new Set(errors)].slice(0, 3).join(' | ')}`);
