@@ -22,8 +22,10 @@ const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
 // A family listed here must still have its cloth under the path given; any other family's cloth is assets/family/bg-<family>.webp.
 const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp' };
 // The second exception: the wheels family's brass stand, a picture layered under the Lucky Wheel's stage panel (css/families/wheels.css).
-// Allowed only on that panel (`part`), only while the family is on, and only as one more layer: the art the game drew must be the same
-// once the stand is taken out of the list. Any other part that gains a picture is still a change of the game's art.
+// Allowed only on that panel (`part`), only while the family is on, and only as one more url() in the list: the pictures the game drew
+// must be the same once the stand is taken out of the list. Only the url() pictures are compared here; the panel's gradients,
+// background-size and background-position are not, and css/families/wheels.css keeps them by review. Any other part that gains a picture
+// is still a change of the game's art.
 const OWN_STAGE = { wheels: { part: '.wheel-game .wheel-screen', picture: 'families/wheels/stand.webp' } };
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 

@@ -6,8 +6,8 @@
 
 [data-family='wheels'] { --fam-backdrop: url('../../assets/families/wheels/backdrop.webp'); }
 
-/* the stand: a brass dish under the wheel, painted as the bottom layer (the stage picture covers the panel, so it sits on top of it, below
-   the vignette and the warm sheen, and the message line is drawn over it) */
+/* the stand: a brass dish under the wheel. It is listed first in the stage panel's background-image, so it is the top picture: it paints
+   over the vignette and the warm sheen. The stage picture, listed last, is the bottom layer under all of them. */
 main.view[data-family='wheels'] .wheel-game .wheel-screen {
   background-image:
     url('../../assets/families/wheels/stand.webp'),
