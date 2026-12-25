@@ -5,7 +5,11 @@
 //   fixed        the same roll with one sfx('dice') for the throw, gated for reduced motion and turbo: the checker must exit 0
 //   cue          a single sfx('tick') outside any loop in a flip game: the checker must exit 0
 //   for-of       a tick in a for-of over events in a game with a coin effect (a collision cue): the checker must exit 0
-//   comment      a tick loop that is only named in a comment: the checker must exit 0
+//   comment      a tick loop that is only named in a line comment: the checker must exit 0
+//   block        a tick loop inside a block comment: the checker must exit 0
+//   closed       a loop that closed above a single tick cue, in a game with a dice effect: the checker must exit 0
+//   braceless    a counted for loop whose body is a tick with no braces: the checker must report it and exit 1
+//   listed       rollflip.js is in the baseline with one tick: two ticks must exit 1, one tick must exit 0
 //   no-effect    a counted loop that plays sfx('tick') in a game with no dice, coin or flip effect: the checker must exit 0
 // The fixtures live in the OS temp directory and are removed afterwards; the repo is not touched.
 // Usage: node tools/check-roll-flip-tick-selftest.mjs   (exit 1 when any case fails)
@@ -66,6 +70,41 @@ const cases = [
     name: 'a counted tick loop with no roll or flip effect',
     file: 'noeffect.js',
     body: `${head}    for (let t = 0; t < 5; t++) {\n      sfx('tick');\n      await sleepHere(100, () => !dead);\n    }\n  },\n};\n`,
+    expect: null,
+    exit: 0,
+  },
+  {
+    name: 'a tick loop inside a block comment',
+    file: 'blockcomment.js',
+    body: `${head}    /* for (let t = 0; t < 2; t++) {\n      sfx('tick');\n    } */\n    sfx('dice');\n  },\n};\n`,
+    expect: null,
+    exit: 0,
+  },
+  {
+    name: 'a single tick cue after a loop that closed above it',
+    file: 'closedloop.js',
+    body: `${head}    for (let i = 0; i < 3; i++) {\n      die.textContent = String(i);\n    }\n    sfx('tick');\n    sfx('dice');\n  },\n};\n`,
+    expect: null,
+    exit: 0,
+  },
+  {
+    name: 'a braceless counted loop whose body is a tick',
+    file: 'braceless.js',
+    body: `${head}    for (let t = 0; t < 3; t++) sfx('tick');\n    sfx('dice');\n  },\n};\n`,
+    expect: 'js/games/braceless.js:4: roll-or-flip-tick:',
+    exit: 1,
+  },
+  {
+    name: 'a listed game that gains a second offending tick',
+    file: 'rollflip.js',
+    body: `${head}    for (let t = 0; t < 2; t++) {\n      sfx('tick');\n    }\n    for (let u = 0; u < 2; u++) {\n      sfx('tick');\n    }\n    sfx('dice');\n  },\n};\n`,
+    expect: 'js/games/rollflip.js:',
+    exit: 1,
+  },
+  {
+    name: 'a listed game at its baseline allowance',
+    file: 'rollflip.js',
+    body: `${head}    for (let t = 0; t < 2; t++) {\n      sfx('tick');\n    }\n    sfx('dice');\n  },\n};\n`,
     expect: null,
     exit: 0,
   },

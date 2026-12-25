@@ -1,14 +1,14 @@
 {
-  "roll-or-flip-tick": [
-    "js/games/coinpattern.js",
-    "js/games/dicerace.js",
-    "js/games/firsttail.js",
-    "js/games/letitride.js",
-    "js/games/longestrun.js",
-    "js/games/repeatroll.js",
-    "js/games/rollflip.js",
-    "js/games/sixagain.js",
-    "js/games/sumtoten.js",
-    "js/games/twobag.js"
-  ]
+  "roll-or-flip-tick": {
+    "js/games/coinpattern.js": 1,
+    "js/games/dicerace.js": 1,
+    "js/games/firsttail.js": 1,
+    "js/games/letitride.js": 1,
+    "js/games/longestrun.js": 1,
+    "js/games/repeatroll.js": 1,
+    "js/games/rollflip.js": 1,
+    "js/games/sixagain.js": 1,
+    "js/games/sumtoten.js": 1,
+    "js/games/twobag.js": 1
+  }
 }
