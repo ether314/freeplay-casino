@@ -361,12 +361,17 @@ function glow(el, ret, stake) {
 // ---- a result sound lights the game view: the arcade games, which do not pay through the store, show a result this way ----
 // Each win, big win, coin rattle or cash-out pulses the view as a win, and each loss or bust as a loss, unless a glow is already
 // showing (a game that glows through resultGlow or the store keeps its own). It runs with the sound off too.
+// A game may play its sound before or after its own resultGlow (Pack Rip plays cash-out first, Penalty Shootout after), so the
+// check waits one microtask for that call to land, and skips the view pulse when resultGlow ran within the last 300 ms: one win pulse.
 const RESULT_PULSE = { win: 8, big: 8, coins: 8, cashout: 8, lose: 0, bust: 0 }; // the ret of each, against a stake of 1
 onSfx((name) => {
   if (!(name in RESULT_PULSE)) return;
-  const main = document.getElementById('main');
-  if (!main || main.classList.contains('fx-win') || main.classList.contains('fx-lose')) return;
-  glow(main, RESULT_PULSE[name], 1);
+  queueMicrotask(() => {
+    const main = document.getElementById('main');
+    if (!main || main.classList.contains('fx-win') || main.classList.contains('fx-lose')) return;
+    if (performance.now() - lastGlowAt < 300) return; // the game glowed its own stage for this result
+    glow(main, RESULT_PULSE[name], 1);
+  });
 });
 
 // ---- sparkles from the centre of a stage on a real win (the existing sparkle burst, on a layer over the page) ----
