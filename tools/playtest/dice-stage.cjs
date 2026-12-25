@@ -4,8 +4,8 @@
 // It proves, on #/dice and #/boostdice (Boost Dice mounts the same table) at 320 by 568 and 390 by 844 px:
 //   - the cube is there with six faces and is still at rest;
 //   - a roll sets .rolling on the cube, the cube settles at the end and carries win or lose;
-//   - each stat label is one line at 390 (two at most at 320), its text fits its stat cell, and the three values share one top edge;
-//     at 320 the one-line requirement of REVIEW.md:123 is NOT met (PAYOUT ON WIN takes two lines): it is printed as a KNOWN line, not a pass;
+//   - each stat label is one line (its visible text: PAYOUT ON WIN at 390, PAYOUT at 320 and below, REVIEW.md:123), its text fits its
+//     stat cell, and the three values share one top edge;
 //   - the page does not scroll sideways.
 //
 // Usage: node tools/playtest/dice-stage.cjs   (run from the repo root; needs Playwright with Chromium; about twenty seconds). Exit 0 when every check holds.
@@ -49,6 +49,7 @@ server.listen(0, '127.0.0.1', async () => {
         const stats = [...document.querySelectorAll('.game.dice .dice-stat')];
         return stats.map((st) => {
           const label = st.querySelector('.label');
+          // the visible text: a label may hold a wide and a narrow span, and innerText skips the hidden one
           const value = st.querySelector('strong');
           const r = document.createRange();
           r.selectNodeContents(label);
@@ -58,14 +59,14 @@ server.listen(0, '127.0.0.1', async () => {
           const box = st.getBoundingClientRect();
           const inner = box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
           const textW = r.getBoundingClientRect().width;
-          return { text: label.textContent, lines: lineTops.size, valueTop: Math.round(value.getBoundingClientRect().top), textW: Math.round(textW * 10) / 10, inner: Math.round(inner * 10) / 10 };
+          return { text: label.innerText.trim(), lines: lineTops.size, valueTop: Math.round(value.getBoundingClientRect().top), textW: Math.round(textW * 10) / 10, inner: Math.round(inner * 10) / 10 };
         });
       });
-      const payout = labels.find((l) => l.text === 'PAYOUT ON WIN');
-      // at 390 the label is one line; at 320 it wraps to two lines (REVIEW.md:123 open), and the two-line reserve keeps the values aligned
-      check(!!payout && (w < 390 ? payout.lines <= 2 : payout.lines === 1), `${tag}: PAYOUT ON WIN is ${w < 390 ? 'at most two lines' : 'one line'} (${payout ? payout.lines : 'missing'})`);
-      if (w < 390) known(`${tag}: PAYOUT ON WIN is ${payout ? payout.lines : '?'} lines, not one (REVIEW.md:123 stays open at 320 px: the label wraps in its ${payout ? payout.inner : '?'}px cell)`);
-      check(!!payout && payout.textW <= payout.inner, `${tag}: PAYOUT ON WIN fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
+      // at 390 the label reads PAYOUT ON WIN; at 320 (max-width 340px) it reads PAYOUT, and either is one line (REVIEW.md:123)
+      const payoutText = w <= 340 ? 'PAYOUT' : 'PAYOUT ON WIN';
+      const payout = labels.find((l) => l.text === payoutText);
+      check(!!payout && payout.lines === 1, `${tag}: ${payoutText} is one line (${payout ? payout.lines : 'missing'})`);
+      check(!!payout && payout.textW <= payout.inner, `${tag}: ${payoutText} fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
       for (const l of labels) check(l.textW <= l.inner, `${tag}: ${l.text} fits its stat cell (text ${l.textW}px, cell ${l.inner}px)`);
       const tops = labels.map((l) => l.valueTop);
       check(tops.length === 3 && Math.max(...tops) - Math.min(...tops) <= 1, `${tag}: the three values share a top edge (${tops.join(', ')})`);
