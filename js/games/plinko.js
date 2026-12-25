@@ -14,6 +14,7 @@ import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { ROW_CHOICES, RISKS, multsFor, bucketFor, pathOf, multText } from './plinko-math.js';
 import { owedRound } from './owed.js';
+import { familyImage, familyPicture } from '../families.js';
 
 // the rendered peg and ball (art lane: the brass stud from tools/assets/plinko_board.py, the ball from tools/assets/game-pieces.py); the board draws
 // plain dots until they load
@@ -61,7 +62,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   // ---- the board
   const canvas = h('canvas', { class: 'plk-canvas', 'aria-hidden': 'true' });
   const g2 = canvas.getContext('2d');
-  [PEG, BALL].forEach((img) => { if (!ready(img)) img.addEventListener('load', () => draw(performance.now()), { once: true }); }); // a still board repaints with them
+  [PEG, BALL, familyImage('pellet'), familyImage('token')].forEach((img) => { if (img && !ready(img)) img.addEventListener('load', () => draw(performance.now()), { once: true }); }); // a still board repaints with them
   const bucketRow = h('div', { class: 'plk-buckets', role: 'img' });
   const lastStack = h('div', { class: 'plk-last', 'aria-hidden': 'true' });
   const boardBox = h('div', { class: 'plk-pegs' }, canvas);
@@ -207,7 +208,8 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     };
     dots(pr * 0.55, pr * 0.9, pr * 1.15, 'rgba(0, 0, 0, 0.45)');
     const stud = pr * 1.25;
-    if (ready(PEG)) for (const [x, y] of pegs) g2.drawImage(PEG, x - stud, y - stud, stud * 2, stud * 2);
+    const pegPic = familyPicture('pellet') || PEG; // the arcade family's pellet on its route, the brass stud elsewhere
+    if (ready(pegPic)) for (const [x, y] of pegs) g2.drawImage(pegPic, x - stud, y - stud, stud * 2, stud * 2);
     else dots(0, 0, pr, '#d9a441');
     for (const b of balls) {
       const [x, y] = place(b, now);
@@ -216,7 +218,8 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       g2.arc(x + br * 0.35, y + br * 0.55, br, 0, Math.PI * 2);
       g2.fill();
       const ball = br * 1.08;
-      if (ready(BALL)) g2.drawImage(BALL, x - ball, y - ball, ball * 2, ball * 2);
+      const ballPic = familyPicture('token') || BALL; // the arcade family's token on its route
+      if (ready(ballPic)) g2.drawImage(ballPic, x - ball, y - ball, ball * 2, ball * 2);
       else {
         g2.fillStyle = '#ff0a37';
         g2.beginPath();

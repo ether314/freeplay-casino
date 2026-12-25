@@ -35,3 +35,30 @@ const BY_ID = new Map(Object.entries(FAMILIES).flatMap(([family, ids]) => ids.ma
 
 /** The family of a route id, or null for the lobby and the other pages. */
 export const familyOf = (id) => BY_ID.get(id) || (id.endsWith('boost') && BY_ID.get(id.slice(0, -5))) || null;
+
+// The arcade family's own pieces on the canvas games (Plinko, Coin Pusher, Pachinko, Gem Breaker): a token and a pellet, drawn in place of
+// the game's picture only while the open route is in the arcade family. A piece keeps the game's picture until the family's has loaded.
+const FAMILY_PICTURES = { arcade: { token: 'assets/family/arcade-token.webp', pellet: 'assets/family/arcade-pellet.webp' } };
+const pictures = new Map();
+const routeId = () => (typeof location === 'undefined' ? '' : location.hash.replace(/^#\//, ''));
+const loaded = (img) => !!img && img.complete && img.naturalWidth > 0;
+
+/** The family picture ('token' or 'pellet') as an Image on the arcade route, loading from its first call; null on any other route. */
+export function familyImage(name) {
+  if (familyOf(routeId()) !== 'arcade') return null;
+  const url = FAMILY_PICTURES.arcade[name];
+  if (!url) return null;
+  if (!pictures.has(url)) pictures.set(url, Object.assign(new Image(), { src: url }));
+  return pictures.get(url);
+}
+
+/** The loaded family picture for the open route, or null until it has loaded (and on any route outside the arcade family). */
+export function familyPicture(name) {
+  const img = familyImage(name);
+  return loaded(img) ? img : null;
+}
+
+/** The url a game draws with: the family's picture once it is on this route and loaded, otherwise the game's own `fallback` url. */
+export function pieceUrl(name, fallback) {
+  return loaded(familyImage(name)) ? FAMILY_PICTURES.arcade[name] : fallback;
+}
