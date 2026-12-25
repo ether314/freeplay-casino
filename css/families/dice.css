@@ -9,9 +9,10 @@
 [data-family='dice'] { --fam-backdrop: url('../../assets/families/dice/tray.webp'); }
 
 /* The rail: a rounded gold ring drawn over the dice track's own edge (an overlay, pointer-events none, so the track and its taps are unchanged).
-   The track wrap is only made the box for the overlay; it keeps its size and its place. */
+   The track wrap is only made the box for the overlay; it keeps its size and its place. It is ::before because ::after is the roll pointer
+   (css/plaqueskin.css). */
 html body [data-family='dice'] .dice-track-wrap { position: relative; }
-html body [data-family='dice'] .dice-track-wrap::after {
+html body [data-family='dice'] .dice-track-wrap::before {
   content: '';
   position: absolute;
   inset: 0;
