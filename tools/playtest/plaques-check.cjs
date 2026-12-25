@@ -2,6 +2,7 @@
 // lit after a round; Parking Lot's six car rows are brass valet tickets (assets/pieces/valet-ticket.webp, css/lotskin.css) with the car's colour,
 // and the parked and turned-away cars keep their states. Checks at 390 px with reduced motion.
 // Usage: node tools/playtest/plaques-check.cjs [screenshotDir]   (run from the repo root; needs Playwright with Chromium)
+// Manual-only: not in the profile's gate suites (the profile lives outside this repo); run it by hand after a change to these styles.
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
@@ -65,14 +66,29 @@ server.listen(0, '127.0.0.1', async () => {
       return { bg: cs.backgroundImage, h: el.getBoundingClientRect().height, car: getComputedStyle(el).getPropertyValue('--car').trim() };
     });
     check(rest.bg.includes('valet-ticket'), `Parking Lot car rows are valet tickets at rest (background ${rest.bg.slice(0, 60)})`);
+    // the URL alone is not proof: the image must decode (a broken file leaves the URL in the computed style)
+    const ticketUrl = (rest.bg.match(/url\("?([^")]+valet-ticket[^")]*)"?\)/) || [])[1];
+    const decoded = ticketUrl ? await pp.evaluate((u) => new Promise((resolve) => { const im = new Image(); im.onload = () => resolve(im.naturalWidth); im.onerror = () => resolve(0); im.src = u; }), ticketUrl) : 0;
+    check(decoded > 0, `the valet ticket image decodes (${decoded} px wide)`);
     check(rest.car !== '', `Parking Lot car rows carry their car colour (${rest.car})`);
     console.log(`info: parking lot car row height ${rest.h.toFixed(1)} px`);
     await pp.locator('.chips .chip').first().click();
     await pp.getByRole('button', { name: 'Deal' }).click();
     await pp.waitForFunction(() => document.querySelector('.pkl-board.done'), null, { timeout: 30000 });
     await pp.waitForTimeout(400);
-    const dealt = await pp.evaluate(() => [...document.querySelectorAll('.pkl-car')].map((e) => ({ state: e.classList.contains('parked') ? 'parked' : e.classList.contains('away') ? 'away' : 'none', bg: getComputedStyle(e).backgroundImage, h: e.getBoundingClientRect().height })));
+    // the look of each state, read as computed style: the ticket face, the tint and the text colour
+    const states = await pp.evaluate(() => {
+      const el = document.querySelector('.pkl-car');
+      const out = {};
+      for (const s of ['parked', 'away']) { el.classList.add(s); const cs = getComputedStyle(el); out[s] = { bg: cs.backgroundImage + '|' + cs.backgroundColor, color: cs.color }; el.classList.remove(s); }
+      const cs = getComputedStyle(el); out.rest = { bg: cs.backgroundImage + '|' + cs.backgroundColor, color: cs.color };
+      return out;
+    });
+    check(states.parked.bg !== states.rest.bg && states.away.bg !== states.rest.bg && states.parked.bg !== states.away.bg, 'a parked car, a turned-away car and a car at rest each take their own ticket look');
+    check(states.parked.color !== states.away.color && states.parked.color !== states.rest.color, `parked and turned-away text colours differ (${states.parked.color} / ${states.away.color})`);
+    const dealt = await pp.evaluate(() => [...document.querySelectorAll('.pkl-car')].map((e) => ({ state: e.classList.contains('parked') ? 'parked' : e.classList.contains('away') ? 'away' : 'none', bg: getComputedStyle(e).backgroundImage + '|' + getComputedStyle(e).backgroundColor, color: getComputedStyle(e).color, h: e.getBoundingClientRect().height })));
     check(dealt.every((c) => c.state !== 'none' && c.bg.includes('valet-ticket')), `every dealt car keeps its ticket and a parked or away state (${dealt.map((c) => c.state).join(',')})`);
+    check(dealt.every((c) => c.bg === states[c.state].bg && c.color === states[c.state].color), 'every dealt car wears the look of its own state');
     // a car name that wraps to two lines was 36.8 px on base (two lines plus the old 1 px rim); the ticket has no rim, so it must not be taller
     const hs = [...new Set(dealt.map((c) => Math.round(c.h)))];
     check(Math.max(...hs) <= 37, `car rows do not grow past the old two-line height (${hs.join(',')} px at rest ${rest.h.toFixed(1)} px)`);
