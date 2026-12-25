@@ -468,7 +468,8 @@ export function mount(root, ctx) {
     return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${unit}${guesses ? ` · ${guesses}` : ''}` });
   };
   // A tile's art (its pictures are a few dozen elements) is built when the tile nears the screen, not all 263 at once (section 120).
-  // The placeholder is the art's height (.art-slot in css/app.css), so the tiles lay out as before.
+  // The placeholder is the art's height (.art-slot in css/app.css), so the tiles lay out as before. It is built 400 px before a tile
+  // reaches the screen (it was 600 px): the lobby's first load at 3x is a little over its 1180 KB budget with the old margin (tools/assets/weight.cjs).
   const artWaiting = new Map();
   const artIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     for (const en of entries) {
@@ -478,7 +479,7 @@ export function mount(root, ctx) {
       artWaiting.delete(en.target);
       if (make) en.target.replaceWith(make());
     }
-  }, { rootMargin: '600px 0px' }) : null;
+  }, { rootMargin: '400px 0px' }) : null;
   const tile = (g) => {
     const artSlot = h('div', { class: 'art-slot' });
     if (artIO) { artWaiting.set(artSlot, g.art); artIO.observe(artSlot); }
