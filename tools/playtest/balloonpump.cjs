@@ -68,9 +68,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(400);
     let lostRound = null;
     for (let i = 0; i < 30 && !lostRound; i++) {
-      await page.evaluate(() => { window.__sfxLog = []; });
       await page.getByRole('button', { name: 'Deal', exact: true }).click();
       await page.waitForFunction(() => !document.querySelector('.blp-target').disabled, null, { timeout: 8000 });
+      await page.evaluate(() => { window.__sfxLog = []; }); // after Deal, whose own click is not the pop
       await page.locator('.blp-target[data-target="5"]').click(); // the 22-pump target loses on any pop up to 22
       await page.waitForFunction(() => document.querySelector('.blp-board.done'), null, { timeout: 8000 });
       const rr = await readOf(page);
