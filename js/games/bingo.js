@@ -208,7 +208,7 @@ export function mount(root) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: 'Bingo' }), h('span', { class: 'muted small', text: 'Free play · no prizes' })),
       h(
         'div',
-        { class: 'bg-stage' },
+        { class: 'bg-stage', 'data-isle': 'solid' },
         h('div', { class: 'gs-hud' }, h('div', { class: 'gs-stat' }, h('span', { class: 'label', text: 'BALLS CALLED' }), countEl), h('div', { class: 'gs-stat gs-stat-right' }, bestEl, winsEl)),
         h('div', { class: 'bg-caller' }, h('div', { class: 'bg-ballwrap' }, ball), history),
         board,
@@ -216,7 +216,7 @@ export function mount(root) {
       ),
       h(
         'div',
-        { class: 'bg-console' },
+        { class: 'bg-console', 'data-isle': 'solid' },
         h('label', { class: 'bg-toggle' }, dabInput, ' Auto-dab called numbers'),
         h('div', { class: 'gs-actions' }, callBtn, autoBtn, newBtn),
       ),

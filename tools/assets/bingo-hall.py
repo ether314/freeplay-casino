@@ -1,5 +1,5 @@
 # The Bingo hall stage's backdrop (casino-bingo-hall-stage): a lacquered violet panel with a warm brass sheen, a brass rim and rivets, drawn
-# with Pillow so it needs no Blender run. It sits behind the score, the caller and the card (css/bingoskin.css, .bg-stage).
+# with Pillow so it needs no Blender run. It sits behind the score, the caller and the card (css/bingo.css, .bg-stage).
 #
 #   python3 tools/assets/bingo-hall.py [--out assets/pieces]
 # Writes bingo-hall.webp (800 x 800, opaque). Needs python3-pil.
