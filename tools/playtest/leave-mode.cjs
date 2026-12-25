@@ -10,6 +10,7 @@ const { chromium } = require('playwright');
 const { serve, newPage, namesSince, now } = require('./_leave-common.cjs');
 const STINGERS = ['jackpot', 'megawin', 'bigwin'];
 const WIN_MODES = ['jackpot', 'bigwin'];
+const LOBBY_TRACK = 'Lobby Groove'; // js/audio.js TRACKS.lobby.title
 
 async function run(browser, base, report, leave) {
   const page = await newPage(browser, report);
@@ -54,6 +55,7 @@ async function run(browser, base, report, leave) {
       && WIN_MODES.includes(control.mode)
       && left.stingers.length === 0
       && !WIN_MODES.includes(left.mode)
+      && left.track === LOBBY_TRACK
       && report.errors.length === 0;
   } catch (e) {
     report.error = String(e.message || e);
@@ -62,6 +64,6 @@ async function run(browser, base, report, leave) {
     server.close();
   }
   console.log(JSON.stringify(report));
-  if (!ok) { console.error('FAILED: the control heard no jackpot stinger or held no win mode, or a win mode or stinger played after leaving'); process.exit(1); }
+  if (!ok) { console.error('FAILED: the control heard no jackpot stinger or held no win mode, or a win mode or stinger played after leaving, or the lobby song was not playing after leaving');process.exit(1); }
   console.log('leave-mode: ok');
 })();
