@@ -1286,6 +1286,8 @@ function route(moveFocus = false) {
   view.replaceChildren();
   const id = location.hash.replace(/^#\//, '');
   const game = GAMES.find((g) => g.id === id);
+  // every Boost route gets the gold trim (css/app.css "Boost trim"): the class goes on the view, which exists before the game's lazy module mounts
+  view.classList.toggle('boost-route', !!game && (/boost$/.test(game.id) || /Boost/.test(game.name)));
   if (game) lobby.rememberGame(game.id);
   leftGame = game ? game.id : null;
   const page = !game && id === 'progress' ? progress : !game && id === 'arcade' ? arcadePage : !game && id === 'play-money' ? lobby.playMoney : null;
