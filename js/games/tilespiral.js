@@ -1,7 +1,7 @@
 // Tile Spiral: the tiles 1 to 9 are dealt onto a 3x3 board one at a time. The game reads the board in a spiral (clockwise from the top left corner and inwards) and marks each step up (an ascent)
 // or down. The number of ascents pays; none or eight (the numbers rising or falling all the way) is a 1-in-362,880 jackpot. Return 96.0000%, exact over all 362,880 boards
 // (tools/simulate-tilespiral.mjs). Shared with the player-favored Boost (js/games/tilespiral-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -96,7 +96,7 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const ret = returnFor(stake, tiles, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < TILES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 25 : 120);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 25 : 120, () => !dead);
       if (dead) return;
       const c = cells[i];
       c.className = 'spl-cell';
@@ -104,13 +104,13 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
       c.dataset.v = String(tiles[i]);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const order = spiralOf(tiles);
     const up = ascentsAt(order);
     SPIRAL.forEach((cell, k) => { cells[cell].querySelector('small').textContent = String(k + 1); });
     for (let k = 0; k < TILES; k++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 200);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 200, () => !dead);
       if (dead) return;
       cells[SPIRAL[k]].classList.add('read');
       if (k > 0) seq.append(h('span', { class: 'spl-step' + (up.includes(k - 1) ? ' up' : ' down'), 'data-step': up.includes(k - 1) ? 'up' : 'down', text: up.includes(k - 1) ? '↑' : '↓' }));
@@ -118,7 +118,7 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
       counter.textContent = `Ascents: ${up.filter((i) => i < k).length}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 240);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 240, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -133,7 +133,7 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const line = `${k} step${k === 1 ? '' : 's'} up along the spiral`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

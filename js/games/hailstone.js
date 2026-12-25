@@ -1,7 +1,7 @@
 // Hailstone: a number from 1 to 63 is drawn. The game follows the hailstone rule (halve an even number, triple an odd number and add 1) until it reaches 1, drawing the path as it
 // goes, and the number of steps pays: under 11 steps 0.4x, up to 3.86x for 61 or more (27 takes 111). Return 96.0000%, exact over all 63 numbers
 // (tools/simulate-hailstone.mjs). Shared with the player-favored Boost (hailstone-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -108,7 +108,7 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const top = Math.max(...p, 2);
     board.dataset.start = String(start);
     board.setAttribute('aria-label', `The number ${start}.`);
-    if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 120 : 420); if (dead) return; }
+    if (!reducedMotion()) { sfx('card'); await sleepHere(store.turboOn() ? 120 : 420, () => !dead); if (dead) return; }
     // the path is drawn one step at a time: fast when it is long, slow when it is short
     const budget = store.turboOn() ? 900 : 2600;
     const per = Math.max(18, Math.min(260, Math.floor(budget / Math.max(steps, 1))));
@@ -122,7 +122,7 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       dot.setAttribute('opacity', '1');
       nowEl.textContent = String(p[i]);
       totalEl.textContent = `Step ${i}`;
-      if (!reducedMotion() && i < steps) { if (per >= 90) sfx('click'); await sleep(per); if (dead) return; }
+      if (!reducedMotion() && i < steps) { if (per >= 90) sfx('click'); await sleepHere(per, () => !dead); if (dead) return; }
     }
     owed.pay();
     const bandIdx = bandOf(steps);
@@ -136,7 +136,7 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pay = tables()[bandIdx];
     const lineText = `${start} falls to 1 in ${steps} step${steps === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${lineText}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

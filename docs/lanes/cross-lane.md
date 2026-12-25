@@ -7,6 +7,8 @@ why in its own notes; it does not ask a person.
 
 Format: `date | lane | files | item unblocked | commit`
 
+2026-12-24 | art | `index.html` (the ui lane's: one stylesheet link, `css/families.css`, before `css/theme.css`) and `js/theme.js` (puts the open game's family on `main.view[data-family]`) | game families, `tools/playtest/families-check.cjs` | the commit that adds this line
+
 2026-12-23 | art | `js/fx.js` and `css/motion.css` (the feel lane's: the coin shower and chip burst draw gold coins, silver coins and bars from `assets/bullion/`; a big-win banner gets `.bw-hoard`, hidden on Gem Rush's own banner; the win-only art is fetched at the first stake), `js/main.js` (the balance pill's coin picture), `js/lobby.js` and `css/theme.css` (the ui lane's: the welcome banner's two flat coins are the gold and silver coin, and a coin pile sits by the mascot) | the owner's "gold bullion, gold bars and silver coins" | this commit
 
 2026-12-10 | art | `firebase.json` (hosting `ignore`: one entry, `assets/*/*.png`, the 113 generator master PNGs, 129.8 MB of a 277.6 MB deploy; no page loads one: a copy of the tree without them was crawled over 418 routes with no failed request; guard `tools/assets/hosting-png-ignore.py --check`) | art item 154 (a deploy uploaded the masters) | see `git log -S'assets/*/*.png' -- firebase.json`

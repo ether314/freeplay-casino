@@ -1,7 +1,7 @@
 // Cheapest Route: a 3x3 grid of tolls (each 1, 2 or 3). A traveler goes from the top-left cell to the bottom-right cell, right or down only, and pays every cell on the
 // way. The game finds the cheapest of the six routes and walks it; its cost, 5 to 15, decides the pay (a cost of 5 pays 12x; the common middle costs pay least; 12 and
 // 13 or more pay again). Return 96.0000%, exact over all 19,683 grids (tools/simulate-cheapestroute.mjs). Shared with the player-favored Boost (cheapestroute-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -90,7 +90,7 @@ export function mountRoute(root, ctx, { pays: calmPays, wild: wildPays, title, p
       cells[i].className = 'cr-cell t' + grid[i];
       cells[i].dataset.v = String(grid[i]);
       cells[i].querySelector('b').textContent = String(grid[i]);
-      if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 25 : 70); if (dead) return; }
+      if (!reducedMotion()) { sfx('card'); await sleepHere(store.turboOn() ? 25 : 70, () => !dead); if (dead) return; }
     }
     board.setAttribute('aria-label', `Tolls, row by row: ${grid.slice(0, 3).join(' ')}, ${grid.slice(3, 6).join(' ')}, ${grid.slice(6).join(' ')}.`);
     const route = ROUTES[cheapestRoute(grid)];
@@ -102,7 +102,7 @@ export function mountRoute(root, ctx, { pays: calmPays, wild: wildPays, title, p
       running += grid[route[k]];
       cells[route[k]].classList.add('path');
       totalEl.textContent = `Route cost so far: ${running}`;
-      if (!reducedMotion()) { sfx('click'); await sleep(store.turboOn() ? 90 : 260); if (dead) return; }
+      if (!reducedMotion()) { sfx('click'); await sleepHere(store.turboOn() ? 90 : 260, () => !dead); if (dead) return; }
     }
     owed.pay();
     totalEl.textContent = `Cheapest route: ${cost}`;
@@ -113,7 +113,7 @@ export function mountRoute(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const pay = tables()[band];
     const line = `Cheapest route ${cost}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

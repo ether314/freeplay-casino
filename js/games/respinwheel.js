@@ -2,7 +2,7 @@
 // Deal and owed until the light stops (owed.js), so leaving mid-spin pays it. Each prize ends the round with probability 1/10
 // whatever the respins, so the return is (sum of the ten prize pays) / 10: 96.0000% for Calm and for Wild, 102.0000% for the Boost (tools/simulate-respinwheel.mjs). Shared with the player-favored Boost
 // (js/games/respinwheel-boost.js). The player picks Calm or Wild. Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -98,7 +98,7 @@ export function mountWheel(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const quick = store.turboOn();
     const steps = (quick ? 0 : SECTORS) + ((s - at + SECTORS) % SECTORS || SECTORS);
     for (let k = 1; k <= steps; k++) {
-      await sleep(quick ? 18 : 28 + 110 * (k / steps) ** 3);
+      await sleepHere(quick ? 18 : 28 + 110 * (k / steps) ** 3, () => !dead);
       if (dead) return;
       cells.forEach((c) => c.classList.remove('lit'));
       cells[(at + k) % SECTORS].classList.add('lit');
@@ -137,11 +137,11 @@ export function mountWheel(root, ctx, { pays: calmPays, wild: wildPays, title, p
         sfx('click');
         handEl.textContent = `Respin! (spin ${i + 2} next)`;
         message.textContent = 'Respin: the wheel spins again, free.';
-        await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 450);
+        await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 450, () => !dead);
         if (dead) return;
       }
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 250);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 250, () => !dead);
     if (dead) return;
     owed.pay();
     const last = spins[spins.length - 1];
@@ -156,7 +156,7 @@ export function mountWheel(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = `${spins.length === 1 ? 'One spin' : spins.length + ' spins'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

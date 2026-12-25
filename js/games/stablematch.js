@@ -1,7 +1,7 @@
 // Stable Marriage: three men (A to C) and three women (X to Z) each rank the other side at random. The game runs the man-proposing Gale-Shapley method, one proposal at a time, shows the
 // matching it reaches and counts how many stable matchings the lists have (1, 2 or 3). The pair (stable matchings, men who got their first choice) pays. Return 96.0000%, exact over all
 // 46,656 sets of lists (tools/simulate-stablematch.mjs). Shared with the player-favored Boost (js/games/stablematch-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -103,7 +103,7 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < 6; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 110);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 110, () => !dead);
       if (dead) return;
       const row = i < 3 ? menRows[i] : womenRows[i - 3];
       const perm = i < 3 ? o.profile.men[i] : o.profile.women[i - 3];
@@ -111,7 +111,7 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
       row.dataset.list = perm.join('');
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     let n = 0;
     for (const st of o.steps) {
@@ -122,14 +122,14 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
       womenRows[st.woman].classList.add('now');
       status.textContent = `${MEN[st.man]} proposes to ${WOMEN[st.woman]}: ${st.result === 'held' ? `${WOMEN[st.woman]} holds ${MEN[st.man]}` : st.result === 'bumped' ? `${WOMEN[st.woman]} swaps ${MEN[st.bumped]} for ${MEN[st.man]}` : `${WOMEN[st.woman]} says no`}`;
       sfx('click');
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 520);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 520, () => !dead);
       if (dead) return;
     }
     menRows.forEach((r) => r.classList.remove('now'));
     womenRows.forEach((r) => r.classList.remove('now'));
     status.textContent = `Proposals: ${n}`;
     o.match.forEach((w, m) => pairs.append(h('span', { class: 'sm-pair' + (o.profile.men[m][0] === w ? ' first' : ''), 'data-pair': MEN[m] + WOMEN[w], text: `${MEN[m]}–${WOMEN[w]}` })));
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 280, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -145,7 +145,7 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = `${o.stable.length} stable matching${o.stable.length === 1 ? '' : 's'}, ${o.first} of 3 men with their first choice`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

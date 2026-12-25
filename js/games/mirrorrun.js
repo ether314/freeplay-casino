@@ -1,7 +1,7 @@
 // Mirror Run: seven symbols (A, B or C, each its own colour and shape) are drawn in a row. The game finds the longest stretch that reads the same forwards and backwards (a mirror run,
 // like ABA or CABAC; one symbol alone counts as a run of 1) and lights it gold, the leftmost on a tie. Its length pays; the whole row a mirror is rare and pays most. Return 96.0000%, exact
 // over all 2,187 rows (tools/simulate-mirrorrun.mjs). Shared with the player-favored Boost (js/games/mirrorrun-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -98,23 +98,23 @@ export function mountMirror(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const ret = returnFor(stake, s, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < LENGTH; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 90);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 90, () => !dead);
       if (dead) return;
       setTile(i, s[i]);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 120 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 120 : 320, () => !dead);
     if (dead) return;
     const { length, start } = longestMirror(s);
     // grow the lit run outwards from its middle
     const mid = start + (length - 1) / 2;
     for (let r = (length % 2 ? 0 : 0.5); r <= (length - 1) / 2; r += 1) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 180);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 180, () => !dead);
       if (dead) return;
       for (const i of [Math.round(mid - r), Math.round(mid + r)]) tiles[i].classList.add('lit');
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -127,7 +127,7 @@ export function mountMirror(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const line = `Longest mirror run: ${length}${length === LENGTH ? ', the whole row' : ''}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

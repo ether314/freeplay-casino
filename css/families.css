@@ -1,0 +1,42 @@
+/* The game families (js/families.js): each has its own colour tokens, lettering accent and table backdrop.
+   js/theme.js puts the open game's family on main.view[data-family]. The tokens apply only inside the game's own dark parts
+   ([data-isle]), never on a shared control with a dark band of its own ([data-band]), so the lobby, header, footer, dialogs
+   and light controls keep the tokens of css/theme.css. Colour and lettering only: nothing moves, so reduced motion has
+   nothing to switch off. Backdrops: tools/assets/family-backdrops.py. tools/playtest/families-check.cjs checks all of this.
+   For a game's own rules: --fam-accent, --fam-soft, --fam-deep, --fam-bg, --fam-rgb, --fam-letter, --fam-backdrop, --fam-tile. */
+
+[data-family='cards'] { --fam-accent: #5fd89b; --fam-soft: #c8f5dd; --fam-deep: #1f6b47; --fam-bg: #0b2a1e; --fam-rgb: 95 216 155; --fam-letter: 'Cinzel', 'Trajan Pro', Georgia, serif; --fam-backdrop: url('../assets/family/bg-cards.webp'); }
+[data-family='dice'] { --fam-accent: #ff9084; --fam-soft: #ffd5cc; --fam-deep: #8a2f2b; --fam-bg: #2b0d15; --fam-rgb: 255 144 132; --fam-letter: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; --fam-backdrop: url('../assets/family/bg-dice.webp'); }
+[data-family='wheels'] { --fam-accent: #ffc247; --fam-soft: #ffe7a8; --fam-deep: #8c5b14; --fam-bg: #251606; --fam-rgb: 255 194 71; --fam-letter: 'EB Garamond', Garamond, Georgia, serif; --fam-backdrop: url('../assets/family/bg-wheels.webp'); }
+[data-family='slots'] { --fam-accent: #ff86cc; --fam-soft: #ffd3ee; --fam-deep: #8c2a68; --fam-bg: #2a0a26; --fam-rgb: 255 134 204; --fam-letter: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; --fam-backdrop: url('../assets/family/bg-slots.webp'); }
+[data-family='arcade'] { --fam-accent: #57ccff; --fam-soft: #c9efff; --fam-deep: #17688f; --fam-bg: #061f30; --fam-rgb: 87 204 255; --fam-letter: 'Nunito', system-ui, sans-serif; --fam-backdrop: url('../assets/family/bg-arcade.webp'); }
+[data-family='numbers'] { --fam-accent: #b39dff; --fam-soft: #e5ddff; --fam-deep: #4f3a9a; --fam-bg: #181138; --fam-rgb: 179 157 255; --fam-letter: 'Nunito', system-ui, sans-serif; --fam-backdrop: url('../assets/family/bg-numbers.webp'); --fam-tile: url('../assets/family/tile-numbers.webp'); }
+
+[data-family] [data-isle]:not([data-band]) {
+  --gold: var(--fam-accent);
+  --gold2: var(--fam-soft);
+  --gold3: var(--fam-deep);
+  --line: rgb(var(--fam-rgb) / 0.3);
+  --panel: rgb(var(--fam-rgb) / 0.06);
+  --gold-text: linear-gradient(180deg, #fff 0%, var(--fam-soft) 34%, var(--fam-accent) 54%, var(--fam-soft) 70%, var(--fam-accent) 100%);
+  --display: var(--fam-letter);
+  --isle-bg: var(--fam-bg);
+}
+/* css/scene.css names its own --gold2 on these two */
+[data-family] [data-isle]:not([data-band]) :is(.felt, .ck-screen) { --gold2: var(--fam-soft); }
+/* the table: a part with no art of its own (js/theme.js backs it with --isle-bg) lies on the family's cloth. Zero specificity,
+   so any background a game's stylesheet names for the part wins, art that arrives after the part was marked included
+   (the Triple Seven reels are marked bare and then take the slot scene) */
+:where([data-family] [data-isle='bare']:not(:empty)) { background-image: var(--fam-backdrop); background-size: 192px 192px; }
+/* The numbers and puzzles tiles: the rendered light lilac tile (tools/assets/family_puzzles.py) on the tiles of Stack Sort's rows that
+   are not sorted yet. A row that is sorted keeps its green (css/stacksort.css), and the other numbers games keep their colour codes and
+   win tints (Mirror Run, Chain Reaction, Subset Sum and Tangle paint their tiles as their own states, so the picture would hide them).
+   Only the picture changes: the gloss over a tile (css/glossskin.css, on ::after), its size and its states stay. The tiles are not square
+   (about 24 to 35 px wide, 22 to 31 px tall), so the picture covers the tile and keeps its proportions; the edges crop, never stretch.
+   A picture, not a motion, so reduced motion has nothing to switch off. */
+[data-family='numbers'] [data-isle]:not([data-band]) .ss-row:not(.sorted) .ss-tile:not(.empty) {
+  background-image: var(--fam-tile);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

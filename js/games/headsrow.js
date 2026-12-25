@@ -1,7 +1,7 @@
 // Heads Row: eight coins are flipped, one at a time, and the roll is paid by the longest row of heads.
 // The hand pays; the longest row of heads is lit gold. Return 96.0000%, exact over all 256 rolls (tools/simulate-headsrow.mjs). Shared with the player-favored Boost
 // (js/games/headsrow-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -95,18 +95,18 @@ export function mountRow(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < DICE; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 300, () => !dead);
       if (dead) return;
       show(i, dice[i]);
-      sfx('click');
+      if (!reducedMotion() && !store.turboOn()) sfx('coin'); // one per landing; in a blur the result's effect plays alone
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 320, () => !dead);
     if (dead) return;
     const hand = handOf(dice);
     const lit = scoringAt(dice);
     for (const i of lit) tiles[i].classList.add('scoring');
     handEl.textContent = `Row: ${HANDS[hand]}`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -120,7 +120,7 @@ export function mountRow(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const line = HANDS[hand];
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

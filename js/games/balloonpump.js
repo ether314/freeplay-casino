@@ -1,7 +1,7 @@
 // Balloon Pump: a balloon pops on one of 24 pumps, all equally likely. Press Deal, choose how many pumps to go for (6, 12, 16, 18, 20 or 22), and the balloon is pumped: if it is still whole after your number of
 // pumps you win, and the further you go the more it pays. Every target returns 96.0000%, exact over the 24 cases (tools/simulate-balloonpump.mjs). Shared with the player-favored Boost
 // (js/games/balloonpump-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -94,7 +94,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     targets[t].classList.add('picked');
     const last = Math.min(pop, k);
     for (let n = 1; n <= last; n++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 12 : 55);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 12 : 55, () => !dead);
       if (dead) return;
       setPumps(n);
       if (n % 4 === 0) sfx('click');
@@ -103,7 +103,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     const win = wins(pop, t);
     if (!win) { balloon.classList.add('popped'); balloon.querySelector('b').textContent = 'POP'; counter.textContent = `Popped on pump ${pop}`; sfx('click'); }
     else { balloon.classList.add('whole'); counter.textContent = `Whole after ${k} pumps (it would have popped on ${pop})`; }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 350);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 350, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -115,7 +115,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[t]) : 'No prize';
     const line = win ? `The balloon stayed whole for ${k} pumps` : `The balloon popped on pump ${pop}, before ${k}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

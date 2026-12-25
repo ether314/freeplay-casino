@@ -2,7 +2,7 @@
 // four are stacked on the right-hand peg. The fewest moves (0 to 15) pays by band: an already built tower is rarest and pays most. Return 96.0000%, exact over all 81
 // arrangements (tools/simulate-towermoves.mjs). Shared with the player-favored Boost (js/games/towermoves-boost.js). The player picks Calm or Wild: two pay
 // tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -121,7 +121,7 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const placed = [-1, -1, -1, -1];
     draw(placed);
     for (let d = DISKS - 1; d >= 0; d--) { // the biggest disk first, so the stacks build bottom-up
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 220);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 220, () => !dead);
       if (dead) return;
       placed[d] = state[d];
       draw(placed, d);
@@ -130,12 +130,12 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const need = distance(state);
     board.dataset.start = state.join('');
     message.textContent = need === 0 ? 'Already built!' : `Solving in ${need} move${need === 1 ? '' : 's'}…`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 200 : 520);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 200 : 520, () => !dead);
     if (dead) return;
     const cur = state.slice();
     let made = 0;
     for (const m of solve(state)) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 170);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 170, () => !dead);
       if (dead) return;
       cur[m.disk] = m.to;
       made++;
@@ -143,7 +143,7 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
       draw(cur, m.disk);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     draw(cur);
     const band = bandOf(need);
@@ -155,7 +155,7 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = need === 0 ? 'Already built' : `Solved in ${need} move${need === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

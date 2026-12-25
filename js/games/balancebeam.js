@@ -1,7 +1,7 @@
 // Balance Beam: six chips numbered 1 to 6 are split three and three onto a seesaw at random. The beam tips toward the heavier pan, and the pay grows with
 // how lopsided it is: a difference of 1 pays 0.1x, 3 pays 0.4x, 5 pays 1x, 7 pays 2x, 9 pays 4.1x. Return 96.0000%, exact over all 20 splits
 // (tools/simulate-balancebeam.mjs). Shared with the player-favored Boost (js/games/balancebeam-boost.js). With reduced motion the beam does not swing.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -93,12 +93,12 @@ export function mountBeam(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const ret = returnFor(stake, left, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < 6; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 170);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 170, () => !dead);
       if (dead) return;
       (i % 2 === 0 ? leftPan : rightPan).append(chipEl(i % 2 === 0 ? left[i / 2] : right[(i - 1) / 2]));
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const diff = difference(left);
     const heavier = left.reduce((a, b) => a + b, 0) > right.reduce((a, b) => a + b, 0) ? 'left' : 'right';
@@ -113,7 +113,7 @@ export function mountBeam(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pay = pays[diff];
     const line = `${left.reduce((a, b) => a + b, 0)} against ${right.reduce((a, b) => a + b, 0)}: a difference of ${diff}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

@@ -10,7 +10,7 @@
 //     the one dial that has the keyboard focus (Tab reaches each in turn); the others stay at 0%.
 //   - A DIAL IS STILL A SELECT: ten options, the digit is its own text in gold, a chosen value sticks, and the arrow keys step it.
 //   - THE GAME IS STILL THE GAME'S: the hints the game prints solve the code, the board then says Cracked, and the history numbers are gold.
-//   - NOTHING MOVES: a dial is 107.5 by 49 px with the skin and without it (two contexts), and there is no sideways scroll at 320 px.
+//   - NOTHING MOVES: a dial is 48 px tall with the skin and without it (two contexts), and there is no sideways scroll at 320 px.
 //   - SMALL AND NOT ELSEWHERE: the sheet answers 200 and weighs under 12 KB; Dice loads it not.
 const http = require('http');
 const fs = require('fs');

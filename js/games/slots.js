@@ -181,6 +181,17 @@ let washTimer = 0;
 const TOP_SYMBOLS = ['seven', 'diamond', 'bar'];
 
 // Gem Rush's wins (art lane, 2026-11-23): coins lift off the winning cells and fly to the WIN counter, a few ringing as they land
+// the timers the machines start for their coins, the landing flare and the spin's tension cue: a screen left cancels them
+const pendingFx = new Set();
+function afterFx(ms, fn) {
+  const id = setTimeout(() => { pendingFx.delete(id); fn(); }, ms);
+  pendingFx.add(id);
+}
+function cancelFx() {
+  for (const id of pendingFx) clearTimeout(id);
+  pendingFx.clear();
+}
+
 function flyCoins(rl, wins, target) {
   if (reducedMotion()) return;
   const cells = [...new Map(wins.flatMap((w) => w.cells).map(([reel, row]) => [reel * 3 + row, [reel, row]])).values()].slice(0, 8);
@@ -188,10 +199,10 @@ function flyCoins(rl, wins, target) {
   const cell = target.closest('.hud-cell');
   if (cell) {
     const lastLanding = 820 + (cells.length - 1) * 70;
-    setTimeout(() => {
+    afterFx(lastLanding, () => {
       cell.classList.add('landed');
-      setTimeout(() => cell.classList.remove('landed'), 800);
-    }, lastLanding);
+      afterFx(800, () => cell.classList.remove('landed'));
+    });
   }
   const to = target.getBoundingClientRect();
   const tx = to.left + to.width / 2 - 20;
@@ -224,7 +235,7 @@ function flyCoins(rl, wins, target) {
     anim.onfinish = () => coin.remove();
     // the strip turns over once in the flight (reduced motion keeps the first frame)
     if (!reducedMotion()) coin.animate([{ backgroundPosition: '0% 50%' }, { backgroundPosition: '100% 50%' }], { duration: 820, delay: i * 70, easing: 'steps(7, end)', fill: 'both' });
-    if (i < 4) setTimeout(() => sfx('coin'), 820 + i * 70); // the first four land with a ring
+    if (i < 4) afterFx(820 + i * 70, () => sfx('coin')); // the first four land with a ring
   });
 }
 
@@ -357,6 +368,7 @@ export function mount(root, ctx) {
   const owed = owedRound(); // what a spin in flight still owes (js/games/owed.js)
   let betIdx = 2;
   let busy = false;
+  let leftScreen = false;
   let grid = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
 
   const rl = createReels({ img, filler: rndSym, onStop: gemRush ? (i) => sfx('reelstop', i) : null });
@@ -452,12 +464,13 @@ export function mount(root, ctx) {
     });
     if (anticipate) {
       kit.cabinet.classList.add('anticipate');
-      setTimeout(() => sfx('tension', slow), base + 4 * p.stagger);
+      afterFx(base + 4 * p.stagger, () => sfx('tension', slow));
     }
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger + (i === 4 ? slow : 0))));
     kit.cabinet.classList.remove('anticipate');
     grid = next;
     owed.pay();
+    if (leftScreen) return; // the screen was left: the round was paid on the way out (owed.close), so no win sound or coin follows
 
     if (result.total > 0) {
       const quiet = isQuietWin(result.total, bet);
@@ -635,6 +648,8 @@ export function mount(root, ctx) {
 
   return {
     unmount() {
+      leftScreen = true;
+      cancelFx();
       owed.close();
       controls.destroy();
       kit.destroy();

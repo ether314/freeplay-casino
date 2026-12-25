@@ -1,7 +1,7 @@
 // Treasure Dig: a treasure is buried in one of nine squares. Press Deal, then dig any square: a hit, a near miss (touching) or a far miss pays by the square you dug. Each square has its own pay, set so that
 // every square returns 96.0000% (corners pay most for a hit, the center pays least), exact over the nine places (tools/simulate-treasuredig.mjs). Shared with the player-favored Boost
 // (js/games/treasuredig-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -84,7 +84,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     owe(ret); // dug: leaving now pays the square
     cells[i].classList.add('dug');
     sfx('click');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 450, () => !dead);
     if (dead) return;
     // show every square's distance to the treasure, and the treasure itself
     cells.forEach((c, k) => {
@@ -102,7 +102,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     const line = d === 0 ? 'You found the treasure' : d === 1 ? 'Near: the treasure is touching your square' : 'Far: the treasure is two squares away';
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

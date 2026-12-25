@@ -2,7 +2,7 @@
 // nobody and no job used twice and lights it gold; if everyone can be paired it also counts the ways. The result pays by band: everyone paired in many ways is rare and pays most, and so
 // is a very sparse picture. Return 96.0000%, exact over all 65,536 sets of links (tools/simulate-pairingup.mjs). Shared with the player-favored Boost (js/games/pairingup-boost.js). The
 // player picks Calm or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -119,25 +119,25 @@ export function mountPairing(root, ctx, { pays: calmPays, wild: wildPays, title,
     draw([], []);
     const shown = [];
     for (const l of links) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 28 : 65);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 28 : 65, () => !dead);
       if (dead) return;
       shown.push(l);
       draw(shown, []);
     }
     sfx('card');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 120 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 120 : 320, () => !dead);
     if (dead) return;
     const { size, pairs } = maxMatching(adj);
     const lit = [];
     for (const pr of pairs) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 220);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 220, () => !dead);
       if (dead) return;
       lit.push(pr);
       draw(links, lit);
       counter.textContent = `Paired: ${lit.length} of ${PEOPLE}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const ways = size === PEOPLE ? perfectCount(adj) : 0;
     const band = bandOf(adj);
@@ -153,7 +153,7 @@ export function mountPairing(root, ctx, { pays: calmPays, wild: wildPays, title,
     const line = size === PEOPLE ? `Everyone paired in ${ways} way${ways === 1 ? '' : 's'}` : `Biggest pairing: ${size} of ${PEOPLE}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

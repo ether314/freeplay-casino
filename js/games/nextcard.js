@@ -1,7 +1,7 @@
 // Next Card: a card from a four-rank deck (ranks 1 to 4, each put back after it is drawn) is turned face up after Deal. Call the next card higher, lower or the same. A call that wins on c of the four next ranks pays
 // 3.84 / c (3.84x, 1.92x or 1.28x), so every call at every first card returns exactly 96.0000% (tools/simulate-nextcard.mjs). A call that cannot win is not offered. Shared with the player-favored Boost
 // (js/games/nextcard-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -102,7 +102,7 @@ export function mountNext(root, ctx, { table, title, pct }) {
     paint();
     const ret = returnFor(stake, n, c, table);
     owe(ret);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 500, () => !dead);
     if (dead) return;
     const win = calls(f, nx, c);
     next.textContent = String(nx + 1);
@@ -117,7 +117,7 @@ export function mountNext(root, ctx, { table, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(payFor(f, c, table)) : 'No prize';
     const line = `The cards: ${f + 1}, then ${nx + 1}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

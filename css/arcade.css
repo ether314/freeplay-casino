@@ -82,3 +82,16 @@
   .game.marbles > .gs-screen { order: 2; }
   .game.marbles > .hint { order: 3; }
 }
+
+/* Coin Pusher win moment (free play): the burst starts at the tray and a short plaque reads "N coins!" on a big drop */
+.coinpusher .gs-screen { position: relative; }
+.coinpusher .cp-tray { position: absolute; left: 5.6%; top: 70%; width: 1px; height: 1px; pointer-events: none; }
+.cp-plaque {
+  position: absolute; left: 50%; top: 12%; z-index: 2; pointer-events: none; white-space: nowrap;
+  padding: 6px 16px; border-radius: 999px; border: 2px solid #d9a521;
+  background: linear-gradient(180deg, #fff8d6, #f7c948); color: #5a3d00;
+  font: 800 18px/1.2 system-ui, sans-serif; box-shadow: 0 6px 18px rgba(120, 80, 0, 0.35);
+  opacity: 0; transform: translate(-50%, -50%) scale(0.85); transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+.cp-plaque.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@media (prefers-reduced-motion: reduce) { .cp-plaque { transition: none; } }

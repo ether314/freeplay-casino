@@ -1,7 +1,7 @@
 // Pair Flip: twelve face-down tiles hide six symbols, each on two tiles, shuffled every round. Press Deal, choose a mode (flip 2, 3 or 4 tiles), then flip that many tiles yourself. Flip 2 wins if the tiles match
 // (pays 10.56x), flip 3 wins if any two match (3.52x), flip 4 wins if you find two pairs (31.68x). Every mode returns 96.0000%, exact whichever tiles you flip (tools/simulate-pairflip.mjs). Shared with the
 // player-favored Boost (js/games/pairflip-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -112,7 +112,7 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
     }
     phase = 'wait';
     paint();
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 500);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 500, () => !dead);
     if (dead) return;
     const { stake, layout, mode, flipped } = round;
     const win = wins(layout, flipped, mode);
@@ -128,7 +128,7 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[mode]) : 'No prize';
     const line = win ? (mode === 2 ? 'Two pairs' : mode === 1 ? 'A matching pair' : 'A match') : 'No match';
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

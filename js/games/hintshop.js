@@ -1,7 +1,7 @@
 // Hint Shop: a die is rolled under a cup. Press Deal, then decide how much to be told: no hint (guess from six faces, pays 5.76x), odd or even (guess from three, 2.88x) or the pair of faces it is in (guess from two, 1.92x).
 // Then see the hint, guess the face and lift the cup. A hint that leaves s faces pays 0.96 x s, so every strategy returns exactly 96.0000% (tools/simulate-hintshop.mjs). Shared with the player-favored Boost
 // (js/games/hintshop-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -107,7 +107,7 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     const ret = returnFor(stake, face, hint, g, pays);
     owe(ret);
     new Image().src = `assets/hintshop/cup-lifted-${face + 1}.webp`; // the reveal's picture, fetched during the pause
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 500, () => !dead);
     if (dead) return;
     const win = g === face;
     cup.textContent = String(face + 1);
@@ -121,7 +121,7 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[hint]) : 'No prize';
     const line = `The die shows ${face + 1}${win ? ', your guess' : ', not ' + (g + 1)}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

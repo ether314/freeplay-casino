@@ -1,7 +1,7 @@
 // Rope Knots: seven ropes in a bag, 14 ends. The ends are tied together in pairs at random, one knot at a time; tied end to end, the ropes close into loops. The game then names each loop and
 // the number of loops pays; seven loops (every rope tied to itself) is a 1-in-135,135 jackpot. Return 96.0000%, exact over all 135,135 pairings (tools/simulate-ropeknots.mjs). Shared with
 // the player-favored Boost (js/games/ropeknots-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -102,7 +102,7 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, choices, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < ties.length; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 520);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 520, () => !dead);
       if (dead) return;
       knots.forEach((k) => k.classList.remove('now'));
       const [a, b] = ties[i];
@@ -114,14 +114,14 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
     }
     knots.forEach((k) => k.classList.remove('now'));
     status.textContent = 'All tied';
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 300, () => !dead);
     if (dead) return;
     loops.forEach((lp, i) => {
       loopsEl.append(h('span', { class: 'rkn-loop', 'data-loop': lp.map((r) => r + 1).join(''), style: `--rope:${ROPE_COLORS[i % ROPE_COLORS.length]}`, text: `Loop ${i + 1}: ${lp.map((r) => r + 1).join(' › ')}` }));
     });
     const turned = loops.length;
     counter.textContent = `Loops: ${turned}`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -134,7 +134,7 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = turned === 7 ? 'Seven loops: every rope tied to itself' : `${turned} loop${turned === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

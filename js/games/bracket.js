@@ -1,7 +1,7 @@
 // Bracket: eight teams, seeded 1 (strongest) to 8, are drawn into the eight slots of a knockout bracket. The round in which the two strongest seeds could meet
 // decides the pay: round 1 (same first-round pair, 1 in 7) 3.12x, round 2 (same half, 2 in 7) 1x, the final (opposite halves, 4 in 7) 0.4x. Return 96.0000%,
 // exact (tools/simulate-bracket.mjs). Shared with the player-favored Boost (js/games/bracket-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -90,14 +90,14 @@ export function mountBracket(root, ctx, { pays: calmPays, wild: wildPays, title,
     const ret = returnFor(stake, order, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < SLOTS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 150);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 150, () => !dead);
       if (dead) return;
       slotEls[i].className = 'br-slot' + (order[i] <= 2 ? ' top s' + order[i] : '');
       slotEls[i].dataset.seed = String(order[i]);
       slotEls[i].querySelector('b').textContent = String(order[i]);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const a = order.indexOf(1), b = order.indexOf(2);
     const round = meetRound(a, b);
@@ -112,7 +112,7 @@ export function mountBracket(root, ctx, { pays: calmPays, wild: wildPays, title,
     const pay = pays[round];
     const line = `Seeds 1 and 2 meet in ${ROUND_NAME[round]}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

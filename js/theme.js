@@ -8,6 +8,8 @@
 //   data-isle="over"   an overlay laid over the screen (absolute or fixed); tokens only, no backing
 // A part is marked once, when it is added. Shared controls (the "kit" below) are never marked: the stylesheet restyles them.
 
+import { familyOf } from './families.js';
+
 // The shared controls and text that css/theme.css restyles for the light page.
 const KIT = [
   '.lobby', '.game', '.pg-page', '.pm-page', '.mg', '.mg-head', '.mg-hud', '.mg-rules',
@@ -81,7 +83,19 @@ function fitBack() {
   game.style.setProperty('--back-zoom', z < 0.95 ? Math.min(1.6, 1 / z).toFixed(2) : '1');
 }
 
+// The open game's family goes on the screen (main.view[data-family]); css/families.css reads it inside the game's marked parts.
+// The lobby and the other pages have none.
+function setFamily() {
+  const view = document.querySelector('main.view');
+  if (!view) return;
+  const family = familyOf(location.hash.replace(/^#\//, ''));
+  if (family) view.dataset.family = family;
+  else delete view.dataset.family;
+}
+
 export function startTheme() {
+  setFamily();
+  addEventListener('hashchange', setFamily);
   sweep(document.body);
   fitBack();
   let again = 0;

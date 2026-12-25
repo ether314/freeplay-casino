@@ -2,7 +2,7 @@
 // (star 5x, crown 2x, gem 1.2x, coin 0.76x, stake back inside); no pair loses. Return 96.0000%, exact (tools/simulate-tileflip.mjs). Which tiles
 // you tap cannot change the odds, because the arrangement behind them is shuffled when you deal. Shared with the player-favored Boost
 // (js/games/tileflip-boost.js). Leaving mid-round never loses the stake: the round is finished for you and paid.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -121,7 +121,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
     }
     busy = true;
     paint();
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 120 : 350);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 120 : 350, () => !dead);
     if (dead) return;
     finish();
     busy = false;
@@ -157,7 +157,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
       message.className = 'dice-message lose';
       message.textContent = 'No pair among the three. Not this time.';
     } else if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `A pair of ${WORD[s]}s pays ${payWord(pays[s])}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

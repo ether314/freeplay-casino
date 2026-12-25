@@ -2,7 +2,7 @@
 // three cells hold all three symbols once each. The number of complete lines (0 to 6) pays: six complete lines is a Latin square, one grid in 1,640. Return 96.0000%, exact
 // over all 19,683 grids (tools/simulate-latincheck.mjs). Shared with the player-favored Boost (js/games/latincheck-boost.js). The player picks Calm or Wild: two pay tables
 // with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -118,12 +118,12 @@ export function mountLatin(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(grid, 0);
     for (let i = 0; i < CELLS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 55 : 140);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 55 : 140, () => !dead);
       if (dead) return;
       draw(grid, i + 1);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const lines = completeLines(grid);
     const k = lines.length;
@@ -138,7 +138,7 @@ export function mountLatin(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = `${k} complete line${k === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

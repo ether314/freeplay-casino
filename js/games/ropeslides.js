@@ -1,7 +1,7 @@
 // Ropes and Slides: two dice are rolled, one at a time, and the roll is paid by the final square.
 // The hand pays; both dice are lit gold. Return 96.0000%, exact over all 36 rolls (tools/simulate-ropeslides.mjs). Shared with the player-favored Boost
 // (js/games/ropeslides-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -101,27 +101,28 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const pays = tables();
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
+    if (!reducedMotion() && !store.turboOn()) sfx('dice'); // one per throw; in a blur the result's effect plays alone
     for (let i = 0; i < DICE; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+      // the first die waits out the throw effect, so a slide's effect does not land on it
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : i === 0 ? 900 : 300, () => !dead);
       if (dead) return;
       show(i, dice[i]);
-      sfx('click');
       const leg = i === 0 ? route(dice).first : route(dice).second;
       setToken(leg.landed);
       if (leg.to !== leg.landed) {
-        await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+        await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 300, () => !dead);
         if (dead) return;
         setToken(leg.to);
-        sfx('tier', 1);
+        if (!reducedMotion() && !store.turboOn()) sfx('tier', 1);
       }
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 320, () => !dead);
     if (dead) return;
     const hand = handOf(dice);
     const lit = scoringAt(dice);
     for (const i of lit) tiles[i].classList.add('scoring');
     handEl.textContent = `Final square: ${SQUARES[hand]}`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -137,7 +138,7 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const line = HANDS[hand];
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

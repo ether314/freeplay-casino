@@ -2,7 +2,7 @@
 // fewest presses, 0 to 7, decides the pay: 4 presses 0.3x, 5 presses 0.25x, 3 or 6 presses 1x, 2 presses 5x, 7 presses 20x, 1 press 40x, none (already dark) 176.06x.
 // Return 96.0000%, exact over all 65,536 press sets (tools/simulate-switchgrid.mjs). Shared with the player-favored Boost (js/games/switchgrid-boost.js). The round is paid
 // when the solution finishes, or when you leave. With reduced motion the board shows already cleared.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -106,7 +106,7 @@ export function mountGrid(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     showBoard(start);
     sfx('card');
     board.setAttribute('aria-label', `Grid dealt with ${cells.filter((c) => c.classList.contains('on')).length} lights on. The shortest solution takes ${sol.count} press${sol.count === 1 ? '' : 'es'}.`);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 400 : 900);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 400 : 900, () => !dead);
     if (dead) return;
     // play the shortest solution: press each cell in turn, toggling it and its neighbors
     let state = start;
@@ -116,10 +116,10 @@ export function mountGrid(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       sfx('click');
       state ^= EFFECT[cell];
       n++;
-      if (!reducedMotion()) await sleep(store.turboOn() ? 120 : 280);
+      if (!reducedMotion()) await sleepHere(store.turboOn() ? 120 : 280, () => !dead);
       showBoard(state);
       counter.textContent = `Presses: ${n}`;
-      if (!reducedMotion()) await sleep(store.turboOn() ? 120 : 320);
+      if (!reducedMotion()) await sleepHere(store.turboOn() ? 120 : 320, () => !dead);
       cells[cell].classList.remove('press');
       if (dead) return;
     }
@@ -129,7 +129,7 @@ export function mountGrid(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pay = pays[sol.count];
     const line = sol.count === 0 ? 'The grid was already dark' : `Cleared in ${sol.count} press${sol.count === 1 ? '' : 'es'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

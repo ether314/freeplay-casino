@@ -1,7 +1,7 @@
 // Tangle: five tiles numbered 1 to 5 are shuffled into a row. Each pair that stands in the wrong order is an inversion (0 to 10). Both a row in order
 // (0) and a row exactly backwards (10) are rare and pay 27.5x; the pay falls as the row gets closer to a typical mix. Return 96.0000%, exact over all
 // 120 orders (tools/simulate-tangle.mjs). Shared with the player-favored Boost (js/games/tangle-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -86,14 +86,14 @@ export function mountTangle(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const ret = returnFor(stake, order, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < TILES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 200, () => !dead);
       if (dead) return;
       tiles[i].className = 'tg-tile';
       tiles[i].dataset.v = String(order[i]);
       tiles[i].textContent = String(order[i]);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const pairs = inversionPairs(order);
     const n = pairs.length;
@@ -108,7 +108,7 @@ export function mountTangle(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const pay = pays[d];
     const line = `${order.join(' ')}: ${n} inversion${n === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

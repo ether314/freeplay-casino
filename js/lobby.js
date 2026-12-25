@@ -289,20 +289,28 @@ export const artRoulette = () => h('div', { 'aria-hidden': 'true', class: 'art a
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
 const RECENT_KEY = 'freeplay.recent';
 const RECENT_MAX = 4;
+// When storage refuses the write, the list is kept here for the visit. A read merges it with the saved list: this page's list first (its newest
+// game leads), then the saved games it does not have, so a game another tab saved still shows. The tabs share no order, so the merge is not a timeline.
+let recentUnsaved = null;
 export function recentIds() {
+  let saved = [];
   try {
     const ids = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-    return Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
+    saved = Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
   } catch {
-    return [];
+    saved = [];
   }
+  if (!recentUnsaved) return saved;
+  return [...new Set([...recentUnsaved, ...saved])].slice(0, RECENT_MAX);
 }
 export function rememberGame(id) {
+  const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
   try {
-    const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
     localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+    recentUnsaved = null;
   } catch {
-    /* storage blocked: the row just does not appear */
+    /* storage blocked: the list is kept in this page's memory, so the row still shows it for the visit */
+    recentUnsaved = ids;
   }
 }
 

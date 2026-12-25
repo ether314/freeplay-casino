@@ -1,7 +1,7 @@
 // Zigzag: six bars of heights 1 to 6 appear in a random order. Every bar where the direction changes (higher than both neighbors, or lower than both)
 // is a turn, marked on screen. Fewer turns pay more: 0 turns pays 20.4x, 1 turn 4x, 2 turns 1x, 3 turns 0.5x, 4 turns 0.2x. Return 96.0000%, exact over all
 // 720 orders (tools/simulate-zigzag.mjs). Shared with the player-favored Boost (js/games/zigzag-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -83,7 +83,7 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const ret = returnFor(stake, order, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < BARS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 160);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 160, () => !dead);
       if (dead) return;
       bars[i].className = 'zz-bar';
       bars[i].style.setProperty('--h', String(order[i]));
@@ -91,7 +91,7 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
       bars[i].querySelector('b').textContent = String(order[i]);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const n = turns(order);
     owed.pay();
@@ -109,7 +109,7 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const pay = pays[n];
     const line = `${order.join(' ')}: ${n} turn${n === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

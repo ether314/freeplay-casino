@@ -2,7 +2,7 @@
 // its parent while the parent is bigger. The total number of swaps (0 to 10) pays by band; no swaps and nine or ten swaps are rare and pay most. Return
 // 96.0000%, exact over all 5,040 orders (tools/simulate-heapswaps.mjs). Shared with the player-favored Boost (js/games/heapswaps-boost.js). The player
 // picks Calm or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -117,7 +117,7 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const heap = [];
     let swaps = 0;
     for (let i = 0; i < KEYS; i++) {
-      await sleep(180 * fast);
+      await sleepHere(180 * fast, () => !dead);
       if (dead) return;
       keyChips[i].className = 'hp-key';
       keyChips[i].textContent = String(order[i]);
@@ -125,7 +125,7 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       draw(heap, [heap.length - 1]);
       sfx('card');
       for (const [c, p] of steps[i].swaps) {
-        await sleep(150 * fast);
+        await sleepHere(150 * fast, () => !dead);
         if (dead) return;
         [heap[c], heap[p]] = [heap[p], heap[c]];
         swaps++;
@@ -134,7 +134,7 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
         sfx('click');
       }
     }
-    await sleep(240 * fast);
+    await sleepHere(240 * fast, () => !dead);
     if (dead) return;
     draw(heap);
     const band = bandOf(swaps);
@@ -148,7 +148,7 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const line = `${order.join(' ')}: ${swaps} swap${swaps === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

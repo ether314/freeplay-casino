@@ -1,7 +1,7 @@
 // Gap Fill: three different numbers are drawn from 1 to 9 and shown on a number line, with the gaps between neighbors labeled. The smaller gap
 // decides the pay: 1 pays 0.2x, 2 pays 1x, 3 pays 4x, 4 (only 1-5-9) pays 9.84x. Return 96.0000%, exact over all 84 draws (tools/simulate-gapfill.mjs).
 // Shared with the player-favored Boost (js/games/gapfill-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -86,12 +86,12 @@ export function mountGap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const ret = returnFor(stake, drawn, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (const n of drawn) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 150 : 380);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 150 : 380, () => !dead);
       if (dead) return;
       cells[n - 1].classList.add('drawn');
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const sorted = [...drawn].sort((a, b) => a - b);
     const g = minGap(sorted);
@@ -107,7 +107,7 @@ export function mountGap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const pay = pays[g];
     const text = `${sorted.join(', ')}: gaps ${g1} and ${g2}, smallest gap ${g}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${text}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

@@ -1,7 +1,7 @@
 // Gear Train: three gears in a row mesh, each with 4, 6, 8, 9, 10 or 12 teeth. A mark sits at the top of each gear. The first gear turns until all three marks are back
 // at the top together; the longer that takes, the more it pays (seven bands, 0.1x up to 7.77x for 36 or more turns). Return 96.0000%, exact over all 216 outcomes
 // (tools/simulate-geartrain.mjs). Shared with the player-favored Boost (js/games/geartrain-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -150,7 +150,7 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
     setAngle(teeth, 0);
     board.setAttribute('aria-label', `Gears with ${teeth.join(', ')} teeth.`);
     sfx('card');
-    await sleep(reducedMotion() ? 0 : 260);
+    await sleepHere(reducedMotion() ? 0 : 260, () => !dead);
     if (dead) return;
     // the first gear turns once per step; the marks come home together on the last step
     if (!reducedMotion()) {
@@ -161,7 +161,7 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
         setAngle(teeth, t * teeth[0]);
         turnsEl.textContent = `Turn ${t}`;
         if (per >= 90) sfx('click');
-        await sleep(per);
+        await sleepHere(per, () => !dead);
         if (dead) return;
       }
     } else {
@@ -176,7 +176,7 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const pay = tables()[band];
     const line = `${teeth.join(' · ')} teeth: ${turns} turn${turns === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

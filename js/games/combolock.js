@@ -1,7 +1,7 @@
 // Combo Lock: three dials, each set to a digit 0 to 4 (the player's guess). Press Deal and a secret code is picked; the dials open one by one and each that matches the secret counts. One match pays 1.25x, two 2x and
 // all three 36x on Calm (96.0000%, exact over the 125 codes for every guess: tools/simulate-combolock.mjs); the player can pick Wild, which pays nothing for one match. Shared with the player-favored Boost
 // (js/games/combolock-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -104,14 +104,14 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const ret = returnFor(stake, mine, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < DIALS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 400);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 400, () => !dead);
       if (dead) return;
       secretEls[i].textContent = String(secret[i]);
       secretEls[i].classList.add(secret[i] === mine[i] ? 'hit' : 'miss');
       digitEls[i].classList.add(secret[i] === mine[i] ? 'hit' : 'miss');
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 300, () => !dead);
     if (dead) return;
     const hits = matchesAt(mine, secret);
     const hand = handOf(mine, secret);
@@ -127,7 +127,7 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const line = `Secret ${secret.join(' ')}: ${HANDS[hand].toLowerCase()} match`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

@@ -1,13 +1,13 @@
 /* Lockpick: the rendered combination dials (art lane, 2026-12-15, queue item 26). The three dials were native selects on a flat dark box with a gold border. Now each is a brass
    bezel round a satin-ebony drum with a knurled flange on the left and a small brass up-and-down cue on the right, where the native arrow was (assets/lockpick/dials.webp, 5 KB: an idle
    picture and a warmer one for the dial that has the keyboard focus). Loaded on demand by js/card-skin.js when a .lp-row is on the page. Still a real select: the native list
-   opens as before, Tab and the arrow keys work, and the digit is the select's own text in gold over the drum. The box is the game's own 107.5 by 49 px (its 4.2em width, here a
-   fixed 49 px height because the border and padding that made it are gone), so js/minigames/lockpick.js and css/minigames.css are untouched. The default focus ring stays. */
+   opens as before, Tab and the arrow keys work, and the digit is the select's own text in gold over the drum. The box is the game's own 107.5 by 48 px (its 4.2em width, here a
+   fixed 48 px height because the border and padding that made it are gone), so js/minigames/lockpick.js and css/minigames.css are untouched. The default focus ring stays. */
 html body .lp-row .lp-digit {
   -webkit-appearance: none;
   appearance: none;
   box-sizing: border-box;
-  height: 49px;
+  height: 48px;
   padding: 0 34px;
   border: 0;
   border-radius: 12px;

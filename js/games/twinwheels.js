@@ -1,6 +1,6 @@
 // Twin Wheels: a red wheel of three sectors and a blue wheel of four. Press Deal, choose one of six bets on how they will land (a corner, a pair, a sum of five, red three, blue even, an odd sum), and watch both wheels stop.
 // A bet that wins in w of the 12 equally likely outcomes pays 11.52 / w, so every bet returns exactly 96.0000% (tools/simulate-twinwheels.mjs). Shared with the player-favored Boost (js/games/twinwheels-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -87,13 +87,13 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     board.dataset.bet = String(i);
     const ret = returnFor(stake, n, i, pays);
     owe(ret);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 450, () => !dead);
     if (dead) return;
     red.textContent = String(r); red.dataset.v = String(r); red.classList.add('stop'); sfx('click');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 450, () => !dead);
     if (dead) return;
     blue.textContent = String(b); blue.dataset.v = String(b); blue.classList.add('stop'); sfx('click');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 300, () => !dead);
     if (dead) return;
     const win = betWins(n, i);
     owed.pay();
@@ -106,7 +106,7 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[i]) : 'No prize';
     const line = `Red ${r}, blue ${b}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
