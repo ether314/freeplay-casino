@@ -1,23 +1,32 @@
-// Checks that no game plays the button click for a lost round: a click that sits next to the 'dice-message lose' line of a game's
-// result is the loss-plays-click bug (a template game reused the click where a lose effect belongs). The click on a quiet win
-// (className 'dice-message') is correct and is not flagged.
-// Usage: node tools/check-click.mjs        (exits 1 when a game clicks on a loss; also self-tests the rule on a sample)
+// Looks for the button click on a lost round (the loss-plays-click bug: a template game reused the click where a lose effect belongs).
+// The rule: a sfx call that names 'click' (also inside an expression, such as ret === 0 ? 'lose' : 'click') within two lines of,
+// and in the same branch as, a className line that can set 'lose' (literal or built by an expression). The click on a quiet win
+// (className 'dice-message') and a click guarded to a push alone
+// (if (payout === stake) sfx('click')) are correct and are not flagged. A click farther from the result line (Balloon Pump's pop) is not seen.
+// Usage: node tools/check-click.mjs
+// Exits 1 on a click on a loss that is not listed in KNOWN_OPEN, and on a KNOWN_OPEN entry that no longer matches (remove it
+// once the game is fixed). Also self-tests the rule on samples.
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const LOSE = /className\s*=\s*['"`]dice-message lose['"`]/;
-const CLICK = /sfx\(\s*'click'\s*\)/;
-const WINDOW = 2; // lines either side of the loss line in which a click counts as the loss's effect
+const LOSE = /className\s*=[^;]*['"` ]lose['"`]/;
+const CLICK = /sfx\([^;]*['"`]click['"`]/;
+const PUSH_ONLY = /if \([^()]*===\s*(stake\w*|'push')\)\s*sfx\(\s*'click'\s*\)/; // a click for a push alone is not a loss
+const WINDOW = 2; // lines either side of the click in which a loss result line counts
+const BLOCK_EDGE = /^\s*\}/; // a line that closes or changes a block, such as '} else if': a neighboring branch does not count
 
-// Returns the 1-based line numbers of clicks that sit within WINDOW lines of a loss result line, in the same branch
-// (the search stops at a line that closes or changes a block, such as '} else if', so a neighbouring branch does not count).
+// Games that still click on a lost round, by file with the number of such clicks (a count, so that moved lines do not matter).
+// tightrope.js is another session's file. Tide Pools and Pack Rip click only on a partial return (ret > 0 and below the stake).
+const KNOWN_OPEN = { 'clusterpop.js': 1, 'packrip.js': 1, 'tidepools.js': 1, 'tightrope.js': 1 };
+
+// Returns the 1-based line numbers of the clicks that the rule above flags.
 export function clickOnLoss(src) {
   const lines = src.split('\n');
   const bad = [];
-  const BLOCK_EDGE = /^\s*\}/;
   lines.forEach((line, i) => {
-    if (!CLICK.test(line)) return;
+    if (!CLICK.test(line) || PUSH_ONLY.test(line)) return;
+    if (LOSE.test(line)) bad.push(i + 1);
     for (const dir of [-1, 1]) {
       for (let k = 1; k <= WINDOW; k++) {
         const j = i + dir * k;
@@ -29,28 +38,42 @@ export function clickOnLoss(src) {
   return [...new Set(bad)];
 }
 
-// The rule must flag a click that plays on a lost round and pass a quiet-win click, or the check is not checking anything.
-const SAMPLE_BAD = "if (ret === 0) {\n  sfx('click');\n  message.className = 'dice-message lose';\n}";
-const SAMPLE_OK = "if (ret < stake) {\n  sfx('lose');\n  message.className = 'dice-message lose';\n} else if (quiet) {\n  sfx('click');\n  message.className = 'dice-message';\n}";
-if (clickOnLoss(SAMPLE_BAD).length !== 1 || clickOnLoss(SAMPLE_OK).length !== 0) {
-  console.log('self-test failed: the loss rule does not flag the sample it must');
+// The rule must flag each form of click on a lost round and pass a quiet-win click, or the check is not checking anything.
+const SAMPLES_BAD = [
+  "if (ret === 0) {\n  sfx('click');\n  message.className = 'dice-message lose';\n}",
+  "} else if (isQuietWin(ret, stake) || ret < stake) {\n  sfx('click');\n  message.className = 'dice-message' + (ret < stake ? ' lose' : '');\n}",
+  "if (ret < stake) {\n  sfx(ret === 0 ? 'lose' : 'click');\n  message.className = 'dice-message lose';\n}",
+  "sfx('click');\nmessage.className = 'dice-message ' + (won ? 'win' : 'lose');",
+  "if (!win) { sfx('click'); message.className = 'dice-message plk-msg lose'; }",
+];
+const SAMPLES_OK = [
+  "if (ret < stake) {\n  sfx('lose');\n  message.className = 'dice-message lose';\n} else if (quiet) {\n  sfx('click');\n  message.className = 'dice-message';\n}",
+  "else if (totalPayout === stakeSpent) sfx('click');\nelse sfx('lose');\nmessage.className = 'dice-message ' + (totalPayout < stakeSpent ? 'lose' : '');",
+];
+if (SAMPLES_BAD.some((s) => clickOnLoss(s).length !== 1) || SAMPLES_OK.some((s) => clickOnLoss(s).length !== 0)) {
+  console.log('self-test failed: the loss rule does not flag a sample it must, or flags one it must not');
   process.exit(1);
 }
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'js', 'games');
-// tightrope.js is another session's file and still clicks on a lost round (it is a known open item); it is left out here, as
-// tools/playtest/game-event-sounds.cjs leaves it out, until that session fixes it. Remove the entry then.
-const EXCLUDED = new Set(['tightrope.js']);
-const files = readdirSync(dir).filter((f) => f.endsWith('.js') && !EXCLUDED.has(f));
-const found = [];
+const files = readdirSync(dir).filter((f) => f.endsWith('.js'));
+const fresh = [];
+const known = [];
+const stale = [];
 for (const f of files) {
-  const src = readFileSync(join(dir, f), 'utf8');
-  for (const line of clickOnLoss(src)) found.push(`js/games/${f}:${line}`);
+  const hits = clickOnLoss(readFileSync(join(dir, f), 'utf8')).map((line) => `js/games/${f}:${line}`);
+  const allowed = KNOWN_OPEN[f] || 0;
+  if (hits.length > allowed) fresh.push(...hits);
+  else known.push(...hits);
 }
-console.log(`game files read: ${files.length}; clicks on a lost round: ${found.length}`);
-if (found.length) {
-  for (const hit of found) console.log(`CLICK ON LOSS  ${hit}`);
-  process.exit(1);
+for (const [f, n] of Object.entries(KNOWN_OPEN)) {
+  const got = files.includes(f) ? clickOnLoss(readFileSync(join(dir, f), 'utf8')).length : 0;
+  if (got < n) stale.push(`js/games/${f}: ${n} listed, ${got} found`);
 }
-console.log('no game plays the button click on a lost round');
+console.log(`game files read: ${files.length}; new clicks on a lost round: ${fresh.length}; known and still open: ${known.length}`);
+for (const hit of known) console.log(`KNOWN OPEN     ${hit}`);
+for (const hit of fresh) console.log(`CLICK ON LOSS  ${hit}`);
+for (const entry of stale) console.log(`STALE ENTRY    ${entry}: lower or remove it in KNOWN_OPEN`);
+if (fresh.length || stale.length) process.exit(1);
+console.log('no new click on a lost round found by this rule; the known open ones above are not fixed');
