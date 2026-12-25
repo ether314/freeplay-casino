@@ -1,7 +1,7 @@
 // Dial Window: a pointer will stop on one of twelve sectors of a dial. Press Deal, choose a window width (1, 2, 3, 4 or 6 sectors), then tap the sector the window starts on; the pointer spins and stops. If it stops
 // inside your window you win: a window of w sectors pays 11.52 / w (11.52x, 5.76x, 3.84x, 2.88x, 1.92x), so every width returns 96.0000% wherever the window sits, exact over the twelve stops
 // (tools/simulate-dialwindow.mjs). Shared with the player-favored Boost (js/games/dialwindow-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -114,12 +114,12 @@ export function mountDial(root, ctx, { pays, title, pct }) {
     // the pointer runs round the dial and slows to a stop on the stop sector
     const total = SECTORS * 2 + stop;
     for (let n = 0; n <= total; n++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 8 : 22 + 110 * (n / total) ** 3);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 8 : 22 + 110 * (n / total) ** 3, () => !dead);
       if (dead) return;
       sectors.forEach((c, i) => c.classList.toggle('hot', i === n % SECTORS));
       if (n % 3 === 0) sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 350);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 350, () => !dead);
     if (dead) return;
     const win = inWindow(stop, s, width);
     owed.pay();

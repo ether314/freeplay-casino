@@ -1,7 +1,7 @@
 // Weighing Scale: ten weights marked 1 to 10 are put on the left or right pan of a scale one at a time, each side with equal chance. The scale tips by the difference of the two pans (never 0,
 // since the weights add up to 55). The size of the tip pays, in eight bands; a big tip is rare. Return 96.0000%, exact over all 1,024 placements (tools/simulate-weighingscale.mjs). Shared with
 // the player-favored Boost (js/games/weighingscale-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -102,7 +102,7 @@ export function mountScale(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     let l = 0, r = 0;
     for (let i = 0; i < WEIGHTS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 230, () => !dead);
       if (dead) return;
       const chip = h('span', { class: 'wsc-weight', 'data-w': String(i + 1), text: String(i + 1) });
       if (sides[i] === 'R') { rightPan.append(chip); r += i + 1; rightTotal.textContent = String(r); } else { leftPan.append(chip); l += i + 1; leftTotal.textContent = String(l); }
@@ -110,7 +110,7 @@ export function mountScale(root, ctx, { pays: calmPays, wild: wildPays, title, p
       counter.textContent = `Tip: ${Math.abs(r - l)}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const w = weighOf(id);
     owed.pay();

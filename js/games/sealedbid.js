@@ -1,6 +1,6 @@
 // Sealed Bid: the house seals a rank from a six-rank deck. Press Deal, then bid a rank (2, 3 or 5): a higher bid wins, an equal bid is a tie that returns the stake, a lower bid loses. A win pays (0.96 - 1/6) x 6 / (b - 1)
 // = 4.76 / (b - 1) (4.76x, 2.38x, 1.19x), so every bid returns exactly 96.0000% (tools/simulate-sealedbid.mjs). Shared with the player-favored Boost (js/games/sealedbid-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -89,7 +89,7 @@ export function mountBid(root, ctx, { pays, title, pct }) {
     mine.textContent = String(BIDS[i]); mine.classList.remove('down'); mine.classList.add('up');
     const ret = returnFor(stake, i, n, pays);
     owe(ret);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 500, () => !dead);
     if (dead) return;
     const res = resultOf(i, n);
     house.textContent = String(houseOf(n)); house.classList.remove('down'); house.classList.add('up');

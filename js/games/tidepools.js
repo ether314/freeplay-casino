@@ -1,7 +1,7 @@
 // Tide Pools: six columns of 0 to 3 blocks stand side by side. Rain fills every dip between taller columns, one unit of water at a time, and the total water pays: a dry row
 // pays nothing, one unit 0.2x, up to 11.84x for eight or more units. Return 96.0000%, exact over all 4,096 column sets (tools/simulate-tidepools.mjs). Shared with the
 // player-favored Boost (tidepools-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -112,7 +112,7 @@ export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let c = 0; c < COLUMNS; c++) {
       for (let r = 0; r < heights[c]; r++) addBlock(slots[c][r]);
-      if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 30 : 90); if (dead) return; }
+      if (!reducedMotion()) { sfx('card'); await sleepHere(store.turboOn() ? 30 : 90, () => !dead); if (dead) return; }
     }
     stage.dataset.heights = heights.join(',');
     board.setAttribute('aria-label', `Columns, left to right, ${heights.join(', ')} blocks tall.`);
@@ -127,7 +127,7 @@ export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, p
           addWater(slots[c][r]);
           k++;
           totalEl.textContent = `Water: ${k}`;
-          if (!reducedMotion()) { sfx('click'); await sleep(store.turboOn() ? 40 : 110); if (dead) return; }
+          if (!reducedMotion()) { sfx('click'); await sleepHere(store.turboOn() ? 40 : 110, () => !dead); if (dead) return; }
         }
       }
     }

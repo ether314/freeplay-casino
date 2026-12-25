@@ -2,7 +2,7 @@
 // mirrors) by turning or flipping the grid and seeing whether it looks the same. The set of moves that leave it unchanged decides the pay: no symmetry 0.2x, one mirror
 // line 1x, up to 15.24x for a pattern with all eight. Return 96.0000%, exact over all 512 patterns (tools/simulate-symmetrygrid.mjs). Shared with the player-favored Boost
 // (symmetrygrid-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -99,7 +99,7 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
     for (let i = 0; i < CELLS; i++) {
       cells[i].className = 'sg2-cell ' + (grid[i] ? 'dark' : 'light');
       cells[i].dataset.v = String(grid[i]);
-      if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 25 : 70); if (dead) return; }
+      if (!reducedMotion()) { sfx('card'); await sleepHere(store.turboOn() ? 25 : 70, () => !dead); if (dead) return; }
     }
     board.setAttribute('aria-label', `Pattern, row by row: ${[0, 3, 6].map((r) => grid.slice(r, r + 3).map((v) => (v ? 'dark' : 'light')).join(' ')).join('; ')}.`);
     const same = symmetries(grid);
@@ -110,7 +110,7 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
       if (!reducedMotion()) {
         gridEl.style.transition = `transform ${store.turboOn() ? 120 : 320}ms ease`;
         gridEl.style.transform = SHOW[m.id];
-        await sleep(store.turboOn() ? 160 : 420);
+        await sleepHere(store.turboOn() ? 160 : 420, () => !dead);
         if (dead) return;
       }
       const yes = same.includes(m.id);
@@ -120,7 +120,7 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
       if (!reducedMotion()) {
         gridEl.style.transform = '';
         sfx(yes ? 'chime' : 'click');
-        await sleep(store.turboOn() ? 120 : 300);
+        await sleepHere(store.turboOn() ? 120 : 300, () => !dead);
         if (dead) return;
       }
     }

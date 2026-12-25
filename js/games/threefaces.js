@@ -1,6 +1,6 @@
 // Three Faces: choose three faces of a die, roll one die. One of your faces pays 0.92:1; anything else loses. Return 96%, exact over all
 // choices and rolls (tools/simulate-threefaces.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountThreeFaces(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let picks = [1, 2, 3];
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
@@ -94,7 +95,7 @@ export function mountThreeFaces(root, ctx, { pay, title, subtitle, note }) {
       for (let i = 0; i < 8; i++) {
         dieEl.textContent = FACES[randInt(6)];
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     dieEl.textContent = FACES[face - 1];
@@ -134,6 +135,7 @@ export function mountThreeFaces(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

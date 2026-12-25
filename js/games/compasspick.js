@@ -1,7 +1,7 @@
 // Compass Pick: pick one of eight directions, then a needle lands on one of the eight. An exact hit pays 4x, one step away 1.2x, two steps 0.64x,
 // three or four steps lose. The circle looks the same from every direction, so every pick has the same return, 96.0000% (exact,
 // tools/simulate-compasspick.mjs). Shared with the player-favored Boost (js/games/compasspick-boost.js). With reduced motion the needle does not turn.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -103,7 +103,7 @@ export function mountCompass(root, ctx, { pays: calmPays, wild: wildPays, title,
     needle.style.transition = dur ? `transform ${dur}s cubic-bezier(0.15, 0.7, 0.2, 1)` : 'none';
     needle.style.transform = `rotate(${landed * 45 + turns * 360}deg)`;
     if (dur) sfx('spin');
-    await sleep(dur ? dur * 1000 + 100 : 0);
+    await sleepHere(dur ? dur * 1000 + 100 : 0, () => !dead);
     if (dead) return;
     const d = steps(mine, landed);
     owed.pay();
