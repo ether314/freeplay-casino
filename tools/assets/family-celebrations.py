@@ -187,11 +187,13 @@ def spark_material(name, colour):
     emit.inputs["Strength"].default_value = 1.0
     gen = nt.nodes.new("ShaderNodeTexCoord")
     mapping = nt.nodes.new("ShaderNodeMapping")
-    mapping.inputs["Location"].default_value = (-0.5, -0.5, 0.0)
+    # the star lies in X and Z: drop Y and measure from the middle of the other two
+    mapping.inputs["Scale"].default_value = (1.0, 0.0, 1.0)
+    mapping.inputs["Location"].default_value = (-0.5, 0.0, -0.5)
     grad = nt.nodes.new("ShaderNodeTexGradient")
     grad.gradient_type = "SPHERICAL"
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    set_stops(ramp, [(0.0, colour), (0.55, colour), (0.9, WHITE), (1.0, WHITE)])
+    set_stops(ramp, [(0.0, colour), (0.68, colour), (0.84, WHITE), (1.0, WHITE)])
     nt.links.new(gen.outputs["Generated"], mapping.inputs["Vector"])
     nt.links.new(mapping.outputs["Vector"], grad.inputs["Vector"])
     nt.links.new(grad.outputs["Fac"], ramp.inputs["Fac"])
