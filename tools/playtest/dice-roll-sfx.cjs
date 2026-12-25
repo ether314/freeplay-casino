@@ -1,14 +1,15 @@
 // Dice roll sound check (casino, 2026-12-25), about a minute: a roll on four dice games (Dice Duel, Big Die, Two Dice,
 // Chuckaluck) logs one 'dice' effect (the dice cup) and no 'tick'. With reduced motion there is no effect at all.
 // The log is window.__sfxLog, which js/audio.js fills for a test (sfx() calls are recorded with their names).
-// Usage: node tools/playtest/dice-roll-sfx.cjs     (run from the repo root; needs Playwright with Chromium)
+// Usage: node tools/playtest/dice-roll-sfx.cjs     (needs Playwright with Chromium; runs from any directory)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const ROOT = path.resolve(__dirname, '..', '..');
 const ROUTES = ['diceduel', 'bigdie', 'twodice', 'chuckaluck'];
 const server = http.createServer((req, res) => {
   if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>reset</title>'); return; }
-  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 

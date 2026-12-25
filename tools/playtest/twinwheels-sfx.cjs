@@ -2,13 +2,14 @@
 // 'stop' per wheel as it lands (red, then blue), and no 'click' during the reveal. With reduced motion the wheels stop
 // at once and the landings play the old 'click' instead of spin and stop.
 // The log is window.__sfxLog, which js/audio.js fills for a test (sfx() calls are recorded with their names).
-// Usage: node tools/playtest/twinwheels-sfx.cjs     (run from the repo root; needs Playwright with Chromium)
+// Usage: node tools/playtest/twinwheels-sfx.cjs     (needs Playwright with Chromium; runs from any directory)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const ROOT = path.resolve(__dirname, '..', '..');
 const server = http.createServer((req, res) => {
   if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>reset</title>'); return; }
-  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 
