@@ -1,8 +1,10 @@
 // Vault Key stage (art lane, 2026-12-25): the cards and the doors sit on one framed vault stage (.vk-stage) that paints the
 // vault art once, so the picture runs unbroken from the cards down to the doors. The two rows (.vk-cards, .vk-doors) keep no
 // background of their own. This fails on any base where the rows are separate and each one paints the vault art (a cropped
-// strip with a page-coloured gap between them), and where a row sticks out of the stage. Checked for Vault Key and its Boost
-// at a phone size and two landscape sizes. Run from the repo root.
+// strip with a page-coloured gap between them). It also fails where no .vk-stage holds the rows, where the vault art does
+// not load (a 404 leaves the fallback colour painted under a url() that still reads back), and where a row sticks out of the
+// stage. The row checks run even without a stage, so a base run names the cropped-strip defect. Checked for Vault Key and its
+// Boost at a phone size and two landscape sizes. Run from the repo root.
 //
 // Usage: node tools/playtest/vaultkey-stage.cjs     (needs Playwright with Chromium; well under a minute)
 const http = require('http'); const fs = require('fs'); const path = require('path');
@@ -30,46 +32,64 @@ server.listen(0, '127.0.0.1', async () => {
     for (const id of ['vaultkey', 'vaultkeyboost']) {
       const page = await browser.newPage({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1 });
       const errors = [];
+      const artStatus = [];   // the status of every vault picture the page asked for (200 = loaded)
       page.on('pageerror', (e) => errors.push(String(e)));
+      page.on('response', (res) => { if (/bg-vault/.test(res.url())) artStatus.push(res.status()); });
+      page.on('requestfailed', (req) => { if (/bg-vault/.test(req.url())) artStatus.push('failed'); });
       await page.goto(`${base}#/${id}`, { waitUntil: 'load' });
       await page.waitForTimeout(800);
       const r = await page.evaluate(() => {
+        const cards = document.querySelector('.game.vaultkey .vk-cards');
+        const doors = document.querySelector('.game.vaultkey .vk-doors');
+        if (!cards || !doors) return { missing: true };
         const stage = document.querySelector('.game.vaultkey > .vk-stage');
-        if (!stage) return { missing: true };
-        const cards = stage.querySelector(':scope > .vk-cards');
-        const doors = stage.querySelector(':scope > .vk-doors');
-        if (!cards || !doors) return { missing: true, rows: false };
         const bg = (e) => getComputedStyle(e).backgroundImage;
-        const sb = stage.getBoundingClientRect();
-        const inside = (e) => {
-          const b = e.getBoundingClientRect();
-          return b.left >= sb.left - 0.5 && b.right <= sb.right + 0.5 && b.top >= sb.top - 0.5 && b.bottom <= sb.bottom + 0.5;
-        };
-        return {
+        const rect = (e) => e.getBoundingClientRect();
+        const out = {
           missing: false,
-          stageBg: bg(stage),
+          hasStage: !!stage,
           cardsBg: bg(cards),
           doorsBg: bg(doors),
-          cardsInside: inside(cards),
-          doorsInside: inside(doors),
-          stageW: sb.width,
-          stageH: sb.height,
-          cardsW: cards.getBoundingClientRect().width,
-          doorsW: doors.getBoundingClientRect().width,
-          cardsL: cards.getBoundingClientRect().left - sb.left,
-          doorsL: doors.getBoundingClientRect().left - sb.left,
+          // the page-coloured gap between the two rows (zero or less when they touch or overlap)
+          rowGap: rect(doors).top - rect(cards).bottom,
+          cardsW: rect(cards).width,
+          doorsW: rect(doors).width,
         };
+        if (stage) {
+          const sb = rect(stage);
+          const inside = (e) => {
+            const b = rect(e);
+            return b.left >= sb.left - 0.5 && b.right <= sb.right + 0.5 && b.top >= sb.top - 0.5 && b.bottom <= sb.bottom + 0.5;
+          };
+          Object.assign(out, {
+            stageBg: bg(stage),
+            cardsInside: inside(cards),
+            doorsInside: inside(doors),
+            stageW: sb.width,
+            stageH: sb.height,
+            cardsL: rect(cards).left - sb.left,
+            doorsL: rect(doors).left - sb.left,
+          });
+        }
+        return out;
       });
       const tag = `${id} @ ${view.name}`;
       if (errors.length) failures.push(`${tag}: page errors: ${errors.slice(0, 2).join(' | ')}`);
-      if (r.missing) failures.push(`${tag}: no .vk-stage holding .vk-cards and .vk-doors`);
+      if (r.missing) { failures.push(`${tag}: no .vk-cards and .vk-doors on the page`); await page.close(); continue; }
+      // the row checks run with or without a stage: on a base with separate rows they name the cropped-strip defect
+      if (r.cardsBg !== 'none' || r.doorsBg !== 'none') {
+        if (r.cardsBg !== 'none') failures.push(`${tag}: the cards row paints its own background (the art is cut into strips)`);
+        if (r.doorsBg !== 'none') failures.push(`${tag}: the doors row paints its own background (the art is cut into strips)`);
+        if (r.rowGap > 0.5) failures.push(`${tag}: a page-coloured gap of ${Math.round(r.rowGap)} px sits between the cards and the doors`);
+      }
+      if (!r.hasStage) failures.push(`${tag}: no .vk-stage holding .vk-cards and .vk-doors`);
       else {
         if (!/bg-vault/.test(r.stageBg)) failures.push(`${tag}: the stage does not paint the vault art (${r.stageBg.slice(0, 80)})`);
-        if (r.cardsBg !== 'none') failures.push(`${tag}: the cards row still paints its own background`);
-        if (r.doorsBg !== 'none') failures.push(`${tag}: the doors row still paints its own background`);
+        const loaded = artStatus.length > 0 && artStatus.every((s) => s === 200);
+        if (!loaded) failures.push(`${tag}: the vault art did not load (responses: ${artStatus.join(', ') || 'none'})`);
         if (!r.cardsInside || !r.doorsInside) failures.push(`${tag}: a row sticks out of the stage`);
         if (!(r.stageW > 0 && r.stageH > 0)) failures.push(`${tag}: the stage has no size`);
-        console.log(`${tag}: stage ${Math.round(r.stageW)}x${Math.round(r.stageH)}, rows inside ${r.cardsInside && r.doorsInside}, cards ${Math.round(r.cardsW)} at +${Math.round(r.cardsL)}, doors ${Math.round(r.doorsW)} at +${Math.round(r.doorsL)}`);
+        console.log(`${tag}: stage ${Math.round(r.stageW)}x${Math.round(r.stageH)}, rows inside ${r.cardsInside && r.doorsInside}, cards ${Math.round(r.cardsW)} at +${Math.round(r.cardsL)}, doors ${Math.round(r.doorsW)} at +${Math.round(r.doorsL)}, art ${artStatus.join('/')}`);
       }
       await page.close();
     }
