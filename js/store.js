@@ -706,13 +706,15 @@ export function importProgress(raw) {
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
   state.pickDay = [state.pickDay, clean.pickDay].filter(Boolean).sort().pop() || null;
+  // the pair is picked before the loop below raises rounds, so a tie on wagered is decided by this browser's own rounds
+  const money = pickMoney(state.stats, clean.stats || {}, 'rounds');
   for (const k of Object.keys(state.stats)) {
-    if (k === 'wagered' || k === 'won') continue; // one pair with the rounds, taken below
+    if (k === 'wagered' || k === 'won') continue; // one pair with the rounds, taken above
     const [here, theirs] = [state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0];
     // every total keeps the larger; the quickest tap keeps the smaller of the two that exist
     state.stats[k] = k === 'quickest' && here && theirs ? Math.min(here, theirs) : Math.max(here, theirs);
   }
-  Object.assign(state.stats, pickMoney(state.stats, clean.stats || {}, 'rounds'));
+  Object.assign(state.stats, money);
   // the later week's summary wins; for the same week, the larger counts
   const [mine, theirs] = [state.lastWeek, clean.lastWeek];
   if (theirs && (!mine || theirs.start > mine.start)) state.lastWeek = theirs;

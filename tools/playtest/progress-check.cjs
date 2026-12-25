@@ -312,6 +312,24 @@ async function main() {
     pairBm.games.whack.wagered === 900 && pairBm.games.whack.won === 100 && pairBm.stats.wagered === 900 && pairBm.stats.won === 100 && pairBm.stats.rounds === 3,
     JSON.stringify({ games: pairBm.games, wagered: pairBm.stats.wagered, won: pairBm.stats.won }),
   );
+  // a wagered tie is settled by rounds as they were before the import: the file has more rounds, so its won is taken
+  const pairT = await loadModule(JSON.stringify({ ...base, stats: { ...base.stats, wagered: 500, won: 100, rounds: 10 } }));
+  pairT.importProgress({
+    format: pairT.PROGRESS_FORMAT,
+    version: 1,
+    arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    stats: { wagered: 500, won: 900, rounds: 20 },
+    games: {},
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const pairTm = pairT.getState();
+  check(
+    'a wagered tie takes the won of the side with more rounds before the import, and the rounds still take the larger',
+    pairTm.stats.wagered === 500 && pairTm.stats.won === 900 && pairTm.stats.rounds === 20,
+    JSON.stringify({ wagered: pairTm.stats.wagered, won: pairTm.stats.won, rounds: pairTm.stats.rounds }),
+  );
 
   // 12b. A file carries the mini-game XP total, the days each game was last played and today's pick. Its XP is not counted as
   // earned this visit, and an unlock time of 0 or nothing neither re-locks an achievement nor adds one.
