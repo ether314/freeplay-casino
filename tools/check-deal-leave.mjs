@@ -9,10 +9,12 @@
 // Games that already had a bare sleep when this check was added are listed in check-deal-leave.baseline.json. The baseline can only
 // shrink: a new game, or an old one that gains a bare sleep, fails. Fixing a listed game means changing its sleeps to sleepHere and
 // removing its line from the baseline.
+// Scope: this guards plain sleep( calls in owedRound() games and the sleepHere flags. It does NOT guard setTimeout-based waits, and it
+// does not look at games that do not use owedRound() (a bare sleep there is not checked). A timer wait is covered only by review.
 // Status: run by tools/check-lane.mjs --quick (with its self-test, tools/check-deal-leave-selftest.mjs), so the lane check fails on a
-// new bare sleep. The baseline is empty: every game now uses sleepHere. The unmount() search counts braces and ignores strings and comments.
-// The bug class "deal-sleep-runs-after-leave" (a deal that awaits a bare sleep or timer with no mount-level flag) is the same shape
-// as "round-animation-continues-after-leave", and this check is its guard.
+// new bare sleep in an owedRound() game. The baseline is empty: every such game now uses sleepHere. Before any search, mask() blanks
+// comments and the contents of string, template and regex literals, so braces and names inside them are ignored; unmount() is then
+// found by brace matching on the masked text.
 // Usage: node tools/check-deal-leave.mjs [root]   (root defaults to this repo; exit 1 on a finding)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,23 +24,88 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = process.argv[2] ? path.resolve(process.argv[2]) : path.join(here, '..');
 const baseline = JSON.parse(fs.readFileSync(path.join(here, 'check-deal-leave.baseline.json'), 'utf8'));
 
-// Comment lines do not count: a sentence that quotes sleep( is not a call.
-const code = (text) => text.split('\n').filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join('\n');
-// A plain sleep( call: not sleepHere(, not a method (x.sleep() or a property), not part of a longer name.
+// Returns src with every comment and the contents of string, template and regex literals replaced by spaces (newlines kept), so
+// the searches below see only code. Code inside a template's ${ } is kept. A slash starts a regex literal when the previous code
+// character cannot end an expression; otherwise it is division.
+function mask(src) {
+  const out = [];
+  const n = src.length;
+  const modes = ['code']; // 'code' or 'tpl' (inside a template literal's text)
+  const interp = []; // open brace count for each ${ } that is being read as code
+  const blank = (ch) => (ch === '\n' ? '\n' : ' ');
+  let i = 0;
+  let prev = ''; // last code character outside literals and comments
+  while (i < n) {
+    const c = src[i];
+    if (modes[modes.length - 1] === 'tpl') {
+      if (c === '\\') { out.push(' ', blank(src[i + 1] ?? ' ')); i += 2; continue; }
+      if (c === '`') { out.push('`'); modes.pop(); prev = '`'; i++; continue; }
+      if (c === '$' && src[i + 1] === '{') { out.push('$', '{'); modes.push('code'); interp.push(0); prev = '{'; i += 2; continue; }
+      out.push(blank(c)); i++; continue;
+    }
+    const d = src[i + 1];
+    if (c === '/' && d === '/') {
+      while (i < n && src[i] !== '\n') { out.push(' '); i++; }
+      continue;
+    }
+    if (c === '/' && d === '*') {
+      out.push(' ', ' '); i += 2;
+      while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { out.push(blank(src[i])); i++; }
+      if (i < n) { out.push(' ', ' '); i += 2; }
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      out.push(c); i++;
+      while (i < n && src[i] !== c && src[i] !== '\n') {
+        if (src[i] === '\\') { out.push(' ', blank(src[i + 1] ?? ' ')); i += 2; } else { out.push(' '); i++; }
+      }
+      if (i < n && src[i] === c) { out.push(c); i++; }
+      prev = c;
+      continue;
+    }
+    if (c === '`') { out.push('`'); modes.push('tpl'); i++; continue; }
+    if (c === '/' && (prev === '' || '(,=:[!&|?{};+-*%<>~^'.includes(prev))) {
+      out.push('/'); i++;
+      let inClass = false;
+      while (i < n && src[i] !== '\n') {
+        const ch = src[i];
+        if (ch === '\\') { out.push(' ', blank(src[i + 1] ?? ' ')); i += 2; continue; }
+        if (ch === '/' && !inClass) break;
+        if (ch === '[') inClass = true;
+        else if (ch === ']') inClass = false;
+        out.push(' '); i++;
+      }
+      if (i < n && src[i] === '/') { out.push('/'); i++; }
+      prev = '/';
+      continue;
+    }
+    if (c === '{' && interp.length) interp[interp.length - 1]++;
+    if (c === '}' && interp.length) {
+      if (interp[interp.length - 1] === 0) { interp.pop(); modes.pop(); out.push('}'); i++; prev = '}'; continue; }
+      interp[interp.length - 1]--;
+    }
+    out.push(c);
+    if (!/\s/.test(c)) prev = c;
+    i++;
+  }
+  return out.join('');
+}
+
+// Masked code: a sleep( in a comment or string is not a call.
 const BARE = /(?<![\w$.])sleep\s*\(/;
 const OWED = /\bowedRound\(\)/;
 // sleepHere(ms, () => name) or sleepHere(ms, () => !name), where name may be a member path such as this.live or s.live.
 const SLEEP_HERE = /\bsleepHere\([^;]*?\(\)\s*=>\s*(!?)\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)/g;
 const UNMOUNT = /\bunmount\s*\([^)]*\)\s*\{/;
 
-// The text of unmount(), from its name to its matching close brace. Empty when the game has no unmount().
-function unmountBody(text) {
-  const m = UNMOUNT.exec(text);
+// The masked text of unmount(), from its name to its matching close brace. Empty when the game has no unmount().
+function unmountBody(code) {
+  const m = UNMOUNT.exec(code);
   if (!m) return '';
   let depth = 0;
-  for (let i = m.index + m[0].length - 1; i < text.length; i++) {
-    if (text[i] === '{') depth++;
-    else if (text[i] === '}' && --depth === 0) return text.slice(m.index, i + 1);
+  for (let i = m.index + m[0].length - 1; i < code.length; i++) {
+    if (code[i] === '{') depth++;
+    else if (code[i] === '}' && --depth === 0) return code.slice(m.index, i + 1);
   }
   return '';
 }
@@ -56,13 +123,13 @@ let scanned = 0;
 for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.js')).sort()) {
   scanned++;
   const rel = `js/games/${f}`;
-  const text = code(fs.readFileSync(path.join(dir, f), 'utf8'));
-  if (OWED.test(text) && BARE.test(text)) {
+  const code = mask(fs.readFileSync(path.join(dir, f), 'utf8'));
+  if (OWED.test(code) && BARE.test(code)) {
     hits['bare-sleep'].add(rel);
     messages.push(`${rel}: bare-sleep: an owedRound game calls a plain sleep(); use sleepHere(ms, () => <its mount-level flag>)`);
   }
-  const unmount = unmountBody(text);
-  for (const m of text.matchAll(SLEEP_HERE)) {
+  const unmount = unmountBody(code);
+  for (const m of code.matchAll(SLEEP_HERE)) {
     const [, neg, name] = m;
     const stop = neg ? 'true' : 'false';
     if (!stopsWith(name, stop, unmount)) {

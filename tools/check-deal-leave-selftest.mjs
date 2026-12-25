@@ -3,6 +3,8 @@
 //   bare-sleep   an owed-round game whose deal awaits a plain sleep(): the checker must report it and exit 1
 //   no-flag      a deal waits on sleepHere(ms, () => !dead) but unmount() never sets dead = true: the checker must report it and exit 1
 //   clean        the same deal with unmount() setting dead = true: the checker must exit 0 with no findings
+// Further cases pin the masking of comments and literals: a brace in a comment or template literal inside unmount(), a flag named only
+// in a string, and a sleep( named only in a comment.
 // The fixtures live in the OS temp directory and are removed afterwards; the repo is not touched.
 // Usage: node tools/check-deal-leave-selftest.mjs   (exit 1 when any case fails)
 import { execFileSync } from 'node:child_process';
@@ -32,6 +34,30 @@ const cases = [
     name: 'sleepHere with a flag that unmount() sets',
     file: 'good.js',
     body: `${owed}export const game = {\n  mount() { let dead = false; owedRound(); },\n  async deal() { await sleepHere(300, () => !dead); },\n  unmount() { dead = true; },\n};\n`,
+    expect: null,
+  },
+  {
+    name: 'a brace in a comment in unmount() does not hide a missing flag',
+    file: 'commentbrace.js',
+    body: owed + "export const game = {\n  mount() { let dead = false; owedRound(); },\n  async deal() { await sleepHere(300, () => !dead); },\n  unmount() { stop(); /* { */ },\n  reset() { dead = true; },\n};\n",
+    expect: 'js/games/commentbrace.js: no-flag:',
+  },
+  {
+    name: 'a flag named only inside a string in unmount() does not count',
+    file: 'stringflag.js',
+    body: owed + "export const game = {\n  mount() { let dead = false; owedRound(); },\n  async deal() { await sleepHere(300, () => !dead); },\n  unmount() { note(\"dead = true\"); },\n};\n",
+    expect: 'js/games/stringflag.js: no-flag:',
+  },
+  {
+    name: 'a sleep( named only in a comment is not a bare sleep',
+    file: 'commentsleep.js',
+    body: owed + "export const game = {\n  mount() { let dead = false; owedRound(); },\n  // the old deal awaited sleep(300) here\n  async deal() { await sleepHere(300, () => !dead); }, /* sleep(900) */\n  unmount() { dead = true; },\n};\n",
+    expect: null,
+  },
+  {
+    name: 'a brace in a template literal in unmount() does not end the body early',
+    file: 'templatebrace.js',
+    body: owed + "export const game = {\n  mount() { let dead = false; owedRound(); },\n  async deal() { await sleepHere(300, () => !dead); },\n  unmount() { log(`}`); dead = true; },\n};\n",
     expect: null,
   },
 ];
