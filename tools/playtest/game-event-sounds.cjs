@@ -37,6 +37,13 @@ for (const game of [...DICE_GAMES, 'headsrow']) {
   check(src.includes("if (!reducedMotion() && !store.turboOn()) sfx('dice');"), 'dice.js has no dice effect for the throw, gated for reduced motion and turbo');
 }
 
+// Dice Race (and its boost, the same mount) plays one dice effect for the race, not a tick for each die roll step; gated for reduced motion and turbo
+{
+  const src = fs.readFileSync(path.join(GAMES, 'dicerace.js'), 'utf8');
+  check(!src.includes("sfx('tick')"), 'dicerace.js plays a tick for each die roll step');
+  check(src.includes("if (!reducedMotion() && !store.turboOn()) sfx('dice');"), 'dicerace.js has no dice effect for the race, gated for reduced motion and turbo');
+}
+
 // the card, tile, ball, roll and pull games give each reveal its own effect, not the button click
 const REVEAL_SOUNDS = { cardpair: 'card', tilematch: 'tick', urndraw: 'chip', rollingdie: 'stop', tugofwar: 'tick' };
 for (const [game, name] of Object.entries(REVEAL_SOUNDS)) {
@@ -144,6 +151,21 @@ server.listen(0, '127.0.0.1', async () => {
       const { log } = await round(page);
       check(count(log, 'dice') === (motion === 'reduce' ? 0 : 1) && count(log, 'tick') === 0, `dice (${motion}): a throw logged ${log.join(',')}`);
       await context.close();
+    }
+
+    // Dice Race and its boost: one dice effect for the whole race and no tick per die roll step; none with reduced motion
+    for (const route of ['dicerace', 'diceraceboost']) {
+      for (const motion of ['no-preference', 'reduce']) {
+        const { page, context } = await open(route, motion);
+        await page.locator('#main .dr-pick').first().click();
+        await page.evaluate(() => { window.__sfxLog = []; });
+        await page.locator('#main .btn-primary.big').click();
+        await page.waitForTimeout(300);
+        await page.waitForFunction(() => !document.querySelector('#main .btn-primary.big').disabled, null, { timeout: 120000 });
+        const log = await page.evaluate(() => window.__sfxLog.map((c) => c.name));
+        check(count(log, 'dice') === (motion === 'reduce' ? 0 : 1) && count(log, 'tick') === 0, `${route} (${motion}): a race logged ${log.join(',')}`);
+        await context.close();
+      }
     }
 
     // coins: one sound for each that lands; none with reduced motion, where they arrive at once
