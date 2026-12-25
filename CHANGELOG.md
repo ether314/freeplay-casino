@@ -1,3 +1,8 @@
+## Games lane: Cluster Pop plays the lose sound on a lost round (2026-12-25)
+
+- A round in Cluster Pop that returns less than the stake now plays the lose sound instead of the button click. A round that returns exactly the stake (a push) still plays the click.
+- Checked by `node tools/check-click.mjs`, which no longer lists Cluster Pop as an open case.
+
 ## Games lane: the fallen walker stays inside the stage (2026-12-25)
 
 - In Tightrope and Tightrope Boost, the plain marker shown until the stage pictures load (or if one is missing) is no longer cut off by the stage edge when it falls off either end: its coin and pole stay whole at 320 and 390 px (`node tools/playtest/tightrope-fall.cjs`).
