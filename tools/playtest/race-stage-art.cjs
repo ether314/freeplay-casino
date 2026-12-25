@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 // the share of band pixels that must differ between the band-shown and band-hidden renders
 const BAND_MIN_CHANGED = 0.5;
-const PHONE_MAX = 560;     // the band is display:none at this width and below (css/horses.css)
+const PHONE_MAX = 560;     // at this width and below the band is a 36 px race-stage-phone-720.webp strip, not hidden (css/horses.css)
 const CASES = [{ width: 320, dpr: 1 }, { width: 390, dpr: 1 }, { width: 1280, dpr: 1 }, { width: 1280, dpr: 2 }];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
