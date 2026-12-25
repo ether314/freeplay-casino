@@ -12,6 +12,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 function arg(name, dflt) {
   const i = process.argv.indexOf(name);
@@ -38,7 +39,7 @@ function psnr(a, b) {
   const html = (src) => `<!doctype html><html><body style="margin:0;background:#000">
 <div id="t" style="width:${cssW}px;height:${H}px;background:url('file://${abs(src)}') ${pos} / cover no-repeat"></div>
 </body></html>`;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--allow-file-access-from-files', '--disable-dev-shm-usage', '--disable-gpu'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox', '--allow-file-access-from-files', '--disable-dev-shm-usage', '--disable-gpu'] });
   const ctx = await b.newContext({ viewport: { width: Number(cssW) + 40, height: H + 40 }, deviceScaleFactor: Number(dpr) });
   const pg = await ctx.newPage();
   const shot = async (src, name) => {

@@ -13,6 +13,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
@@ -114,7 +115,7 @@ if (LOBBY) ids = ['lobby'];
   await new Promise((res) => srv.listen(0, '127.0.0.1', res));
   const base = `http://127.0.0.1:${srv.address().port}/`;
   try {
-    browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--no-sandbox'] });
+    browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
     let screens = 0;
     let paytables = 0;
     let noPaytable = 0;

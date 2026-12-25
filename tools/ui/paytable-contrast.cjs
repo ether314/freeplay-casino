@@ -10,12 +10,13 @@ const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && arg
 const ids = opt('--ids', 'slots').split(',').filter(Boolean);
 const width = Number(opt('--width', '390'));
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum(a), lum(b)); return (hi + 0.05) / (lo + 0.05); };
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   let failing = 0; let noPaytable = 0;
   for (const id of ids) {
     const p = await browser.newPage({ viewport: { width, height: 844 }, deviceScaleFactor: 1 });

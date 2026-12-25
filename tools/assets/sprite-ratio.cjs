@@ -2,7 +2,7 @@
 // The sprite ratio check (art lane, ninety-ninth queue, item 3). For each sprite image the page actually loads, it reads the
 // file's pixel width from its name (`-288` is 288 px; no suffix is the 384 px master) and divides it by the device pixels the image
 // draws (its CSS width times the density). The rule is 0.9 to 1.5 (the lane's band). Flat SVG art and the coin's flat tiles are
-// listed but not judged. It runs headless Chromium from /opt/pw-browsers, serves the repo itself, and exits 1 on any sprite out of band.
+// listed but not judged. It runs headless Chromium (tools/chromium.cjs: Playwright's own build, or PW_CHROMIUM), serves the repo itself, and exits 1 on any sprite out of band.
 //
 // Usage: node tools/assets/sprite-ratio.cjs [--webgl-off] [--routes lobby,slots,slotsboost,gem3d,gemhd,vaultrush] [--cases 320x568@1,390x844@2]
 // Defaults: every route, the cases 320x568@1, 320x568@2, 390x844@1, 390x844@2, 390x844@3, 1280x800@1.
@@ -14,6 +14,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.glb': 'model/gltf-binary' };
@@ -65,7 +66,7 @@ const readRows = ({ sel, dpr }) => [...document.querySelectorAll(sel)].map((e) =
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', ...(WEBGL_OFF ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox', ...(WEBGL_OFF ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
   let outCount = 0;
   let parkedCount = 0;
   let failed = null;

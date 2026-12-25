@@ -2,6 +2,7 @@
 // wind-up, blur and overshoot (four keyframes) with normal motion. No page errors either way. Run from the repo root:
 //   node tools/playtest/reduced-reels.cjs
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = process.cwd();
 const types = { '.webp': 'image/webp', '.png': 'image/png', '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
@@ -10,7 +11,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, b) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); res.end(b); });
 }).listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const out = {};
   for (const mode of ['reduce', 'no-preference']) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: mode });

@@ -7,6 +7,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp' };
@@ -20,7 +21,7 @@ const srv = http.createServer((q, r) => {
 
 (async () => {
   await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
-  const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
+  const b = await chromium.launch({ ...chromiumOptions() });
   const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
   await pg.goto(`http://127.0.0.1:${srv.address().port}/`, { waitUntil: 'load' });
   await pg.waitForSelector('.tile', { timeout: 15000 });

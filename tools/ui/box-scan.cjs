@@ -7,6 +7,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const srv = http.createServer((q, s) => {
@@ -20,7 +21,7 @@ const W0 = +(process.env.W0 || 601), W1 = +(process.env.W1 || 900), STEP = +(pro
 const HS = (process.env.HS || process.env.H || '1000').split(',').map(Number);
 if (!SEL) { console.error('SEL is required'); process.exit(2); }
 srv.listen(0, '127.0.0.1', async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const rows = {};
   for (const H of HS) {
     const ctx = await b.newContext({ viewport: { width: 700, height: H }, deviceScaleFactor: 1 });
