@@ -1,7 +1,10 @@
 // A script that requires a dependency by an absolute install path works on the one host that has that path and fails everywhere
 // else: the hive sandbox has the package on NODE_PATH, not under /opt/node22. Two earlier playtests did this (the Plinko and art
 // guard scripts), and the bug class is "hardcoded-absolute-require-path". Resolve by package name instead, so NODE_PATH finds it.
-// This reads every script under tools/ and js/ and fails on a require or import whose path starts with a slash.
+// This reads every script under tools/ and js/ and fails on a require(...) or require.resolve(...) whose path starts with a slash,
+// on one line or wrapped across lines. import(...) is not checked: tools/assets and tools/playtest use import('/js/...') as
+// root-relative browser URLs inside page.evaluate, which is not a Node module path.
+// A bare package name resolves through NODE_PATH; the hive sandbox sets it. On a host without it, set NODE_PATH yourself.
 // Usage: node tools/check-requires.mjs   (exit 1 on a finding)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = /\.(m?js|cjs)$/;
-const ABSOLUTE = /\brequire\s*\(\s*(['"`])\/[^'"`\n]*\1/g;
+// Matched over the whole file text, so \s* also spans newlines inside the call.
+const ABSOLUTE = /\brequire(?:\.resolve)?\s*\(\s*(['"`])\/[^'"`\n]*\1/g;
 
 function walk(dir, out) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -27,12 +31,11 @@ for (const top of ['tools', 'js']) {
   if (!fs.existsSync(dir)) continue;
   for (const file of walk(dir, [])) {
     scanned++;
-    const lines = fs.readFileSync(file, 'utf8').split('\n');
-    lines.forEach((line, i) => {
-      for (const m of line.matchAll(ABSOLUTE)) {
-        findings.push(`${path.relative(root, file)}:${i + 1} requires "${m[0].replace(/^[^'"`]*/, "")}" by an absolute path; require it by package name`);
-      }
-    });
+    const text = fs.readFileSync(file, 'utf8');
+    for (const m of text.matchAll(ABSOLUTE)) {
+      const line = text.slice(0, m.index).split('\n').length;
+      findings.push(`${path.relative(root, file)}:${line} requires "${m[0].replace(/^[^'"`]*/, "").replace(/\s+/g, " ")}" by an absolute path; require it by package name`);
+    }
   }
 }
 for (const x of findings) console.log(x);
