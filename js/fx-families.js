@@ -22,6 +22,9 @@ export const SPEC = {
 
 const round = (v) => Math.round(v * 10) / 10;
 
+// the layer is removed this many ms after it is shown; every piece must finish (delay + its CSS animation) before then
+export const REMOVE_MS = 1600;
+
 // one piece: where it starts (x, y in % of the stage), how far it travels (dx, dy in px at size 1), its turn and its delay in ms
 function pieceAt(kind, i, n, rand) {
   const spread = n > 1 ? i / (n - 1) - 0.5 : 0; // -0.5 .. 0.5 across the pieces
@@ -33,8 +36,9 @@ function pieceAt(kind, i, n, rand) {
     return { kind, x: 20 + rand() * 60, y: 14 + rand() * 12, dx: (rand() - 0.5) * 120, dy: 150 + rand() * 80, rot: 540 + rand() * 360, delay: rand() * 260 };
   }
   if (kind === 'light') {
-    const a = (i / n) * Math.PI * 2; // a ring of lights, lit one after another round the wheel
-    return { kind, x: 50 + Math.cos(a) * 36, y: 50 + Math.sin(a) * 34, dx: 0, dy: 0, rot: 0, delay: Math.round((i * 900) / n) };
+    // a ring of lights, lit one after another round the wheel within the first 450 ms, so the last one (1.1 s) ends before the layer is removed
+    const a = (i / n) * Math.PI * 2;
+    return { kind, x: 50 + Math.cos(a) * 36, y: 50 + Math.sin(a) * 34, dx: 0, dy: 0, rot: 0, delay: Math.round((i * 450) / n) };
   }
   if (kind === 'bar') {
     return { kind, x: 14 + rand() * 72, y: 58 + rand() * 18, dx: 0, dy: -(120 + rand() * 70), rot: 0, delay: rand() * 320 };
@@ -83,7 +87,7 @@ export function celebrate(stage, family, tier, reduced = false) {
     layer.append(el);
   }
   document.body.append(layer);
-  setTimeout(() => layer.remove(), 1600);
+  setTimeout(() => layer.remove(), REMOVE_MS);
   return layer;
 }
 

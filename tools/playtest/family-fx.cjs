@@ -21,7 +21,7 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
 (async () => {
   const fx = await import(pathToFileURL(path.join(ROOT, 'js', 'fx-families.js')).href);
   const fam = await import(pathToFileURL(path.join(ROOT, 'js', 'families.js')).href);
-  const { planFor, celebrate, SPEC, TIERS } = fx;
+  const { planFor, celebrate, SPEC, TIERS, REMOVE_MS } = fx;
   const families = Object.keys(fam.FAMILIES);
 
   // 1. every family has a win moment, with its own kind of piece
@@ -67,6 +67,17 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
     const kind = SPEC[f] && SPEC[f].piece;
     check(kind && css.includes(`.fxf-${kind} {`), `css/fx-families.css has no rule for .fxf-${kind}`);
     check(kind && css.includes(`@keyframes fxf-${kind} {`), `css/fx-families.css has no keyframes fxf-${kind}`);
+  }
+  // every piece must finish before the layer is removed: its delay plus its CSS animation duration <= REMOVE_MS
+  for (const f of families) {
+    const kind = SPEC[f] && SPEC[f].piece;
+    const rule = css.match(new RegExp(`\\.fxf-${kind} \\{[^}]*?animation:\\s*fxf-[a-z]+\\s+([\\d.]+)s`));
+    if (!rule) { problems.push(`css/fx-families.css has no animation duration for .fxf-${kind}`); continue; }
+    const dur = Math.round(Number(rule[1]) * 1000);
+    for (const t of TIERS) {
+      const worst = Math.max(...planFor(f, t, () => 0.999).map((p) => p.delay));
+      check(worst + dur <= REMOVE_MS, `${f} ${t}: last piece ends at ${worst + dur} ms, after the layer is removed at ${REMOVE_MS} ms`);
+    }
   }
   const names = [...css.matchAll(/animation:\s*(fxf-[a-z]+)/g)].map((m) => m[1]);
   for (const n of names) check(css.includes(`@keyframes ${n} {`), `animation ${n} has no @keyframes`);
