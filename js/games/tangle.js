@@ -2,8 +2,7 @@
 // (0) and a row exactly backwards (10) are rare and pay 27.5x; the pay falls as the row gets closer to a typical mix. Return 96.0000%, exact over all
 // 120 orders (tools/simulate-tangle.mjs). Shared with the player-favored Boost (js/games/tangle-boost.js).
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';

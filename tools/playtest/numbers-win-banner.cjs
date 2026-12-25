@@ -1,10 +1,12 @@
 // The numbers family's big-win banner (js/fx.js winBanner, css/families.css). Serves the repo on a free port and, at 320, 390 and
-// 1280 px, opens a numbers route and a dice route (the family with no banner colour of its own), then calls winBanner the way a
-// win does. Checks:
-//   - on the numbers route the banner carries data-family="numbers" and its --tone is the family's rgb ("179, 157, 255");
-//   - on the numbers route the banner's rays are painted in that colour (the computed background names the rgb);
-//   - on the dice route the banner has no data-family and its rays keep the gold (no 179, 157, 255);
-//   - a banner that the game gives its own tone keeps that tone on the numbers route.
+// 1280 px, stakes through js/store.js on a numbers route and on a dice route (a family with no banner colour) and raises a banner.
+// The colour must follow the game that took the stake, not the open screen. Checks:
+//   - no stake yet: the banner has no data-family;
+//   - stake on the numbers route: the banner carries data-family="numbers" and its rays are painted in the family's rgb;
+//   - a banner that the game gives its own tone keeps that tone and is not marked;
+//   - stake on the dice route: gold; and still gold if the player has moved to the numbers route before the banner shows;
+//   - stake on the numbers route: still the numbers colour if the player has moved to the dice route before the banner shows;
+//   - a 20x round settled through the store, with no call to winBanner here, raises a numbers-coloured banner.
 // It fails if the banner is not found: a call that shows nothing proves nothing. Usage: node tools/playtest/numbers-win-banner.cjs
 // (needs Playwright with Chromium).
 const http = require('http');
@@ -28,11 +30,16 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-// In the page: raise one banner, read it, and take it away. `tone` is an optional tone the game passes.
-async function raise({ tone = null, family = null } = {}) {
-  const fx = await import("/js/fx.js");
-  fx.winBanner("BIG WIN", 500, tone, null, family);
-  await new Promise((r) => setTimeout(r, 120));
+// In the page: take one minimum stake on the open screen, the way a game's Play button does.
+async function stake() {
+  const store = await import('/js/store.js');
+  const ok = store.placeBet(store.MIN_BET);
+  store.finishRound();
+  return ok;
+}
+
+// In the page: read the banner that is up and take it away.
+async function read() {
   const el = document.querySelector('.bw');
   if (!el) return { found: false };
   const rays = el.querySelector('.bw-rays');
@@ -46,6 +53,22 @@ async function raise({ tone = null, family = null } = {}) {
   return out;
 }
 
+// In the page: raise one banner as a game does. `tone` is an optional tone the game passes.
+async function raise(tone = null) {
+  const fx = await import('/js/fx.js');
+  document.querySelectorAll('.bw').forEach((e) => e.remove());
+  fx.winBanner('BIG WIN', 500, tone);
+}
+
+// In the page: a 20x round paid through the store, which js/fx.js celebrates by itself.
+async function settleBigWin() {
+  const store = await import('/js/store.js');
+  document.querySelectorAll('.bw').forEach((e) => e.remove());
+  store.placeBet(store.MIN_BET);
+  store.payout(store.MIN_BET * 20);
+  store.finishRound();
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -54,44 +77,49 @@ server.listen(0, '127.0.0.1', async () => {
       const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
       const errors = [];
       page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+      const go = async (route) => {
+        await page.evaluate((r) => { location.hash = `#/${r}`; }, route);
+        await page.waitForSelector(route === NUMBERS_ROUTE ? 'main.view[data-family="numbers"]' : 'main.view:not([data-family="numbers"])', { timeout: 15000 });
+        await page.waitForTimeout(300);
+      };
+      const banner = async (tone) => {
+        await page.evaluate(raise, tone);
+        return page.evaluate(read);
+      };
+      const lilac = (b, what) => {
+        if (!b.found) fail(`${width}px: ${what}: no banner`);
+        else if (b.family !== 'numbers' || !b.rays.includes(NUMBERS_RGB)) fail(`${width}px: ${what}: not in the numbers colour (data-family ${b.family}, rays ${b.rays.slice(0, 90)})`);
+      };
+      const gold = (b, what) => {
+        if (!b.found) fail(`${width}px: ${what}: no banner`);
+        else if (b.family || b.rays.includes(NUMBERS_RGB)) fail(`${width}px: ${what}: took the numbers colour`);
+      };
+      const bet = async () => {
+        if (!(await page.evaluate(stake))) fail(`${width}px: the stake was refused, so this case proves nothing`);
+      };
       try {
         await page.goto(`${base}#/${NUMBERS_ROUTE}`, { waitUntil: 'load' });
         await page.waitForSelector('main.view[data-family="numbers"]', { timeout: 15000 });
         await page.waitForTimeout(300);
-        const num = await page.evaluate(raise, { family: 'numbers' });
-        if (!num.found) fail(`${NUMBERS_ROUTE} at ${width}px: winBanner showed no banner`);
-        else {
-          if (num.family !== 'numbers') fail(`${NUMBERS_ROUTE} at ${width}px: the banner has data-family ${num.family}, not numbers`);
-          if (!num.tone.replace(/\s+/g, ' ').includes(NUMBERS_RGB)) fail(`${NUMBERS_ROUTE} at ${width}px: the banner tone is "${num.tone}", not the numbers rgb`);
-          if (!num.rays.includes(NUMBERS_RGB)) fail(`${NUMBERS_ROUTE} at ${width}px: the rays are not painted in the numbers colour: ${num.rays.slice(0, 90)}`);
-        }
-        const own = await page.evaluate(raise, { tone: '255, 80, 110', family: 'numbers' });
-        if (!own.found) fail(`${NUMBERS_ROUTE} at ${width}px: a banner with its own tone showed nothing`);
-        else if (!own.tone.includes('255, 80, 110')) fail(`${NUMBERS_ROUTE} at ${width}px: a game's own tone was replaced: "${own.tone}"`);
+        gold(await banner(), 'numbers screen, no stake yet');
 
-        await page.goto(`${base}#/${DICE_ROUTE}`, { waitUntil: 'load' });
-        await page.waitForSelector('main.view', { timeout: 15000 });
-        await page.waitForTimeout(300);
-        const dice = await page.evaluate(raise, {});
-        if (!dice.found) fail(`${DICE_ROUTE} at ${width}px: winBanner showed no banner`);
-        else {
-          if (dice.family) fail(`${DICE_ROUTE} at ${width}px: a non-numbers banner has data-family ${dice.family}`);
-          if (dice.rays.includes(NUMBERS_RGB)) fail(`${DICE_ROUTE} at ${width}px: a non-numbers banner takes the numbers colour`);
-        }
-        // A dice banner raised after a hashchange to a numbers route keeps the gold: the colour follows the game that won.
-        await page.evaluate((r) => { location.hash = `#/${r}`; }, NUMBERS_ROUTE);
-        await page.waitForSelector('main.view[data-family="numbers"]', { timeout: 15000 });
-        await page.waitForTimeout(300);
-        const late = await page.evaluate(raise, {});
-        if (!late.found) fail(`${width}px: a dice banner raised on a numbers route showed nothing`);
-        else if (late.family || late.rays.includes(NUMBERS_RGB)) fail(`${width}px: a dice banner raised on a numbers route took the numbers colour`);
-        // A numbers banner raised after a hashchange to a dice route keeps the numbers colour.
-        await page.evaluate((r) => { location.hash = `#/${r}`; }, DICE_ROUTE);
-        await page.waitForSelector('main.view:not([data-family="numbers"])', { timeout: 15000 });
-        await page.waitForTimeout(300);
-        const late2 = await page.evaluate(raise, { family: 'numbers' });
-        if (!late2.found) fail(`${width}px: a numbers banner raised on a dice route showed nothing`);
-        else if (late2.family !== 'numbers' || !late2.rays.includes(NUMBERS_RGB)) fail(`${width}px: a numbers banner raised on a dice route lost the numbers colour`);
+        await bet();
+        lilac(await banner(), 'stake and banner on the numbers screen');
+        const own = await banner('255, 80, 110');
+        if (!own.found) fail(`${width}px: a banner with its own tone showed nothing`);
+        else if (own.family || !own.tone.includes('255, 80, 110')) fail(`${width}px: a game's own tone was replaced (data-family ${own.family}, tone "${own.tone}")`);
+
+        await go(DICE_ROUTE);
+        lilac(await banner(), 'numbers stake, banner after moving to dice');
+        await bet();
+        gold(await banner(), 'stake and banner on the dice screen');
+        await go(NUMBERS_ROUTE);
+        gold(await banner(), 'dice stake, banner after moving to numbers');
+
+        await page.waitForTimeout(500); // js/fx.js raises no banner of its own within 300 ms of another
+        await page.evaluate(settleBigWin);
+        await page.waitForSelector('.bw', { timeout: 5000 });
+        lilac(await page.evaluate(read), 'a 20x round settled through the store');
         for (const e of errors) fail(`${width}px: ${e}`);
       } catch (e) {
         fail(`${width}px: ${e.message.split('\n')[0]}`);
@@ -108,5 +136,5 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(`numbers-win-banner: ${problems.length} problem(s)`);
     process.exit(1);
   }
-  console.log(`numbers-win-banner: ok at ${WIDTHS.join(', ')} px (${NUMBERS_ROUTE} numbers colour, ${DICE_ROUTE} gold, own tone kept)`);
+  console.log(`numbers-win-banner: ok at ${WIDTHS.join(', ')} px (${NUMBERS_ROUTE} numbers colour, ${DICE_ROUTE} gold, follows the stake, own tone kept)`);
 });

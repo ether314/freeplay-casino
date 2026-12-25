@@ -3,8 +3,7 @@
 // one map where nothing touches and the one where everything touches share a 1,058.24x top pay. Return 96.0000%, exact over all 32,768 maps (tools/simulate-mapcolors.mjs).
 // Shared with the player-favored Boost (mapcolors-boost.js).
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

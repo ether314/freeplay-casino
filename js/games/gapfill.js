@@ -2,8 +2,7 @@
 // decides the pay: 1 pays 0.2x, 2 pays 1x, 3 pays 4x, 4 (only 1-5-9) pays 9.84x. Return 96.0000%, exact over all 84 draws (tools/simulate-gapfill.mjs).
 // Shared with the player-favored Boost (js/games/gapfill-boost.js).
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';

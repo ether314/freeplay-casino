@@ -1,8 +1,7 @@
 // Keno: pick exactly 10 of the 80 numbers, then 20 numbers are drawn. Pay depends on how many of your picks come up.
 // The odds are hypergeometric (see tools/keno-odds.mjs). The pay table gives a 96% return, with the 10-match jackpot solved to hit it.
 import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
-import { coinShower, winBanner as fxBanner, resultGlow } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

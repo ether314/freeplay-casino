@@ -2,8 +2,7 @@
 // right place) and white marks (right color, wrong place), and the outcome pays: cracking the code (three blacks) is rarest and pays most. Return 96.0000%, exact over all 4,096
 // pairs (tools/simulate-codebreaker.mjs). Shared with the player-favored Boost (js/games/codebreaker-boost.js). The player picks Calm or Wild: two pay tables with the same return.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

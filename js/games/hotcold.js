@@ -2,8 +2,7 @@
 // set so that every number returns 96.0000% (the edge numbers pay most for an exact pick), exact over the nine hidden numbers (tools/simulate-hotcold.mjs). Shared with the player-favored Boost
 // (js/games/hotcold-boost.js). Play money only.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

@@ -2,8 +2,7 @@
 // number of different stops pays; everyone going to the same floor is a 1-in-32,768 jackpot. Return 96.0000%, exact over all 262,144 button lists (tools/simulate-elevatorstops.mjs). Shared with
 // the player-favored Boost (js/games/elevatorstops-boost.js). The player picks Calm or Wild: two pay tables, same return.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

@@ -40,6 +40,6 @@
   background-position: center;
   background-repeat: no-repeat;
 }
-/* The numbers family's big-win banner (js/fx.js winBanner): its rays take the family's colour through --tone, the "r, g, b" set on the
-   banner. Colour only, and the rays keep their spin (css/app.css) and their mask. Other families' banners have no data-family, so the gold stays. */
-.bw[data-family='numbers'] .bw-rays { background: repeating-conic-gradient(from 0deg, rgba(var(--tone, 179, 157, 255), 0.5) 0 6deg, transparent 6deg 18deg); }
+/* The numbers family's big-win banner (js/fx.js winBanner puts data-family on it): its rays take the family's colour. Colour only:
+   the rays keep their spin and mask (css/app.css). A banner with no data-family keeps the gold. */
+.bw[data-family='numbers'] .bw-rays { background: repeating-conic-gradient(from 0deg, rgb(var(--fam-rgb) / 0.5) 0 6deg, transparent 6deg 18deg); }

@@ -3,8 +3,7 @@
 // exact over all 362,880 arrangements (tools/simulate-magicsquare.mjs). Shared with the player-favored Boost (js/games/magicsquare-boost.js). The player picks Calm or Wild: two pay tables
 // with the same return.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';

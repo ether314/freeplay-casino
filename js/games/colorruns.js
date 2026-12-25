@@ -3,8 +3,7 @@
 // 2,187 rows (tools/simulate-colorruns.mjs). Shared with the player-favored Boost (js/games/colorruns-boost.js). The shapes differ as well as the
 // colors, so color is never the only cue.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

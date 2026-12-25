@@ -3,6 +3,7 @@
 import { h, fmt, countUp, reducedMotion } from './ui.js';
 import { sfx, setTrack, onSfx, duckMusicFor } from './audio.js';
 import { subscribe, getSession } from './store.js';
+import { familyOf } from './families.js';
 
 // ---- ambient floating gold dust behind everything ----
 let ambientOn = false;
@@ -264,28 +265,21 @@ export function streamers(count = 70) {
   })(t0);
 }
 
-// The colour of a family's big-win banner: its rgb (css/families.css, --fam-rgb on [data-family='numbers']) as the "r, g, b" that
-// the rays take. Read from a hidden probe, not the open screen, so a banner keeps the colour of the game that won even if the
-// route has changed since. Null for every family but numbers, so the other banners keep the gold.
-function familyRgb(family) {
-  if (family !== 'numbers') return null;
-  const probe = document.createElement('div');
-  probe.setAttribute('data-family', 'numbers');
-  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none';
-  document.body.append(probe);
-  const rgb = getComputedStyle(probe).getPropertyValue('--fam-rgb').trim();
-  probe.remove();
-  return rgb ? rgb.split(/\s+/).join(', ') : null;
-}
+// The family of the game whose stake was taken last. A big-win banner follows it, not the open screen: a banner can arrive after
+// the player has moved on (a dice roll still playing when a numbers game is opened).
+let stakeFamily = null;
+let wageredSeen = getSession().wagered;
+subscribe(() => {
+  const { wagered } = getSession();
+  if (wagered > wageredSeen) stakeFamily = familyOf(location.hash.replace(/^#\//, ''));
+  wageredSeen = wagered;
+});
 
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
-// `family` is the family of the game that won (the numbers modules pass 'numbers'); the banner takes that family's colour
-// unless the game passes its own tone.
-export function winBanner(title, amount, tone = null, sub = null, family = null) {
+export function winBanner(title, amount, tone = null, sub = null) {
   lastBigAt = performance.now();
   sfx('big');
   duckMusicFor(2000); // the music steps back so the fanfare reads over it
-  const famTone = tone ? null : familyRgb(family);
   const amt = h('div', { class: 'bw-amount', text: fmt(0) });
   let timer = 0;
   const close = () => {
@@ -295,8 +289,8 @@ export function winBanner(title, amount, tone = null, sub = null, family = null)
   };
   const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
-  if (tone || famTone) el.style.setProperty('--tone', tone || famTone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
-  if (famTone) el.dataset.family = 'numbers'; // css/families.css paints the rays of this banner in the numbers colour
+  if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
+  if (!tone && stakeFamily === 'numbers') el.dataset.family = 'numbers'; // css/families.css paints its rays in the numbers colour
   if (!reducedMotion()) {
     document.body.classList.add('shake');
     setTimeout(() => document.body.classList.remove('shake'), 520);

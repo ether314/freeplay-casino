@@ -2,8 +2,7 @@
 // at the top together; the longer that takes, the more it pays (seven bands, 0.1x up to 7.77x for 36 or more turns). Return 96.0000%, exact over all 216 outcomes
 // (tools/simulate-geartrain.mjs). Shared with the player-favored Boost (js/games/geartrain-boost.js).
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

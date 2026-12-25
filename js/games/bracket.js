@@ -2,8 +2,7 @@
 // decides the pay: round 1 (same first-round pair, 1 in 7) 3.12x, round 2 (same half, 2 in 7) 1x, the final (opposite halves, 4 in 7) 0.4x. Return 96.0000%,
 // exact (tools/simulate-bracket.mjs). Shared with the player-favored Boost (js/games/bracket-boost.js).
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';

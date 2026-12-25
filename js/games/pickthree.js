@@ -1,8 +1,7 @@
 // Pick Three of Ten: choose three numbers from 1 to 10, then three are drawn. Two of yours among the drawn pay 4:1; all three
 // pay 9.2:1. The return is 96% (exact over all 14,400 pick-and-draw pairs, tools/simulate-pickthree.mjs).
 import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner as fxBanner } from '../fx.js';
-const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
+import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
