@@ -4,11 +4,13 @@
 //   - at 1440 and 1280 px, on a route of each family: the host is shown with a loaded picture, inside the window, over no control
 //     and no part of the game's screen, and no control moved to make room;
 //   - a won round shows the win pose, a lost one the lose pose, a push neither, and each goes back to rest;
+//   - with two Plinko balls in flight each landing is judged by its own ball, and balls paid on leaving reach no later table;
 //   - the win pose moves only when motion is allowed;
 //   - at 320, 390 and 1024 px there is no room, so no host is shown and the page does not scroll sideways;
 //   - the lobby has no host.
 // Usage: node tools/playtest/cast-seats.cjs      (needs Playwright with Chromium)
 //   SEATS_GAMES=dice,slots | all   the routes for the desktop check (default: one or more of each family)
+//   SEATS_SHARD=1/4                only that share of those routes, so that all of them fit in several shorter runs
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -107,7 +109,8 @@ async function open(page, base, id) {
       await page.waitForSelector('a.tile');
       routes = await page.$$eval('a.tile', (all) => [...new Set(all.map((a) => a.getAttribute('href').slice(2)))]);
     }
-    for (const id of routes) {
+    const [shard, shards] = (process.env.SEATS_SHARD || '1/1').split('/').map(Number);
+    for (const id of routes.filter((_, i) => i % shards === shard - 1)) {
       await open(page, base, id);
       // a heavy screen may still be fetching its own pictures: wait for the host's before judging it
       await page.waitForFunction(() => { const i = document.querySelector('.cast-seat img'); return !i || (i.complete && i.naturalWidth > 0); }, null, { timeout: 10000 }).catch(() => {});
@@ -161,6 +164,50 @@ async function open(page, base, id) {
     await page.waitForSelector('a.tile');
     await page.waitForTimeout(400);
     if (await page.locator('.cast-seat').count()) fail('the lobby has a host');
+    await page.close();
+  }
+
+  // two Plinko balls in flight: each bucket is chosen here, so the first ball wins (1.4x) and the second loses (0.3x)
+  {
+    const page = await newPage(1440, 900);
+    await page.addInitScript(() => {
+      const real = crypto.getRandomValues.bind(crypto);
+      window.__draws = [];
+      crypto.getRandomValues = (buf) => {
+        if (buf instanceof Uint32Array && buf.length === 1 && window.__draws.length) { buf[0] = window.__draws.shift(); return buf; }
+        return real(buf);
+      };
+    });
+    await open(page, base, 'plinko');
+    const drop = async (draw) => { // as many set bits as pegs to the right: the bucket
+      await page.evaluate((d) => window.__draws.push(d), draw);
+      await page.click('.plk-go');
+    };
+    await drop(0b11111);
+    await page.waitForTimeout(1200);
+    await drop(0b11111111);
+    for (const [landed, want] of [[1, 'win'], [2, 'lose']]) {
+      await page.waitForFunction((n) => document.querySelectorAll('.plk-chip').length >= n, landed, { timeout: 30000 });
+      await page.waitForTimeout(200);
+      const chips = await page.locator('.plk-chip').allTextContents();
+      const seat = await page.evaluate(look);
+      if (chips.length !== landed) fail(`plinko: ${chips.length} balls landed where ${landed} was expected`);
+      else if (seat?.pose !== want) fail(`plinko: pose ${seat?.pose} when ball ${landed} landed on ${chips[0]}, expected ${want}`);
+    }
+    // a ball paid because its screen is left says nothing about the next table's round
+    await drop(0);
+    await page.goto(`${base}#/dice`);
+    await page.waitForFunction(() => document.querySelector('.cast-seat') && location.hash === '#/dice');
+    await page.waitForTimeout(700);
+    if ((await page.evaluate(look))?.pose !== 'idle') fail('the host reacts to a ball left behind on Plinko');
+    await page.evaluate(async () => {
+      const store = await import('./js/store.js');
+      store.placeBet(100);
+      store.finishRound();
+    });
+    await page.waitForTimeout(250);
+    const seat = await page.evaluate(look);
+    if (seat?.pose !== 'lose') fail(`a lost round after leaving Plinko shows ${seat?.pose}`);
     await page.close();
   }
 

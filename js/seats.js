@@ -1,6 +1,8 @@
 // A dealer or host beside each table (casino-cast-tables). The card hangs on <body>, in the empty margin beside the game's
 // screen: it moves nothing, takes no pointer, and is hidden where that margin is too narrow (every phone). Its pose follows
-// the round the store has just closed, the same way js/fx.js reads a result. Who sits where is js/cast.js.
+// the round the store has just closed, the same way js/fx.js reads a result. A game with several rounds in flight at once
+// (Plinko's balls) sends a 'freeplay:round' event with the closing round's own { stake, ret } before it closes it, because the
+// session's totals also hold the stakes still in play. Who sits where is js/cast.js.
 import { castById, castImage, seatFor } from './cast.js';
 import { getSession, subscribe } from './store.js';
 
@@ -136,6 +138,10 @@ export function startSeats() {
   if (!view) return;
   let seen = getSession();
   let settling = false;
+  let own = null; // the figures the game sent for the rounds closing now; two that close together are judged as one
+  addEventListener('freeplay:round', ({ detail }) => {
+    own = { stake: (own?.stake ?? 0) + detail.stake, ret: (own?.ret ?? 0) + detail.ret };
+  });
   subscribe(() => {
     const now = getSession();
     if (now.wagered > seen.wagered && now.rounds === seen.rounds) { preload(); setPose('idle'); } // a new stake is down
@@ -144,10 +150,11 @@ export function startSeats() {
     // a round's payout can land just after the round closes, so the result is read a moment later (js/fx.js does the same)
     setTimeout(() => {
       settling = false;
+      const closed = own;
+      own = null;
       const end = getSession();
       if (end.rounds === seen.rounds) return; // settled by leaving its screen: the next table has nothing to react to
-      const stake = end.wagered - seen.wagered;
-      const ret = end.won - seen.won;
+      const { stake, ret } = closed ?? { stake: end.wagered - seen.wagered, ret: end.won - seen.won };
       seen = end;
       setPose(ret > stake ? 'win' : ret < stake ? 'lose' : 'idle');
       schedule();
@@ -156,7 +163,7 @@ export function startSeats() {
   addEventListener('hashchange', () => {
     seen = getSession();
     // after js/main.js has mounted the next screen, and after anything the last one paid as it closed
-    setTimeout(() => { seen = getSession(); sit(); }, 0);
+    setTimeout(() => { seen = getSession(); own = null; sit(); }, 0);
   });
   addEventListener('resize', schedule);
   new MutationObserver(schedule).observe(view, { childList: true, subtree: true });
