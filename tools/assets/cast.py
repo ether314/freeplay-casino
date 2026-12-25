@@ -202,7 +202,7 @@ def limb(shoulder, arm_angle, side, length, radius, m, hand_m, mitt=False):
     d = Vector((side * math.sin(arm_angle), 0.0, -math.cos(arm_angle))).normalized()
     start = Vector(shoulder)
     if mitt:
-        # a rounded upper sleeve from the shoulder, a forearm tube that tapers in from the elbow to the wrist, and a mitten
+        # a rounded upper sleeve from the shoulder that steps down to a constant-radius forearm tube, and a mitten
         ellipsoid(start + d * 0.25, d, (0.11, 0.11, 0.26), m)
         seg = length - 0.36
         center = start + d * (0.36 + seg / 2)
@@ -317,7 +317,7 @@ def person(s, pose):
         ball((0, -0.28, 1.0), (0.038, 0.038, 0.038), trim)
     elif s["tie"] == "tie":
         cube((0, -0.25, 0.8), (0.08, 0.03, 0.42), trim)
-    # neck and arms: a rounded sleeve over each shoulder, a tapered forearm and a mitten hand
+    # neck and arms: a rounded sleeve over each shoulder, a forearm that steps down from it, and a mitten hand
     cylinder((0, 0, 1.11), 0.12, 0.32, skin)
     for side in (-1, 1):
         limb((side * (0.4 * W + 0.05), 0, 0.9), p["arm"], side, 0.95, 0.09, sleeve, skin, mitt=True)
