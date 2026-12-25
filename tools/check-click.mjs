@@ -18,7 +18,7 @@ const BLOCK_EDGE = /^\s*\}/; // a line that closes or changes a block, such as '
 
 // Games that still click on a lost round, by file with the number of such clicks (a count, so that moved lines do not matter).
 // tightrope.js is another session's file. Tide Pools and Pack Rip click only on a partial return (ret > 0 and below the stake).
-const KNOWN_OPEN = { 'clusterpop.js': 1, 'packrip.js': 1, 'tidepools.js': 1, 'tightrope.js': 1 };
+const KNOWN_OPEN = { 'clusterpop.js': 1, 'tightrope.js': 1 };
 
 // Returns the 1-based line numbers of the clicks that the rule above flags.
 export function clickOnLoss(src) {
