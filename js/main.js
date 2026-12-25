@@ -1135,8 +1135,7 @@ function openNumbers() {
     h('p', { class: 'muted small', text: 'Real-money sites in the UK and Ontario ban both because speed means more rounds an hour. Turning them off works right away. Turning them back on only takes effect tomorrow, so a bad session cannot talk you into it.' }),
     h('h3', { text: 'Take a break' }),
     h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, 'aria-label': 'Take a break for ' + label.toLowerCase(), onclick: () => {
-      store.startBreak(v);
-      toast('Break started');
+      toast(store.startBreak(v) ? 'Break started' : 'Your longer break still stands');
       location.hash = '#/';
       document.querySelector('.modal-backdrop')?.remove();
     } }))),

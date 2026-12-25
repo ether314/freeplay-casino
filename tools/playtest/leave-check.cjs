@@ -276,6 +276,12 @@ async function breakCheck(browser, base, id) {
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
   const wallet = () => page.evaluate(() => ({ bal: window.__lc.balance(), staked: window.__lc.wagered() }));
   const setBreak = (m) => page.evaluate(async (minutes) => { (await import('./js/store.js')).startBreak(minutes); }, m);
+  // startBreak never shortens a break, so it is ended in the save, as another tab would, and the store is told
+  const liftBreak = () => page.evaluate(() => {
+    const save = JSON.parse(localStorage.getItem('freeplay.v1'));
+    localStorage.setItem('freeplay.v1', JSON.stringify({ ...save, breakUntil: 0 }));
+    window.dispatchEvent(new StorageEvent('storage', { key: 'freeplay.v1' }));
+  });
   try {
     await setBreak(30);
     await page.waitForTimeout(100);
@@ -284,7 +290,7 @@ async function breakCheck(browser, base, id) {
     const during = await wallet();
     if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
     if (during.bal !== before.bal || during.staked !== before.staked) return { id, verdict: 'MOVED', note: `balance ${before.bal} to ${during.bal}, staked ${before.staked} to ${during.staked}` };
-    await setBreak(-1);
+    await liftBreak();
     // the lock dialog only leads to the lobby, which would mount a fresh screen: taking it away instead keeps the same screen, the harder case
     await page.evaluate(() => document.querySelectorAll('.modal-backdrop').forEach((d) => d.remove()));
     await page.waitForTimeout(300);
