@@ -3,6 +3,8 @@
 # foot, a sheen from the upper left, a faint dot lattice and a brass inlay line 9 px in from the edge, with a thin deep-violet rim
 # (--fam-deep). It is light on purpose: the tile's dark numbers (css/stacksort.css) stay readable on it. The picture is square and
 # opaque; a tile's own border-radius clips its corners. Deterministic (no random terms), NumPy and Pillow only, the same method as family-backdrops.py.
+# The numbers family's board corner (css/families.css, --fam-corner): assets/family/corner-numbers.webp, 36 x 36 (drawn at 18 px), a rosette:
+# a brass ring round a lilac lacquer boss with a small sheen. It is radially symmetric, so one picture serves all four corners of a board.
 # Run from the repo root:  python3 tools/assets/family_puzzles.py
 import os
 
@@ -53,7 +55,31 @@ def render():
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), 'RGB')
 
 
+M = 36
+my, mx = np.mgrid[0:M, 0:M].astype(float)
+
+
+def render_corner():
+    # radius from the centre in pixels; the boss fills the middle, the brass ring sits round it, a violet rim outside
+    r = np.hypot(mx + 0.5 - M / 2, my + 0.5 - M / 2)
+    boss = np.clip((11.2 - r) / 1.0, 0, 1)              # the lacquer boss, inside the ring
+    t = np.clip((my + 0.5) / M, 0, 1)                  # the lacquer: soft lilac at the top, accent at the foot
+    lacquer = SOFT[None, None, :] * (1 - t)[..., None] + ACCENT[None, None, :] * t[..., None]
+    sheen = np.clip(1 - np.hypot(mx - 13, my - 12) / 7, 0, 1) ** 2 * 0.6
+    lacquer = lacquer + sheen[..., None] * (WHITE - lacquer)
+    ring = np.clip(1 - np.abs(r - 13.2) / 2.2, 0, 1)   # the brass ring, 4.4 px wide
+    rim = np.clip((r - 15.2) / 1.2, 0, 1)              # fades to the violet rim at the edge
+    img = lacquer * boss[..., None] + DEEP[None, None, :] * (1 - boss[..., None])
+    img = img * (1 - ring[..., None]) + BRASS * ring[..., None]
+    img = img * (1 - rim[..., None]) + DEEP * rim[..., None]
+    alpha = np.clip((17.6 - r) / 0.9, 0, 1) * 255      # transparent outside the rosette
+    out = np.dstack([np.clip(img, 0, 255), alpha]).astype(np.uint8)
+    return Image.fromarray(out, 'RGBA')
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     render().save(os.path.join(OUT, 'tile-numbers.webp'), 'WEBP', quality=90, method=6)
     print('wrote', os.path.join(OUT, 'tile-numbers.webp'))
+    render_corner().save(os.path.join(OUT, 'corner-numbers.webp'), 'WEBP', quality=92, method=6)
+    print('wrote', os.path.join(OUT, 'corner-numbers.webp'))
