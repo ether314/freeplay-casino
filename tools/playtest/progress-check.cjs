@@ -261,6 +261,58 @@ async function main() {
     JSON.stringify({ ok: result.ok, xp: merged.xp, stats: merged.stats, plays: merged.arcade.plays, games: merged.games, balance: merged.balance }),
   );
 
+  // 12a. Wagered and won are one record: an import takes them whole from the side that wagered more, per game and in the
+  // lifetime stats, so the net between them is one a browser really had. The rounds and biggest wins still take the larger.
+  const pairA = await loadModule(
+    JSON.stringify({
+      ...base,
+      stats: { ...base.stats, wagered: 1000, won: 200, rounds: 10 },
+      games: { whack: { rounds: 10, wagered: 1000, won: 200, biggest: 300 }, dice: { rounds: 4, wagered: 100, won: 50, biggest: 40 } },
+    }),
+  );
+  pairA.importProgress({
+    format: pairA.PROGRESS_FORMAT,
+    version: 1,
+    arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    stats: { wagered: 900, won: 900, rounds: 9 },
+    games: { whack: { rounds: 9, wagered: 900, won: 900, biggest: 100 }, dice: { rounds: 2, wagered: 300, won: 0, biggest: 10 } },
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const pairM = pairA.getState();
+  check(
+    'an import takes wagered and won as one pair from the side that wagered more, never a mix of the two',
+    pairM.games.whack.wagered === 1000 &&
+      pairM.games.whack.won === 200 &&
+      pairM.games.whack.rounds === 10 &&
+      pairM.games.whack.biggest === 300 &&
+      pairM.games.dice.wagered === 300 &&
+      pairM.games.dice.won === 0 &&
+      pairM.games.dice.rounds === 4 &&
+      pairM.stats.wagered === 1000 &&
+      pairM.stats.won === 200 &&
+      pairM.stats.rounds === 10,
+    JSON.stringify({ games: pairM.games, wagered: pairM.stats.wagered, won: pairM.stats.won }),
+  );
+  const pairB = await loadModule(JSON.stringify({ ...base, stats: { ...base.stats, wagered: 100, won: 50, rounds: 3 }, games: { whack: { rounds: 3, wagered: 100, won: 50, biggest: 5 } } }));
+  pairB.importProgress({
+    format: pairB.PROGRESS_FORMAT,
+    version: 1,
+    arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} },
+    stats: { wagered: 900, won: 100, rounds: 2 },
+    games: { whack: { rounds: 2, wagered: 900, won: 100, biggest: 0 } },
+    achievements: {},
+    history: [],
+    week: {},
+  });
+  const pairBm = pairB.getState();
+  check(
+    'an import with more wagered takes the whole pair, including the lower won',
+    pairBm.games.whack.wagered === 900 && pairBm.games.whack.won === 100 && pairBm.stats.wagered === 900 && pairBm.stats.won === 100 && pairBm.stats.rounds === 3,
+    JSON.stringify({ games: pairBm.games, wagered: pairBm.stats.wagered, won: pairBm.stats.won }),
+  );
+
   // 12b. A file carries the mini-game XP total, the days each game was last played and today's pick. Its XP is not counted as
   // earned this visit, and an unlock time of 0 or nothing neither re-locks an achievement nor adds one.
   const from = await loadModule(JSON.stringify({ ...base, xp: 200, pickDay: TODAY, arcade: { ...base.arcade, xp: 80, lastPlayed: { whack: TODAY, stack: YESTERDAY } } }));
