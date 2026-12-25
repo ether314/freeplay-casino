@@ -39,7 +39,8 @@ const atArg = args.find((a) => a.startsWith('--at='));
 const at = atArg ? atArg.slice('--at='.length) : null;
 
 // --at: run this same script from a snapshot of the revision, so the guard reads that tree and not the checkout the lane is working in
-if (at) {
+// --list runs nothing, so with --list the snapshot is skipped too and the listOnly exit below prints the names
+if (at && !listOnly) {
   const repo = process.cwd();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-snapshot-'));
   const add = spawnSync('git', ['worktree', 'add', '--detach', dir, at], { cwd: repo, encoding: 'utf8' });
@@ -97,6 +98,7 @@ const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1435,gemhd:1600,gem3d:1410,blac
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
+let totalSteps = null; // set by --only: the full list's size, so a partial run's verdict says "N of M"
 let steps = [
   { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
@@ -162,6 +164,7 @@ if (only) {
     console.error(`--only: ${unknown.length ? 'unknown step ' + unknown.join(', ') : 'no step named'}; this run has: ${names.join(', ')}`);
     process.exit(2);
   }
+  totalSteps = steps.length;
   steps = steps.filter((s) => only.includes(s.name));
 }
 
@@ -223,6 +226,9 @@ async function runAll() {
   const t0 = Date.now();
   const results = await runAll();
   const failed = results.filter((r) => !r.ok && !r.soft).length;
-  console.log(failed ? `${failed} of ${steps.length} guards FAILED (${Math.round((Date.now() - t0) / 1000)} s, --jobs=${jobs})` : `all ${steps.length} guards passed (${Math.round((Date.now() - t0) / 1000)} s, --jobs=${jobs})`);
+  const secs = Math.round((Date.now() - t0) / 1000);
+  // a partial (--only) run says how many of the full list it ran, so its verdict cannot read as the full set
+  const scope = totalSteps === null ? `${steps.length} guards` : `${steps.length} of ${totalSteps} guards (--only)`;
+  console.log(failed ? `${failed} FAILED in ${scope} (${secs} s, --jobs=${jobs})` : `all ${scope} passed (${secs} s, --jobs=${jobs})`);
   process.exit(failed ? 1 : 0);
 })();
