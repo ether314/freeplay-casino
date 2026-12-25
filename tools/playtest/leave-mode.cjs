@@ -3,14 +3,15 @@
 // in the lobby. The hashchange handler takes the session as its baseline, so the stake is already in it: settle() sees a
 // stake of 0 and returns, so no win mode and no win stinger should start. The control stays on the dice route: the same
 // 100x win there must start the jackpot mode and its stinger, which proves the probe can see a mode and a stinger at all.
-// Checks: the control hears the jackpot stinger and holds the jackpot mode; the leave run ends with no win mode (the lobby
-// song plays) and no jackpot, megawin or bigwin stinger.
+// Checks: the control hears the jackpot stinger and holds the jackpot mode; the leave run ends with no win mode and no
+// jackpot, megawin or bigwin stinger. This is a characterization of intended silence, not a regression proof: the
+// negative assertions would also pass on any base that shares js/sound-modes.js. The control keeps them from being vacuous.
+// The lobby song is not asserted: headless runs never start the audio instances, so getState().track is null in both runs.
 // Usage: node tools/playtest/leave-mode.cjs   (from anywhere; needs Playwright with Chromium)
 const { chromium } = require('playwright');
 const { serve, newPage, namesSince, now } = require('./_leave-common.cjs');
 const STINGERS = ['jackpot', 'megawin', 'bigwin'];
 const WIN_MODES = ['jackpot', 'bigwin'];
-const LOBBY_TRACK = 'Lobby Groove'; // js/audio.js TRACKS.lobby.title
 
 async function run(browser, base, report, leave) {
   const page = await newPage(browser, report);
@@ -55,7 +56,6 @@ async function run(browser, base, report, leave) {
       && WIN_MODES.includes(control.mode)
       && left.stingers.length === 0
       && !WIN_MODES.includes(left.mode)
-      && left.track === LOBBY_TRACK
       && report.errors.length === 0;
   } catch (e) {
     report.error = String(e.message || e);
@@ -64,6 +64,6 @@ async function run(browser, base, report, leave) {
     server.close();
   }
   console.log(JSON.stringify(report));
-  if (!ok) { console.error('FAILED: the control heard no jackpot stinger or held no win mode, or a win mode or stinger played after leaving, or the lobby song was not playing after leaving');process.exit(1); }
+  if (!ok) { console.error('FAILED: the control heard no jackpot stinger or held no win mode, or a win mode or stinger played after leaving'); process.exit(1); }
   console.log('leave-mode: ok');
 })();
