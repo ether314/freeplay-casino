@@ -176,10 +176,42 @@ def tube(points, radius, m, parent=None):
     return attach(ob, m, parent)
 
 
-def limb(shoulder, arm_angle, side, length, radius, m, hand_m):
+def ellipsoid(loc, axis, size, m, parent=None):
+    # a subdivided ellipsoid: size is the (x, y, z) radii in a frame whose z runs along the unit vector `axis`
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=16, location=tuple(loc))
+    ob = bpy.context.active_object
+    ob.scale = size
+    ob.rotation_euler = Vector((0, 0, 1)).rotation_difference(axis).to_euler()
+    mod = ob.modifiers.new("smooth", "SUBSURF")
+    mod.levels = 1
+    mod.render_levels = 2
+    return attach(ob, m, parent)
+
+
+def mitten(tip, d, side, m):
+    # a mitten at the wrist: an elongated, flattened ellipsoid along the arm, with a thumb on the outer side
+    q = Vector((0, 0, 1)).rotation_difference(d)
+    center = tip + d * 0.06
+    ellipsoid(center, d, (0.075, 0.045, 0.11), m)
+    thumb = center + q @ Vector((side * 0.06, -0.012, -0.035))
+    ellipsoid(thumb, d, (0.03, 0.03, 0.05), m)
+
+
+def limb(shoulder, arm_angle, side, length, radius, m, hand_m, mitt=False):
     # an arm is one tube from the shoulder, swung outward (side = 1 or -1) by arm_angle from straight down
     d = Vector((side * math.sin(arm_angle), 0.0, -math.cos(arm_angle))).normalized()
     start = Vector(shoulder)
+    if mitt:
+        # a rounded upper sleeve from the shoulder, a forearm tube that tapers in from the elbow to the wrist, and a mitten
+        ellipsoid(start + d * 0.21, d, (0.115, 0.115, 0.25), m)
+        seg = length - 0.4
+        center = start + d * (0.4 + seg / 2)
+        bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=seg, vertices=20, location=tuple(center))
+        ob = bpy.context.active_object
+        ob.rotation_euler = Vector((0, 0, 1)).rotation_difference(d).to_euler()
+        attach(ob, m, None)
+        mitten(start + d * length, d, side, hand_m)
+        return
     center = start + d * (length / 2)
     bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=length, vertices=20, location=tuple(center))
     ob = bpy.context.active_object
@@ -259,16 +291,19 @@ def person(s, pose):
     white = mat("#ffffff", 0.3)
     iris = mat(s["eye"], 0.3)
     brows = mat(shade(s["hair"], 0.6), 0.55)
-    # torso and uniform
-    cube((0, 0, 0.66), (0.8 * W, 0.34, 0.62), shirt, bevel=0.13)
+    # torso and uniform: subdivided forms with a shoulder yoke, so the body is rounded and not a box
+    up = Vector((0, 0, 1))
+    ellipsoid((0, 0, 0.66), up, (0.4 * W, 0.18, 0.34), shirt)
     if s["wear"] == "vest":
-        cube((0, -0.2, 0.64), (0.84 * W, 0.1, 0.6), outfit, bevel=0.03)
+        ellipsoid((0, 0, 0.9), up, (0.43 * W, 0.16, 0.13), shirt)
+        ellipsoid((0, -0.13, 0.64), up, (0.42 * W, 0.11, 0.31), outfit)
         sleeve = shirt
     else:
-        cube((0, -0.005, 0.66), (0.86 * W, 0.36, 0.64), outfit, bevel=0.08)
+        ellipsoid((0, 0, 0.9), up, (0.43 * W, 0.18, 0.13), outfit)
+        ellipsoid((0, -0.005, 0.66), up, (0.43 * W, 0.19, 0.34), outfit)
         cube((0, -0.2, 0.8), (0.14, 0.03, 0.3), shirt)
         for sx in (-1, 1):
-            lapel = cube((0.1 * sx, -0.21, 0.82), (0.08, 0.04, 0.36), dark_outfit)
+            lapel = cube((0.1 * sx, -0.2, 0.82), (0.08, 0.04, 0.36), dark_outfit)
             lapel.rotation_euler.y = 0.2 * sx
         sleeve = outfit
     # a white shirt collar standing above the vest or jacket, so the neck does not run into the uniform
@@ -281,12 +316,11 @@ def person(s, pose):
         ball((0.07, -0.25, 1.0), (0.07, 0.035, 0.05), trim)
         ball((0, -0.28, 1.0), (0.038, 0.038, 0.038), trim)
     elif s["tie"] == "tie":
-        cube((0, -0.28, 0.8), (0.08, 0.03, 0.42), trim)
-    # neck and arms
+        cube((0, -0.25, 0.8), (0.08, 0.03, 0.42), trim)
+    # neck and arms: a rounded sleeve over each shoulder, a tapered forearm and a mitten hand
     cylinder((0, 0, 1.11), 0.12, 0.32, skin)
     for side in (-1, 1):
-        ball((side * (0.4 * W + 0.04), 0, 0.9), (0.115, 0.115, 0.115), sleeve)
-        limb((side * (0.4 * W + 0.05), 0, 0.9), p["arm"], side, 0.95, 0.095, sleeve, skin)
+        limb((side * (0.4 * W + 0.05), 0, 0.9), p["arm"], side, 0.95, 0.09, sleeve, skin, mitt=True)
     # head, hair and face, turned by the pose's head tilt about a pivot at the neck
     piv = pivot(1.2)
     # the skull and a jaw that narrows to the chin, both sculpted, so the head reads as a head and not a ball
