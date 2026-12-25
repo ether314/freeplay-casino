@@ -1,0 +1,14 @@
+{
+  "roll-or-flip-tick": [
+    "js/games/coinpattern.js",
+    "js/games/dicerace.js",
+    "js/games/firsttail.js",
+    "js/games/letitride.js",
+    "js/games/longestrun.js",
+    "js/games/repeatroll.js",
+    "js/games/rollflip.js",
+    "js/games/sixagain.js",
+    "js/games/sumtoten.js",
+    "js/games/twobag.js"
+  ]
+}
