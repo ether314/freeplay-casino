@@ -2,7 +2,7 @@
 // group (3 to 8) pays, and a scattered picture, with the biggest group only 3 or 4 points, is rare and pays most. Return 96.0000%, exact over all 1,184,040
 // sets of links (tools/simulate-linkup.mjs). Shared with the player-favored Boost (js/games/linkup-boost.js). The player picks Calm or Wild: two pay tables
 // with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -120,14 +120,14 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const shown = [];
     for (let i = 0; i < LINKS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 230, () => !dead);
       if (dead) return;
       shown.push(links[i]);
       counter.textContent = `Links: ${shown.length} of ${LINKS}`;
       draw(shown);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const groups = groupsOf(links);
     const size = groups[0].length;
@@ -142,7 +142,7 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const line = `Biggest group ${size} of ${POINTS}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

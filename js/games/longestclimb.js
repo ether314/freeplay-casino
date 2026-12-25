@@ -1,7 +1,7 @@
 // Longest Climb: nine tiles numbered 1 to 9 are shuffled into a row. The game finds the longest climb, the most tiles that can be picked left to right with each bigger than the last, and
 // lights it gold. Its length pays; a row that climbs all the way or falls all the way is a 1-in-362,880 jackpot. Return 96.0000%, exact over all 362,880 orders
 // (tools/simulate-longestclimb.mjs). Shared with the player-favored Boost (js/games/longestclimb-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -97,22 +97,22 @@ export function mountClimb(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, row, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < TILES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 80);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 80, () => !dead);
       if (dead) return;
       setTile(i, row[i]);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const { length, picks } = longestClimb(row);
     for (let k = 0; k < picks.length; k++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 170);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 170, () => !dead);
       if (dead) return;
       tiles[picks[k]].classList.add('lit');
       counter.textContent = `Longest climb: ${k + 1}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -125,7 +125,7 @@ export function mountClimb(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = `Longest climb: ${length}${length === TILES ? ', the whole row' : ''}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

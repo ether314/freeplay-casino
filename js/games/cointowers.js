@@ -1,7 +1,7 @@
 // Coin Towers: six coins are dropped one at a time onto six piles, then the towers play Bulgarian solitaire: one coin comes off every pile and the coins taken make a new pile, round after round,
 // until the staircase 3-2-1 appears. The number of rounds it takes pays; a long wait or a very quick finish are rare. Return 96.0000%, exact over all 46,656 drops
 // (tools/simulate-cointowers.mjs). Shared with the player-favored Boost (js/games/cointowers-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -102,19 +102,19 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const sizes = new Array(PILES).fill(0);
     draw(sizes);
-    for (const p of drop) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 260);
+    for (const [i, p] of drop.entries()) {
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 260, () => !dead);
       if (dead) return;
       sizes[p]++;
       draw(sizes);
-      sfx('click');
+      if (!reducedMotion() && !store.turboOn()) sfx('coin'); // one per landing; in a blur the result's effect plays alone
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 400);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 400, () => !dead);
     if (dead) return;
     draw(states[0]);
     trail.textContent = `Towers: ${states[0].join('-')}`;
     for (let k = 1; k < states.length; k++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 650);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 650, () => !dead);
       if (dead) return;
       const st = states[k];
       const made = states[k - 1].length;
@@ -123,7 +123,7 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
       counter.textContent = `Rounds: ${k}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -136,7 +136,7 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const line = rounds === 0 ? 'Already 3-2-1' : `3-2-1 after ${rounds} round${rounds === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

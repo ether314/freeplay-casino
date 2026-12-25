@@ -1,6 +1,6 @@
 // Face Cards: three cards dealt face up. Two face cards pay 6:1; three pay 11.5:1; anything else loses. Return 96.06%, exact over
 // all 22,100 hands (tools/simulate-faces.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountFaceCards(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost(), ghost()];
@@ -86,8 +87,9 @@ export function mountFaceCards(root, ctx, { pay, title, subtitle, note }) {
       slots[i] = cardEl(hand[i]);
       show();
       sfx('card');
-      if (!reducedMotion() && i < 2) await sleep(DEAL_MS);
+      if (!reducedMotion() && i < 2) await sleepHere(DEAL_MS, () => !dead);
     }
+    if (dead) return;
     owed.pay();
     if (ret === 0) {
       sfx('lose');
@@ -126,6 +128,7 @@ export function mountFaceCards(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -2,7 +2,7 @@
 // so that no two touching regions share a color, using as few colors as it can; that number, 1 to 6, pays: most maps need 3 and pay 0.4x, 4 colors pay 2x, 5 colors 30x, and the
 // one map where nothing touches and the one where everything touches share a 1,058.24x top pay. Return 96.0000%, exact over all 32,768 maps (tools/simulate-mapcolors.mjs).
 // Shared with the player-favored Boost (mapcolors-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -112,7 +112,7 @@ export function mountMap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     for (let k = 0; k < PAIRS.length; k++) {
       if ((map >> k) & 1) {
         edgeEls[k].classList.add('on');
-        if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 30 : 80); if (dead) return; }
+        if (!reducedMotion()) { sfx('card'); await sleepHere(store.turboOn() ? 30 : 80, () => !dead); if (dead) return; }
       }
     }
     const { colors, coloring } = colorMap(map);
@@ -123,12 +123,12 @@ export function mountMap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       for (let k = 1; k < colors; k++) {
         totalEl.textContent = `${k} color${k === 1 ? '' : 's'}: not enough`;
         sfx('click');
-        await sleep(store.turboOn() ? 120 : 420);
+        await sleepHere(store.turboOn() ? 120 : 420, () => !dead);
         if (dead) return;
       }
     }
     nodeEls.forEach((g, i) => { g.classList.add('c' + coloring[i]); g.dataset.color = String(coloring[i]); });
-    if (!reducedMotion()) { sfx('chime'); await sleep(store.turboOn() ? 80 : 240); if (dead) return; }
+    if (!reducedMotion()) { sfx('chime'); await sleepHere(store.turboOn() ? 80 : 240, () => !dead); if (dead) return; }
     owed.pay();
     const bandIdx = bandOf(colors);
     totalEl.textContent = `${colors} color${colors === 1 ? '' : 's'} needed`;
@@ -140,7 +140,7 @@ export function mountMap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const pay = tables()[bandIdx];
     const line = `${colors} color${colors === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

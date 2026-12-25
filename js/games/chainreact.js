@@ -1,7 +1,7 @@
 // Chain Reaction: a row of eight cells in three colors (A, B or C, each with its own shape). The game pops the leftmost run of three or more equal cells, the cells either side close up, and it
 // repeats until no run of three is left, so one pop can set off the next. The number of cells popped pays; popping nearly everything is rare. Return 96.0000%, exact over all 6,561 rows
 // (tools/simulate-chainreact.mjs). Shared with the player-favored Boost (js/games/chainreact-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -97,29 +97,29 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     drawRow([]);
     for (let i = 1; i <= CELLS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 85);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 85, () => !dead);
       if (dead) return;
       drawRow(row.slice(0, i));
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const { steps, left, cleared } = collapse(row);
     let popped = 0;
     for (const st of steps) {
       drawRow(st.before, new Set(Array.from({ length: st.len }, (_, k) => st.start + k)));
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 320);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 320, () => !dead);
       if (dead) return;
       popped += st.len;
       counter.textContent = `Popped: ${popped}`;
       const after = st.before.slice(0, st.start).concat(st.before.slice(st.start + st.len));
       drawRow(after);
       sfx('click');
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 200);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 200, () => !dead);
       if (dead) return;
     }
     if (!steps.length) drawRow(row);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 220);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 220, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -133,7 +133,7 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = cleared === 0 ? 'Nothing popped' : `${cleared} cells popped in ${steps.length} ${steps.length === 1 ? 'pop' : 'pops'}${cleared === CELLS ? ', the whole row' : ''}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

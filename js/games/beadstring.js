@@ -1,7 +1,7 @@
 // Bead String: twelve beads, each one of two colors, are threaded onto a necklace one at a time. The game finds how symmetric the necklace is: its period (the smallest turn that leaves the
 // pattern unchanged) and whether it also has a mirror axis. The pair pays; a necklace that is all one color is a 1-in-2,048 result. Return 96.0000%, exact over all 4,096 strings
 // (tools/simulate-beadstring.mjs). Shared with the player-favored Boost (js/games/beadstring-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -111,17 +111,17 @@ export function mountBeads(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const shown = new Array(BEADS).fill(null);
     for (let i = 0; i < BEADS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 25 : 150);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 25 : 150, () => !dead);
       if (dead) return;
       shown[i] = o.beads[i];
       draw(shown);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 320, () => !dead);
     if (dead) return;
     draw(o.beads, o.mirrors);
     info.textContent = `Period ${o.period}${o.mirror ? ' · mirror' : ' · no mirror'}`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 280, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -134,7 +134,7 @@ export function mountBeads(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = o.period === 1 ? 'Every bead the same color' : `Repeats every ${o.period} beads, ${o.mirror ? 'with a mirror' : 'no mirror'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

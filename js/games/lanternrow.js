@@ -1,7 +1,7 @@
 // Lantern Row: twelve lanterns hang in a row, each lit or dark with equal chance, switched on one at a time. The game finds the longest gap, the most dark lanterns in a row, and outlines it.
 // The gap pays by band; a very long dark gap is rare. Return 96.0000%, exact over all 4,096 rows (tools/simulate-lanternrow.mjs). Shared with the player-favored Boost
 // (js/games/lanternrow-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -96,22 +96,22 @@ export function mountLanterns(root, ctx, { pays: calmPays, wild: wildPays, title
     const ret = returnFor(stake, row, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < LANTERNS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 25 : 90);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 25 : 90, () => !dead);
       if (dead) return;
       setLamp(i, row[i] === 1);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const { length, start } = longestDark(row);
     for (let k = 0; k < length; k++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 140);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 140, () => !dead);
       if (dead) return;
       tiles[start + k].classList.add('gap');
       counter.textContent = `Longest dark gap: ${k + 1}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -125,7 +125,7 @@ export function mountLanterns(root, ctx, { pays: calmPays, wild: wildPays, title
     const line = length === LANTERNS ? 'Every lantern dark' : length === 0 ? 'Every lantern lit' : `Longest dark gap: ${length}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

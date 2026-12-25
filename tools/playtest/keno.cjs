@@ -2,7 +2,7 @@
 // the pay row for the number of picks that came up, as the screen's own pay table states it. At least one paying round must be seen on each.
 // Usage: node tools/playtest/keno.cjs   (needs Playwright with Chromium; under a minute; exits 1 on a mismatch or a page error)
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {

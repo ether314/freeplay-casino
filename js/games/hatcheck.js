@@ -1,7 +1,7 @@
 // Hat Check: seven guests hand in their hats (A to G) and the hats are given back at random, one guest at a time. The game counts the guests who get their own hat and lights each such guest gold.
 // The count pays; all seven right is a 1-in-5,040 result. Return 96.0000%, exact over all 5,040 returns (tools/simulate-hatcheck.mjs). Shared with the player-favored Boost
 // (js/games/hatcheck-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -98,24 +98,24 @@ export function mountHats(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const ret = returnFor(stake, order, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < GUESTS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 230, () => !dead);
       if (dead) return;
       give(i, order[i]);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const at = rightAt(order);
     let shown = 0;
     for (const i of at) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 320);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 320, () => !dead);
       if (dead) return;
       tiles[i].classList.add('right');
       shown++;
       counter.textContent = `Hats right: ${shown}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -130,7 +130,7 @@ export function mountHats(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const line = k === 0 ? 'Nobody gets their own hat' : `${k} guest${k === 1 ? '' : 's'} got their own hat`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

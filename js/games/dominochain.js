@@ -1,7 +1,7 @@
 // Domino Chain: three dominoes from the 28-tile double-six set. If all three join end to end in a loop (a ring) or a line (a chain), or two
 // of them connect (a link), the hand pays. Return 96.0043%, exact over all 3,276 hands (tools/simulate-dominochain.mjs). Shared with the
 // player-favored Boost (js/games/dominochain-boost.js), which only raises the ring's pay.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -99,7 +99,7 @@ export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, 
       if (result.kind === 'link' && i < 2) slots[i].classList.add('linked');
       show();
       sfx('card');
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 220);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 220, () => !dead);
       if (dead) return;
     }
     owed.pay();
@@ -110,7 +110,7 @@ export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, 
       message.className = 'dice-message lose';
       message.textContent = `${KIND_TEXT.none}. Not this time.`;
     } else if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${KIND_TEXT[result.kind]}. ${pay === 0 ? 'Pays nothing' : 'Pays ×' + fmtPay(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

@@ -1,7 +1,7 @@
 // Press Your Win: a coin is flipped after Deal. Tails loses. Heads wins 1.92x, and then you choose: take it, press with a coin (heads again makes it 3.84x) or press with a die (a one makes it 11.52x). Every choice
 // returns exactly 96.0000% (tools/simulate-presswin.mjs). Shared with the player-favored Boost (js/games/presswin-boost.js). Play money only. Leaving the screen while a head is waiting for its choice pays the
 // take-it amount (a head was won), not the stake; leaving while a coin or die is in the air pays what it shows.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -65,7 +65,7 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     const win = ret > 0;
     board.dataset.win = win ? '1' : '0';
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line} No prize. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
@@ -104,10 +104,12 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     phase = 'flip';
     message.className = 'dice-message';
     message.textContent = 'The coin is in the air…';
-    sfx('click');
+    const blur = reducedMotion() || store.turboOn();
+    if (!blur) sfx('flip');
     paint();
     coin.classList.add('air');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
+    // at normal speed the coin stays up until the toss effect, landing bell included, is over
+    await sleepHere(reducedMotion() ? 0 : blur ? 30 : 1350, () => !dead);
     if (dead) return;
     coin.classList.remove('air');
     coin.dataset.face = heads ? 'h' : 't'; // the picture (css/presswin.css); the word stays for screen readers
@@ -136,7 +138,7 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     owe(returnFor(stake, n, c, pays));
     second.dataset.face = c === 1 ? 'spin' : 'roll';
     second.classList.add('air');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 500, () => !dead);
     if (dead) return;
     second.classList.remove('air');
     second.dataset.face = c === 1 ? (roll % 2 === 0 ? 'h' : 't') : 'd' + (roll + 1);

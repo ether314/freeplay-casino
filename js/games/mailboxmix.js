@@ -1,7 +1,7 @@
 // Mailbox Mix: six letters (A to F) are put into six mailboxes at random, one box at a time. Follow each box to the letter inside and on to that letter's own box: the boxes fall into loops (cycles). The number of
 // cycles pays, and the longest loop is lit gold. Return 96.0000%, exact over all 720 mixes (tools/simulate-mailboxmix.mjs). Shared with the player-favored Boost
 // (js/games/mailboxmix-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -98,25 +98,25 @@ export function mountMail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const ret = returnFor(stake, order, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < BOXES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 230, () => !dead);
       if (dead) return;
       give(i, order[i]);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const at = litAt(order);
     const k = cycleCount(order);
     counter.textContent = `Cycles: ${k}`;
     let shown = 0;
     for (const i of at) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 320);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 320, () => !dead);
       if (dead) return;
       tiles[i].classList.add('right');
       shown++;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');
@@ -129,7 +129,7 @@ export function mountMail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const line = `${k} cycle${k === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

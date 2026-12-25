@@ -1,7 +1,7 @@
 // Mirror Maze: a 3x3 grid with "/" and "\" mirrors in some cells. A beam of light enters the left edge of the middle row and bounces off every mirror in its way. The
 // number of bounces decides the pay: a straight shot (none) pays 5x, one to three bounces pay least, a long winding path pays most (up to 13.2x for eight or more).
 // Return 96.0000%, exact over all 19,683 layouts (tools/simulate-mirrormaze.mjs). Shared with the player-favored Boost (mirrormaze-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -128,7 +128,7 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     for (let i = 0; i < CELLS; i++) {
       cellEls[i].classList.remove('blank');
       drawMirror(i, grid[i]);
-      if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 25 : 70); if (dead) return; }
+      if (!reducedMotion()) { sfx('card'); await sleepHere(store.turboOn() ? 25 : 70, () => !dead); if (dead) return; }
     }
     const t = trace(grid);
     const pts = beamPoints(t);
@@ -146,7 +146,7 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       for (let seg = 1; seg < pts.length; seg++) {
         bouncePts.push(pts[seg]);
         beam.setAttribute('points', pts.slice(0, seg + 1).map((p) => p.join(',')).join(' '));
-        await sleep(store.turboOn() ? 90 : 240);
+        await sleepHere(store.turboOn() ? 90 : 240, () => !dead);
         if (dead) return;
         if (seg <= mirrorVisits.length) {
           k = seg;
@@ -167,7 +167,7 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pay = tables()[bandIdx];
     const line = t.bounces === 0 ? 'A straight shot' : `${t.bounces} bounce${t.bounces === 1 ? '' : 's'}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

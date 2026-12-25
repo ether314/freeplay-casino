@@ -1,6 +1,6 @@
 // Ace First: turn cards over until the first ace. None or one card before it pays 3:1, two cards before it pays 4.33:1;
 // three cards with no ace lose. Return 96.00%, exact over all C(52,4) placements (tools/simulate-acefirst.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -41,6 +41,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false; // set by unmount: a deal still turning cards must not play its effects on a later screen
   const offSpace = onSpace(() => deal());
 
   const slots = [0, 1, 2].map(() => h('div', { class: 'af-slot' }, backEl()));
@@ -97,7 +98,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
     // Turn cards one at a time and stop at the first ace.
     let turned = 0;
     for (let i = 0; i < SHOW; i++) {
-      if (!reducedMotion()) await sleep(FLIP_MS);
+      if (!reducedMotion()) await sleepHere(FLIP_MS, () => !dead);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
       turned = i + 1;
@@ -141,6 +142,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
