@@ -6,7 +6,8 @@
 //   - a roll sets .rolling on the cube, the cube settles at the end and carries win or lose;
 //   - the PAYOUT label is one line at every width measured (PAYOUT ON WIN from 360 px, PAYOUT below that: REVIEW.md:123), its text
 //     fits its stat cell, and the three values share one top edge;
-//   - PROFIT ON WIN and MULTIPLIER are checked for fitting their cells only; a line count above one is printed as KNOWN, not asserted;
+//   - PROFIT is one line below 360 px (PROFIT ON WIN from 360 px, the same rule as PAYOUT); PROFIT ON WIN from 360 px and MULTIPLIER are
+//     checked for fitting their cells only; a line count above one is printed as KNOWN, not asserted;
 //   - the page does not scroll sideways.
 //
 // Usage: node tools/playtest/dice-stage.cjs   (run from the repo root; needs Playwright with Chromium; about twenty seconds). Exit 0 when every check holds.
@@ -69,6 +70,11 @@ server.listen(0, '127.0.0.1', async () => {
       const payout = labels.find((l) => l.text.startsWith('PAYOUT'));
       check(!!payout && payout.text === payoutText && payout.lines === 1, `${tag}: ${payoutText} is one line (reads "${payout ? payout.text : 'missing'}", ${payout ? payout.lines : '?'} lines)`);
       check(!!payout && payout.textW <= payout.inner, `${tag}: ${payoutText} fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
+      // PROFIT ON WIN reads PROFIT below 360 px, the same rule as PAYOUT (casino item: 320 px one line); from 360 px it keeps its wording
+      if (w < 360) {
+        const profit = labels.find((l) => l.text.startsWith('PROFIT'));
+        check(!!profit && profit.text === 'PROFIT' && profit.lines === 1, `${tag}: PROFIT is one line (reads "${profit ? profit.text : 'missing'}", ${profit ? profit.lines : '?'} lines)`);
+      }
       for (const l of labels) check(l.textW <= l.inner, `${tag}: ${l.text} fits its stat cell (text ${l.textW}px, cell ${l.inner}px)`);
       for (const l of labels) if (l !== payout && l.lines > 1) known(`${tag}: ${l.text} is ${l.lines} lines (outside this item; REVIEW.md:123 covers the labels)`);
       const tops = labels.map((l) => l.valueTop);
