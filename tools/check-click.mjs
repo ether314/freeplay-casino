@@ -1,7 +1,7 @@
 // Looks for the button click on a lost round (the loss-plays-click bug: a template game reused the click where a lose effect belongs).
 // The rule: a sfx call that names 'click' (also inside an expression, such as ret === 0 ? 'lose' : 'click') within two lines of,
-// and in the same branch as, a className line that can set 'lose' (literal or built by an expression). The click on a quiet win
-// (className 'dice-message') and a click guarded to a push alone
+// and in the same branch as, a className line that can set 'lose' (literal or built by an expression). The click on a push
+// (className 'dice-message', a return equal to the stake) and a click guarded to a push alone
 // (if (payout === stake) sfx('click')) are correct and are not flagged. A click farther from the result line (Balloon Pump's pop) is not seen.
 // Usage: node tools/check-click.mjs
 // Exits 1 on a click on a loss that is not listed in KNOWN_OPEN, and on a KNOWN_OPEN entry that no longer matches (remove it
