@@ -6,7 +6,8 @@
 .ldc-rail { stroke: rgba(255, 255, 255, 0.5); stroke-width: 4; stroke-linecap: round; }
 .ldc-rung { stroke: #8fd9e6; stroke-width: 5; stroke-linecap: round; }
 .ldc-walk { fill: none; stroke: #f2c75c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
-.ldc-marker { stroke: #1b1230; stroke-width: 2.5; }
+/* The flat marker under the rendered one (medal-lead.webp): the fallback when the image does not load. */
+.ldc-marker-base { stroke: #1b1230; stroke-width: 2.5; }
 .ldc-pay { fill: var(--text); font-family: var(--display); font-size: 15px; font-weight: 800; }
 .ldc-pay.win { fill: #f2c75c; font-size: 17px; }
 .ldc-rn { fill: var(--gold2); font-family: var(--display); font-size: 14px; font-weight: 800; }

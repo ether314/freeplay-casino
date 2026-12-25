@@ -10,6 +10,7 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { owedRound } from './owed.js';
 import { PLAYERS, MATCHES, OUTCOMES, NAMES, PAIRS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, winnersOf, winsOf, leadersOf, bandOf, returnFor } from './roundrobin-math.js';
 import { needStyle } from '../style-on-demand.js';
+import { goldDefs } from './board-art.js';
 
 await needStyle('css/roundrobin.css'); // this game's sheet loads with the game, not with every page
 
@@ -62,7 +63,7 @@ export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, p
 
   /** Draw the five players and the matches played so far (`winners[i]` is the winner of match i); `leaders` are the players at the top of the table. */
   function draw(winners, leaders = []) {
-    svg.replaceChildren();
+    svg.replaceChildren(goldDefs('rr-cord', [[0, '#8a6424'], [0.5, '#f4d27a'], [1, '#8a6424']]));
     const wins = new Array(PLAYERS).fill(0);
     winners.forEach((w, i) => {
       const [a, b] = PAIRS[i];
