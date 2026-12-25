@@ -9,7 +9,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 let chromium;
-try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+({ chromium } = require('playwright'));
 
 const ROOT = path.resolve(__dirname, '..', '..');
 // SCREENS=land runs the sideways phone instead (844 by 390 at 2x and at 3x; round 195, item FW); SCREENS=short1x the short 1x window (round 196, item FX); SCREENS=short2x the short 2x window (round 197, item GR); SCREENS=wide2x the wide 2x desktops (1920 by 1080 and 2560 by 1440 at 2x; round 218, item NQ)
