@@ -1138,10 +1138,11 @@ function openNumbers() {
     h('div', { class: 'setting' }, h('span', {}, 'Turbo and Auto spins: ', quickState), quickBtn),
     h('p', { class: 'muted small', text: 'Real-money sites in the UK and Ontario ban both because speed means more rounds an hour. Turning them off works right away. Turning them back on only takes effect tomorrow, so a bad session cannot talk you into it.' }),
     h('h3', { text: 'Take a break' }),
-    h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, 'aria-label': 'Take a break for ' + label.toLowerCase(), onclick: () => {
+    h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, 'aria-label': 'Take a break for ' + label.toLowerCase(), onclick: (e) => {
       toast(store.startBreak(v) ? 'Break started' : 'Your longer break still stands');
+      // The dialog's own Close (as pageLink does): modal()'s close() removes its listeners and returns the focus to "Your numbers".
+      e.currentTarget.closest('.modal').querySelector('.modal-actions button').click();
       location.hash = '#/';
-      document.querySelector('.modal-backdrop')?.remove();
     } }))),
   );
   modal({ title: 'Your numbers', body, className: 'wide', actions: [{ label: 'Close', value: true, primary: true }] });

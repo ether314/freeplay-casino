@@ -1,3 +1,7 @@
+## UI lane: Your numbers closes properly on a break (2026-12-25)
+
+- Taking a break from Your numbers closes the dialog through its own Close button, so its listeners are removed and focus returns to the Your numbers button, for keyboard and screen-reader users too (`tools/playtest/numbers-break.cjs`).
+
 ## Feel lane: the big-win count-up stays with its screen (2026-12-25)
 
 - Leaving a screen within half a second of a big-win banner no longer plays the count-up ticks on the next screen. A player who stays hears them as before (`tools/playtest/levelup-leave.cjs`).
