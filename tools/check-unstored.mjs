@@ -79,5 +79,38 @@ refuse = false;
 packrip.rememberBest(2);
 check('best: a saved best is stored', mem.get('freeplay.packrip.best.v1') === '2' && packrip.readBest() === 2, String(packrip.readBest()));
 
+// Another tab saves while this tab's refused copy is still held: the next read keeps both, and a saved write leaves nothing held.
+const sorted = (o) => JSON.stringify(Object.fromEntries(Object.entries(o).sort()));
+refuse = true;
+const d = packrip.readBinder('glowfen');
+d.creatureThree = 1;
+packrip.writeBinder(d, 'glowfen');
+check('binder: a refused write is reported as not saved', packrip.binderSaved('glowfen') === false && packrip.binderSaved('otherset') === true);
+refuse = false;
+mem.set('freeplay.packrip.binder.v1', JSON.stringify({ creatureFour: 1 }));
+const e = packrip.readBinder('glowfen');
+check('binder: another tab\'s saved card is kept with this tab\'s held copy', sorted(e) === sorted({ creatureOne: 1, creatureTwo: 2, creatureThree: 1, creatureFour: 1 }), sorted(e));
+e.creatureFour = 2;
+packrip.writeBinder(e, 'glowfen');
+check('binder: the merged binder is saved, and nothing is held afterwards', sorted(JSON.parse(mem.get('freeplay.packrip.binder.v1'))) === sorted({ creatureOne: 1, creatureTwo: 2, creatureThree: 1, creatureFour: 2 }) && packrip.binderSaved('glowfen') === true);
+
+mem.delete('freeplay.recent');
+refuse = true;
+lobby.rememberGame('mines');
+check('recent: a refused write still shows the newest game first', same(lobby.recentIds(), ['mines']), JSON.stringify(lobby.recentIds()));
+refuse = false;
+mem.set('freeplay.recent', '["roulette"]');
+check('recent: a game another tab saved is kept with this tab\'s held list', same(lobby.recentIds(), ['mines', 'roulette']), JSON.stringify(lobby.recentIds()));
+lobby.rememberGame('crash');
+check('recent: the merged list is saved once storage works', same(JSON.parse(mem.get('freeplay.recent')), ['crash', 'mines', 'roulette']), mem.get('freeplay.recent'));
+
+// The best pack's copy says where it is kept.
+refuse = true;
+packrip.rememberBest(3);
+check('best: a refused best pack is reported as held for the visit', packrip.bestSaved() === false && packrip.readBest() === 3);
+refuse = false;
+packrip.rememberBest(4);
+check('best: a saved best pack is reported as saved', packrip.bestSaved() === true && packrip.readBest() === 4);
+
 console.log(`\n${count - failed} of ${count} checks passed`);
 process.exit(failed ? 1 : 0);

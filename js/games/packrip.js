@@ -18,11 +18,14 @@ const SET_KEY = 'freeplay.packrip.set.v1';
 const binderKey = (setId) => (setId === 'glowfen' ? 'freeplay.packrip.binder.v1' : `freeplay.packrip.binder.${setId}.v1`); // the first set keeps its original key, so no one loses a binder
 const TIER_KEY = 'freeplay.packrip.tier.v1';
 const BEST_KEY = 'freeplay.packrip.best.v1';
-// Storage can refuse a write (a private window, a full quota). The player's answer is then kept in this page's memory and read back first, so the
-// binder and the best pack still show it for the visit. A write that reaches storage clears the binder's memory copy, so another tab's saved binder
-// is read again once storage works. The best pack only goes up, so its memory copy is the highest total seen this visit.
+// Storage can refuse a write (a private window, a full quota). The player's answer is then kept in this page's memory for the visit. A read merges
+// that memory copy into what storage holds (the higher count per creature wins), so cards another tab saved are kept too. A write that reaches
+// storage saves the merged binder and clears the memory copy. The best pack only goes up, so its memory copy is the highest total seen this visit.
 const unsavedBinders = new Map(); // set id -> the binder a refused write could not save
 let bestThisVisit = 0;
+let bestUnsaved = false; // true while the best pack is only in this page's memory
+export const bestSaved = () => !bestUnsaved;
+export const binderSaved = (setId = 'glowfen') => !unsavedBinders.has(setId);
 export const readBest = () => {
   let stored = 0;
   try { stored = Number(localStorage.getItem(BEST_KEY)) || 0; } catch { /* storage blocked: this visit's memory below */ }
@@ -30,16 +33,21 @@ export const readBest = () => {
 };
 export function rememberBest(total) {
   if (total > bestThisVisit) bestThisVisit = total;
-  try { localStorage.setItem(BEST_KEY, String(total)); } catch { /* blocked storage: the best pack is kept for this visit */ }
+  try { localStorage.setItem(BEST_KEY, String(total)); bestUnsaved = false; } catch { bestUnsaved = true; /* blocked storage: the best pack is kept for this visit */ }
 }
 export const readBinder = (setId = 'glowfen') => {
-  if (unsavedBinders.has(setId)) return unsavedBinders.get(setId);
+  let stored = {};
   try {
     const v = JSON.parse(localStorage.getItem(binderKey(setId)) || '{}');
-    return v && typeof v === 'object' ? v : {};
+    stored = v && typeof v === 'object' ? v : {};
   } catch {
-    return {};
+    stored = {};
   }
+  const kept = unsavedBinders.get(setId);
+  if (!kept) return stored;
+  const merged = { ...stored };
+  for (const [id, n] of Object.entries(kept)) merged[id] = Math.max(merged[id] || 0, n);
+  return merged;
 };
 export const writeBinder = (b, setId = 'glowfen') => {
   try {
@@ -47,7 +55,7 @@ export const writeBinder = (b, setId = 'glowfen') => {
     unsavedBinders.delete(setId);
   } catch {
     /* private window or blocked storage: the binder is kept in this page's memory, so the cards still count for the visit */
-    unsavedBinders.set(setId, b);
+    unsavedBinders.set(setId, { ...b });
   }
 };
 
@@ -626,7 +634,7 @@ export function mount(root, ctx) {
     modal({
       title: `Binder: ${owned} of ${set.creatures.length} found`,
       className: 'wide',
-      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-bannerbox' }, h('img', { class: 'pr-banner', src: `assets/packrip/${set.id}/banner.webp`, alt: '', width: '960', height: '240', draggable: 'false', decoding: 'async' }), ...(owned === set.creatures.length ? [h('img', { class: 'pr-complete', src: 'assets/packrip/seal-complete.webp', alt: 'Set complete', width: '256', height: '256', draggable: 'false', decoding: 'async' })] : [])), h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-setline muted small', text: `${set.name} set, cards ${set.code}-001 to ${set.code}-${String(set.creatures.length).padStart(3, '0')}. Switch sets with the packs beside the pack.` }), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack in this browser: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-rarest muted small', text: rarestLine(binder) }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i, set.id).filter((c) => binder[c.id]).length}/${creaturesOf(i, set.id).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: 'Cards you pull are kept in this browser only. They are for show: they have no value and cannot be traded or cashed out.' })),
+      body: h('div', { class: 'pr-binder-wrap' }, h('div', { class: 'pr-bannerbox' }, h('img', { class: 'pr-banner', src: `assets/packrip/${set.id}/banner.webp`, alt: '', width: '960', height: '240', draggable: 'false', decoding: 'async' }), ...(owned === set.creatures.length ? [h('img', { class: 'pr-complete', src: 'assets/packrip/seal-complete.webp', alt: 'Set complete', width: '256', height: '256', draggable: 'false', decoding: 'async' })] : [])), h('div', { class: 'pr-filters' }, [...filterBtns, missBtn, sortBtn]), h('p', { class: 'pr-setline muted small', text: `${set.name} set, cards ${set.code}-001 to ${set.code}-${String(set.creatures.length).padStart(3, '0')}. Switch sets with the packs beside the pack.` }), h('p', { class: 'pr-best muted small', text: (readBest() ? `Your best pack ${bestSaved() ? 'in this browser' : 'for this visit'}: ×${readBest().toFixed(2)}` : 'Your best pack will show here.') + (most ? ` · Most pulled: ${most.name} ×${binder[most.id]}` : '') }), h('p', { class: 'pr-rarest muted small', text: rarestLine(binder) }), h('p', { class: 'pr-visit muted small', text: visit.packs ? `This visit: ${visit.packs} pack${visit.packs === 1 ? '' : 's'}, wagered ${fmt(visit.staked)}, returned ${fmt(visit.returned)} (${visit.returned >= visit.staked ? '+' : '-'}${fmt(Math.abs(visit.returned - visit.staked))}).` : 'This visit: no packs opened yet.' }), h('p', { class: 'pr-progress muted small', text: RARITIES.map((r, i) => `${r.name} ${creaturesOf(i, set.id).filter((c) => binder[c.id]).length}/${creaturesOf(i, set.id).length}`).join(' · ') }), grid, h('p', { class: 'muted small', text: (binderSaved(set.id) ? 'Cards you pull are kept in this browser only.' : 'Cards are kept for this visit only: this browser is not saving them.') + ' They are for show: they have no value and cannot be traded or cashed out.' })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
