@@ -24,7 +24,11 @@ const BEST_KEY = 'freeplay.packrip.best.v1';
 const unsavedBinders = new Map(); // set id -> the binder a refused write could not save
 let bestThisVisit = 0;
 let bestUnsaved = false; // true while the best pack is only in this page's memory
-export const bestSaved = () => !bestUnsaved;
+// Saved means storage holds at least this visit's best: another tab may have saved a higher best since this tab's write was refused.
+export const bestSaved = () => {
+  if (!bestUnsaved) return true;
+  try { return (Number(localStorage.getItem(BEST_KEY)) || 0) >= bestThisVisit; } catch { return false; }
+};
 export const binderSaved = (setId = 'glowfen') => !unsavedBinders.has(setId);
 export const readBest = () => {
   let stored = 0;
