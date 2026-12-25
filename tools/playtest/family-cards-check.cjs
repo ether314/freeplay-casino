@@ -38,20 +38,19 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-// In the page: each card picture a computed background names, loaded as an image: its natural width, 0 when it does not load.
-async function loaded(bg) {
-  const out = {};
-  for (const m of String(bg).matchAll(/url\("?([^")]+)"?\)/g)) {
-    if (!m[1].includes('/assets/families/cards/')) continue;
-    const img = new Image();
-    img.src = m[1];
-    out[m[1].split('/').pop()] = await img.decode().then(() => img.naturalWidth, () => 0);
-  }
-  return out;
-}
-
 // In the page: the cloth, the card back and the win sheen of the open route, read from computed styles.
 async function look() {
+  // each card picture a computed background names, loaded as an image: its natural width, 0 when it does not load
+  const loaded = async (bg) => {
+    const out = {};
+    for (const m of String(bg).matchAll(/url\("?([^")]+)"?\)/g)) {
+      if (!m[1].includes('/assets/families/cards/')) continue;
+      const img = new Image();
+      img.src = m[1];
+      out[m[1].split('/').pop()] = await img.decode().then(() => img.naturalWidth, () => 0);
+    }
+    return out;
+  };
   const view = document.querySelector('main.view');
   const flat = view.querySelector('.felt:not(.is3d)');
   const felt = flat ? getComputedStyle(flat).backgroundImage : null;
