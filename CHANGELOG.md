@@ -1,8 +1,3 @@
-## Games lane: idle boards show their pieces (2026-12-25)
-
-- Marble Race shows its five marbles on the track before the first race, in their colors, with the one you backed ringed. Start race still releases them.
-- Orbit Match and its Boost show a rendered symbol on all twelve slots before the first deal, dimmed until dealt. The playtest is `node tools/playtest/orbitmatch.cjs` and `node tools/playtest/marbles-idle.cjs`.
-
 ## Games lane: Cluster Pop plays the lose sound on a lost round (2026-12-25)
 
 - A round in Cluster Pop that returns less than the stake now plays the lose sound instead of the button click. A round that returns exactly the stake (a push) still plays the click.
