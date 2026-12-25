@@ -40,3 +40,11 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+/* The arcade family's stage bezel (assets/family/arcade-frame.webp, tools/assets/family_arcade.py): drawn over the stage's own edge
+   with pointer-events none, so no box moves. Static, with no animation (tools/playtest/families-check.cjs). */
+[data-family='arcade'] .mg-stage::after { content: ''; position: absolute; inset: 0; border: 14px solid transparent; border-image: url('../assets/family/arcade-frame.webp') 24 / 14px round; pointer-events: none; }
+/* The arcade family's win moment (js/fx.js winBanner adds .bw-arcade on an arcade route, and its picture is the star medal). Colour only:
+   the rays' spin and the glow's pulse stay as css/app.css and css/motion.css set them, and reduced motion still stops them. */
+.bw.bw-arcade .bw-rays { background: repeating-conic-gradient(from 0deg, rgba(87, 204, 255, 0.5) 0 6deg, transparent 6deg 18deg); }
+.bw.bw-arcade .bw-glow { background: radial-gradient(circle, rgba(201, 239, 255, 0.6), transparent 65%); }
+.bw.bw-arcade .bw-amount { filter: drop-shadow(0 0 14px rgba(87, 204, 255, 0.8)); }
