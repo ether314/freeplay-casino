@@ -1,0 +1,79 @@
+// Diagram boards playtest (casino item: diagram boards rendered pieces and larger), about a minute. On Ladder Climb, Link Up and
+// Round Robin it checks that the rails, rungs, marker and tokens are the rendered pieces: images that load from assets/pieces/
+// and are painted; that the board is 500 px wide on a large desktop (900 px wide and 700 px high or more) and 372 px or less at
+// every other size, phones included; and that the Deal button sits in view without scrolling at 900x700 and 1280x800.
+// Usage: node tools/playtest/diagram-pieces.cjs      (run from the repo root; needs Playwright with Chromium)
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>reset</title>'); return; }
+  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
+});
+
+// Each game: its route, its board, its drawn svg and the pieces it must show as images.
+const GAMES = [
+  { route: 'ladderclimb', board: '.ldc-board', svg: '.ldc-svg', pieces: ['ladder-rail.webp', 'ladder-rung.webp', 'ladder-marker.webp'] },
+  { route: 'linkup', board: '.lu-board', svg: '.lu-svg', pieces: ['token-rim.webp', 'token-rim-lit.webp'] },
+  { route: 'roundrobin', board: '.rr-board', svg: '.rr-svg', pieces: ['token-rim.webp', 'token-rim-lit.webp'] },
+];
+// Each size: width, height, and whether the board must be the large 500 px one.
+const SIZES = [
+  { w: 1280, h: 800, large: true },
+  { w: 900, h: 700, large: true },
+  { w: 899, h: 800, large: false },
+  { w: 1280, h: 690, large: false },
+  { w: 390, h: 844, large: false },
+];
+
+(async () => {
+  await new Promise((r) => server.listen(0, r));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  let ok = true;
+  const fail = (msg) => { ok = false; console.log('FAIL ' + msg); };
+  try {
+    for (const g of GAMES) {
+      // the pieces: every one is drawn as an image and loads from assets/pieces/
+      const page0 = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      await page0.goto(base + '#/' + g.route, { waitUntil: 'load' });
+      await page0.waitForSelector(g.board, { timeout: 15000 });
+      const hrefs = await page0.$$eval(g.svg + ' image', (els) => els.map((e) => e.getAttribute('href') || ''));
+      for (const piece of g.pieces) {
+        if (!hrefs.some((h) => h === 'assets/pieces/' + piece || h.endsWith('/' + piece))) fail(`${g.route}: no image for ${piece} (found ${hrefs.length} images)`);
+      }
+      const loads = await page0.evaluate(async (list) => Promise.all(list.map(async (u) => { const r = await fetch(u); return [u, r.ok, r.headers.get('content-type') || '']; })), [...new Set(hrefs)]);
+      for (const [u, good, type] of loads) if (!good || !type.startsWith('image/')) fail(`${g.route}: ${u} did not load as an image (${type})`);
+      const painted = await page0.$$eval(g.svg + ' image', (els) => els.every((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; }));
+      if (!painted) fail(`${g.route}: an image is not painted`);
+      await page0.close();
+
+      for (const s of SIZES) {
+        const page = await browser.newPage({ viewport: { width: s.w, height: s.h } });
+        await page.goto(base + '#/' + g.route, { waitUntil: 'load' });
+        await page.waitForSelector(g.board, { timeout: 15000 });
+        const width = await page.$eval(g.board, (el) => el.getBoundingClientRect().width);
+        if (s.large && Math.abs(width - 500) > 6) fail(`${g.route} at ${s.w}x${s.h}: board ${width.toFixed(1)} px, want 500`);
+        if (!s.large && width > 372.5) fail(`${g.route} at ${s.w}x${s.h}: board ${width.toFixed(1)} px, want 372 or less`);
+        if (s.large) {
+          const deal = await page.evaluate(() => {
+            const b = [...document.querySelectorAll('button.big')].find((e) => e.textContent.trim() === 'Deal');
+            if (!b) return null;
+            const r = b.getBoundingClientRect();
+            return { top: r.top, bottom: r.bottom, vh: window.innerHeight };
+          });
+          if (!deal) fail(`${g.route} at ${s.w}x${s.h}: no Deal button`);
+          else if (deal.bottom > deal.vh || deal.top < 0) fail(`${g.route} at ${s.w}x${s.h}: Deal button ${deal.bottom.toFixed(0)} px bottom, viewport ${deal.vh} px`);
+        }
+        await page.close();
+      }
+      console.log(`${g.route}: pieces, sizes and Deal checked`);
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  console.log(ok ? 'diagram pieces: PASS' : 'diagram pieces: FAIL');
+  process.exit(ok ? 0 : 1);
+})();
