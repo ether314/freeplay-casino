@@ -223,7 +223,7 @@ export function mount(root, ctx) {
     { class: 'dice-readout' },
     h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'MULTIPLIER' }), multEl),
     h('div', { class: 'dice-stat' }, h('span', { class: 'label' }, h('span', { class: 'lbl-wide', text: 'PAYOUT ON WIN' }), h('span', { class: 'lbl-narrow', text: 'PAYOUT' })), payoutEl),
-    h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PROFIT ON WIN' }), profitEl),
+    h('div', { class: 'dice-stat' }, h('span', { class: 'label' }, h('span', { class: 'lbl-wide', text: 'PROFIT ON WIN' }), h('span', { class: 'lbl-narrow', text: 'PROFIT' })), profitEl),
   );
 
   const table = h(
