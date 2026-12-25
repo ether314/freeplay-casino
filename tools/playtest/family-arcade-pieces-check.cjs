@@ -75,10 +75,14 @@ function piecesOff() {
   const v = document.querySelector('main.view');
   const saved = v.dataset.family;
   delete v.dataset.family;
-  const bgs = [...document.querySelectorAll('[data-isle]:not([data-band]) .bkt-peg, [data-isle]:not([data-band]) .bkt-ball')].map((el) => getComputedStyle(el).backgroundImage);
+  const els = [...document.querySelectorAll('[data-isle]:not([data-band]) .bkt-peg, [data-isle]:not([data-band]) .bkt-ball')];
+  const bgs = els.map((el) => getComputedStyle(el).backgroundImage);
   const left = document.querySelectorAll('[data-family]').length;
+  const matches = els.filter((el) => el.matches("[data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg, [data-family='arcade'] [data-isle]:not([data-band]) .bkt-ball")).length;
+  document.body.getBoundingClientRect();
+  const forced = getComputedStyle(els[0]).backgroundImage;
   v.dataset.family = saved;
-  return { bgs, left, sample: bgs[0] || '' };
+  return { bgs, left, matches, forced, sample: bgs[0] || '' };
 }
 
 server.listen(0, '127.0.0.1', async () => {
@@ -113,7 +117,7 @@ server.listen(0, '127.0.0.1', async () => {
           if (b.anim !== 'none') fail(`${ROUTE} at ${width}px: the ball is animated (${b.anim})`);
         }
         const off = await page.evaluate(piecesOff);
-        if (off.bgs.some((bg) => bg.includes('arcade-token.webp') || bg.includes('arcade-pellet.webp'))) fail(`${ROUTE} at ${width}px: the arcade pieces show with the family off (data-family elements left: ${off.left}; first piece: ${off.sample.slice(0, 90)})`);
+        if (off.bgs.some((bg) => bg.includes('arcade-token.webp') || bg.includes('arcade-pellet.webp'))) fail(`${ROUTE} at ${width}px: the arcade pieces show with the family off (data-family elements left: ${off.left}; arcade selector matches: ${off.matches}; after a flush: ${off.forced.slice(0, 70)}; first piece: ${off.sample.slice(0, 90)})`);
         // the same boxes with the family off: the picture changes, the layout does not
         const boxes = (list) => list.map((p) => [p.x, p.y, p.w, p.h].join(','));
         const offBoxes = await page.evaluate(() => {
