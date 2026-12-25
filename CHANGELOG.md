@@ -5,7 +5,7 @@
 
 ## Art lane: a one-row phone header (2026-12-25)
 
-- At 560 px and under, Your numbers is a 44 px bar-chart button in the top row instead of a row of its own; screen readers still hear "Your numbers". Under 430 px the balance pill and side padding are smaller, and a long balance drops the coin (under 390 px) or uses smaller digits (under 336 px). The header stays on one row up to a balance of 10,000,000.00 from 320 px; the sound panel opens below the header at any height.
+- At 560 px and under, Your numbers is a 44 px bar-chart button in the top row instead of a row of its own; screen readers still hear "Your numbers". Under 430 px the balance pill is smaller; under 390 px the side padding is smaller too and a long balance drops the coin, and under 336 px a very long one uses smaller digits. The header stays on one row up to a balance of 10,000,000.00 from 320 px; the sound panel opens below the header at any height.
 
 ## Games lane: the reality check waits for a Crash round (2026-12-24)
 
