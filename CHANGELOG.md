@@ -1,3 +1,7 @@
+## Games lane: a lost Tightrope round plays the lose sound (2026-12-25)
+
+- In Tightrope and Tightrope Boost, a round that pays less than the stake plays the lose sound, not the button click. A win or a push is unchanged (`node tools/check-click.mjs`).
+
 ## Games lane: Cluster Pop plays the lose sound on a lost round (2026-12-25)
 
 - A round in Cluster Pop that returns less than the stake now plays the lose sound instead of the button click. A round that returns exactly the stake (a push) still plays the click.
