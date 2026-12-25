@@ -26,6 +26,9 @@ const domStub = new Proxy(function () {}, {
 });
 globalThis.document = domStub;
 globalThis.MutationObserver = class { observe() {} disconnect() {} }; // ui.js watches disabled buttons as soon as it loads
+// fx.js builds an Image when it loads (through achievements.js); nothing here draws, so an empty image class is enough.
+globalThis.Image = class { set src(v) {} };
+globalThis.addEventListener = () => {}; // module-level listeners in the imported UI files
 
 let loads = 0;
 // Each import is a fresh copy of store.js, which reads the save when it loads, as a page load does.

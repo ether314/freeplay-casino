@@ -2,10 +2,29 @@
 
 - In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
 
+## Art lane: a re-rendered big-win ribbon (2026-12-25)
+
+- The big-win ribbon behind MEGA WIN is redrawn as folded silk with bevelled gold trim and folded tails (`tools/assets/win-ribbon.py`), at 640, 1280 and 2240 px. Its density bands are regenerated (`tools/assets/bigwin-ribbon-bands.py`). The old flat art fails the ribbon's `--check` guard (face spread 0.23, the new art 5.9).
+- The gold rule stays clear of the MEGA WIN amount at 320, 390 and 1280 px (`ROUTE=slots node tools/playtest/bigwin-rule.cjs`). That check also passed on the base before this change, so the amount layout is unchanged.
+- Not checked: a real phone or a real GPU, and the ribbon's 2x sharpness (`tools/assets/check-sharpness.cjs` was not run on it).
+
+## UI lane: a gold trim on every Boost screen (2026-12-25)
+
+- Every Boost game screen has a gold rule under its heading and a gold edge on its bet panel. Base screens are unchanged, and no box moves.
+
+## UI lane: taps pass through a plain big-win banner (2026-12-25)
+
+- A plain big-win banner no longer covers the game beneath it, so a press reaches the next button during a 10x round. The banner still closes itself after 3.8 s. The gem-tier banner, which says TAP TO CONTINUE, still takes the tap. A star-card banner (a win with a star subtitle, including a star-only win on other machines) also still takes the tap, but it prints no prompt. A tap meant to dismiss a plain banner can now land on a game button.
+- Not checked: a real phone's touch behavior under the banner.
+
 ## Art lane: a rendered Plinko board (2026-12-24)
 
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
+
+## UI lane: Mines' mine-count buttons stay above the bet bar on phones (2026-12-25)
+
+- At 390 by 844, 390 by 740 and 360 by 800 (the sizes checked), the 3, 5 and 10 mines buttons of Mines and Mines Boost are no longer hidden under the bet bar when the page opens. On phones up to 900 px tall the bet bar is shorter and the line under the title is not shown.
 
 ## Games lane: the reality check waits for a Crash round (2026-12-24)
 
