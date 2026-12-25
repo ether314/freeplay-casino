@@ -1,3 +1,7 @@
+## Games lane: the fallen walker stays inside the stage (2026-12-25)
+
+- In Tightrope and Tightrope Boost, the plain marker shown until the stage pictures load (or if one is missing) is no longer cut off by the stage edge when it falls off either end: its coin and pole stay whole at 320 and 390 px (`node tools/playtest/tightrope-fall.cjs`).
+
 ## Games lane: a rendered Tightrope stage (2026-12-25)
 
 - Tightrope and Tightrope Boost draw their stage as a rendered circus night: a striped tent with bulbs, two gold posts, a sawdust ring, and a coin-mascot walker that stands on the rope and tips off when it falls. The CSS stage stays until the pictures load. The rope, the steps and the marker positions are unchanged.
