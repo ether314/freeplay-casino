@@ -1,6 +1,6 @@
 // Keno: pick exactly 10 of the 80 numbers, then 20 numbers are drawn. Pay depends on how many of your picks come up.
 // The odds are hypergeometric (see tools/keno-odds.mjs). The pay table gives a 96% return, with the 10-match jackpot solved to hit it.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -45,6 +45,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   let picks = new Set();
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => play());
 
   const board = h('div', { class: 'kn-board', role: 'group', 'aria-label': 'Numbers 1 to 80' });
@@ -141,9 +142,10 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
       cells[n].classList.add('drawn', isHit ? 'hit' : 'miss');
       drawn.append(h('span', { class: 'kn-ball' + (isHit ? ' hit' : ''), text: String(n) }, isHit ? h('span', { class: 'sr-only', text: ' (your pick)' }) : null)); // UI-V111-1 (cross-lane change for the games lane): a hit is named in the text, not only by its colour
       sfx('tick');
-      if (!reducedMotion()) await sleep(DRAW_MS);
+      if (!reducedMotion()) await sleepHere(DRAW_MS, () => !dead);
     }
 
+    if (dead) return;
     owed.pay();
     resultGlow(root, ret, stake);
     if (matches === SPOTS) {
@@ -188,6 +190,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

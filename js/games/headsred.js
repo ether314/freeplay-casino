@@ -1,6 +1,6 @@
 // Heads and Red: flip a coin and draw a card. Heads with a red card pays 2.84:1; anything else loses. Return 96%, exact over all 104
 // combinations (tools/simulate-headsred.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountHeadsandRed(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => play());
 
   const coinEl = h('div', { class: 'coin3d', style: 'width:96px;height:96px' }, h('div', { class: 'coin-face front', style: 'font-size:40px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:40px', text: 'T' }));
@@ -77,10 +78,11 @@ export function mountHeadsandRed(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(700);
+    if (!reducedMotion()) await sleepHere(700, () => !dead);
     const rank = RANK[card % 13];
     const suit = SYMS[Math.floor(card / 13)];
     cardSlot.replaceChildren(h('div', { class: 'hl-card flip-in' + (isRed(card) ? ' red' : ''), style: 'width:96px;height:140px' }, h('span', { class: 'hl-r', text: rank }), h('span', { class: 'hl-s', text: suit })));
+    if (dead) return;
     owed.pay();
     const label = `${heads ? 'Heads' : 'Tails'} · ${rank}${suit}`;
     if (!won) {
@@ -117,6 +119,7 @@ export function mountHeadsandRed(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
