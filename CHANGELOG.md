@@ -1,3 +1,7 @@
+## Games lane: the fallen walker stays inside the stage (2026-12-25)
+
+- In Tightrope and Tightrope Boost, the marker that falls off either end is no longer cut off by the stage edge: its coin and pole stay whole at 320 and 390 px (`node tools/playtest/tightrope-fall.cjs`).
+
 ## Games lane: the Tightrope board sits inside its tray (2026-12-25)
 
 - In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.

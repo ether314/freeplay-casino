@@ -51,7 +51,10 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     cells.forEach((c, i) => { const here = i - EDGE === pos; c.classList.toggle('here', here); c.classList.toggle('fell', here && fell); c.querySelector('b').textContent = here ? (fell ? '✕' : '●') : ''; });
     // the walker stands over the same cell: the cells are 1/7 of the rope each, so its centre is (pos + EDGE + 0.5) / 7 across
     walker.dataset.pos = String(pos);
-    walker.style.left = `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`;
+    // a fallen walker turns 75 degrees about its foot, so its coin reaches about 31 px out from that foot: keep the foot 32 px inside the stage
+    // (the stage clips with overflow: hidden), so the coin and pole stay whole at every width
+    const x = `${((pos + EDGE + 0.5) / (2 * EDGE + 1)) * 100}%`;
+    walker.style.left = !fell ? x : pos < 0 ? `max(${x}, 32px)` : `min(${x}, calc(100% - 32px))`;
     walker.classList.toggle('fell', fell);
     walker.classList.toggle('fell-l', fell && pos < 0);
     walker.classList.toggle('fell-r', fell && pos > 0);
