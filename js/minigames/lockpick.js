@@ -114,7 +114,7 @@ export function mount(root, ctx) {
   }
 
   function start() {
-    if (!ctx.ensurePlayable()) return;
+    if (!ctx.ensureNoBreak()) return;
     newCode();
     guesses = 0;
     live = true;

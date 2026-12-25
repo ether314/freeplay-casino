@@ -183,7 +183,7 @@ export function mount(root, ctx) {
   });
 
   function start() {
-    if (!ctx.ensurePlayable()) return;
+    if (!ctx.ensureNoBreak()) return;
     fr.clock.clear();
     tower.replaceChildren();
     tower.style.transform = 'translateY(0px)';
