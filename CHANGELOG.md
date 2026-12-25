@@ -10,6 +10,11 @@
 
 - Leaving a screen within half a second of a big-win banner no longer plays the count-up ticks on the next screen. A player who stays hears them as before (`tools/playtest/levelup-leave.cjs`).
 
+## Art lane: the card family's table cloth and a chip from 600 px (2026-12-25)
+
+- The card games' flat felts (baccarat, dragon tiger, hi-lo, three card poker and the other card tables) take the card family's rendered cloth, and a gold chip sits in the bottom corner of a table from 600 px wide. Blackjack's 3D table keeps its own art. The cloth is a named exception in `css/families.css` (owner's decision, 2026-12-25).
+- Checked by `node tools/playtest/family-cards-check.cjs` (each picture must load from the stylesheet's path), `node tools/playtest/families-check.cjs`, the smoke test on the card routes and `node tools/ui/audit.cjs contrast` on all 46 card-family routes.
+
 ## Art lane: rendered win-moment pieces for each family (2026-12-25)
 
 - The win moment of each game family (cards, dice, wheel lights, reel bars, sparks and tiles) is a sprite rendered in Blender (`tools/assets/family-celebrations.py`, run under `flock`), in its family's colour (the die is white with black pips). A piece whose sprite has not loaded is still drawn in CSS, as before. The sizes, the timing and the reduced-motion fallback are unchanged.
