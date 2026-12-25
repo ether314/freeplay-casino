@@ -4,7 +4,7 @@
 
 ## Art lane: the level-up sound stays on its own screen (2026-12-25)
 
-- Leaving a game mid-round, when paying that round raises your level, no longer plays the level-up sound on the next screen. The same goes for leaving while the sound is still waiting to play. Only the sound is skipped. A player who stays hears it as before (`tools/playtest/levelup-leave.cjs`).
+- Leaving a game mid-round, when paying that round raises your level, no longer plays the level-up sound on the next screen. The same goes for leaving while the sound is still waiting to play. The level-up card and its chime show as before. A player who stays hears it as before (`tools/playtest/levelup-leave.cjs`).
 
 ## Art lane: a re-rendered big-win ribbon (2026-12-25)
 
