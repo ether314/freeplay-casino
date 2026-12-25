@@ -63,6 +63,9 @@ jobs:
             node "tools/check-$check.mjs"
           done
 
+      - name: No button click beside a lost-round result line
+        run: node tools/check-click.mjs
+
       - name: Lane tooling tests
         run: |
           node tools/lane/keepalive-test.cjs
