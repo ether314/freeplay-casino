@@ -78,7 +78,7 @@ server.listen(0, '127.0.0.1', async () => {
       // PROFIT ON WIN reads PROFIT below 360 px, the same rule as PAYOUT (casino item: 320 px one line); from 360 px it keeps its wording
       if (w < 360) {
         const profit = labels.find((l) => l.text.startsWith('PROFIT'));
-        // the wording and the line count are separate checks: at 341 and 359 px base already fits PROFIT ON WIN on one line, so only the wording differs there
+        // the wording and the line count are separate checks: at 359 px base already fits PROFIT ON WIN on one line, so only the wording differs there; at 320 and 341 px base wraps to two lines, so both the wording and the line count fail
         check(!!profit && profit.text === 'PROFIT', `${tag}: the PROFIT label reads PROFIT below 360 px (reads "${profit ? profit.text : 'missing'}")`);
         check(!!profit && profit.lines === 1, `${tag}: PROFIT is one line (${profit ? profit.lines : '?'} lines)`);
       }
