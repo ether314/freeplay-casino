@@ -1,3 +1,7 @@
+## UI lane: Dice Roll PROFIT label reads one line at 320 to 359 px (2026-12-25)
+
+- The PROFIT ON WIN stat label reads PROFIT below 360 px, the same rule as PAYOUT, so both labels sit on one line at 320 px and 341 px. Wider phones keep the full wording (`tools/playtest/dice-stage.cjs`).
+
 ## UI lane: Your numbers closes properly on a break (2026-12-25)
 
 - Taking a break from Your numbers closes the dialog through its own Close button, so its listeners are removed and focus returns to the Your numbers button, for keyboard and screen-reader users too (`tools/playtest/numbers-break.cjs`).

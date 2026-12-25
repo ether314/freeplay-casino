@@ -6,7 +6,8 @@
 //   - a roll sets .rolling on the cube, the cube settles at the end and carries win or lose;
 //   - the PAYOUT label is one line at every width measured (PAYOUT ON WIN from 360 px, PAYOUT below that: REVIEW.md:123), its text
 //     fits its stat cell, and the three values share one top edge;
-//   - PROFIT ON WIN and MULTIPLIER are checked for fitting their cells only; a line count above one is printed as KNOWN, not asserted;
+//   - PROFIT is one line below 360 px (PROFIT ON WIN from 360 px, the same rule as PAYOUT); PROFIT ON WIN from 360 px and MULTIPLIER are
+//     checked for fitting their cells only; a line count above one is printed as KNOWN, not asserted;
 //   - the page does not scroll sideways.
 //
 // Usage: node tools/playtest/dice-stage.cjs   (run from the repo root; needs Playwright with Chromium; about twenty seconds). Exit 0 when every check holds.
@@ -55,20 +56,32 @@ server.listen(0, '127.0.0.1', async () => {
           const value = st.querySelector('strong');
           const r = document.createRange();
           r.selectNodeContents(label);
-          const lineTops = new Set([...r.getClientRects()].map((x) => Math.round(x.top)));
+          // a line is a cluster of rect tops: a span's box and its text can differ by a subpixel on one line, so tops closer than half a line are one line
+          const lineH = parseFloat(getComputedStyle(label).lineHeight) || 14;
+          const tops = [...r.getClientRects()].map((x) => x.top).sort((a, b) => a - b);
+          let lineCount = 0; let lastTop = -Infinity;
+          for (const t of tops) if (t - lastTop > lineH / 2) { lineCount++; lastTop = t; }
           // the label's text must fit inside its stat cell's content box (borders and padding taken off)
           const cs = getComputedStyle(st);
           const box = st.getBoundingClientRect();
           const inner = box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
           const textW = r.getBoundingClientRect().width;
-          return { text: label.innerText.trim(), lines: lineTops.size, valueTop: Math.round(value.getBoundingClientRect().top), textW: Math.round(textW * 10) / 10, inner: Math.round(inner * 10) / 10 };
+          return { text: label.innerText.trim(), lines: lineCount, valueTop: Math.round(value.getBoundingClientRect().top), textW: Math.round(textW * 10) / 10, inner: Math.round(inner * 10) / 10 };
         });
       });
       // the PAYOUT label reads PAYOUT ON WIN from 360 px and PAYOUT below it (the long label wraps in its cell before 360 px)
       const payoutText = w < 360 ? 'PAYOUT' : 'PAYOUT ON WIN';
       const payout = labels.find((l) => l.text.startsWith('PAYOUT'));
-      check(!!payout && payout.text === payoutText && payout.lines === 1, `${tag}: ${payoutText} is one line (reads "${payout ? payout.text : 'missing'}", ${payout ? payout.lines : '?'} lines)`);
+      check(!!payout && payout.text === payoutText, `${tag}: the PAYOUT label reads ${payoutText} (reads "${payout ? payout.text : 'missing'}")`);
+      check(!!payout && payout.lines === 1, `${tag}: PAYOUT is one line (${payout ? payout.lines : '?'} lines)`);
       check(!!payout && payout.textW <= payout.inner, `${tag}: ${payoutText} fits its stat cell (text ${payout ? payout.textW : 'missing'}px, cell ${payout ? payout.inner : 'missing'}px)`);
+      // PROFIT ON WIN reads PROFIT below 360 px, the same rule as PAYOUT (casino item: 320 px one line); from 360 px it keeps its wording
+      if (w < 360) {
+        const profit = labels.find((l) => l.text.startsWith('PROFIT'));
+        // the wording and the line count are separate checks: at 359 px base already fits PROFIT ON WIN on one line, so only the wording differs there; at 320 and 341 px base wraps to two lines, so both the wording and the line count fail
+        check(!!profit && profit.text === 'PROFIT', `${tag}: the PROFIT label reads PROFIT below 360 px (reads "${profit ? profit.text : 'missing'}")`);
+        check(!!profit && profit.lines === 1, `${tag}: PROFIT is one line (${profit ? profit.lines : '?'} lines)`);
+      }
       for (const l of labels) check(l.textW <= l.inner, `${tag}: ${l.text} fits its stat cell (text ${l.textW}px, cell ${l.inner}px)`);
       for (const l of labels) if (l !== payout && l.lines > 1) known(`${tag}: ${l.text} is ${l.lines} lines (outside this item; REVIEW.md:123 covers the labels)`);
       const tops = labels.map((l) => l.valueTop);

@@ -78,10 +78,11 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         dice.forEach((d) => d.replaceChildren(symImg(SYMBOLS[randInt(6)], '70%')));
-        sfx('tick');
         await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
