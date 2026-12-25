@@ -87,8 +87,8 @@ server.listen(0, '127.0.0.1', async () => {
     });
     check(states.parked.bg !== states.rest.bg && states.away.bg !== states.rest.bg && states.parked.bg !== states.away.bg, 'a parked car, a turned-away car and a car at rest each take their own ticket look');
     check(states.parked.color !== states.away.color && states.parked.color !== states.rest.color, `parked and turned-away text colours differ (${states.parked.color} / ${states.away.color})`);
-    const dealt = await pp.evaluate(() => [...document.querySelectorAll('.pkl-car')].map((e) => ({ state: e.classList.contains('parked') ? 'parked' : e.classList.contains('away') ? 'away' : 'none', bg: getComputedStyle(e).backgroundImage + '|' + getComputedStyle(e).backgroundColor, color: getComputedStyle(e).color, h: e.getBoundingClientRect().height })));
-    check(dealt.every((c) => c.state !== 'none' && c.bg.includes('valet-ticket')), `every dealt car keeps its ticket and a parked or away state (${dealt.map((c) => c.state).join(',')})`);
+    const dealt = await pp.evaluate(() => [...document.querySelectorAll('.pkl-car')].map((e) => ({ state: e.classList.contains('parked') ? 'parked' : e.classList.contains('away') ? 'away' : 'none', cls: e.className + ' / ' + e.textContent, bg: getComputedStyle(e).backgroundImage + '|' + getComputedStyle(e).backgroundColor, color: getComputedStyle(e).color, h: e.getBoundingClientRect().height })));
+    check(dealt.every((c) => c.state !== 'none' && c.bg.includes('valet-ticket')), `every dealt car keeps its ticket and a parked or away state (${dealt.map((c) => c.state + ':' + c.cls).join(',')})`);
     check(dealt.every((c) => c.bg === states[c.state].bg && c.color === states[c.state].color), 'every dealt car wears the look of its own state');
     // a car name that wraps to two lines was 36.8 px on base (two lines plus the old 1 px rim); the ticket has no rim, so it must not be taller
     const hs = [...new Set(dealt.map((c) => Math.round(c.h)))];
