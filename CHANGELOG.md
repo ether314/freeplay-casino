@@ -1,3 +1,11 @@
+## Games lane: Dice Race plays one dice effect per race (2026-12-25)
+
+- Dice Race and Dice Race Boost play the dice-cup sound once when a race starts, instead of a tick on each die roll step. It is silent under reduced motion and Turbo (`tools/playtest/game-event-sounds.cjs`).
+
+## Feel lane: coin reveals play a flip, not a tick (2026-12-25)
+
+- Each coin reveal in Coin Pattern, First Tail, Longest Run and Pick a Coin plays one short flip sound as it starts, instead of a tick on every frame. With reduced motion the round plays one flip as it starts, since the coins arrive at once; Turbo plays none (`tools/playtest/game-event-sounds.cjs`).
+
 ## Games lane: Dice Roll plays one dice effect per throw (2026-12-25)
 
 - The single-die Dice Roll plays the dice-cup sound once when a throw starts, instead of a tick on each frame of the count. It is silent under reduced motion and Turbo, as the other dice games are (`tools/playtest/game-event-sounds.cjs`).
