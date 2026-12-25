@@ -51,11 +51,16 @@
 }
 /* The rendered stage (tools/assets/tightrope-stage.py), on once its pictures load (artReady in js/games/tightrope.js). The rope stays CSS, so the
    walker's marker positions do not move. The sprites' pivot is the coin's bottom at canvas (72, 108) of 144: 36 px in from the left, 18 px above the sprite's bottom. */
-.trp-sprite { position: absolute; left: -36px; bottom: -18px; width: 72px; height: 72px; display: none; pointer-events: none; user-select: none; }
+.trp-sprite { position: absolute; left: -36px; bottom: -18px; width: 72px; height: 72px; transform-origin: 50% 75%; display: none; pointer-events: none; user-select: none; }
 .trp-stage.trp-art { background: url(../assets/tightrope/backdrop-744.webp) center / 100% 100% no-repeat; }
 .trp-stage.trp-art .trp-tent, .trp-stage.trp-art .trp-post, .trp-stage.trp-art .trp-coin, .trp-stage.trp-art .trp-pole { display: none; }
 .trp-stage.trp-art .trp-sprite.walk { display: block; }
 .trp-stage.trp-art .trp-walker.fell .trp-sprite.walk { display: none; }
-.trp-stage.trp-art .trp-walker.fell .trp-sprite.fall { display: block; }
+/* A fall only happens on an end cell, about 20 to 25 px from the stage's edge, and the fallen picture reaches 34 px past its pivot: it sits 16 px toward
+   the middle so it is not cut off. It turns over from upright about the pivot (the picture is tipped 60 degrees); a fall to the right is mirrored. */
+.trp-stage.trp-art .trp-walker.fell .trp-sprite.fall { display: block; transform: translateX(16px); animation: trp-tip-l 260ms ease-in; }
 .trp-stage.trp-art .trp-walker.fell, .trp-stage.trp-art .trp-walker.fell-r { transform: translateX(-50%); }
-.trp-stage.trp-art .trp-walker.fell-r .trp-sprite.fall { transform: scaleX(-1); }
+.trp-stage.trp-art .trp-walker.fell-r .trp-sprite.fall { transform: translateX(-16px) scaleX(-1); animation-name: trp-tip-r; }
+@keyframes trp-tip-l { from { transform: translateX(0) rotate(60deg); } }
+@keyframes trp-tip-r { from { transform: translateX(0) scaleX(-1) rotate(60deg); } }
+@media (prefers-reduced-motion: reduce) { .trp-stage.trp-art .trp-walker.fell .trp-sprite.fall { animation: none; } }

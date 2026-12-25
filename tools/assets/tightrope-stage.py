@@ -4,7 +4,8 @@
 # swaps them in for the CSS tent, posts and coin once they load:
 #   assets/tightrope/backdrop-744.webp       (744 by 256): a circus night: a striped tent with a scalloped valance and bulbs, two gold posts, a sawdust ring
 #   assets/tightrope/walker-144.webp         (144 by 144, alpha): the coin-mascot walker standing on the rope, with its balance pole
-#   assets/tightrope/walker-fall-144.webp    (144 by 144, alpha): the same walker tipped over to the left (the page mirrors it for a fall to the right)
+#   assets/tightrope/walker-fall-144.webp    (144 by 144, alpha): the same walker tipped 60 degrees to the left (the page mirrors it for a fall to the
+#                                            right, shifts it toward the middle so it stays on the stage, and turns it over from upright)
 # The pivot of both walkers is the bottom of the coin at canvas (72, 108), the point where the walker meets the rope, so the picture sits where the
 # CSS walker did. The rope itself stays CSS: the walker's marker positions (placeMarker in js/games/tightrope.js) do not move.
 #
@@ -56,7 +57,8 @@ SAMPLES = int(opt('--samples', '96'))
 OUT = opt('--out', '/tmp/tightrope-art')
 os.makedirs(OUT, exist_ok=True)
 CANVAS = {'h': 256}   # the canvas height of the scene being built: at() turns a top-left pixel into a Blender point
-TILT = {'t': 0.0}     # the walker's tilt about its pivot (radians): 0 standing, -75 degrees falling to the left
+TILT = {'t': 0.0}     # the walker's tilt about its pivot (radians): 0 standing, -60 degrees falling to the left
+POLE_Z = 24.0         # the balance pole's height above the pivot: under the eyes (they span 35 to 45), so it never covers them
 
 
 def fresh(w, h, transparent):
@@ -85,7 +87,7 @@ def camera(w, h, ortho):
     cam_data.ortho_scale = ortho
     cam = bpy.data.objects.new('cam', cam_data)
     bpy.context.collection.objects.link(cam)
-    cam.location = (w / 2.0, -10.0, h / 2.0)
+    cam.location = (w / 2.0, -100.0, h / 2.0)  # well in front of everything: a nearer camera clips the front off the balls into black holes
     cam.rotation_euler = (math.radians(90), 0.0, 0.0)
     bpy.context.scene.camera = cam
 
@@ -247,13 +249,13 @@ def build_walker(tilt):
         gx, gz = turned(side * 13.0 + 2.0, 42.0)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1.6, location=(gx, -8.0, gz), segments=12, ring_count=6)
         add(bpy.context.active_object, 'glint', glint)
-    # the balance pole across the coin's middle, in front of the face: a red half and a cream half, gold balls at the ends
+    # the balance pole low across the coin, in front of the face and below the eyes: a red half and a cream half, gold balls at the ends
     for lx, m in ((-22.0, red), (22.0, cream)):
-        px, pz = turned(lx, 36.0)
+        px, pz = turned(lx, POLE_Z)
         bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=3.5, depth=44.0, location=(px, -6.0, pz), rotation=(0.0, math.radians(90) + tilt, 0.0))
         add(bpy.context.active_object, 'pole', m)
     for lx in (-44.0, 44.0):
-        px, pz = turned(lx, 36.0)
+        px, pz = turned(lx, POLE_Z)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=5.0, location=(px, -6.0, pz), segments=24, ring_count=12)
         add(bpy.context.active_object, 'pole-ball', ball_gold)
     sun(4.0, (math.radians(45), 0.0, 0.0))
@@ -274,7 +276,7 @@ camera(744, 256, 744)
 build_backdrop(744, 256)
 render_png('backdrop')
 # 2. the walker standing, and the same walker falling to the left: 144 px at 2x, transparent
-for name, tilt in (('walker', 0.0), ('walker-fall', math.radians(-75))):
+for name, tilt in (('walker', 0.0), ('walker-fall', math.radians(-60))):
     sc = fresh(288, 288, True)
     camera(144, 144, 144)
     build_walker(tilt)
