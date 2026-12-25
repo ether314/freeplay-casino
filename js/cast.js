@@ -17,8 +17,8 @@ export const CAST = [
     look: 'curly dark hair, a teal vest and a gold bow tie',
     alt: {
       idle: 'Marisol, a dealer with curly dark hair in a teal vest and gold bow tie, standing at rest with a small smile.',
-      win: 'Marisol, the dealer, with both arms raised and a wide smile for a winning hand.',
-      lose: 'Marisol, the dealer, head lowered and brows raised in sympathy after a losing hand.',
+      win: 'Marisol, the dealer, with both arms raised and a wide smile at a win.',
+      lose: 'Marisol, the dealer, head lowered and brows raised in sympathy after a loss.',
     },
   },
   {
@@ -26,8 +26,8 @@ export const CAST = [
     look: 'short silver hair, a black vest and a white tie',
     alt: {
       idle: 'Tomas, a dealer with short silver hair in a black vest and white tie, standing at rest.',
-      win: 'Tomas, the dealer, arms up and smiling broadly at a winning table.',
-      lose: 'Tomas, the dealer, looking down with raised brows after a losing round.',
+      win: 'Tomas, the dealer, arms up and smiling broadly at a win.',
+      lose: 'Tomas, the dealer, looking down with raised brows after a loss.',
     },
   },
   {
@@ -44,7 +44,7 @@ export const CAST = [
     look: 'short black hair, a navy vest and a gold tie',
     alt: {
       idle: 'Kenji, a dealer with short black hair in a navy vest and gold tie, standing at rest.',
-      win: 'Kenji, the dealer, arms up and grinning at a winning round.',
+      win: 'Kenji, the dealer, arms up and grinning at a win.',
       lose: 'Kenji, the dealer, head lowered with a wry, sorry look after a loss.',
     },
   },
@@ -53,7 +53,7 @@ export const CAST = [
     look: 'a dark bob, an emerald jacket and a white shirt',
     alt: {
       idle: 'Priya, a host with a dark bob and an emerald jacket, standing at rest.',
-      win: 'Priya, the host, arms raised and smiling at a big win on the floor.',
+      win: 'Priya, the host, arms raised and smiling at a win.',
       lose: 'Priya, the host, head tilted down with a kind, sorry expression.',
     },
   },
@@ -62,8 +62,8 @@ export const CAST = [
     look: 'a shaved head, a burgundy vest and a gold bow tie',
     alt: {
       idle: 'Olu, a dealer with a shaved head in a burgundy vest and gold bow tie, standing at rest.',
-      win: 'Olu, the dealer, arms up with an open smile for a winning hand.',
-      lose: 'Olu, the dealer, head lowered with raised brows after a losing hand.',
+      win: 'Olu, the dealer, arms up with an open smile at a win.',
+      lose: 'Olu, the dealer, head lowered with raised brows after a loss.',
     },
   },
   {
@@ -71,7 +71,7 @@ export const CAST = [
     look: 'silver hair in a bun, a plum jacket and a white shirt',
     alt: {
       idle: 'Helena, a dealer with silver hair in a bun and a plum jacket, standing at rest.',
-      win: 'Helena, the dealer, arms raised and smiling warmly at a winning table.',
+      win: 'Helena, the dealer, arms raised and smiling warmly at a win.',
       lose: 'Helena, the dealer, head tilted down with a gentle, sympathetic look.',
     },
   },
@@ -80,7 +80,7 @@ export const CAST = [
     look: 'short brown hair, a charcoal jacket and a gold tie',
     alt: {
       idle: 'Quinn, a host with short brown hair in a charcoal jacket and gold tie, standing at rest.',
-      win: 'Quinn, the host, arms up and beaming at a winning moment.',
+      win: 'Quinn, the host, arms up and beaming at a win.',
       lose: 'Quinn, the host, head lowered with a soft, sorry look.',
     },
   },
@@ -89,8 +89,8 @@ export const CAST = [
     look: 'an ivory die with red pips and a cheerful face',
     alt: {
       idle: 'Rollo, the ivory dice mascot with red pips, smiling at rest.',
-      win: 'Rollo, the dice mascot, arms up and grinning after a roll of sevens.',
-      lose: 'Rollo, the dice mascot, with a small frown after a bad roll.',
+      win: 'Rollo, the dice mascot, arms up and grinning at a win.',
+      lose: 'Rollo, the dice mascot, with a small frown after a loss.',
     },
   },
   {
@@ -98,8 +98,8 @@ export const CAST = [
     look: 'a white playing card with a black spade and a cheerful face',
     alt: {
       idle: 'Spade, the playing-card mascot with a black spade on its corner, smiling at rest.',
-      win: 'Spade, the card mascot, arms raised and beaming after a winning deal.',
-      lose: 'Spade, the card mascot, looking glum after a lost hand.',
+      win: 'Spade, the card mascot, arms raised and beaming at a win.',
+      lose: 'Spade, the card mascot, looking glum after a loss.',
     },
   },
   {

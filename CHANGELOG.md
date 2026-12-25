@@ -1,6 +1,6 @@
 ## Art lane: the cast at the tables (2026-12-24)
 
-- On a wide screen, a dealer or host now stands in the margin beside each game, cheering a win and sympathizing with a loss. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
+- On a wide screen, a dealer, host or mascot now stands in the margin beside each game, reacting when a token round is won or lost; free-play games leave them at rest. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
 - Not checked: a real screen or GPU, and Safari.
 
 ## Art lane: a rendered Plinko board (2026-12-24)
