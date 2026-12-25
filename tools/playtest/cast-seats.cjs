@@ -109,6 +109,8 @@ async function open(page, base, id) {
     }
     for (const id of routes) {
       await open(page, base, id);
+      // a heavy screen may still be fetching its own pictures: wait for the host's before judging it
+      await page.waitForFunction(() => { const i = document.querySelector('.cast-seat img'); return !i || (i.complete && i.naturalWidth > 0); }, null, { timeout: 10000 }).catch(() => {});
       const seat = await page.evaluate(look);
       if (!seat) { hidden.push(`${id}@${width}`); continue; }
       shown.push(`${id}@${width}`);

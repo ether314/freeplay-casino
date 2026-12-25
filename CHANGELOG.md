@@ -1,3 +1,8 @@
+## Art lane: the cast at the tables (2026-12-24)
+
+- On a wide screen, a dealer or host now stands in the margin beside each game, cheering a win and sympathizing with a loss. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
+- Not checked: a real screen or GPU, and Safari.
+
 ## Art lane: a rendered Plinko board (2026-12-24)
 
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
