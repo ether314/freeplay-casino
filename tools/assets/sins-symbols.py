@@ -16,7 +16,7 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 OUTDIR = os.path.join(ROOT, "assets", "sins", "3d")
-WIDTHS = (64, 96, 128, 144, 192, 256, 384)  # 144: a win cell pulses to about 137 to 140 device px (sins.js WIN_CELL_SIZES)
+WIDTHS = (64, 96, 128, 192, 256, 384)  # 144 is not here: tools/assets/sins-144.py is its only writer (lossless, from the 384 master), so the 144 files have one encoding
 SINS = ("pride", "greed", "wrath", "envy", "sloth", "gluttony", "lust")
 NAMES = SINS + tuple(f"{s}-halo" for s in SINS) + tuple(f"{s}-seal" for s in SINS)
 # the win glow behind each sin, the colors the flat symbols glowed in
