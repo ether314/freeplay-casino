@@ -6,7 +6,7 @@
 #   assets/horses/race-stage-556.webp   (556 by 72)
 #   assets/horses/race-stage-1112.webp  (1112 by 144)
 # Phones (560 px and below) show a 36 px strip of the same picture: assets/horses/race-stage-phone-720.webp (720 by 72, 2x),
-# cropped from the 2x picture by the same step. It sits above the lanes and pushes them down 40 px (36 px band and the 4 px track gap).
+# cropped from the 2x picture by the same step. It sits above the lanes and pushes them down 26 px (36 px band less the 14 px the track's top padding and border take, plus the 4 px gap).
 #
 #   flock /tmp/hive-blender.lock blender -b -t 2 --python tools/assets/race-stage.py -- [--out assets/horses] [--samples 32]
 #
