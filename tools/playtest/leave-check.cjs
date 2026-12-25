@@ -576,8 +576,9 @@ async function soundCheck(browser, base, id) {
       await page.evaluate(async () => { const s = await import('/js/store.js'); s.setSetting('quietToasts', true); window.__sfxLog = []; });
       if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
       await sleep(30);
-      const t0 = await page.evaluate(() => performance.now());
-      if (leave) await page.evaluate(() => { location.hash = '#/'; });
+      // the leave time is read in the same call as the hash change: a deal timer that fires between two calls (still on the
+      // stay screen) would otherwise count as a sound after leaving
+      const t0 = await page.evaluate((go) => { const t = performance.now(); if (go) location.hash = '#/'; return t; }, leave);
       await sleep(leave ? 2500 : 4000);
       const names = await page.evaluate((t) => window.__sfxLog.filter((e) => e.t >= t).map((e) => [e.name, Math.round(e.t - t)]), t0);
       return { names, errors };
