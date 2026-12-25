@@ -33,6 +33,15 @@ server.listen(0, '127.0.0.1', async () => {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
       await page.waitForSelector('.ob-stage');
       await page.waitForTimeout(400);
+      // before the first deal every one of the twelve slots shows a rendered symbol, and each image decodes
+      const idle = await page.$$eval('.ob-slot', (slots) => slots.map((s) => ({ sym: /\bs[0-3]\b/.test(s.className), url: getComputedStyle(s.querySelector('.ob-sym')).backgroundImage })));
+      check(idle.length === 12 && idle.every((x) => x.sym && /url\(/.test(x.url)), v.route + ': all 12 slots show a symbol before the first deal');
+      const decoded = await page.evaluate(async () => {
+        const urls = [...new Set([...document.querySelectorAll('.ob-slot .ob-sym')].map((e) => getComputedStyle(e).backgroundImage.replace(/^url\("?|"?\)$/g, '')))];
+        const ok = await Promise.all(urls.map((u) => { const im = new Image(); im.src = u; return im.decode().then(() => true, () => false); }));
+        return { n: urls.length, ok: ok.every(Boolean) };
+      });
+      check(decoded.n === 4 && decoded.ok, v.route + ': the four symbol images load (' + decoded.n + ' distinct, all decode: ' + decoded.ok + ')');
       await page.locator(`.ob-riskbtn[data-risk="${v.risk}"]`).click();
       check((await page.locator(`.ob-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
       let wallet = await balance(page);
