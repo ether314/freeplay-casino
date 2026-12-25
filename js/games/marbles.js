@@ -23,6 +23,8 @@ const NUDGE_MS = 22000; // a marble still rolling this long is nudged
 const FORCE_MS = 45000; // after this, the rest are placed by how far down they are
 const COLORS = ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b58cff'];
 const NAMES = ['Red', 'Gold', 'Green', 'Blue', 'Violet'];
+// the rack before a race: the start's staircase (same x as start()), lifted so all five sit on the track above the first ramp
+const IDLE_SPOT = (i) => ({ x: 100 + i * 12, y: 24 + (4 - i) * 12 });
 
 export function mount(root) {
   let M = null;
@@ -220,8 +222,9 @@ export function mount(root) {
       g.restore();
     }
 
-    // marbles, with a highlight on the one you backed
-    for (const m of marbles) {
+    // marbles, with a highlight on the one you backed; before a race the five wait on the track at their rack spots (not stepped by physics)
+    const shown = marbles.length ? marbles : COLORS.map((c, i) => ({ body: { position: IDLE_SPOT(i), angle: 0 }, i, done: false, place: 0 }));
+    for (const m of shown) {
       const { x, y } = m.body.position;
       const mine = m.i === pick;
       if (mine) {
