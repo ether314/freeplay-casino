@@ -6,7 +6,9 @@
 //   - under reduced motion celebrate() adds nothing and never touches the document (the fallback is the static glow);
 //   - every piece kind has a CSS rule, every animation it names is defined, the layer takes no pointer events and is hidden
 //     under prefers-reduced-motion, and the stylesheet is linked from index.html;
-//   - each piece kind is a rendered WebP, assets/family/fx-<kind>.webp, twice the size of its CSS box, and the stylesheet draws it from there;
+//   - each piece kind is a rendered WebP, assets/family/fx-<kind>.webp, twice the size of its CSS box; its .fxf-<kind>.fxf-art rule draws
+//     that file and no other, and its .fxf-<kind> rule keeps a CSS-drawn piece for while the picture is not there;
+//     (what the pictures show, and the switch between the two in a browser: tools/playtest/family-fx-art.cjs);
 //   - the watcher in js/fx.js sends a family route to celebrate(), keeps the coin shower only for routes with no family, and
 //     still reads reducedMotion() for the celebration.
 // Usage: node tools/playtest/family-fx.cjs   (exit 0 when every check passes)
@@ -73,7 +75,7 @@ function webpSize(buf) {
   check(celebrate(trap, 'nope', 'small', false) === null, 'unknown family: celebrate() did not return null');
 
   // 5. the stylesheet: every piece kind has a rule, every animation it names exists, the layer takes no pointer events
-  const css = read('css/fx-families.css');
+  const css = read('css/fx-families.css').replace(/\/\*[\s\S]*?\*\//g, ''); // a URL or rule left in a comment counts for nothing
   for (const f of families) {
     const kind = SPEC[f] && SPEC[f].piece;
     check(kind && css.includes(`.fxf-${kind} {`), `css/fx-families.css has no rule for .fxf-${kind}`);
@@ -105,19 +107,27 @@ function webpSize(buf) {
   check(/ret >= stake \* 30 \? 'mega' : ret >= stake \* 10 \? 'big' : 'small'/.test(fxjs), 'js/fx.js does not map 3x/10x/30x to small/big/mega');
 
   // 7. the sprites: each piece kind is drawn from its own rendered WebP, assets/family/fx-<kind>.webp, at twice its CSS box
-  //    (so it stays sharp on a 2x screen), and the stylesheet names that file
+  //    (so it stays sharp on a 2x screen). The .fxf-art rule, set once the picture has loaded, names that file; the plain rule draws the
+  //    piece in CSS, so a picture that has not loaded leaves no hole
+  const jsSrc = read('js/fx-families.js');
   for (const f of families) {
     const kind = SPEC[f] && SPEC[f].piece;
     if (!kind) continue;
     const file = `assets/family/fx-${kind}.webp`;
     if (!fs.existsSync(path.join(ROOT, file))) { problems.push(`${file} is missing: the ${f} win moment has no rendered sprite`); continue; }
     const size = webpSize(fs.readFileSync(path.join(ROOT, file)));
-    const box = css.match(new RegExp(`\\.fxf-${kind} \\{[^}]*?width:\\s*(\\d+)px;\\s*height:\\s*(\\d+)px`));
+    const base = (css.match(new RegExp(`\\.fxf-${kind} \\{[^}]*\\}`)) || [''])[0];
+    const art = (css.match(new RegExp(`\\.fxf-${kind}\\.fxf-art \\{[^}]*\\}`)) || [''])[0];
+    const box = base.match(/width:\s*(\d+)px;\s*height:\s*(\d+)px/);
     check(box, `css/fx-families.css has no width and height for .fxf-${kind}`);
     check(size, `${file} is not a WebP file`);
     if (box && size) check(size[0] === 2 * Number(box[1]) && size[1] === 2 * Number(box[2]), `${file} is ${size.join('x')} px, not twice the ${box[1]}x${box[2]} box of .fxf-${kind}`);
-    check(css.includes(`url(../${file})`), `css/fx-families.css does not draw .fxf-${kind} from ${file}`);
+    check(art.includes(`url(../${file})`), `the .fxf-${kind}.fxf-art rule does not draw from ${file}`);
+    check((art.match(/url\(/g) || []).length === 1, `the .fxf-${kind}.fxf-art rule does not name exactly one picture`);
+    check(!/(^|[\s;{])(width|height|margin):/.test(art), `the .fxf-${kind}.fxf-art rule changes the piece's box`);
+    check(/background:/.test(base) && !base.includes('url('), `the .fxf-${kind} rule has no CSS-drawn piece to show while ${file} is not there`);
   }
+  check(/typeof Image !== 'undefined'/.test(jsSrc) && /fxf-art/.test(jsSrc), 'js/fx-families.js does not preload the sprites and mark the pieces that can show one');
 
   if (problems.length) {
     console.log(`family-fx: ${problems.length} problem(s)`);
