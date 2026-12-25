@@ -113,7 +113,7 @@ body .game .dice-stat > strong:is(.dice-payout, .dice-profit) { font-size: min(2
 .game.dice .dice-slider { border-color: rgba(247, 201, 72, 0.45); box-shadow: inset 0 0 0 1px rgba(255, 226, 138, 0.14); }
 .game.dice .dice-stat { border-color: rgba(247, 201, 72, 0.4); box-shadow: inset 0 0 0 1px rgba(255, 226, 138, 0.12); }
 
-/* REVIEW.md:123: PAYOUT ON WIN wraps in its stat cell below 360 px (measured on base: two lines at 320 to 358 px, one line at 360), so up to 359 px the label reads PAYOUT. PROFIT ON WIN wraps at 320 and 341 px on base, so up to 359 px it reads PROFIT too (the same breakpoint, one rule). The wide and narrow spans are both in each label; one is hidden. */
+/* REVIEW.md:123: PAYOUT ON WIN wraps in its stat cell below 360 px (measured on base: two lines at 320 px, one line at 341, 359 and 360 px), so up to 359 px the label reads PAYOUT, one breakpoint for both labels. PROFIT ON WIN wraps at 320 px on base and fits one line at 341 and 359 px, so up to 359 px it reads PROFIT too: the 359 px bound is PAYOUT's rule, kept for both labels (one breakpoint, a choice rather than a fit). The wide and narrow spans are both in each label; one is hidden. */
 @media (max-width: 420px) { .game.dice .dice-stat .label { letter-spacing: 0.04em; font-size: 11px; } .game.dice .dice-roll { min-width: 0; } } /* the number window has no 220 px floor here: cube + gap + window was 336 px on a 320 px screen */
 body .game.dice .dice-stat .label .lbl-narrow { display: none; }
 @media (max-width: 359px) { body .game.dice .dice-stat .label .lbl-wide { display: none; } body .game.dice .dice-stat .label .lbl-narrow { display: inline; } }
