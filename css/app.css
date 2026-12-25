@@ -2381,7 +2381,8 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.vaultkey) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
   body .game:is(.vaultkey) > .game-head { grid-column: 1 / -1; }
-  body .game:is(.vaultkey) > .vk-stage { grid-column: 1; grid-row: 2; margin: 0 !important; zoom: 0.84; display: flex !important; flex-direction: column; align-items: center; justify-content: center; padding: 8px 8px !important; }
+  body .game:is(.vaultkey) > .vk-stage { grid-column: 1; grid-row: 2; margin: 0 !important; zoom: 0.72; display: flex !important; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px !important; }
+  body .game:is(.vaultkey) > .vk-stage > .vk-cards, body .game:is(.vaultkey) > .vk-stage > .vk-doors { gap: 8px !important; }
   body .game:is(.vaultkey) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
   body .game:is(.vaultkey) > .ck-pays { grid-column: 1; grid-row: 4; margin: 0 !important; }
   body .game:is(.vaultkey) > .bj-panel { grid-column: 2; grid-row: 2 / span 3; }
