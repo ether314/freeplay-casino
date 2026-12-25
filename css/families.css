@@ -12,6 +12,12 @@
 [data-family='arcade'] { --fam-accent: #57ccff; --fam-soft: #c9efff; --fam-deep: #17688f; --fam-bg: #061f30; --fam-rgb: 87 204 255; --fam-letter: 'Nunito', system-ui, sans-serif; --fam-backdrop: url('../assets/family/bg-arcade.webp'); }
 [data-family='numbers'] { --fam-accent: #b39dff; --fam-soft: #e5ddff; --fam-deep: #4f3a9a; --fam-bg: #181138; --fam-rgb: 179 157 255; --fam-letter: 'Nunito', system-ui, sans-serif; --fam-backdrop: url('../assets/family/bg-numbers.webp'); --fam-tile: url('../assets/family/tile-numbers.webp'); }
 
+/* The numbers family's win moment, colour only. The big-win banner (js/fx.js winBanner puts data-family on it) has its rays in the
+   family's colour; they keep their spin and mask (css/app.css), and a banner with no data-family keeps the gold. The result glow
+   (.fx-win, css/motion.css) gets a lilac rim for as long as the class is on; its gold halo pulses as before. */
+.bw[data-family='numbers'] .bw-rays { background: repeating-conic-gradient(from 0deg, rgb(var(--fam-rgb) / 0.5) 0 6deg, transparent 6deg 18deg); }
+[data-family='numbers'].fx-win, [data-family='numbers'] .fx-win { outline: 3px solid rgb(var(--fam-rgb) / 0.9); outline-offset: -3px; }
+
 [data-family] [data-isle]:not([data-band]) {
   --gold: var(--fam-accent);
   --gold2: var(--fam-soft);

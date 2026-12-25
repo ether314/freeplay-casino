@@ -265,6 +265,16 @@ export function streamers(count = 70) {
   })(t0);
 }
 
+// The family of the game whose stake was taken last. A big-win banner follows it, not the open screen: a banner can arrive after
+// the player has moved on (a dice roll still playing when a numbers game is opened).
+let stakeFamily = null;
+let wageredSeen = getSession().wagered;
+subscribe(() => {
+  const { wagered } = getSession();
+  if (wagered > wageredSeen) stakeFamily = familyOf(location.hash.replace(/^#\//, ''));
+  wageredSeen = wagered;
+});
+
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount, tone = null, sub = null) {
   lastBigAt = performance.now();
@@ -283,6 +293,7 @@ export function winBanner(title, amount, tone = null, sub = null) {
   document.body.append(el);
   if (arcade) el.classList.add('bw-arcade');
   if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
+  if (!tone && stakeFamily === 'numbers') el.dataset.family = 'numbers'; // css/families.css paints its rays in the numbers colour
   if (!reducedMotion()) {
     document.body.classList.add('shake');
     setTimeout(() => document.body.classList.remove('shake'), 520);
