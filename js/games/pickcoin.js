@@ -1,6 +1,6 @@
 // Pick a Coin: three coins face down. Pick one; a hidden winner is placed at random when you deal. Picking the winner pays 1.88:1.
 // Return 96%, exact over all three choices (tools/simulate-pickcoin.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -28,6 +28,7 @@ export function mountPickCoin(root, ctx, { pay, title, subtitle, note }) {
   let pick = 0;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => play());
 
   const coinBtns = Array.from({ length: COINS }, (_, i) =>
@@ -90,7 +91,7 @@ export function mountPickCoin(root, ctx, { pay, title, subtitle, note }) {
       for (let i = 0; i < 8; i++) {
         coinBtns.forEach((b) => (b.textContent = ['○', '●', '◌'][randInt(3)]));
         sfx('tick');
-        await sleep(70);
+        await sleepHere(70, () => !dead);
       }
     }
     coinBtns.forEach((b, i) => { b.textContent = i === winner ? '★' : '·'; b.dataset.face = i === winner ? 'win' : 'blank'; });
@@ -130,6 +131,7 @@ export function mountPickCoin(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

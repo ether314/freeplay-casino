@@ -1,7 +1,7 @@
 // New High: three dice are rolled and shown, then a fourth. Bet whether the fourth beats the high (more than the highest of the
 // first three; a tie does not). The outcome is decided when the roll starts and shown one die at a time. The chance is 25/144
 // (tools/simulate-newhigh.mjs), and each pick pays the closest two-decimal multiple to 96%.
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = null;
   const offSpace = onSpace(() => roll());
   const payOf = (k) => Number((multiples[k] - 1).toFixed(2));
@@ -106,13 +107,13 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
           sfx('tick');
-          await sleep(ROLL_MS / 3);
+          await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }
       dice[i].setAttribute('style', i === 3 ? FOURTH : DIE);
       dice[i].textContent = String(rolls[i]);
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
     }
 
     const won = ret > 0;
@@ -154,6 +155,7 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

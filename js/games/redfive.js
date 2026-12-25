@@ -1,6 +1,6 @@
 // Red Five: five cards dealt face up. Four red cards pay 4:1; five red cards pay 7.4:1; anything else loses. Return 96.04%,
 // exact over all 2,598,960 hands (tools/simulate-redfive.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -23,6 +23,7 @@ export function mountRedFive(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [0, 1, 2, 3, 4].map(() => h('div', { class: 'hl-slot', style: 'width:64px;height:92px' }, h('div', { class: 'hl-card ghost', style: SIZE })));
@@ -75,7 +76,7 @@ export function mountRedFive(root, ctx, { pay, title, subtitle, note }) {
       slots[i] = h('div', { class: 'hl-slot', style: 'width:64px;height:92px' }, cardEl(hand[i]));
       show();
       sfx('card');
-      if (!reducedMotion()) await sleep(DEAL_MS);
+      if (!reducedMotion()) await sleepHere(DEAL_MS, () => !dead);
     }
     owed.pay();
     if (ret === 0) {
@@ -115,6 +116,7 @@ export function mountRedFive(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

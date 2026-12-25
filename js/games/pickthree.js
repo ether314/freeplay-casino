@@ -1,6 +1,6 @@
 // Pick Three of Ten: choose three numbers from 1 to 10, then three are drawn. Two of yours among the drawn pay 4:1; all three
 // pay 9.2:1. The return is 96% (exact over all 14,400 pick-and-draw pairs, tools/simulate-pickthree.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -30,6 +30,7 @@ export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
   let picks = [];
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => draw());
 
   const numBtns = NUMS.map((n) => h('button', { class: 'ck-num', 'aria-label': `Number ${n}`, 'aria-pressed': 'false', text: String(n), onclick: () => toggle(n) }));
@@ -91,7 +92,7 @@ export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < 3; i++) {
-      if (!reducedMotion()) await sleep(DRAW_MS);
+      if (!reducedMotion()) await sleepHere(DRAW_MS, () => !dead);
       drawnEls[i].textContent = String(drawn[i]);
       sfx('tick');
     }
@@ -133,6 +134,7 @@ export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
