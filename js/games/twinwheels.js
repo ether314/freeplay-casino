@@ -87,12 +87,15 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     board.dataset.bet = String(i);
     const ret = returnFor(stake, n, i, pays);
     owe(ret);
+    // the spin effect when the wheels start; a landing plays the stop effect. Under reduced motion or Turbo the old click plays instead.
+    const quiet = reducedMotion() || store.turboOn();
+    if (!quiet) sfx('spin');
     await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 450, () => !dead);
     if (dead) return;
-    red.textContent = String(r); red.dataset.v = String(r); red.classList.add('stop'); sfx('click');
+    red.textContent = String(r); red.dataset.v = String(r); red.classList.add('stop'); sfx(quiet ? 'click' : 'stop');
     await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 450, () => !dead);
     if (dead) return;
-    blue.textContent = String(b); blue.dataset.v = String(b); blue.classList.add('stop'); sfx('click');
+    blue.textContent = String(b); blue.dataset.v = String(b); blue.classList.add('stop'); sfx(quiet ? 'click' : 'stop');
     await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 300, () => !dead);
     if (dead) return;
     const win = betWins(n, i);

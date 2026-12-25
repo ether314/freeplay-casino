@@ -82,11 +82,12 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         yourDice.forEach((d) => (d.textContent = FACES[randInt(6)]));
         houseDice.forEach((d) => (d.textContent = FACES[randInt(6)]));
-        sfx('tick');
         await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
