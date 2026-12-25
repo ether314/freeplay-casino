@@ -43,18 +43,22 @@ const pictures = new Map();
 const routeId = () => (typeof location === 'undefined' ? '' : location.hash.replace(/^#\//, ''));
 const loaded = (img) => !!img && img.complete && img.naturalWidth > 0;
 
-/** The loaded family picture ('token' or 'pellet') for the open route, or null on any route outside the arcade family or before it loads. */
-export function familyPicture(name) {
+/** The family picture ('token' or 'pellet') as an Image on the arcade route, loading from its first call; null on any other route. */
+export function familyImage(name) {
   if (familyOf(routeId()) !== 'arcade') return null;
   const url = FAMILY_PICTURES.arcade[name];
   if (!url) return null;
   if (!pictures.has(url)) pictures.set(url, Object.assign(new Image(), { src: url }));
-  const img = pictures.get(url);
+  return pictures.get(url);
+}
+
+/** The loaded family picture for the open route, or null until it has loaded (and on any route outside the arcade family). */
+export function familyPicture(name) {
+  const img = familyImage(name);
   return loaded(img) ? img : null;
 }
 
-/** The url a game draws with: the family's picture when it is on this route and loaded, otherwise the game's own `fallback` url. */
+/** The url a game draws with: the family's picture once it is on this route and loaded, otherwise the game's own `fallback` url. */
 export function pieceUrl(name, fallback) {
-  const img = familyPicture(name);
-  return img ? FAMILY_PICTURES.arcade[name] : fallback;
+  return loaded(familyImage(name)) ? FAMILY_PICTURES.arcade[name] : fallback;
 }

@@ -190,8 +190,9 @@ export function mount(root) {
     // pins
     // each pin is a brass nail head (art lane, assets/pieces/pk-pin.webp) with its own small shadow, drawn from one sprite made once per pixel
     // ratio; a lit stud stands in until the picture loads
-    const pinPic = spriteCanvas(pieceUrl('pellet', 'assets/pieces/pk-pin.webp'), Math.round(PIN_R * 2.3 * dpr));
-    if (!pinSprite || pinSprite.dpr !== dpr || (pinPic && !pinSprite.rendered)) {
+    const pinUrl = pieceUrl('pellet', 'assets/pieces/pk-pin.webp'); // the arcade family's pellet on its route, the brass nail head elsewhere
+    const pinPic = spriteCanvas(pinUrl, Math.round(PIN_R * 2.3 * dpr));
+    if (!pinSprite || pinSprite.dpr !== dpr || (pinPic && (!pinSprite.rendered || pinSprite.url !== pinUrl))) {
       const size = Math.ceil(PIN_R * 2 + 6);
       const c = document.createElement('canvas');
       c.width = c.height = Math.round(size * dpr);
@@ -212,7 +213,7 @@ export function mount(root) {
         pg.arc(size / 2, size / 2, PIN_R, 0, Math.PI * 2);
         pg.fill();
       }
-      pinSprite = { canvas: c, size, dpr, rendered: !!pinPic };
+      pinSprite = { canvas: c, size, dpr, rendered: !!pinPic, url: pinUrl };
     }
     for (const body of engine.world.bodies) {
       if (body.label !== 'pin') continue;

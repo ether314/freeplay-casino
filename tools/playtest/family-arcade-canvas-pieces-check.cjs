@@ -34,7 +34,7 @@ const fail = (m) => { if (problems.length < 60) problems.push(m); };
 // 1. the files and the code
 for (const f of [TOKEN, PELLET]) if (!fs.existsSync(path.join(ROOT, f))) fail(`${f} is missing`);
 const fam = read('js/families.js');
-if (!/export const pieceUrl\b/.test(fam)) fail('js/families.js does not export pieceUrl');
+if (!/export function pieceUrl\b/.test(fam)) fail('js/families.js does not export pieceUrl');
 if (!/export function familyPicture\b/.test(fam)) fail('js/families.js does not export familyPicture');
 const gameFiles = { plinko: 'js/games/plinko.js', coinpusher: 'js/games/coinpusher.js', pachinko: 'js/games/pachinko.js', gembreaker: 'js/games/gembreaker.js' };
 for (const [id, f] of Object.entries(gameFiles)) {
@@ -75,6 +75,11 @@ server.listen(0, '127.0.0.1', async () => {
           await page.goto(`${base}reset-wallet`, { waitUntil: 'load' }).catch(() => {});
           await page.goto(`${base}#/${route}`, { waitUntil: 'load' });
           await page.waitForTimeout(1500);
+          // a ball in the air draws the balls: tap the board and press the play button where the game has one, then read what was drawn
+          await page.mouse.move(width / 2, 300).catch(() => {});
+          await page.mouse.click(width / 2, 300).catch(() => {});
+          await page.locator('button.btn-primary:not([disabled])').first().click({ timeout: 1500 }).catch(() => {});
+          await page.waitForTimeout(1200);
           const drawn = [...new Set(await page.evaluate(() => window.__drawn || []))].map((s) => s.replace(/^.*?(assets\/)/, '$1'));
           if (!drawn.length) fail(`${route} at ${width}px: the canvas drew no loaded picture`);
           for (const want of EXPECT[route]) if (!drawn.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family picture ${want} is not drawn`);

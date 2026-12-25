@@ -14,7 +14,7 @@ import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { ROW_CHOICES, RISKS, multsFor, bucketFor, pathOf, multText } from './plinko-math.js';
 import { owedRound } from './owed.js';
-import { familyPicture } from '../families.js';
+import { familyImage, familyPicture } from '../families.js';
 
 // the rendered peg and ball (art lane: the brass stud from tools/assets/plinko_board.py, the ball from tools/assets/game-pieces.py); the board draws
 // plain dots until they load
@@ -62,7 +62,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   // ---- the board
   const canvas = h('canvas', { class: 'plk-canvas', 'aria-hidden': 'true' });
   const g2 = canvas.getContext('2d');
-  [PEG, BALL].forEach((img) => { if (!ready(img)) img.addEventListener('load', () => draw(performance.now()), { once: true }); }); // a still board repaints with them
+  [PEG, BALL, familyImage('pellet'), familyImage('token')].forEach((img) => { if (img && !ready(img)) img.addEventListener('load', () => draw(performance.now()), { once: true }); }); // a still board repaints with them
   const bucketRow = h('div', { class: 'plk-buckets', role: 'img' });
   const lastStack = h('div', { class: 'plk-last', 'aria-hidden': 'true' });
   const boardBox = h('div', { class: 'plk-pegs' }, canvas);
