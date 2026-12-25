@@ -62,7 +62,7 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   /** Draw the points and the links drawn so far (indexes into PAIRS); with `groups`, shade each group and light the biggest. */
   function draw(links, groups) {
-    svg.replaceChildren(goldDefs('lu-gold', [[0, '#b8862e'], [0.5, '#ffe08a'], [1, '#c99a3d']]));
+    svg.replaceChildren(goldDefs('lu-gold-x', [[0, '#b8862e'], [0.5, '#ffe08a'], [1, '#c99a3d']]));
     const shade = new Map();
     if (groups) groups.forEach((g, gi) => g.forEach((p) => shade.set(p, gi)));
     for (const i of links) {
