@@ -1,7 +1,8 @@
 // The puzzle boards' tray (css/boardtrayskin.css) must move nothing. On every route with one of its boards, at two phone widths, a landscape band and a
 // desktop, this plays one round, measures the board and everything in it with the sheet on and off, and checks that the frame lies inside the board's
 // padding, that nothing in the board lands on it (offsets, negative margins, scale and rotation included), that it matches the board's rounded corners
-// and is not cut off by a parent or the page edge. The boards the sheet leaves out must have no tray.
+// and is not cut off by a parent or the page edge. The five rim boards (SLIM) take a slimmer tray that must stand outside their box: its band clears
+// the box edge, so nothing inside the board can land on it.
 // Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
 const fs = require('fs');
@@ -11,11 +12,11 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
 const SHEET = fs.readFileSync(path.join(ROOT, 'css', 'boardtrayskin.css'), 'utf8');
 const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
-const BARE = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: none; \}/m)[1].split(',').map((s) => s.trim().slice(1));
+const SLIM = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: url/m)[1].split(',').map((s) => s.trim().slice(1));
 // The band reaches 7 px in from the box edge. A board's padding and border give it that room, but Lattice Walk's landscape layout leaves 5 px at the
 // bottom. A piece may sit 1 px into the lip (LANDS); Star Pair's row is wider than its board, with or without the tray, and in landscape covers 2.5 px.
 const ROOM = { 'lwk-board': 5 };
-const LANDS = { 'lwk-board': 5, 'sp-board': 4.5 };
+const LANDS = { 'lwk-board': 5, 'sp-board': 4.5, 'bb-board': 0, 'frg-board': 0, 'rdl-board': 0, 'wsc-board': 0, 'zz-board': 0 };
 const SIZES = [[320, 640], [390, 844], [844, 390], [1280, 900]];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -25,7 +26,7 @@ const server = http.createServer((req, res) => {
 });
 
 // one synchronous pass, so no animation moves between the two measurements
-function measure([sel, roomOf, lands, bare]) {
+function measure([sel, roomOf, lands, slimList]) {
   const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('boardtrayskin'));
   return [...document.querySelectorAll(sel)].filter((el) => el.getClientRects().length).map((el) => {
     const rects = () => [el, ...el.querySelectorAll('*')].map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
@@ -37,10 +38,14 @@ function measure([sel, roomOf, lands, bare]) {
     sheet.disabled = false;
     const out = { name: el.classList[0], moved: on.filter((r, i) => r !== off[i]).length, framed: source.includes('board-tray'), problems: [] };
     if (el.closest('.game.clusterpop, .game.clusterpopboost')) return out.framed ? { ...out, problems: ['framed twice (the slot stage has its own frame)'] } : out;
-    if (bare.includes(el.classList[0])) return out.framed ? { ...out, problems: ['has a tray, but the sheet leaves this board out'] } : out;
-    if (!out.framed) return { ...out, problems: ['no tray'] };
+        if (!out.framed) return { ...out, problems: ['no tray'] };
     const room = ['Top', 'Right', 'Bottom', 'Left'].map((s) => parseFloat(cs['padding' + s]) + parseFloat(cs['border' + s + 'Width']));
-    if (Math.min(...room) < (roomOf[el.classList[0]] || 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
+    const name = el.classList[0];
+    if (slimList.includes(name)) {
+      // the band (11 px at 20 px wide, scaled) must end outside the box: outset at least the band's thickness
+      const outset = parseFloat(cs.borderImageOutset), band = 11 * parseFloat(cs.borderImageWidth) / 20;
+      if (!(outset >= band - 0.1)) out.problems.push(`slim tray reaches into the box: outset ${outset} px, band ${band.toFixed(2)} px`);
+    } else if (Math.min(...room) < (roomOf[name] ?? 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
     // where the pieces really are: what shows of each painted one (a hidden overflow cuts it first) stays off the band
     for (const k of el.querySelectorAll('*')) {
       if (k.ownerSVGElement || k.offsetWidth < 10 || k.offsetHeight < 10) continue;
@@ -58,7 +63,7 @@ function measure([sel, roomOf, lands, bare]) {
       if (r.right <= r.left || r.bottom <= r.top) continue;
       const b = el.getBoundingClientRect();
       const gap = Math.min(r.top - b.top, b.right - r.right, b.bottom - r.bottom, r.left - b.left);
-      if (gap < (lands[el.classList[0]] || 6) - 0.1) out.problems.push(`${k.classList[0] || k.tagName} lands on the tray, ${gap.toFixed(1)} px from the edge`);
+      if (gap < (lands[el.classList[0]] ?? 6) - 0.1) out.problems.push(`${k.classList[0] || k.tagName} lands on the tray, ${gap.toFixed(1)} px from the edge`);
     }
     if (cs.borderTopLeftRadius !== '16px') out.problems.push(`corner radius ${cs.borderTopLeftRadius}, the picture is round for 16px`);
     const box = el.getBoundingClientRect();
@@ -107,7 +112,7 @@ server.listen(0, '127.0.0.1', async () => {
         for (const [width, height] of SIZES) {
           await page.setViewportSize({ width, height });
           await page.waitForTimeout(250);
-          const got = await page.evaluate(measure, [sel, ROOM, LANDS, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
+          const got = await page.evaluate(measure, [sel, ROOM, LANDS, SLIM]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
           for (const b of got) {
             boards++;
             seen.add(b.name);

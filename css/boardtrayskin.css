@@ -3,7 +3,7 @@
    made by tools/assets/board-tray.py. It is a nine-slice border image: the picture is 120 px square with 40 px corners and edge tiles, drawn 20 px wide
    and 4 px outside the box. The band in it is 11 px thick, so it reaches 7 px in from the box edge: the 1 px border and 6 px, the smallest padding of
    these boards but one: Lattice Walk in landscape has 5 px at the bottom, so the foot of its grid covers 2 px of the brass lip. A few pieces also sit on
-   the lip (1 px; Star Pair's tiles, in a row wider than its board, 2.5 px in landscape). Five boards put pieces on or past the rim and are left out (the
+   the lip (1 px; Star Pair's tiles, in a row wider than its board, 2.5 px in landscape). Five boards put pieces on or past the rim and take a slimmer tray outside the box (the
    last rule). The corners are round in the picture (20 px: the boards' 16 px plus the 4 px outset). Only
    border-image is set: border widths and padding stay as each game set them, so nothing moves (tools/playtest/boardtray.cjs measures that, and where
    the pieces land). Loaded by js/card-skin.js when the first of these boards appears. */
@@ -12,6 +12,8 @@ body :is(.bb-board, .bds-board, .bf-board, .bhd-board, .bkt-board, .blp-board, .
 }
 /* Cluster Pop's board is a slot stage with a modeled frame of its own (css/slotskin.css): no second one under it. */
 html body .game:is(.clusterpop, .clusterpopboost) .cp-board { border-image: none; }
-/* No tray either where a board's own pieces reach the rim: Balance Beam's post stands on the bottom edge (no padding), Frog Pond's frog, Rolling Die's
-   die and Zigzag's turn marks are offset or scaled out to the edge, and Weighing Scale's beam swings past it. These keep their flat panel. */
-html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: none; }
+/* Five boards whose own pieces reach the rim (Balance Beam's post stands on the bottom edge, Frog Pond's frog, Rolling Die's die and Zigzag's turn marks
+   are offset or scaled out to the edge, Weighing Scale's beam swings past it) get a slimmer tray that stands outside the box: a 9 px nine-slice whose band
+   is 5 px thick (11 x 9 / 20), drawn 6 px out, so the brass lip sits wholly outside the board and no piece can land on it. The box keeps its flat panel
+   and its padding; the outset moves no box (tools/playtest/boardtray.cjs). tools/check-boardtray.mjs checks the band clears the box. */
+html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 9px / 6px round; }
