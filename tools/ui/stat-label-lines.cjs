@@ -14,11 +14,7 @@ const ROOT = path.resolve(__dirname, '../..');
 // Open wraps on base, printed on every run as KNOWN and not counted as a failure. Each names the route and the label text, so a new
 // wrap on any other route, or a different label on these routes, still fails. Only the wrap is excused: a KNOWN label that is wider
 // than its cell is still an OVERFLOW finding. Remove an entry when its label is fixed.
-// twodice and twodiceboost: "PAYS ON A WIN (FOR A ₿1 STAKE)" wraps to two lines at 320 px (found on base by this check; no item yet).
-const KNOWN_WRAPS = [
-  { id: 'twodice', text: 'PAYS ON A WIN (FOR A ₿1 STAKE)' },
-  { id: 'twodiceboost', text: 'PAYS ON A WIN (FOR A ₿1 STAKE)' },
-];
+const KNOWN_WRAPS = [];
 const isKnown = (id, text) => KNOWN_WRAPS.some((k) => k.id === id && k.text === text);
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
 const WIDTH = Number(arg('--width', 320)), HEIGHT = Number(arg('--height', 568));
