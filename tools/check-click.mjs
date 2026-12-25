@@ -1,7 +1,7 @@
 // Looks for the button click on a lost round (the loss-plays-click bug: a template game reused the click where a lose effect belongs).
 // The rule: a sfx call that names 'click' (also inside an expression, such as ret === 0 ? 'lose' : 'click') within two lines of,
-// and in the same branch as, a className line that can set 'lose' (literal or built by an expression). The click on a quiet win
-// (className 'dice-message') and a click guarded to a push alone
+// and in the same branch as, a className line that can set 'lose' (literal or built by an expression). The click on a push
+// (className 'dice-message', a return equal to the stake) and a click guarded to a push alone
 // (if (payout === stake) sfx('click')) are correct and are not flagged. A click farther from the result line (Balloon Pump's pop) is not seen.
 // Usage: node tools/check-click.mjs
 // Exits 1 on a click on a loss that is not listed in KNOWN_OPEN, and on a KNOWN_OPEN entry that no longer matches (remove it
@@ -18,8 +18,8 @@ const WINDOW = 2; // lines either side of the click in which a loss result line 
 const BLOCK_EDGE = /^\s*\}/; // a line that closes or changes a block, such as '} else if': a neighboring branch does not count
 
 // Games that still click on a lost round, by file with the number of such clicks (a count, so that moved lines do not matter).
-// tightrope.js is another session's file. Tide Pools and Pack Rip now play 'lose' below the stake and click only on a push or a win.
-const KNOWN_OPEN = { 'clusterpop.js': 1, 'tightrope.js': 1 };
+// tightrope.js is another session's file. Tide Pools, Pack Rip and Cluster Pop now play 'lose' below the stake and click only on a push or a win.
+const KNOWN_OPEN = { 'tightrope.js': 1 };
 
 // Returns the 1-based line numbers of the clicks that the rule above flags.
 export function clickOnLoss(src) {
