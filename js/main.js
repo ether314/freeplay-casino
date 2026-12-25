@@ -55,7 +55,7 @@ const GAMES = [
   { id: 'gumdropfalls', name: 'Gumdrop Falls', cat: 'slots', badge: 'NEW', blurb: 'Cascades · pay anywhere · multiplier bombs · 96% return', mod: lazy('./games/gumdropfalls.js'), art: artGumdropFalls },
   { id: 'gumdropfallsboost', name: 'Gumdrop Falls Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · cascades · every pay about 6% higher · 102% return', mod: lazy('./games/gumdropfalls-boost.js'), art: artGumdropFallsBoost },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: lazy('./games/blackjack.js'), art: lobby.artBlackjack },
-  { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: lazy('./games/blackjack-boost.js'), art: lobby.artBlackjack },
+  { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.20 to 1 · 102% return', mod: lazy('./games/blackjack-boost.js'), art: lobby.artBlackjack },
   { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: lazy('./games/diceclimb.js'), art: lobby.artOneDie },
   { id: 'diceclimbboost', name: 'Dice Climb Boost', cat: 'bonus', blurb: 'Player-favored · pick safe rolls · 102% return', mod: lazy('./games/diceclimb-boost.js'), art: lobby.artOneDie },
   { id: 'sumtoten', name: 'Sum to Ten', cat: 'table', blurb: 'Roll until 10 · predict the rolls · 96% return', mod: lazy('./games/sumtoten.js'), art: lobby.artSumToTen },
