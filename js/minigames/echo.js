@@ -186,7 +186,7 @@ export function mount(root, ctx) {
   }
 
   function start() {
-    if (!ctx.ensurePlayable()) return;
+    if (!ctx.ensureNoBreak()) return;
     clearTimers();
     // only the marks that are there: taking a class off a pad that lacks it still reports the pad as changed
     pads.filter((p) => p.matches('.answer, .wrong')).forEach((p) => p.classList.remove('on', 'answer', 'wrong'));

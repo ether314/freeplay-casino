@@ -1068,6 +1068,13 @@ function ensurePlayable() {
   showLock(r);
   return false;
 }
+// The free mini-games stake nothing, so an empty purse (kind 'broke') does not stop them. A break the player asked for still does.
+function ensureNoBreak() {
+  const r = store.lockReason();
+  if (!r || r.kind !== 'break') return true;
+  showLock(r);
+  return false;
+}
 
 // ---- wallet bar -------------------------------------------------------------------------------
 const balEl = h('span', { class: 'bal-num' });
@@ -1288,7 +1295,7 @@ startTheme(); // light theme: marks each game's own dark parts (js/theme.js)
 startCardSkin(); // every card game's cards wear Blackjack's faces and back (js/card-skin.js, art lane)
 startSoundModes(); // the music follows the play: jackpot, big win, hot streak, high stakes ... (js/sound-modes.js, art lane)
 
-const ctx = { store, games: GAMES, ensurePlayable, roundSettled: realityCheck };
+const ctx = { store, games: GAMES, ensurePlayable, ensureNoBreak, roundSettled: realityCheck };
 let current = null;
 let leftGame = null; // the game the last route showed, so the lobby can put focus back on its tile (UI-V13-4)
 function route(moveFocus = false) {

@@ -40,6 +40,7 @@ const REASON = {
   dialog: 'Stopped because a dialog opened',
   hidden: 'Stopped because you left the tab',
   off: 'Turbo and Auto spins were switched off',
+  break: 'Stopped because a break started',
   blocked: 'Could not start the next spin',
 };
 
@@ -171,9 +172,10 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
           reason = 'reality';
           break;
         }
+        // A break and an empty purse each stop the run with their own line; both are checked before the spin.
         const lock = store.lockReason();
         if (lock) {
-          reason = 'blocked';
+          reason = lock.kind === 'break' ? 'break' : 'broke';
           break;
         }
         const bet = getBet();

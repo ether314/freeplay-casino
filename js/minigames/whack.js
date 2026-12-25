@@ -127,7 +127,7 @@ export function mount(root, ctx) {
   }
 
   function start() {
-    if (!ctx.ensurePlayable()) return;
+    if (!ctx.ensureNoBreak()) return;
     fr.clock.clear();
     holes.forEach(clearHole);
     score = 0;

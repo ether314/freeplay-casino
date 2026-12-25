@@ -138,7 +138,7 @@ export function mount(root, ctx) {
   }
 
   function start() {
-    if (!ctx.ensurePlayable()) return;
+    if (!ctx.ensureNoBreak()) return;
     deal();
     fr.hide();
     fr.score.textContent = `${scoreFor(0)} of ${top}`;
