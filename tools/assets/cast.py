@@ -191,10 +191,10 @@ def ellipsoid(loc, axis, size, m, parent=None):
 def mitten(tip, d, side, m):
     # a mitten at the wrist: an elongated, flattened ellipsoid along the arm, with a thumb on the outer side
     q = Vector((0, 0, 1)).rotation_difference(d)
-    center = tip + d * 0.06
-    ellipsoid(center, d, (0.075, 0.045, 0.11), m)
-    thumb = center + q @ Vector((side * 0.06, -0.012, -0.035))
-    ellipsoid(thumb, d, (0.03, 0.03, 0.05), m)
+    center = tip + d * 0.07
+    ellipsoid(center, d, (0.08, 0.05, 0.12), m)
+    thumb = center + q @ Vector((side * 0.065, -0.012, -0.04))
+    ellipsoid(thumb, d, (0.032, 0.032, 0.055), m)
 
 
 def limb(shoulder, arm_angle, side, length, radius, m, hand_m, mitt=False):
@@ -203,9 +203,9 @@ def limb(shoulder, arm_angle, side, length, radius, m, hand_m, mitt=False):
     start = Vector(shoulder)
     if mitt:
         # a rounded upper sleeve from the shoulder, a forearm tube that tapers in from the elbow to the wrist, and a mitten
-        ellipsoid(start + d * 0.21, d, (0.115, 0.115, 0.25), m)
-        seg = length - 0.4
-        center = start + d * (0.4 + seg / 2)
+        ellipsoid(start + d * 0.25, d, (0.11, 0.11, 0.26), m)
+        seg = length - 0.36
+        center = start + d * (0.36 + seg / 2)
         bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=seg, vertices=20, location=tuple(center))
         ob = bpy.context.active_object
         ob.rotation_euler = Vector((0, 0, 1)).rotation_difference(d).to_euler()
@@ -296,7 +296,7 @@ def person(s, pose):
     ellipsoid((0, 0, 0.66), up, (0.4 * W, 0.18, 0.34), shirt)
     if s["wear"] == "vest":
         ellipsoid((0, 0, 0.9), up, (0.43 * W, 0.16, 0.13), shirt)
-        ellipsoid((0, -0.13, 0.64), up, (0.42 * W, 0.11, 0.31), outfit)
+        cube((0, -0.14, 0.64), (0.78 * W, 0.16, 0.6), outfit, bevel=0.06)
         sleeve = shirt
     else:
         ellipsoid((0, 0, 0.9), up, (0.43 * W, 0.18, 0.13), outfit)
