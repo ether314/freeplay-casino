@@ -62,7 +62,7 @@ server.listen(0, '127.0.0.1', async () => {
         const broke = await dialogShown(low.page, 'Out of crypto tokens');
         if (broke) throw new Error('the broke dialog opened on Start');
         if (low.errors.length) throw new Error(`page errors: ${low.errors.slice(0, 2).join('; ')}`);
-        console.log(`ok   ${id}: Start with ₿50.00 starts the round`);
+        console.log(`ok   ${id}: no broke dialog on Start with ₿50.00`);
       } catch (e) {
         failed += 1;
         console.log(`FAIL ${id} (low purse): ${e.message}`);
