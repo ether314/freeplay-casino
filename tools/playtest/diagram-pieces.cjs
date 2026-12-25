@@ -20,13 +20,14 @@ const GAMES = [
   { route: 'linkup', board: '.lu-board', svg: '.lu-svg', done: '.lu-link.on', cord: '.lu-link.on' },
   { route: 'roundrobin', board: '.rr-board', svg: '.rr-svg', done: '.rr-match', cord: '.rr-match' },
 ];
-// Each size: width, height, and whether the board must be the large 500 px one.
+// Each size: its width and height, the range its board width must fall in (the game column is 419 px wide at 900 px, so the
+// board reaches 500 px from about 1100 px up), and whether the Deal button must be in view.
 const SIZES = [
-  { w: 1280, h: 800, large: true },
-  { w: 900, h: 700, large: true },
-  { w: 899, h: 800, large: false },
-  { w: 1280, h: 690, large: false },
-  { w: 390, h: 844, large: false },
+  { w: 1280, h: 800, want: [494, 506], deal: true },
+  { w: 900, h: 700, want: [373, 500.5], deal: true },
+  { w: 899, h: 800, want: [0, 372.5], deal: false },
+  { w: 1280, h: 690, want: [0, 372.5], deal: false },
+  { w: 390, h: 844, want: [0, 372.5], deal: false },
 ];
 
 (async () => {
@@ -64,9 +65,8 @@ const SIZES = [
         await page.goto(base + '#/' + g.route, { waitUntil: 'load' });
         await page.waitForSelector(g.board, { timeout: 15000 });
         const width = await page.$eval(g.board, (el) => el.getBoundingClientRect().width);
-        if (s.large && Math.abs(width - 500) > 6) fail(`${g.route} at ${s.w}x${s.h}: board ${width.toFixed(1)} px, want 500`);
-        if (!s.large && width > 372.5) fail(`${g.route} at ${s.w}x${s.h}: board ${width.toFixed(1)} px, want 372 or less`);
-        if (s.large) {
+        if (width < s.want[0] || width > s.want[1]) fail(`${g.route} at ${s.w}x${s.h}: board ${width.toFixed(1)} px, want ${s.want[0]} to ${s.want[1]}`);
+        if (s.deal) {
           const deal = await page.evaluate(() => {
             const b = [...document.querySelectorAll('button.big')].find((e) => e.textContent.trim() === 'Deal');
             if (!b) return null;
