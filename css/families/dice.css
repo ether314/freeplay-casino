@@ -1,0 +1,58 @@
+/* The dice family's own dressing (the family registry is js/families.js, its colours css/families.css). Pictures: tools/assets/family_dice.py,
+   shipped as assets/families/dice/{tray,material,rail,pips}.webp. Loaded after css/families.css, so its backdrop token wins for the dice
+   family only. Every rule is scoped to main.view[data-family='dice'] (or to a dice game's own parts), so the other families and the lobby
+   keep what they had. The Dice Roll stage (css/dice.css, .dice-stage and the cube) keeps its own shapes, tumble and win and lose colours:
+   the material is an overlay on the faces, under the number. No box moves, no size or padding changes. The win row is the only motion, and
+   reduced motion switches it off. */
+
+/* The tray: a seamless oxblood felt with a gold lattice and a pip at each crossing, behind the parts with no background of their own. */
+[data-family='dice'] { --fam-backdrop: url('../../assets/families/dice/tray.webp'); }
+
+/* The rail: a rounded gold ring drawn over the dice track's own edge (an overlay, pointer-events none, so the track and its taps are unchanged).
+   The track wrap is only made the box for the overlay; it keeps its size and its place. It is ::before because ::after is the roll pointer
+   (css/plaqueskin.css). */
+html body [data-family='dice'] .dice-track-wrap { position: relative; }
+html body [data-family='dice'] .dice-track-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid transparent;
+  border-image: url('../../assets/families/dice/rail.webp') 16 / 3px round;
+  pointer-events: none;
+}
+
+/* The cube's material: the bone-ivory grain lies over each face's own colour and under its number (z-index -1 inside the face's stacking
+   context). The win and lose gradients of css/dice.css stay the face's background. */
+html body [data-family='dice'] .dice-cube-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url('../../assets/families/dice/material.webp') center / cover no-repeat;
+  pointer-events: none;
+}
+
+/* The win moment: when a round pays, four rendered dice rise once over the table, for the same 0.9 s as the result glow
+   (css/motion.css, .fx-win). Only for a real win: fx.js sets the glow class on a return above the stake. Reduced motion: none at all. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-family='dice'].fx-win::after,
+  [data-family='dice'] .fx-win::after {
+    content: '';
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    width: 256px;
+    height: 64px;
+    margin: -32px 0 0 -128px;
+    background: url('../../assets/families/dice/pips.webp') center / 256px 64px no-repeat;
+    pointer-events: none;
+    z-index: 60;
+    animation: fam-dice-pips 0.9s ease-out both;
+  }
+}
+@keyframes fam-dice-pips {
+  0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+  30% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-22px) scale(1.04); }
+}
