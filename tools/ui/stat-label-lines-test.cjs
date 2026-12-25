@@ -1,6 +1,6 @@
 // Test of tools/ui/stat-label-lines.cjs without a browser: its file server listens on loopback and serves nothing outside the repo,
 // and a KNOWN wrap excuses the wrap only, never an overflow. Usage: node tools/ui/stat-label-lines-test.cjs (exits 1 on a failure).
-const assert = require('assert'), http = require('http'), path = require('path');
+const assert = require('assert'), fs = require('fs'), http = require('http'), path = require('path');
 const { ROOT, srv, listen, judge, KNOWN_WRAPS } = require('./stat-label-lines.cjs');
 
 // http.get sends the path as written, so an encoded '..' reaches the server undecoded.
@@ -34,5 +34,9 @@ const status = (url) => new Promise((ok, no) => {
     assert.deepStrictEqual(kinds('dice', k.text, 2, 120), [['WRAP', 'OVERFLOW'], 0], 'the same text on another route still fails');
   }
   assert.deepStrictEqual(kinds('dice', 'PROFIT', 1, 100), [[], 0], 'a label that fits is no finding');
+  // The narrow twodice label (also used by twodiceboost, which mounts it) keeps the ₿1 stake its payout figure is for.
+  const twodice = fs.readFileSync(path.join(ROOT, 'js/games/twodice.js'), 'utf8');
+  assert.match(twodice, /class: 'lbl-narrow', text: 'PAYS ON ₿1 WIN'/, 'the narrow twodice label names the ₿1 stake');
+  assert.match(twodice, /class: 'lbl-wide', text: 'PAYS ON A WIN \(FOR A ₿1 STAKE\)'/, 'the wide twodice label names the ₿1 stake');
   console.log(`stat-label-lines-test: passed (${cases.length} requests, ${KNOWN_WRAPS.length} KNOWN entries)`);
 })().catch((e) => { console.error(e.message); process.exit(1); });

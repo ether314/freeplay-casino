@@ -1,3 +1,7 @@
+## UI lane: Two Dice Total stat label reads one line at 320 px (2026-12-25)
+
+- The PAYS ON A WIN stat label reads PAYS ON ₿1 WIN below 360 px, so it sits on one line at 320 px and keeps the ₿1 stake its figure is for (`tools/ui/stat-label-lines.cjs`, KNOWN_WRAPS now empty). Wider phones keep the full wording, with the stake note.
+
 ## Games lane: Dice Race plays one dice effect per race (2026-12-25)
 
 - Dice Race and Dice Race Boost play the dice-cup sound once when a race starts, instead of a tick on each die roll step. It is silent under reduced motion and Turbo (`tools/playtest/game-event-sounds.cjs`).
