@@ -175,10 +175,10 @@ def dicehands(K):
 
 
 def coupondice(K):
-    """Four dice all one face, and the coupon that one face pays."""
+    """Four dice all one face, and the coupon for it: the rule, never a payout (the Boost wears this cover and pays differently)."""
     for v, x, y, yaw in ((4, -3.2, -0.5, 14), (4, -1.55, -0.95, -8), (4, -2.35, 0.95, 4), (4, -0.55, 0.45, -18)):
         K.die(v, x, y, 1.45, yaw, "red")
-    K.ticket("24×", 2.3, -0.1, 3.2, 1.85, yaw=-8)
+    K.ticket("1 FACE", 2.3, -0.1, 3.2, 1.85, yaw=-8)
 
 
 def diceduel(K):
