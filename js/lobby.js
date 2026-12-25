@@ -647,8 +647,9 @@ export function mount(root, ctx) {
   // With reduced motion asked for it never moves by itself.
   const toGames = () => document.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const featuredGames = ['gumdropfalls', 'blackjack', 'roulette', 'plinko'].map((id) => games.find((g) => g.id === id)).filter(Boolean);
-  // A game slide draws its picture the first time it is shown (showSlide), not with the page: the four covers and the Gumdrop Falls
-  // art are about 240 KB, and only the greeting shows at first. Each turn of the banner draws the next one.
+  // A game slide draws its picture the first time it is shown (showSlide), not with the page; only the greeting shows at first.
+  // Each turn of the banner draws the next one. The shelves below load most of the same art, so this measured only about 14 KB
+  // at 3x (the Plinko cover), not the 240 KB a reading of the four slide covers might suggest.
   const drawPicture = [];
   const slides = [
     h(
