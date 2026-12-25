@@ -156,7 +156,7 @@ def spark_material(name, colour):
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     emit = nt.nodes.new("ShaderNodeEmission")
-    emit.inputs["Strength"].default_value = 5.0
+    emit.inputs["Strength"].default_value = 1.0
     gen = nt.nodes.new("ShaderNodeTexCoord")
     mapping = nt.nodes.new("ShaderNodeMapping")
     mapping.inputs["Location"].default_value = (-0.5, -0.5, 0.0)
@@ -235,7 +235,7 @@ def bulb_material(name, colour):
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     emit = nt.nodes.new("ShaderNodeEmission")
-    emit.inputs["Strength"].default_value = 6.0
+    emit.inputs["Strength"].default_value = 1.0
     facing = nt.nodes.new("ShaderNodeLayerWeight")
     facing.inputs["Blend"].default_value = 0.5
     ramp = nt.nodes.new("ShaderNodeValToRGB")
