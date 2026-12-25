@@ -125,7 +125,7 @@ export function startSoundModes() {
   let level = levelFor(getState().xp);
   subscribe((_, remote) => {
     const now = levelFor(getState().xp);
-    // a level reached in another tab sounds there; one reached by leaving a round stays silent (the toast and card still show)
+    // a level reached in another tab sounds there; one reached by leaving a round stays silent (the card or toast is unaffected)
     if (now > level && !remote && !leaving) {
       // not later(): the flourish also plays on the screens whose music this file leaves alone
       const id = setTimeout(() => { pendingStingers.delete(id); sfx('levelup'); }, 2600);
