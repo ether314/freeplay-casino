@@ -402,7 +402,7 @@ export function mount(root, ctx) {
     if (!isModalOpen()) cardEl.focus({ preventScroll: true }); // an open dialog (the reality check) keeps the keys
   }
 
-  const BEAT = [0, 0, 0, 900, 1300, 1800]; // the pause before a card of this rarity turns over
+  const BEAT = [0, 0, 0, 900, 1300, 1700]; // the pause before a card of this rarity turns over
   async function flipNext(fast = false) {
     if (busy || !pending || pending.idx >= SLOTS || dead) return;
     busy = true;

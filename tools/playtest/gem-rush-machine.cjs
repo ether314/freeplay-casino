@@ -131,7 +131,7 @@ server.listen(0, '127.0.0.1', async () => {
     // 2b. sound: the drum ratchets once a spin, each reel knocks as it stops, and a win rings or sings
     await page.evaluate(() => { window.__sfxLog = []; });
     const sfxNames = () => page.evaluate(() => window.__sfxLog.map((e) => e.name));
-    const WIN_SOUNDS = ['gemring', 'tier', 'shimmer', 'royal'];
+    const WIN_SOUNDS = ['tier', 'shimmer', 'royal'];
     let spins = 0;
     let heard = false;
     let coinsInFlight = 0;
@@ -168,7 +168,7 @@ server.listen(0, '127.0.0.1', async () => {
 
     check(coinSrc.length > 0 && coinSrc.every((s) => s.includes('coin-spin.')), 'the flying coins turn over: each is the Blender-rendered eight-frame coin strip (assets/machine/coin-spin.webp)');
 
-    check(heard, `a win rings or sings within ${spins} spins (gemring, tier, shimmer or royal)`);
+    check(heard, `a win rings or sings within ${spins} spins (tier, shimmer or royal)`);
 
     // 2d. anticipation: force three sevens across the first three drums on the middle line (the random source is queued,
     // see js/rng.js), then check the cue plays, the last drum turns slowly and the sevens land on the middle line

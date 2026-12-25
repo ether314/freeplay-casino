@@ -1,6 +1,6 @@
 // Every effect is short: each name in sfxNames() is rendered off line, without the engine's two-second cut, and must be silent by
 // two seconds on its own (so the cut never takes the end off one), whatever its argument, and must be audible with none.
-// Usage: node tools/playtest/sfx-length.cjs   (about a minute)
+// Usage: node tools/playtest/sfx-length.cjs   (about three minutes, so it is not in feelall.sh)
 const { run } = require('./sound-serve.cjs');
 
 run(async ({ browser, base, check }) => {

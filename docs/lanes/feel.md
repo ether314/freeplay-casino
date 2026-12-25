@@ -108,7 +108,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `hovertick.cjs` | `node tools/playtest/hovertick.cjs` | hovering over tiles and focusing the search box play nothing; pressing a tile clicks | about 10 s |
 | `stopcount.cjs` | `node tools/playtest/stopcount.cjs` | one stop sound per reel after each spin, on the six slot machines | about 40 s |
 | `one-song-check.cjs` | `node tools/playtest/one-song-check.cjs` | one song at a time (in one tab and across two), one effect at a time by priority, the song dipped under it, the packs installed | about 20 s |
-| `sfx-length.cjs` | `node tools/playtest/sfx-length.cjs` | every effect is audible and silent by 2 s on its own, whatever its argument | about a minute |
+| `sfx-length.cjs` | `node tools/playtest/sfx-length.cjs` | every effect is audible and silent by 2 s on its own, whatever its argument; not in `feelall.sh`, so run it for any change to an effect | about three minutes |
 | `roulette-sfx.cjs` | `node tools/playtest/roulette-sfx.cjs` | a roulette spin is a short launch effect and a short drop as the ball lands, 3D and flat | about 30 s |
 | `stackdrop.cjs` | `node tools/playtest/stackdrop.cjs` | each Space press on the stack route drops one block with one sound; a held key adds none | about 10 s |
 | `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |

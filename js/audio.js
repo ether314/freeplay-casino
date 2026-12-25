@@ -1944,8 +1944,11 @@ const SFX = {
     DRUM.clap(t + 0.4, 0.8, fxBus);
   },
   // a win that grows with its size: 1 a small bell pair, 2 a rising run, 3 a chord swell with bells, 4 a mega chord and a coin cascade
-  tier(t, n = 1) {
+  // (arg { n, gem } rings that gem over the sting: one effect, so neither cuts the other)
+  tier(t, arg = 1) {
+    const { n, gem } = typeof arg === 'object' && arg ? arg : { n: arg };
     const k = Math.max(1, Math.min(4, n | 0));
+    if (gem !== undefined) SFX.gemring(t, gem);
     if (k === 1) {
       INST.bell(t, 79, 0.35, 0.7, fxBus);
       INST.bell(t + 0.09, 84, 0.4, 0.7, fxBus);
@@ -1963,7 +1966,7 @@ const SFX = {
   },
   // anticipation (Gem Rush, art lane 2026-11-23): a riser under the last drum while it turns slowly (ms = how long it runs), then a thump
   tension(t, ms = 1000) {
-    const total = Math.max(0.3, Math.min(1.4, ms / 1000));
+    const total = Math.max(0.3, Math.min(1.7, ms / 1000));
     tone(t, total, fxBus, { type: 'sawtooth', f: 196, slide: 784, gain: 0.06, a: total * 0.7, d: total * 0.3, s: 0.25, r: 0.1, lp: 1800 });
     for (let i = 0; i < Math.floor(total * 9); i++) tone(t + i / 9, 0.03, fxBus, { type: 'square', f: 1400 + i * 35, gain: 0.025 + i * 0.002, d: 0.02, s: 0.001, r: 0.01 });
     DRUM.kick(t + total, 0.9, fxBus);
@@ -2094,7 +2097,7 @@ installExtra({ TRACKS, SFX, INST, DRUM, FAMILIES, tone, noise, parseMelody, midi
 // A new effect replaces the one playing unless its number is lower.
 const PRIORITY = {
   click: 0, tick: 0, toggle: 0, popup: 0, countup: 0, peg: 0,
-  coin: 2, coins: 2, chime: 2, lose: 2, push: 2, cashout: 2, gemring: 2, shimmer: 2, dicepoint: 2, gemget: 2, streakend: 2, lowkeyin: 2,
+  coin: 2, coins: 2, chime: 2, lose: 2, push: 2, cashout: 2, gemring: 2, shimmer: 2, dicepoint: 2, gemget: 2, streakend: 2, lowkeyin: 2, highrollin: 2,
   gflolly: 2, gfwin: 2, gfbomb: 2, gfmult: 2,
   win: 3, tier: 3, bust: 3, bonus: 3, royal: 3, blackjack: 3, natural: 3, sevenout: 3, mineboom: 3, boom: 3, levelup: 3, streakup: 3, gfscatter: 3, gfstar: 3,
   big: 4, megawin: 4, freespin: 4, gfbig: 4, gftrigger: 4, gfretrigger: 4, gftotal: 4,

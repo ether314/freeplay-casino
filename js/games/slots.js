@@ -425,8 +425,7 @@ export function mount(root, ctx) {
     if (wins.every((w) => w.type === 'scatter')) return sfx('shimmer');
     if (wins.some((w) => w.type === 'line' && w.symbol === 'crown')) return sfx('royal');
     const top = wins.filter((w) => w.type === 'line').reduce((a, w) => (SYMBOLS.indexOf(w.symbol) > SYMBOLS.indexOf(a) ? w.symbol : a), 'cherry');
-    sfx('gemring', GEM_RING[top] ?? 4);
-    sfx('tier', mult >= 30 ? 4 : mult >= 10 ? 3 : mult >= 3 ? 2 : 1);
+    sfx('tier', { n: mult >= 30 ? 4 : mult >= 10 ? 3 : mult >= 3 ? 2 : 1, gem: GEM_RING[top] ?? 4 });
   };
 
   /** Plays one round. Resolves { spun, bet, total, feature } so an Auto run can decide whether to keep going. */
