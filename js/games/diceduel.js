@@ -1,6 +1,6 @@
 // Dice Duel: you and the house each roll two dice. A higher total wins 0.91:1; a lower total loses; equal totals push.
 // The return is 96.01% on average (exact over all 1,296 pairs of rolls, tools/simulate-diceduel.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => roll());
 
   const yourDice = [0, 1].map(() => h('div', { class: 'ck-die', style: 'width:84px;height:84px;font-size:64px' }, FACES[0]));
@@ -86,7 +87,7 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
         yourDice.forEach((d) => (d.textContent = FACES[randInt(6)]));
         houseDice.forEach((d) => (d.textContent = FACES[randInt(6)]));
         sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     show(yourDice, mine);
@@ -139,6 +140,7 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
