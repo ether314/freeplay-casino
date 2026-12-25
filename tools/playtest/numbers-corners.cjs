@@ -37,38 +37,42 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
-// one synchronous pass, so no animation moves between the measurements
+// one synchronous pass, so no animation moves between the measurements. Only the two rosette rules are switched off (their selector is
+// pointed at nothing and put back), so the boxes compared are the ones this change could move, not the family's fonts and tokens
 function measure([sel]) {
   const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('families.css'));
+  const mine = sheet ? [...sheet.cssRules].filter((r) => /^\[data-family=.?numbers.?\] :is\(/.test(r.selectorText || '')) : [];
+  const set = (on) => { for (const r of mine) { if (!r.__sel) r.__sel = r.selectorText; r.selectorText = on ? r.__sel : '.no-such-rosette-x'; } };
   const out = [];
+  if (mine.length !== 2) return [{ name: 'rules', pic: 0, problems: [`found ${mine.length} rosette rules in families.css, want 2`], moved: 0, hitsSame: true }];
   for (const el of document.querySelectorAll(sel)) {
     if (!el.getClientRects().length) continue;
     const rects = () => [el, ...el.querySelectorAll('*')].map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
+    set(true);
     const after = getComputedStyle(el, '::after');
     const pic = (after.backgroundImage.match(/corner-numbers/g) || []).length;
     const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, boardPosition: getComputedStyle(el).position, problems: [] };
-    // the four corners: a point just inside each corner must reach the board or its own content, never the ornament
+    // the four corners: a point just inside each corner must reach the same element with the rosette on or off
     const r = el.getBoundingClientRect();
     const corners = [[r.left + 9, r.top + 9], [r.right - 9, r.top + 9], [r.left + 9, r.bottom - 9], [r.right - 9, r.bottom - 9]];
-    const hits = (on) => { if (sheet) sheet.disabled = !on; return corners.map(([x, y]) => { const h = document.elementFromPoint(x, y); return h ? h.className + '|' + h.tagName : 'none'; }); };
-    const hitsOn = hits(true);
-    const hitsOff = hits(false);
-    sheet && (sheet.disabled = false);
-    rec.hitsSame = hitsOn.join() === hitsOff.join();
+    const hitsOn = corners.map(([x, y]) => { const h = document.elementFromPoint(x, y); return h ? h.className + '|' + h.tagName : 'none'; });
     const on = rects();
-    if (sheet) sheet.disabled = true;
+    set(false);
+    const hitsOff = corners.map(([x, y]) => { const h = document.elementFromPoint(x, y); return h ? h.className + '|' + h.tagName : 'none'; });
     const off = rects();
-    if (sheet) sheet.disabled = false;
+    set(true);
+    rec.hitsSame = hitsOn.join() === hitsOff.join();
     rec.moved = on.filter((v, i) => v !== off[i]).length;
     out.push(rec);
   }
+  set(true);
   return out;
 }
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
-  const sel = BOARDS.join(', ');
+  const sel = TRAY.join(', ');
   const ids = (process.env.GAMES || NUMBERS.join(',')).split(',').filter(Boolean);
   const queue = [...ids];
   const routes = [];
