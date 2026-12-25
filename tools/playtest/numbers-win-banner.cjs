@@ -29,9 +29,9 @@ const server = http.createServer((req, res) => {
 });
 
 // In the page: raise one banner, read it, and take it away. `tone` is an optional tone the game passes.
-async function raise(tone) {
-  const fx = await import('/js/fx.js');
-  fx.winBanner('BIG WIN', 500, tone);
+async function raise({ tone = null, family = null } = {}) {
+  const fx = await import("/js/fx.js");
+  fx.winBanner("BIG WIN", 500, tone, null, family);
   await new Promise((r) => setTimeout(r, 120));
   const el = document.querySelector('.bw');
   if (!el) return { found: false };
@@ -58,26 +58,40 @@ server.listen(0, '127.0.0.1', async () => {
         await page.goto(`${base}#/${NUMBERS_ROUTE}`, { waitUntil: 'load' });
         await page.waitForSelector('main.view[data-family="numbers"]', { timeout: 15000 });
         await page.waitForTimeout(300);
-        const num = await page.evaluate(raise, null);
+        const num = await page.evaluate(raise, { family: 'numbers' });
         if (!num.found) fail(`${NUMBERS_ROUTE} at ${width}px: winBanner showed no banner`);
         else {
           if (num.family !== 'numbers') fail(`${NUMBERS_ROUTE} at ${width}px: the banner has data-family ${num.family}, not numbers`);
           if (!num.tone.replace(/\s+/g, ' ').includes(NUMBERS_RGB)) fail(`${NUMBERS_ROUTE} at ${width}px: the banner tone is "${num.tone}", not the numbers rgb`);
           if (!num.rays.includes(NUMBERS_RGB)) fail(`${NUMBERS_ROUTE} at ${width}px: the rays are not painted in the numbers colour: ${num.rays.slice(0, 90)}`);
         }
-        const own = await page.evaluate(raise, '255, 80, 110');
+        const own = await page.evaluate(raise, { tone: '255, 80, 110', family: 'numbers' });
         if (!own.found) fail(`${NUMBERS_ROUTE} at ${width}px: a banner with its own tone showed nothing`);
         else if (!own.tone.includes('255, 80, 110')) fail(`${NUMBERS_ROUTE} at ${width}px: a game's own tone was replaced: "${own.tone}"`);
 
         await page.goto(`${base}#/${DICE_ROUTE}`, { waitUntil: 'load' });
         await page.waitForSelector('main.view', { timeout: 15000 });
         await page.waitForTimeout(300);
-        const dice = await page.evaluate(raise, null);
+        const dice = await page.evaluate(raise, {});
         if (!dice.found) fail(`${DICE_ROUTE} at ${width}px: winBanner showed no banner`);
         else {
           if (dice.family) fail(`${DICE_ROUTE} at ${width}px: a non-numbers banner has data-family ${dice.family}`);
           if (dice.rays.includes(NUMBERS_RGB)) fail(`${DICE_ROUTE} at ${width}px: a non-numbers banner takes the numbers colour`);
         }
+        // A dice banner raised after a hashchange to a numbers route keeps the gold: the colour follows the game that won.
+        await page.evaluate((r) => { location.hash = `#/${r}`; }, NUMBERS_ROUTE);
+        await page.waitForSelector('main.view[data-family="numbers"]', { timeout: 15000 });
+        await page.waitForTimeout(300);
+        const late = await page.evaluate(raise, {});
+        if (!late.found) fail(`${width}px: a dice banner raised on a numbers route showed nothing`);
+        else if (late.family || late.rays.includes(NUMBERS_RGB)) fail(`${width}px: a dice banner raised on a numbers route took the numbers colour`);
+        // A numbers banner raised after a hashchange to a dice route keeps the numbers colour.
+        await page.evaluate((r) => { location.hash = `#/${r}`; }, DICE_ROUTE);
+        await page.waitForSelector('main.view:not([data-family="numbers"])', { timeout: 15000 });
+        await page.waitForTimeout(300);
+        const late2 = await page.evaluate(raise, { family: 'numbers' });
+        if (!late2.found) fail(`${width}px: a numbers banner raised on a dice route showed nothing`);
+        else if (late2.family !== 'numbers' || !late2.rays.includes(NUMBERS_RGB)) fail(`${width}px: a numbers banner raised on a dice route lost the numbers colour`);
         for (const e of errors) fail(`${width}px: ${e}`);
       } catch (e) {
         fail(`${width}px: ${e.message.split('\n')[0]}`);

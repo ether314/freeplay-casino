@@ -2,7 +2,8 @@
 // red. The draw is decided when the roll starts and shown one ball at a time. The chances are 6/15, 8/15 and 1/15
 // (tools/simulate-twobag.mjs), and each pick pays the closest two-decimal multiple to 96%.
 import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner as fxBanner } from '../fx.js';
+const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

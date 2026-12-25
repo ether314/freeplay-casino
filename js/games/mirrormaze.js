@@ -2,7 +2,8 @@
 // number of bounces decides the pay: a straight shot (none) pays 5x, one to three bounces pay least, a long winding path pays most (up to 13.2x for eight or more).
 // Return 96.0000%, exact over all 19,683 layouts (tools/simulate-mirrormaze.mjs). Shared with the player-favored Boost (mirrormaze-boost.js).
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner as fxBanner } from '../fx.js';
+const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

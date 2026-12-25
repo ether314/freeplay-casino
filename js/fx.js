@@ -264,21 +264,28 @@ export function streamers(count = 70) {
   })(t0);
 }
 
-// The numbers family's colour for a big-win banner: its rgb (css/families.css, --fam-rgb, read from the open screen's
-// main.view[data-family]) as the "r, g, b" that the rays take. Null on every other family, so they keep the gold.
-function numbersTone() {
-  const view = document.querySelector('main.view');
-  if (!view || view.dataset.family !== 'numbers') return null;
-  const rgb = getComputedStyle(view).getPropertyValue('--fam-rgb').trim();
+// The colour of a family's big-win banner: its rgb (css/families.css, --fam-rgb on [data-family='numbers']) as the "r, g, b" that
+// the rays take. Read from a hidden probe, not the open screen, so a banner keeps the colour of the game that won even if the
+// route has changed since. Null for every family but numbers, so the other banners keep the gold.
+function familyRgb(family) {
+  if (family !== 'numbers') return null;
+  const probe = document.createElement('div');
+  probe.setAttribute('data-family', 'numbers');
+  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none';
+  document.body.append(probe);
+  const rgb = getComputedStyle(probe).getPropertyValue('--fam-rgb').trim();
+  probe.remove();
   return rgb ? rgb.split(/\s+/).join(', ') : null;
 }
 
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
-export function winBanner(title, amount, tone = null, sub = null) {
+// `family` is the family of the game that won (the numbers modules pass 'numbers'); the banner takes that family's colour
+// unless the game passes its own tone.
+export function winBanner(title, amount, tone = null, sub = null, family = null) {
   lastBigAt = performance.now();
   sfx('big');
   duckMusicFor(2000); // the music steps back so the fanfare reads over it
-  const famTone = tone ? null : numbersTone(); // a numbers game's banner takes the family's colour unless the game passes its own
+  const famTone = tone ? null : familyRgb(family);
   const amt = h('div', { class: 'bw-amount', text: fmt(0) });
   let timer = 0;
   const close = () => {

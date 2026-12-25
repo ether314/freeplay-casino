@@ -2,7 +2,8 @@
 // how lopsided it is: a difference of 1 pays 0.1x, 3 pays 0.4x, 5 pays 1x, 7 pays 2x, 9 pays 4.1x. Return 96.0000%, exact over all 20 splits
 // (tools/simulate-balancebeam.mjs). Shared with the player-favored Boost (js/games/balancebeam-boost.js). With reduced motion the beam does not swing.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner as fxBanner } from '../fx.js';
+const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';

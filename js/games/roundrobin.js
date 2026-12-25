@@ -2,7 +2,8 @@
 // players share it: a lone champion, a lone leader, ties, or everyone level on 2-2. Return 96.0000%, exact over all 1,024 sets of results (tools/simulate-roundrobin.mjs).
 // Shared with the player-favored Boost (js/games/roundrobin-boost.js). The player picks Calm or Wild: two pay tables with the same return.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner as fxBanner } from '../fx.js';
+const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

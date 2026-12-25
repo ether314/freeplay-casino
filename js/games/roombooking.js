@@ -2,7 +2,8 @@
 // that will do, 1 to 5, decides the pay: one room is very rare and pays 46.84x, the common three pay 0.5x, five pay 5.46x. Return 96.0000%, exact over all 1,889,568 booking
 // sets (tools/simulate-roombooking.mjs). Shared with the player-favored Boost (roombooking-boost.js).
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner as fxBanner } from '../fx.js';
+const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';

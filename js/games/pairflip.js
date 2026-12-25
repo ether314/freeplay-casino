@@ -2,7 +2,8 @@
 // (pays 10.56x), flip 3 wins if any two match (3.52x), flip 4 wins if you find two pairs (31.68x). Every mode returns 96.0000%, exact whichever tiles you flip (tools/simulate-pairflip.mjs). Shared with the
 // player-favored Boost (js/games/pairflip-boost.js). Play money only.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { coinShower, winBanner as fxBanner } from '../fx.js';
+const winBanner = (title, amount, tone = null, sub = null) => fxBanner(title, amount, tone, sub, 'numbers'); // the numbers family's banner colour, whatever screen is open
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
