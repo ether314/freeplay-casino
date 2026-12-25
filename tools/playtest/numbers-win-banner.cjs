@@ -1,4 +1,4 @@
-// The numbers family's big-win banner (js/fx.js winBanner, css/families.css). Serves the repo on a free port and, at 320, 390 and
+// The numbers family's win moment: the big-win banner (js/fx.js winBanner) and the result glow, coloured in css/families.css. Serves the repo on a free port and, at 320, 390 and
 // 1280 px, stakes through js/store.js on a numbers route and on a dice route (a family with no banner colour) and raises a banner.
 // The colour must follow the game that took the stake, not the open screen. Checks:
 //   - no stake yet: the banner has no data-family;
@@ -6,7 +6,9 @@
 //   - a banner that the game gives its own tone keeps that tone and is not marked;
 //   - stake on the dice route: gold; and still gold if the player has moved to the numbers route before the banner shows;
 //   - stake on the numbers route: still the numbers colour if the player has moved to the dice route before the banner shows;
-//   - a 20x round settled through the store, with no call to winBanner here, raises a numbers-coloured banner.
+//   - a 20x round settled through the store, with no call to winBanner here, raises a numbers-coloured banner;
+//   - a winning result glow (js/fx.js resultGlow) has a rim in the family's rgb on the numbers screen, and none on the dice
+//     screen, after a loss, or once the glow has ended.
 // It fails if the banner is not found: a call that shows nothing proves nothing. Usage: node tools/playtest/numbers-win-banner.cjs
 // (needs Playwright with Chromium).
 const http = require('http');
@@ -60,6 +62,21 @@ async function raise(tone = null) {
   fx.winBanner('BIG WIN', 500, tone);
 }
 
+// In the page: light the open screen as a result does (ret against a stake of 1) and read its rim, then again after the glow.
+async function glow(ret) {
+  const fx = await import('/js/fx.js');
+  const main = document.querySelector('main.view');
+  main.classList.remove('fx-win', 'fx-lose');
+  const rim = () => {
+    const s = getComputedStyle(main);
+    return s.outlineStyle === 'none' ? '' : s.outlineColor;
+  };
+  fx.resultGlow(main, ret, 1);
+  const lit = rim();
+  await new Promise((r) => setTimeout(r, 1100)); // js/fx.js takes the class off after 900 ms
+  return { lit, after: rim() };
+}
+
 // In the page: a 20x round paid through the store, which js/fx.js celebrates by itself.
 async function settleBigWin() {
   const store = await import('/js/store.js');
@@ -102,6 +119,11 @@ server.listen(0, '127.0.0.1', async () => {
         await page.waitForSelector('main.view[data-family="numbers"]', { timeout: 15000 });
         await page.waitForTimeout(300);
         gold(await banner(), 'numbers screen, no stake yet');
+        const win = await page.evaluate(glow, 2);
+        if (!win.lit.includes(NUMBERS_RGB)) fail(`${width}px: a win on the numbers screen: no rim in the numbers colour (rim "${win.lit}")`);
+        if (win.after) fail(`${width}px: the numbers rim stayed after the glow (rim "${win.after}")`);
+        const loss = await page.evaluate(glow, 0);
+        if (loss.lit) fail(`${width}px: a loss on the numbers screen has a rim ("${loss.lit}")`);
 
         await bet();
         lilac(await banner(), 'stake and banner on the numbers screen');
@@ -113,6 +135,8 @@ server.listen(0, '127.0.0.1', async () => {
         lilac(await banner(), 'numbers stake, banner after moving to dice');
         await bet();
         gold(await banner(), 'stake and banner on the dice screen');
+        const dice = await page.evaluate(glow, 2);
+        if (dice.lit) fail(`${width}px: a win on the dice screen took a rim ("${dice.lit}")`);
         await go(NUMBERS_ROUTE);
         gold(await banner(), 'dice stake, banner after moving to numbers');
 
@@ -136,5 +160,5 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(`numbers-win-banner: ${problems.length} problem(s)`);
     process.exit(1);
   }
-  console.log(`numbers-win-banner: ok at ${WIDTHS.join(', ')} px (${NUMBERS_ROUTE} numbers colour, ${DICE_ROUTE} gold, follows the stake, own tone kept)`);
+  console.log(`numbers-win-banner: ok at ${WIDTHS.join(', ')} px (${NUMBERS_ROUTE} numbers colour, ${DICE_ROUTE} gold, follows the stake, own tone kept, result rim on numbers only)`);
 });
