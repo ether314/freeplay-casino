@@ -1,3 +1,7 @@
+## Feel lane: the big-win count-up stays with its screen (2026-12-25)
+
+- Leaving a screen within half a second of a big-win banner no longer plays the count-up ticks on the next screen. A player who stays hears them as before (`tools/playtest/levelup-leave.cjs`).
+
 ## Games lane: a lost Tightrope round plays the lose sound (2026-12-25)
 
 - In Tightrope and Tightrope Boost, a round that pays less than the stake plays the lose sound, not the button click. A win or a push is unchanged (`node tools/check-click.mjs`).
