@@ -89,7 +89,8 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     owe(ret);
     // the spin effect when the wheels start; a landing plays the stop effect. Under reduced motion or Turbo the old click plays instead.
     const quiet = reducedMotion() || store.turboOn();
-    if (!quiet) sfx('spin');
+    // the spin is 0.4 s long, so it ends before the first wheel lands (450 ms): one effect at a time
+    if (!quiet) sfx('spin', 0.4);
     await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 450, () => !dead);
     if (dead) return;
     red.textContent = String(r); red.dataset.v = String(r); red.classList.add('stop'); sfx(quiet ? 'click' : 'stop');

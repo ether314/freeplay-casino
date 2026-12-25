@@ -31,20 +31,24 @@ server.listen(0, '127.0.0.1', async () => {
     await page.evaluate(() => { window.__sfxLog = []; });
     await page.locator(`.twn-bet[data-bet="${bet}"]`).click();
     await page.waitForFunction(() => document.querySelector('.twn-board.done'), null, { timeout: 15000 });
-    return page.evaluate(() => (window.__sfxLog || []).map((e) => e.name));
+    return page.evaluate(() => window.__sfxLog || []);
   }
   try {
     const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
     page.on('pageerror', (e) => errors.push(String(e.message)));
-    const names = await betLog(page, 2);
+    const log = await betLog(page, 2);
+    const names = log.map((e) => e.name);
     const spins = names.filter((n) => n === 'spin').length;
     const stops = names.filter((n) => n === 'stop').length;
     const clicks = names.filter((n) => n === 'click').length;
     check(spins === 1 && stops === 2 && clicks === 0 && names[0] === 'spin', `a bet logs one spin at the start and one stop per wheel, no click (all: ${names.join(',')})`);
+    // the spin (0.4 s) must end before the first wheel lands: no two effects at once
+    const spinAt = log[0].t, firstStop = log.find((e) => e.name === 'stop').t;
+    check(firstStop - spinAt >= 400, `the spin ends before the first wheel lands (${Math.round(firstStop - spinAt)} ms apart)`);
     const rc = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const rp = await rc.newPage();
     rp.on('pageerror', (e) => errors.push(String(e.message)));
-    const quiet = await betLog(rp, 2);
+    const quiet = (await betLog(rp, 2)).map((e) => e.name);
     check(!quiet.includes('spin') && !quiet.includes('stop') && quiet.filter((n) => n === 'click').length === 2, `with reduced motion the landings play click and no spin or stop (all: ${quiet.join(',')})`);
     await rc.close();
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));
