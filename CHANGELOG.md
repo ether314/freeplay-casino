@@ -1,3 +1,8 @@
+## Art lane: the cast at the tables (2026-12-24)
+
+- On a wide screen, a dealer, host or mascot now stands in the margin beside each game, reacting when a token round is won or lost; free-play games leave them at rest. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
+- Not checked: a real screen or GPU, and Safari.
+
 ## Games lane: the fallen walker stays inside the stage (2026-12-25)
 
 - In Tightrope and Tightrope Boost, the plain marker shown until the stage pictures load (or if one is missing) is no longer cut off by the stage edge when it falls off either end: its coin and pole stay whole at 320 and 390 px (`node tools/playtest/tightrope-fall.cjs`).

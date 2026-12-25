@@ -281,6 +281,8 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   function land(b, show) {
     const ret = Math.round(b.stake * b.mult); // whole cents by design (whole-token stakes, one-decimal multipliers); round removes float noise
     if (ret > 0) store.payout(ret);
+    // the host beside the table (js/seats.js) judges this ball alone: the session's totals also hold the stakes still in the air
+    dispatchEvent(new CustomEvent('freeplay:round', { detail: { stake: b.stake, ret } }));
     store.finishRound({ stake: b.stake }); // other balls are still falling: this round is this ball's stake alone
     if (!show) return;
     const el = bucketRow.children[b.bucket];
