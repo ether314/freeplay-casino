@@ -1,6 +1,6 @@
 // Quad Heads: four coins are flipped. All four heads pays 14.36:1; anything else loses. Return 96%, exact over all sixteen outcomes
 // (tools/simulate-quadheads.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -28,6 +28,7 @@ export function mountQuadHeads(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => flip());
 
   const coinEls = [0, 1, 2, 3].map(() => h('div', { class: 'coin3d', style: 'width:72px;height:72px' }, h('div', { class: 'coin-face front', style: 'font-size:30px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:30px', text: 'T' })));
@@ -77,7 +78,7 @@ export function mountQuadHeads(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(FLIP_MS);
+    if (!reducedMotion()) await sleepHere(FLIP_MS, () => !dead);
     owed.pay();
     const label = results.map((r) => (r ? 'H' : 'T')).join(' ');
     if (!won) {
@@ -114,6 +115,7 @@ export function mountQuadHeads(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

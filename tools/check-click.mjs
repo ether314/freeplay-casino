@@ -13,19 +13,20 @@ import { fileURLToPath } from 'node:url';
 const LOSE = /className\s*=[^;]*['"` ]lose['"`]/;
 const CLICK = /sfx\([^;]*['"`]click['"`]/;
 const PUSH_ONLY = /if \([^()]*===\s*(stake\w*|'push')\)\s*sfx\(\s*'click'\s*\)/; // a click for a push alone is not a loss
+const LOSE_ELSE_CLICK = /sfx\([^;]*<\s*stake\w*\s*\?\s*'lose'\s*:\s*'click'\s*\)/; // 'lose' below the stake, else 'click': that click is a push or a win
 const WINDOW = 2; // lines either side of the click in which a loss result line counts
 const BLOCK_EDGE = /^\s*\}/; // a line that closes or changes a block, such as '} else if': a neighboring branch does not count
 
 // Games that still click on a lost round, by file with the number of such clicks (a count, so that moved lines do not matter).
-// tightrope.js is another session's file. Tide Pools and Pack Rip click only on a partial return (ret > 0 and below the stake).
-const KNOWN_OPEN = { 'clusterpop.js': 1, 'packrip.js': 1, 'tidepools.js': 1, 'tightrope.js': 1 };
+// tightrope.js is another session's file. Tide Pools and Pack Rip now play 'lose' below the stake and click only on a push or a win.
+const KNOWN_OPEN = { 'clusterpop.js': 1, 'tightrope.js': 1 };
 
 // Returns the 1-based line numbers of the clicks that the rule above flags.
 export function clickOnLoss(src) {
   const lines = src.split('\n');
   const bad = [];
   lines.forEach((line, i) => {
-    if (!CLICK.test(line) || PUSH_ONLY.test(line)) return;
+    if (!CLICK.test(line) || PUSH_ONLY.test(line) || LOSE_ELSE_CLICK.test(line)) return;
     if (LOSE.test(line)) bad.push(i + 1);
     for (const dir of [-1, 1]) {
       for (let k = 1; k <= WINDOW; k++) {
@@ -48,6 +49,7 @@ const SAMPLES_BAD = [
 ];
 const SAMPLES_OK = [
   "if (ret < stake) {\n  sfx('lose');\n  message.className = 'dice-message lose';\n} else if (quiet) {\n  sfx('click');\n  message.className = 'dice-message';\n}",
+  "if (ret <= stake) {\n  sfx(ret < stake ? 'lose' : 'click');\n  message.className = 'dice-message' + (ret < stake ? ' lose' : '');\n}",
   "else if (totalPayout === stakeSpent) sfx('click');\nelse sfx('lose');\nmessage.className = 'dice-message ' + (totalPayout < stakeSpent ? 'lose' : '');",
 ];
 if (SAMPLES_BAD.some((s) => clickOnLoss(s).length !== 1) || SAMPLES_OK.some((s) => clickOnLoss(s).length !== 0)) {
