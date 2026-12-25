@@ -21,8 +21,8 @@ server.listen(0, '127.0.0.1', async () => {
   try {
     const widths = [320, 335, 336, 340, 360, 375, 381, 389, 390, 393, 412, 429, 430, 480, 560, 700, 1280];
     const cents = [8888888, 9999999, 10000000, 88888888, 888888888, 1000000000];
-    // the last case is far past the supported range, to force the header onto two rows
-    const cases = widths.flatMap((w) => (w <= 560 ? cents : cents.slice(0, 1)).map((c) => [w, c, true])).concat([[320, 1e15, false], [390, 1e15, false]]);
+    // the last case is the largest balance the store keeps (js/store.js), which does force two rows at 320
+    const cases = widths.flatMap((w) => (w <= 560 ? cents : cents.slice(0, 1)).map((c) => [w, c, true])).concat([[320, 1e12, false]]);
     for (const [width, balance, oneRow] of cases) {
       const at = `${width} at ${balance / 100}`;
       const page = await browser.newPage({ viewport: { width, height: 844 } });
