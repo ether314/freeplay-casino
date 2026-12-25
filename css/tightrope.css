@@ -49,3 +49,13 @@
   .tightrope .trp-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .tightrope .bj-panel { gap: 6px; }
 }
+/* The rendered stage (tools/assets/tightrope-stage.py), on once its pictures load (artReady in js/games/tightrope.js). The rope stays CSS, so the
+   walker's marker positions do not move. The sprites' pivot is the coin's bottom at canvas (72, 108) of 144: 36 px in from the left, 18 px above the sprite's bottom. */
+.trp-sprite { position: absolute; left: -36px; bottom: -18px; width: 72px; height: 72px; display: none; pointer-events: none; user-select: none; }
+.trp-stage.trp-art { background: url(../assets/tightrope/backdrop-744.webp) center / 100% 100% no-repeat; }
+.trp-stage.trp-art .trp-tent, .trp-stage.trp-art .trp-post, .trp-stage.trp-art .trp-coin, .trp-stage.trp-art .trp-pole { display: none; }
+.trp-stage.trp-art .trp-sprite.walk { display: block; }
+.trp-stage.trp-art .trp-walker.fell .trp-sprite.walk { display: none; }
+.trp-stage.trp-art .trp-walker.fell .trp-sprite.fall { display: block; }
+.trp-stage.trp-art .trp-walker.fell, .trp-stage.trp-art .trp-walker.fell-r { transform: translateX(-50%); }
+.trp-stage.trp-art .trp-walker.fell-r .trp-sprite.fall { transform: scaleX(-1); }

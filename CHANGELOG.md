@@ -1,3 +1,8 @@
+## Games lane: a rendered Tightrope stage (2026-12-25)
+
+- Tightrope and Tightrope Boost draw their stage as a rendered circus night: a striped tent with bulbs, two gold posts, a sawdust ring, and a coin-mascot walker that stands on the rope and tips off when it falls. The CSS stage stays until the pictures load. The rope, the steps and the marker positions are unchanged.
+- Not checked: a real phone's GPU and the look at 3x pixel density.
+
 ## UI lane: a gold trim on every Boost screen (2026-12-25)
 
 - Every Boost game screen has a gold rule under its heading and a gold edge on its bet panel. Base screens are unchanged, and no box moves.
