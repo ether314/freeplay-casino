@@ -1,3 +1,10 @@
+## Art lane: rendered pieces and larger diagram boards (2026-12-25)
+
+- Ladder Climb's walker marker is a rendered gold medallion (`assets/pieces/medal-lead.webp`) instead of a flat circle; the circle stays underneath as the fallback.
+- Link Up and Round Robin cords are brass: a dim brass cord for an unlit link and a gold gradient (`lu-gold`, `rr-cord`, from `js/games/board-art.js`) for the lit ones.
+- On large desktop screens (at least 900 px wide and 700 px tall) the Ladder Climb, Link Up and Round Robin boards grow from 372 px to 500 px. Phones and landscape phones keep their size.
+- Checked by `node tools/playtest/diagram-pieces.cjs`: the marker loads as an image, the cord gradient exists inside its board, and the board sizes and the Deal button hold at 1280x800, 900x700, 899x800, 1280x690 and 390x844.
+
 ## Games lane: a lost Tightrope round plays the lose sound (2026-12-25)
 
 - In Tightrope and Tightrope Boost, a round that pays less than the stake plays the lose sound, not the button click. A win or a push is unchanged (`node tools/check-click.mjs`).
