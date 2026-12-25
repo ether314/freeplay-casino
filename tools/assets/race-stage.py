@@ -5,7 +5,8 @@
 # shipped at 1x and 2x:
 #   assets/horses/race-stage-556.webp   (556 by 72)
 #   assets/horses/race-stage-1112.webp  (1112 by 144)
-# The band is hidden at 560 px and below (css/horses.css), so phones never show it.
+# Phones (560 px and below) show a 36 px strip of the same picture: assets/horses/race-stage-phone-720.webp (720 by 72, 2x),
+# cropped from the 2x picture by the same step. It sits above the lanes and pushes them down 40 px (36 px band and the 4 px track gap).
 #
 #   flock /tmp/hive-blender.lock blender -b -t 2 --python tools/assets/race-stage.py -- [--out assets/horses] [--samples 32]
 #
@@ -39,6 +40,11 @@ def finish(png, outdir):
         '    c = im.resize((w, h), Image.LANCZOS)\n'
         '    c.save(os.path.join(outdir, "race-stage-%d.webp" % w), "WEBP", quality=86, method=6)\n'
         '    print("race-stage-%d.webp" % w, os.path.getsize(os.path.join(outdir, "race-stage-%d.webp" % w)))\n'
+        '# phone strip (2026-12-25): a 720 by 72 device-pixel crop (360 by 36 CSS px) from the 2x picture, rows 36 to 108 and\n'
+        '# columns 196 to 916 (centred), so the trees, the lit windows and no turf-only rows; no resampling, so it is not stretched.\n'
+        'big = im.resize((1112, 144), Image.LANCZOS).crop((196, 36, 916, 108))\n'
+        'big.save(os.path.join(outdir, "race-stage-phone-720.webp"), "WEBP", quality=86, method=6)\n'
+        'print("race-stage-phone-720.webp", os.path.getsize(os.path.join(outdir, "race-stage-phone-720.webp")))\n'
     )
     subprocess.check_call(['/usr/bin/python3', '-I', '-c', code, png, outdir])
 

@@ -1,7 +1,7 @@
 // Horse Race sky and grandstand picture (art lane, 2026-12-24). On horses and horsesboost the track's top band is the sky and
 // grandstand picture: assets/horses/race-stage-556.webp at 1x and race-stage-1112.webp at 2x (the desktop band is 556 CSS px wide).
-// The band is hidden at 560 px and below, so phones keep the base layout (the Race button stays above the fold); the check then
-// requires the band to be hidden and the lanes at their base position. Above 560 px the band is checked on painted pixels, not on
+// At 560 px and below the band is a 36 px strip (race-stage-phone-720.webp); the check then requires that strip and the lanes 40 px
+// lower (36 px band and the 4 px track gap). The Race button's fold is checked in horses.cjs. Above 560 px the band is checked on painted pixels, not on
 // computed numbers: the track is screenshotted with the band shown and with its ::before hidden by visibility (which keeps the
 // layout), and the two renders are compared. The band rows must change across the width, the gap under the band and every lane
 // must not change. Every race-stage url the page resolves must decode at the width its file name says. Cases: 320, 390 (phones),
@@ -69,11 +69,11 @@ server.listen(0, '127.0.0.1', async () => {
     // both picture files, loaded directly: each must decode at the width its name says
     const page0 = await browser.newPage({ viewport: { width: 1280, height: 844 } });
     await page0.goto(base + '#/horses', { waitUntil: 'load' });
-    const files = await page0.evaluate(async () => Promise.all([556, 1112].map((n) => new Promise((res) => {
-      const im = new Image(); im.onload = () => res([n, im.naturalWidth]); im.onerror = () => res([n, 0]);
-      im.src = new URL(`assets/horses/race-stage-${n}.webp`, location.href).href;
+    const files = await page0.evaluate(async () => Promise.all([[556, 'race-stage-556.webp'], [1112, 'race-stage-1112.webp'], [720, 'race-stage-phone-720.webp']].map(([n, f]) => new Promise((res) => {
+      const im = new Image(); im.onload = () => res([n, f, im.naturalWidth]); im.onerror = () => res([n, f, 0]);
+      im.src = new URL(`assets/horses/${f}`, location.href).href;
     }))));
-    for (const [n, w] of files) if (w !== n) failures.push(`race-stage-${n}.webp decodes at ${w} px, want ${n}`);
+    for (const [n, f, w] of files) if (w !== n) failures.push(`${f} decodes at ${w} px, want ${n}`);
     await page0.close();
     for (const id of ['horses', 'horsesboost']) {
       for (const c of CASES) {
@@ -101,9 +101,13 @@ server.listen(0, '127.0.0.1', async () => {
           if (m.lanes !== 6) failures.push(`${tag}: ${m.lanes} lanes, want 6`);
           if (m.laneH !== null && Math.abs(m.laneH - 38) > 0.5) failures.push(`${tag}: lane is ${m.laneH} px tall, want 38`);
           if (c.width <= PHONE_MAX) {
-            if (m.shown) failures.push(`${tag}: the band is shown on a phone, which moves the lanes and the Race button down`);
-            if (m.laneTop === null || Math.abs(m.laneTop) > 0.5) failures.push(`${tag}: the first lane sits ${m.laneTop} px lower than the base layout, want 0`);
-            console.log(`${tag}: band hidden, lanes at the base position`);
+            // phones: a 36 px strip of the same picture (race-stage-phone-720.webp) above the lanes; the lanes move down 40 px
+            // (36 px band and the 4 px track gap), and the Race button still ends above the fold (horses.cjs checks that)
+            if (!m.shown) failures.push(`${tag}: the phone band (::before) is not painted`);
+            if (m.shown && m.h !== 36) failures.push(`${tag}: phone band is ${m.h} px tall, want 36`);
+            if (m.shown && !m.bg.includes('race-stage-phone-720.webp')) failures.push(`${tag}: phone band is not race-stage-phone-720.webp (${m.bg.slice(0, 120)})`);
+            if (m.laneTop === null || Math.abs(m.laneTop - 40) > 0.5) failures.push(`${tag}: the first lane sits ${m.laneTop} px below the track's top, want 40 (36 px band and 4 px gap)`);
+            console.log(`${tag}: phone band ${m.h} px, lanes ${m.laneTop} px below the track top`);
             continue;
           }
           if (!m.shown) { failures.push(`${tag}: the track's top band (::before) is not painted`); continue; }
@@ -134,5 +138,5 @@ server.listen(0, '127.0.0.1', async () => {
     }
   } finally { await browser.close(); server.close(); }
   if (failures.length) { console.log('FAIL\n' + failures.join('\n')); process.exit(1); }
-  console.log('PASS horses and horsesboost: sky and grandstand band above the lanes at 1280 (1x and 2x); hidden on 320 and 390 with the base layout');
+  console.log('PASS horses and horsesboost: sky and grandstand band above the lanes at 1280 (1x and 2x); a 36 px phone strip at 320 and 390');
 });
