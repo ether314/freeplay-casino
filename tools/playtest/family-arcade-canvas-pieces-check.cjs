@@ -62,28 +62,46 @@ const RECORD = () => {
   };
 };
 
+// The pictures a route draws still (reduced motion, nothing in the air) and in motion (a round dropped with motion on: the balls
+// are in the air only then, since a reduced-motion round lands at once)
+const STILL = { plinko: [PELLET], coinpusher: [TOKEN], pachinko: [PELLET], gembreaker: [TOKEN] };
+const MOTION = { plinko: [TOKEN], pachinko: [TOKEN] };
+
+async function readDrawn(p, base, route, play) {
+  await p.goto(`${base}reset-wallet`, { waitUntil: 'load' }).catch(() => {});
+  await p.goto(`${base}#/${route}`, { waitUntil: 'load' });
+  await p.waitForTimeout(1500);
+  if (play) {
+    await p.mouse.move(160, 300).catch(() => {});
+    await p.mouse.click(160, 300).catch(() => {});
+    await p.locator('button.btn-primary.big:not([disabled])').first().click({ timeout: 1500 }).catch(() => {});
+    await p.waitForTimeout(1200);
+  }
+  return [...new Set(await p.evaluate(() => window.__drawn || []))].map((s) => s.replace(/^.*?(assets\/)/, '$1'));
+}
+
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' });
-    await page.addInitScript(RECORD);
+    const still = await browser.newPage({ viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' });
+    const moving = await browser.newPage({ viewport: { width: 320, height: 700 }, reducedMotion: 'no-preference' });
+    await still.addInitScript(RECORD);
+    await moving.addInitScript(RECORD);
     for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 844 });
+      await still.setViewportSize({ width, height: 844 });
+      await moving.setViewportSize({ width, height: 844 });
       for (const route of ROUTES) {
         try {
-          await page.goto(`${base}reset-wallet`, { waitUntil: 'load' }).catch(() => {});
-          await page.goto(`${base}#/${route}`, { waitUntil: 'load' });
-          await page.waitForTimeout(1500);
-          // a ball in the air draws the balls: tap the board and press the play button where the game has one, then read what was drawn
-          await page.mouse.move(width / 2, 300).catch(() => {});
-          await page.mouse.click(width / 2, 300).catch(() => {});
-          await page.locator('button.btn-primary.big:not([disabled])').first().click({ timeout: 1500 }).catch(() => {});
-          await page.waitForTimeout(1200);
-          const drawn = [...new Set(await page.evaluate(() => window.__drawn || []))].map((s) => s.replace(/^.*?(assets\/)/, '$1'));
-          if (!drawn.length) fail(`${route} at ${width}px: the canvas drew no loaded picture`);
-          for (const want of EXPECT[route]) if (!drawn.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family picture ${want} is not drawn`);
-          for (const bad of REPLACED) if (drawn.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn on the arcade route`);
+          const drawnStill = await readDrawn(still, base, route, false);
+          if (!drawnStill.length) fail(`${route} at ${width}px: the canvas drew no loaded picture`);
+          for (const want of STILL[route]) if (!drawnStill.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family picture ${want} is not drawn`);
+          for (const bad of REPLACED) if (drawnStill.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn on the arcade route`);
+          if (MOTION[route]) {
+            const drawnMoving = await readDrawn(moving, base, route, true);
+            for (const want of MOTION[route]) if (!drawnMoving.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family ball ${want} is not drawn in motion`);
+            for (const bad of REPLACED) if (drawnMoving.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn in motion on the arcade route`);
+          }
         } catch (e) {
           fail(`${route} at ${width}px: ${e.message.split('\n')[0]}`);
         }
