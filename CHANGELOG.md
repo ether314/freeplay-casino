@@ -1,3 +1,7 @@
+## Games lane: the Tightrope board sits inside its tray (2026-12-25)
+
+- In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
+
 ## Art lane: a re-rendered big-win ribbon (2026-12-25)
 
 - The big-win ribbon behind MEGA WIN is redrawn as folded silk with bevelled gold trim and folded tails (`tools/assets/win-ribbon.py`), at 640, 1280 and 2240 px. Its density bands are regenerated (`tools/assets/bigwin-ribbon-bands.py`). The old flat art fails the ribbon's `--check` guard (face spread 0.23, the new art 5.9).

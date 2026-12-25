@@ -3,6 +3,7 @@
 // padding, that nothing in the board lands on it (offsets, negative margins, scale and rotation included), that it matches the board's rounded corners
 // and is not cut off by a parent or the page edge. The four rim boards (SLIM) take a slimmer tray that must stand outside their box; a piece may reach
 // only as far as the gap between the box and the tray band. Weighing Scale takes the slim tray too, and its beam must stay inside the box at the widest swing the game sends (14 degrees; css/scaleskin.css scales it to 6).
+// Tightrope's rope is drawn by a pseudo-element, so its two ends are measured on their own.
 // Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
 const fs = require('fs');
@@ -41,6 +42,18 @@ function beamSwing() {
   }
   beam.style.cssText = prior;
   return out;
+}
+
+// Tightrope's braided rope is a pseudo-element (css/ropeskin.css), which the piece check cannot see: its ends must stay as far inside the board as a piece
+function ropeReach() {
+  return [...document.querySelectorAll('.trp-board')].filter((el) => el.getClientRects().length).flatMap((board) => {
+    const rope = board.querySelector('.trp-rope');
+    const after = rope && getComputedStyle(rope, '::after');
+    if (!after || after.content === 'none') return ['the braided rope never showed'];
+    const b = board.getBoundingClientRect(), r = rope.getBoundingClientRect();
+    const gap = Math.min(r.left + parseFloat(after.left) - b.left, b.right - (r.right - parseFloat(after.right)));
+    return gap < 6 - 0.1 ? [`the rope lands on the tray, ${gap.toFixed(1)} px from the edge`] : [];
+  });
 }
 
 // one synchronous pass, so no animation moves between the two measurements
@@ -135,6 +148,7 @@ server.listen(0, '127.0.0.1', async () => {
           await page.waitForTimeout(250);
           const got = await page.evaluate(measure, [sel, ROOM, LANDS, SLIM, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
           for (const p of await page.evaluate(beamSwing).catch(() => [])) fails.push(`${id} ${width}x${height} .wsc-beam: ${p}`);
+          for (const p of await page.evaluate(ropeReach).catch((e) => [e.message.split('\n')[0]])) fails.push(`${id} ${width}x${height} .trp-rope: ${p}`);
           for (const b of got) {
             boards++;
             seen.add(b.name);
