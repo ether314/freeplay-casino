@@ -684,8 +684,8 @@ new MutationObserver((records) => {
 // Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
 // chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab.
 // On a game or mini-game screen (.game-head or .mg-head) it shows the compact chip instead: a small coin, level and title,
-// and a short shower, under the sticky top bar. A game screen has no chime, so a game's own result effect is never doubled
-// (there is no priority queue for sound). It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
+// and a short shower, under the sticky top bar. A game screen has no chime, so a game's own result effect is never cut
+// by it (one effect plays at a time). It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
 export function levelReveal(level, title, newTitle, calm = false, nextXp = null) {
   if (document.querySelector('.bw') || (lastBigAt > 0 && performance.now() - lastBigAt < 2500)) return false; // lastBigAt starts at 0: no banner yet
   // a game or mini-game screen gets the compact chip: a small coin under the top bar (it takes no taps but its close button)
