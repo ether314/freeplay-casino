@@ -1,7 +1,8 @@
-// The win moment of each game family (js/families.js), drawn in CSS (css/fx-families.css): one kind of piece per family, in three
-// sizes. small = three to ten times the stake, big = ten to thirty times, mega = thirty times or more (js/fx.js picks the size).
+// The win moment of each game family (js/families.js): one kind of piece per family, in three sizes. Each piece is a rendered sprite
+// (assets/family/fx-<kind>.webp, css/fx-families.css) moved by CSS; until its sprite has loaded (or if it never does) a piece is drawn in CSS. small = three to ten times the stake, big = ten to thirty times,
+// mega = thirty times or more (js/fx.js picks the size).
 // cards: a fan of cards; dice: dice that tumble in; wheels: a light that chases round a ring; slots: bars that rise off the reels;
-// arcade: sparks that burst out; numbers: tiles that flip. No picture and no sound: js/fx.js keeps its own banner and sound.
+// arcade: sparks that burst out; numbers: tiles that flip. No sound: js/fx.js keeps its own banner and sound.
 // The layer covers the stage only, takes no pointer events and is removed after about 1.6 s, so a control under it still works.
 // Under reduced motion celebrate() adds nothing: the stage keeps its static glow (.fx-win) and the banner stays as it was.
 // planFor() is pure, so tools/playtest/family-fx.cjs imports this file in node without a browser.
@@ -21,6 +22,16 @@ export const SPEC = {
 };
 
 const round = (v) => Math.round(v * 10) / 10;
+
+// the piece kinds whose sprite has loaded. Fetched with the page (the first win would be too late); node has no Image.
+const loaded = new Set();
+if (typeof Image !== 'undefined') {
+  for (const { piece } of Object.values(SPEC)) {
+    const img = new Image();
+    img.onload = () => loaded.add(piece);
+    img.src = new URL(`../assets/family/fx-${piece}.webp`, import.meta.url).href;
+  }
+}
 
 // the layer is removed this many ms after it is shown; every piece must finish (delay + its CSS animation) before then
 export const REMOVE_MS = 1600;
@@ -82,7 +93,7 @@ export function celebrate(stage, family, tier, reduced = false) {
   layer.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;`;
   for (const p of planFor(family, tier)) {
     const el = document.createElement('i');
-    el.className = `fxf-piece fxf-${p.kind}`;
+    el.className = `fxf-piece fxf-${p.kind}${loaded.has(p.kind) ? ' fxf-art' : ''}`;
     el.style.cssText = `left:${p.x}%;top:${p.y}%;--dx:${p.dx}px;--dy:${p.dy}px;--rot:${p.rot}deg;animation-delay:${p.delay}ms;`;
     layer.append(el);
   }
