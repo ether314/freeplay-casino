@@ -679,14 +679,16 @@ new MutationObserver((records) => {
 // It takes no taps except its close button (Escape also closes it), and it waits out a big win banner rather than stack on it.
 // Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
 // chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab.
-// It returns false when it shows nothing (a big win banner, or a game screen open: its controls stay clear), so the
-// caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
+// On a game or mini-game screen (.game-head or .mg-head) it shows the compact chip instead: a small coin, level and title,
+// and a short shower. It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
 export function levelReveal(level, title, newTitle, calm = false, nextXp = null) {
   if (document.querySelector('.bw') || (lastBigAt > 0 && performance.now() - lastBigAt < 2500)) return false; // lastBigAt starts at 0: no banner yet
-  if (document.querySelector('.game-head')) return false; // a game screen: the card would cover its bet controls, so the toast carries it
+  // a game or mini-game screen gets the compact chip: a small coin at the header, clear of the bet and HUD controls (it takes no taps)
+  const compact = !!document.querySelector('.game-head, .mg-head');
   document.querySelector('.lvl-reveal')?.remove();
   const close = h('button', { class: 'lvl-close', type: 'button', 'aria-label': 'Close', text: '×' });
-  const card = h('div', { class: calm ? 'lvl-reveal calm' : 'lvl-reveal' },
+  const cls = ['lvl-reveal', calm && 'calm', compact && 'compact'].filter(Boolean).join(' ');
+  const card = h('div', { class: cls },
     h('div', { class: 'lvl-rays', 'aria-hidden': 'true' }),
     h('img', { class: 'lvl-coin', src: `assets/chest/${rankCoinFor(level)}.webp`, alt: '' }),
     h('div', { class: 'lvl-text' },
@@ -706,7 +708,7 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   close.addEventListener('click', dismiss);
   document.addEventListener('keydown', onKey, true);
   document.body.append(card);
-  if (!calm) confetti(48);
+  if (!calm) confetti(compact ? 18 : 48); // a short shower on the compact chip
   if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
   lastUnlockChimeAt = performance.now();
   timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
