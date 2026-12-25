@@ -145,7 +145,7 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = `${o.stable.length} stable matching${o.stable.length === 1 ? '' : 's'}, ${o.first} of 3 men with their first choice`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

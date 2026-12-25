@@ -8,7 +8,7 @@
 // in KNOWN_STILL (an animation that is meant to hold a value at the moments it is sampled, with its reason).
 // Needs Playwright with Chromium.
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const ROUTES = process.argv.slice(2).length ? process.argv.slice(2) : ['triple', 'nudge', 'wildtriple', 'bellbonus', 'stardouble', 'tworeel', 'lucky5', 'cherryscatter', 'clusterpop', 'gumdropfalls', 'craps', 'sicbo', 'keno', 'roulette', 'wheel', 'blackjack'];

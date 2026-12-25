@@ -102,7 +102,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     const line = d === 0 ? 'You found the treasure' : d === 1 ? 'Near: the treasure is touching your square' : 'Far: the treasure is two squares away';
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

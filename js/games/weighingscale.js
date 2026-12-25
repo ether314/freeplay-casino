@@ -127,7 +127,7 @@ export function mountScale(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = `The scale tips by ${w.tip}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

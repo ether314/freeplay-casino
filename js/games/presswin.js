@@ -65,7 +65,7 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     const win = ret > 0;
     board.dataset.win = win ? '1' : '0';
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line} No prize. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
@@ -104,10 +104,12 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     phase = 'flip';
     message.className = 'dice-message';
     message.textContent = 'The coin is in the air…';
-    sfx('click');
+    const blur = reducedMotion() || store.turboOn();
+    if (!blur) sfx('flip');
     paint();
     coin.classList.add('air');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
+    // at normal speed the coin stays up until the toss effect, landing bell included, is over
+    await sleep(reducedMotion() ? 0 : blur ? 30 : 1350);
     if (dead) return;
     coin.classList.remove('air');
     coin.dataset.face = heads ? 'h' : 't'; // the picture (css/presswin.css); the word stays for screen readers

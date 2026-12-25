@@ -115,7 +115,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[t]) : 'No prize';
     const line = win ? `The balloon stayed whole for ${k} pumps` : `The balloon popped on pump ${pop}, before ${k}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

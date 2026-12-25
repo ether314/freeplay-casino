@@ -153,7 +153,7 @@ export function mountPairing(root, ctx, { pays: calmPays, wild: wildPays, title,
     const line = size === PEOPLE ? `Everyone paired in ${ways} way${ways === 1 ? '' : 's'}` : `Biggest pairing: ${size} of ${PEOPLE}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

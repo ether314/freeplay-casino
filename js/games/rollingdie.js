@@ -108,7 +108,7 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       c.querySelector('.rdl-top').textContent = String(g.tops[i]);
       running += g.tops[i];
       sumEl.textContent = `Total: ${running}`;
-      sfx('click');
+      if (!reducedMotion() && !store.turboOn()) sfx('stop');
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
     if (dead) return;
@@ -127,7 +127,7 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const line = `Total ${g.sum}, ${dist === 0 ? 'right on 21' : dist + ' from 21'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

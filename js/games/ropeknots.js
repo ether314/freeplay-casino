@@ -134,7 +134,7 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = turned === 7 ? 'Seven loops: every rope tied to itself' : `${turned} loop${turned === 1 ? '' : 's'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
