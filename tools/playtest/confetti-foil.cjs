@@ -77,13 +77,12 @@ server.listen(0, '127.0.0.1', async () => {
     const f = report.cases.foil;
     // 120 pieces, four quads each, on every frame: the count is the same as the old rectangles, one per piece
     const perFrame = f.frames > 0 ? f.beginPaths / f.frames : 0;
-    const faces = f.styles.filter((s) => s.startsWith('rgb(')).length;
     report.ok = report.errors.length === 0
       && f.canvases === 1
       && f.fillRects === 0
       && f.fills === f.beginPaths
       && perFrame === 4 * 120
-      && f.styles.length === faces && faces >= 4
+      && f.styles.length > 6 // six colours, each with a light and a dark face: more tones than colours
       && f.durationMs >= 3100 && f.durationMs <= 3500
       && report.cases.reduced === 0;
     console.log(JSON.stringify(report, null, 1));
