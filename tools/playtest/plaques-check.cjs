@@ -38,7 +38,7 @@ server.listen(0, '127.0.0.1', async () => {
     await kp.locator('.chips .chip').first().click();
     await kp.getByRole('button', { name: 'Quick pick' }).click();
     await kp.getByRole('button', { name: 'Play' }).click();
-    await kp.waitForFunction(() => document.querySelectorAll('.kn-drawn .kn-ball').length === 10 && !document.querySelector('.kn-screen .btn-primary.big')?.disabled, null, { timeout: 30000 });
+    await kp.waitForFunction(() => document.querySelectorAll('.kn-drawn .kn-ball').length === 20 && !document.querySelector('.kn-screen .btn-primary.big')?.disabled, null, { timeout: 30000 });
     await kp.waitForTimeout(800);
     const lit = await kp.evaluate(() => {
       const matches = document.querySelectorAll('.kn-cell.drawn.hit').length;
