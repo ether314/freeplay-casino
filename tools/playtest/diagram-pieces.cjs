@@ -55,8 +55,15 @@ const SIZES = [
         for (const [u, good, type] of loads) if (!good || !type.startsWith('image/')) fail(`${g.route}: ${u} did not load as an image (${type})`);
       }
       if (g.cord) {
-        const stroke = await page0.$eval(g.cord, (el) => getComputedStyle(el).stroke);
-        if (!stroke.includes('url(')) fail(`${g.route}: the cord is not the brass gradient (stroke ${stroke})`);
+        // The stroke must name a gradient that exists inside this board's svg; a url to a missing id paints nothing.
+        const cord = await page0.$eval(g.cord, (el, boardSvg) => {
+          const m = /url\(\s*["']?#([^"')\s]+)["']?\s*\)/.exec(getComputedStyle(el).stroke);
+          if (!m) return { stroke: getComputedStyle(el).stroke, tag: null };
+          const grad = document.getElementById(m[1]);
+          return { stroke: getComputedStyle(el).stroke, id: m[1], tag: grad ? grad.tagName.toLowerCase() : null, inside: !!(grad && grad.closest('svg')) && !!grad.closest(boardSvg) };
+        }, g.svg).catch(() => null);
+        if (!cord || !cord.id) fail(`${g.route}: the cord is not the brass gradient (stroke ${cord && cord.stroke})`);
+        else if (cord.tag !== 'lineargradient' || !cord.inside) fail(`${g.route}: the cord's gradient #${cord.id} is missing from the board (tag ${cord.tag})`);
       }
       await page0.close();
 
