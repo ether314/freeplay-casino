@@ -1,6 +1,6 @@
 // Paytable look check (casino lane, 2026-12-25), about a minute: opens the plain Paytable on Video Poker, Slots and Keno at 320 and 390 px and
 // checks that css/paytable.css is loaded, the header is a gold band, the symbol pictures carry the brass frame, and the table fits its card
-// with no sideways scroll. Routes with no plain Paytable are reported and skipped.
+// with no sideways scroll. Routes with no plain Paytable are reported and skipped; the run fails if no plain Paytable was checked at all.
 // Usage: node tools/playtest/paytable-look.cjs [screenshotDir]   (run from the repo root; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
@@ -10,7 +10,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'paytable-look-'));
-const ROUTES = ['videopoker', 'slots', 'keno'];
+const ROUTES = ['oddone', 'geartrain', 'balloonpump', 'dicedifference']; // games whose Paytable is a plain paytable
 const SIZES = [[320, 640], [390, 844]];
 const PLAIN = '.modal .paytable[class="paytable"]';
 server.listen(0, '127.0.0.1', async () => {
@@ -18,6 +18,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const errors = [];
   let failed = false;
+  let checked = 0;
   try {
     fs.mkdirSync(outDir, { recursive: true });
     for (const [W, H] of SIZES) {
@@ -43,6 +44,7 @@ server.listen(0, '127.0.0.1', async () => {
           };
         }, PLAIN);
         if (!r) { console.log(`-- ${id} at ${W}: no plain Paytable, skipped`); await pg.close(); continue; }
+        checked++;
         await pg.screenshot({ path: path.join(outDir, `paytable-${id}-${W}.png`) });
         const bad = Object.entries(r).filter(([k, v]) => k !== 'sheet' && !v).map(([k]) => k);
         if (!r.sheet || bad.length) { failed = true; console.log(`FAIL ${id} at ${W}: sheet=${r.sheet} failing=${bad.join(',') || 'none'}`); }
@@ -55,6 +57,7 @@ server.listen(0, '127.0.0.1', async () => {
     await browser.close();
     server.close();
   }
+  if (!checked) { failed = true; console.log('FAIL: no plain Paytable found on any route'); }
   if (errors.length) { failed = true; console.log('page errors: ' + errors.slice(0, 5).join(' | ')); }
   process.exit(failed ? 1 : 0);
 });
