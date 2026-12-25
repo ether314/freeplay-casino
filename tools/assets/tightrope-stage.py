@@ -21,6 +21,11 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 opt = lambda name, default: argv[argv.index(name) + 1] if name in argv else default
 
 
+def srgb(c):
+    """The colour as written (sRGB, the CSS values) turned to the linear values Blender shades with."""
+    return tuple(((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92 for v in c)
+
+
 def finish(src, outdir):
     """Pillow step: each 2x render to its shipped WebP (the backdrop RGB, the walkers RGBA)."""
     code = (
@@ -102,11 +107,11 @@ def mat(name, rgb, rough=0.6, metal=0.0, emit=0.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (*rgb, 1.0)
+    b.inputs['Base Color'].default_value = (*srgb(rgb), 1.0)
     b.inputs['Roughness'].default_value = rough
     b.inputs['Metallic'].default_value = metal
     if emit > 0:
-        b.inputs['Emission Color'].default_value = (*rgb, 1.0)
+        b.inputs['Emission Color'].default_value = (*srgb(rgb), 1.0)
         b.inputs['Emission Strength'].default_value = emit
     return m
 
@@ -119,7 +124,7 @@ def emit(name, rgb, strength):
     nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial')
     em = nt.nodes.new('ShaderNodeEmission')
-    em.inputs['Color'].default_value = (*rgb, 1.0)
+    em.inputs['Color'].default_value = (*srgb(rgb), 1.0)
     em.inputs['Strength'].default_value = strength
     nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
     return m
@@ -135,11 +140,11 @@ def sky_material(height):
     em = nt.nodes.new('ShaderNodeEmission')
     em.inputs['Strength'].default_value = 1.0
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    stops = [(0.0, (0.30, 0.13, 0.24)), (0.45, (0.16, 0.07, 0.24)), (1.0, (0.06, 0.03, 0.14))]
+    stops = [(0.0, (0.165, 0.078, 0.200)), (0.5, (0.110, 0.052, 0.170)), (1.0, (0.078, 0.039, 0.110))]
     for i, (pos, col) in enumerate(stops):
         e = ramp.color_ramp.elements[i] if i < len(ramp.color_ramp.elements) else ramp.color_ramp.elements.new(pos)
         e.position = pos
-        e.color = (*col, 1.0)
+        e.color = (*srgb(col), 1.0)
     geom = nt.nodes.new('ShaderNodeNewGeometry')
     sep = nt.nodes.new('ShaderNodeSeparateXYZ')
     rng = nt.nodes.new('ShaderNodeMapRange')
@@ -195,39 +200,39 @@ def build_backdrop(w, h):
     sky.data.materials.append(sky_material(h))
     sky.name = 'sky'
     # the sawdust ring: a half ellipse standing on the bottom edge, behind the posts (depth 6)
-    ring = disc('ring', w / 2.0, h, 1.0, 2.0, mat('sawdust', (0.50, 0.30, 0.12), rough=0.9), d=6.0)
+    ring = disc('ring', w / 2.0, h, 1.0, 2.0, mat('sawdust', (0.55, 0.36, 0.16), rough=0.9), d=6.0)
     ring.scale = (300.0, 90.0, 1.0)
     # the tent: a band of stripes across the top, cream and red, 44 px each, and a scalloped valance under it
-    cream = mat('cream', (0.95, 0.88, 0.74), rough=0.7)
-    red = mat('red', (0.78, 0.18, 0.22), rough=0.7)
+    cream = mat('cream', (1.0, 0.957, 0.863), rough=0.7)
+    red = mat('red', (0.851, 0.220, 0.247), rough=0.7)
     for i, x in enumerate(range(0, w, 44)):
         col = cream if i % 2 == 0 else red
         box('stripe', x, 0, x + 44, 92, col, d=0.0)
-        disc('scallop', x + 22, 92, 22.0, 2.0, col, d=-0.5)
+        disc('scallop', x + 22, 92, 22.0, 2.0, col, d=0.5)
     # bulbs along the valance, where the scallops meet
     bulb = emit('bulb', (1.0, 0.86, 0.50), 12.0)
     for x in range(0, w + 1, 44):
         ball('bulb', x, 92, 3.4, bulb, d=-1.2)
     # two gold posts, 24 px wide, from 148 px above the bottom, each with a ball on top
-    gold = mat('gold', (0.95, 0.70, 0.25), rough=0.3, metal=1.0)
+    gold = mat('gold', (0.90, 0.62, 0.20), rough=0.35)
     box('post-l', 8, 108, 32, h, gold, d=0.0, t=12.0)
     box('post-r', w - 32, 108, w - 8, h, gold, d=0.0, t=12.0)
     ball('post-cap-l', 20, 108, 12.0, gold)
     ball('post-cap-r', w - 20, 108, 12.0, gold)
-    sun(3.0, (math.radians(45), 0.0, 0.0))
+    sun(4.0, (math.radians(45), 0.0, 0.0))
 
 
 def build_walker(tilt):
     """The coin-mascot walker at 144 px: a gold coin with a bevel and a raised face, two eyes with a glint, and a red and cream balance pole."""
     TILT['t'] = tilt
     CANVAS['h'] = 144
-    gold_rim = mat('rim', (0.62, 0.42, 0.10), rough=0.35, metal=0.4)
-    gold_face = mat('face', (1.00, 0.82, 0.40), rough=0.25, metal=0.5)
-    eyes = mat('eyes', (0.16, 0.09, 0.02), rough=0.4)
+    gold_rim = mat('rim', (0.66, 0.44, 0.12), rough=0.35)
+    gold_face = mat('face', (1.00, 0.85, 0.45), rough=0.3)
+    eyes = mat('eyes', (0.06, 0.03, 0.01), rough=0.3)
     glint = emit('glint', (1.0, 1.0, 1.0), 3.0)
     red = mat('pole-red', (0.85, 0.22, 0.25), rough=0.5)
     cream = mat('pole-cream', (0.98, 0.92, 0.80), rough=0.5)
-    ball_gold = mat('pole-ball', (1.00, 0.80, 0.35), rough=0.25, metal=1.0)
+    ball_gold = mat('pole-ball', (0.95, 0.70, 0.25), rough=0.3)
     # the coin: 36 px radius, centre 36 px above the pivot, its face toward the camera (depth -4 is the face)
     cx, cz = turned(0.0, 36.0)
     coin = disc('coin', cx, 144 - cz, 36.0, 8.0, gold_rim)
@@ -243,16 +248,16 @@ def build_walker(tilt):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1.6, location=(gx, -8.0, gz), segments=12, ring_count=6)
         add(bpy.context.active_object, 'glint', glint)
     # the balance pole across the coin's middle, in front of the face: a red half and a cream half, gold balls at the ends
-    for lx, m in ((-30.0, red), (30.0, cream)):
+    for lx, m in ((-22.0, red), (22.0, cream)):
         px, pz = turned(lx, 36.0)
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=3.5, depth=60.0, location=(px, -6.0, pz), rotation=(0.0, math.radians(90) + tilt, 0.0))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=3.5, depth=44.0, location=(px, -6.0, pz), rotation=(0.0, math.radians(90) + tilt, 0.0))
         add(bpy.context.active_object, 'pole', m)
-    for lx in (-60.0, 60.0):
+    for lx in (-44.0, 44.0):
         px, pz = turned(lx, 36.0)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=6.0, location=(px, -6.0, pz), segments=24, ring_count=12)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=5.0, location=(px, -6.0, pz), segments=24, ring_count=12)
         add(bpy.context.active_object, 'pole-ball', ball_gold)
-    sun(3.2, (math.radians(45), 0.0, 0.0))
-    sun(0.8, (math.radians(70), math.radians(-40), 0.0))  # a weak fill from the left
+    sun(4.0, (math.radians(45), 0.0, 0.0))
+    sun(1.0, (math.radians(70), math.radians(-40), 0.0))  # a weak fill from the left
 
 
 def render_png(name):
