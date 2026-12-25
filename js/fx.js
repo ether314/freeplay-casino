@@ -182,6 +182,51 @@ export function coinShower(count = 110, tint = null) {
 
 // ---- confetti: coloured paper that falls from the top, for a mega win (distinct from the coins) ----
 const CONFETTI_COLOURS = ['#ffe27a', '#b08cff', '#7be8ff', '#ff8ad0', '#9dffb0', '#ffffff'];
+const FOIL_SEGMENTS = 4; // a confetti piece is drawn as this many curled segments
+// A #rrggbb colour mixed toward white (amt > 0) or toward black (amt < 0), as a CSS rgb() string.
+function foilTone(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const target = amt >= 0 ? 255 : 0;
+  const k = Math.abs(amt);
+  const ch = (shift) => Math.round(((n >> shift) & 255) * (1 - k) + target * k);
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
+// One piece of curled foil: a thin strip bent into an arc that turns over as it falls. Its light face and dark face
+// swap when it turns, a face narrows to an edge when seen side-on, and each segment is shaded by its curl, so it
+// reads as shiny metal rather than flat paper. The strip is drawn as filled quads, so no rectangle is used.
+function foilPiece(g, b) {
+  const turn = Math.cos(b.flip);
+  const half = Math.max(0.15, Math.abs(turn)) * b.h / 2;
+  const face = turn >= 0 ? b.light : b.dark;
+  const seg = b.w / FOIL_SEGMENTS;
+  const step = b.curl / FOIL_SEGMENTS;
+  g.save();
+  g.translate(b.x, b.y);
+  g.rotate(b.rot);
+  g.fillStyle = face;
+  let x = -b.w / 2;
+  let y = 0;
+  let a = 0;
+  for (let i = 0; i < FOIL_SEGMENTS; i++) {
+    const mid = a + step / 2;
+    const nx = x + seg * Math.cos(mid);
+    const ny = y + seg * Math.sin(mid);
+    const px = -Math.sin(mid) * half;
+    const py = Math.cos(mid) * half;
+    g.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.cos(mid));
+    g.beginPath();
+    g.moveTo(x + px, y + py);
+    g.lineTo(nx + px, ny + py);
+    g.lineTo(nx - px, ny - py);
+    g.lineTo(x - px, y - py);
+    g.closePath();
+    g.fill();
+    x = nx;
+    y = ny;
+    a += step;
+  }
+  g.restore();
+}
 export function confetti(count = 120) {
   if (reducedMotion()) return;
   const canvas = h('canvas', { class: 'fx-canvas', 'aria-hidden': 'true' });
@@ -189,17 +234,25 @@ export function confetti(count = 120) {
   canvas.height = innerHeight;
   document.body.append(canvas);
   const g = canvas.getContext('2d');
-  const bits = Array.from({ length: count }, () => ({
-    x: Math.random() * canvas.width,
-    y: -20 - Math.random() * canvas.height * 0.4,
-    vx: (Math.random() - 0.5) * 3,
-    vy: 1.5 + Math.random() * 3,
-    w: 6 + Math.random() * 6,
-    h: 3 + Math.random() * 4,
-    rot: Math.random() * 6.28,
-    vr: (Math.random() - 0.5) * 0.3,
-    colour: CONFETTI_COLOURS[Math.floor(Math.random() * CONFETTI_COLOURS.length)],
-  }));
+  const bits = Array.from({ length: count }, () => {
+    const colour = CONFETTI_COLOURS[Math.floor(Math.random() * CONFETTI_COLOURS.length)];
+    return {
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.4,
+      vx: (Math.random() - 0.5) * 3,
+      vy: 1.5 + Math.random() * 3,
+      w: 6 + Math.random() * 6,
+      h: 3 + Math.random() * 4,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - 0.5) * 0.3,
+      colour,
+      light: foilTone(colour, 0.35),
+      dark: foilTone(colour, -0.4),
+      curl: (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 1.6),
+      flip: Math.random() * 6.28,
+      vflip: (0.08 + Math.random() * 0.14) * (Math.random() < 0.5 ? -1 : 1),
+    };
+  });
   const t0 = performance.now();
   (function frame(now) {
     g.clearRect(0, 0, canvas.width, canvas.height);
@@ -208,12 +261,8 @@ export function confetti(count = 120) {
       b.y += b.vy;
       b.vy += 0.02;
       b.rot += b.vr;
-      g.save();
-      g.translate(b.x, b.y);
-      g.rotate(b.rot);
-      g.fillStyle = b.colour;
-      g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-      g.restore();
+      b.flip += b.vflip;
+      foilPiece(g, b);
     }
     if (now - t0 < 3200 && bits.some((b) => b.y < canvas.height + 20)) requestAnimationFrame(frame);
     else canvas.remove();
