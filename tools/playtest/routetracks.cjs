@@ -15,10 +15,9 @@ const LOUNGE = 'Velvet Table';
 const DECIDED_LOUNGE = {};
 // a Boost plays its base game's loop (item casino-route-songs). A pair that differs is listed with its reason here, never silently:
 // Slots draws a random Gem Rush tune each time it opens, so its Boost keeps the Gem Rush loop by design; Rolling Die Boost
-// is set by the world-track list in js/audio-extra.js (Quiet Tiles), a recorded open question.
+// (Rolling Die and its Boost both sit in PUZZLE_ROUTES in js/audio-extra.js, so they share one quiet loop.)
 const BOOST_DECIDED = {
   slotsboost: 'base Slots picks a random Gem Rush tune (trackFor), so this Boost keeps Gem Rush',
-  rollingdieboost: 'world-track list in js/audio-extra.js sets Quiet Tiles; open question, see the build log',
 };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
