@@ -18,7 +18,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const bad = [];
   try {
-    for (const width of [320, 340, 360, 375, 390, 430, 560, 700, 1280]) {
+    for (const width of [320, 340, 360, 375, 381, 389, 390, 430, 560, 700, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 844 } });
       page.on('pageerror', (e) => bad.push(`${width}: ${e.message}`));
       await page.addInitScript(() => localStorage.setItem('freeplay.v1', JSON.stringify({ balance: 8888888 })));

@@ -3,6 +3,10 @@
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
 
+## Art lane: a one-row phone header (2026-12-25)
+
+- At 560 px and under, Your numbers is a 44 px bar-chart button in the top row instead of a row of its own; screen readers still hear "Your numbers". Under 390 px the balance pill and side padding are smaller.
+
 ## Games lane: the reality check waits for a Crash round (2026-12-24)
 
 - In Crash and Crash Boost, a reality check that falls due while the multiplier is climbing now opens when the round ends, so it no longer covers Cash out.
