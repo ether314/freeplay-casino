@@ -267,9 +267,10 @@ def slab(name, size, radius, depth, face, rim=None, rim_width=0):
 
 
 def card_like(kind, size, radius, face_stops, rim_hex):
-    """A card or tile, a little turned: the gradient face inside a rim 4 px wide (2 px of the CSS box)."""
+    """A card or tile, turned only a little (more leaves gaps inside its square box-shadow): the gradient face inside a rim 4 px wide
+    (2 px of the CSS box)."""
     obj = slab(kind, size, radius, 0.05, ramp_material(kind + "-face", face_stops, "Z"), plain(kind + "-rim", rim_hex, 0.25), 4)
-    obj.rotation_euler = (math.radians(12), 0, math.radians(-9))
+    obj.rotation_euler = (math.radians(7), 0, math.radians(-4))
     return [obj]
 
 
@@ -302,7 +303,7 @@ def make_die(_colour):
 
 
 def bulb_material(name, colour):
-    """A lit glass bulb: white where the surface faces the camera, the family colour at its rim (Layer Weight's facing)."""
+    """A lit glass bulb: a small white spot where the surface faces the camera, the family colour round it (Layer Weight's facing)."""
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
@@ -313,7 +314,7 @@ def bulb_material(name, colour):
     facing = nt.nodes.new("ShaderNodeLayerWeight")
     facing.inputs["Blend"].default_value = 0.5
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    set_stops(ramp, [(0.0, WHITE), (0.35, WHITE), (0.75, colour), (1.0, colour)])
+    set_stops(ramp, [(0.0, WHITE), (0.04, WHITE), (0.25, colour), (1.0, colour)])
     nt.links.new(facing.outputs["Facing"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], emit.inputs["Color"])
     nt.links.new(emit.outputs[0], out.inputs["Surface"])
