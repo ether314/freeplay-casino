@@ -391,6 +391,9 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 
 .bw { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(20, 8, 60, 0.45), rgba(7, 4, 26, 0.9)); animation: fadein 0.3s; cursor: pointer; }
 .bw.out { opacity: 0; transition: opacity 0.5s; }
+/* A plain win banner lets a press reach the game beneath it: its own auto-close (js/fx.js winBanner, 3.8 s) still ends it. The gem-tier and
+   star-card banners print TAP TO CONTINUE (css/scene.css) and keep taking the tap. Open question in REVIEW.md: operator decides at merge. */
+.bw:not(.gem-tier):not(.star-card) { pointer-events: none; }
 .bw-rays { position: absolute; width: 190vmax; height: 190vmax; left: 50%; top: 50%; margin: -95vmax 0 0 -95vmax; background: repeating-conic-gradient(from 0deg, rgba(255, 223, 110, 0.5) 0 6deg, transparent 6deg 18deg); -webkit-mask-image: radial-gradient(circle, #000 0 6%, transparent 38%); mask-image: radial-gradient(circle, #000 0 6%, transparent 38%); animation: spin 18s linear infinite; }
 .bw-glow { position: absolute; width: 70vmin; height: 70vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 138, 0.55), transparent 65%); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
