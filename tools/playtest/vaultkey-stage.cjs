@@ -54,6 +54,10 @@ server.listen(0, '127.0.0.1', async () => {
           doorsInside: inside(doors),
           stageW: sb.width,
           stageH: sb.height,
+          cardsW: cards.getBoundingClientRect().width,
+          doorsW: doors.getBoundingClientRect().width,
+          cardsL: cards.getBoundingClientRect().left - sb.left,
+          doorsL: doors.getBoundingClientRect().left - sb.left,
         };
       });
       const tag = `${id} @ ${view.name}`;
@@ -65,7 +69,7 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.doorsBg !== 'none') failures.push(`${tag}: the doors row still paints its own background`);
         if (!r.cardsInside || !r.doorsInside) failures.push(`${tag}: a row sticks out of the stage`);
         if (!(r.stageW > 0 && r.stageH > 0)) failures.push(`${tag}: the stage has no size`);
-        console.log(`${tag}: stage ${Math.round(r.stageW)}x${Math.round(r.stageH)}, rows inside ${r.cardsInside && r.doorsInside}`);
+        console.log(`${tag}: stage ${Math.round(r.stageW)}x${Math.round(r.stageH)}, rows inside ${r.cardsInside && r.doorsInside}, cards ${Math.round(r.cardsW)} at +${Math.round(r.cardsL)}, doors ${Math.round(r.doorsW)} at +${Math.round(r.doorsL)}`);
       }
       await page.close();
     }
