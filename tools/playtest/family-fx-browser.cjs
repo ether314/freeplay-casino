@@ -61,11 +61,13 @@ async function playWin(page, stake, ret, windowMs) {
         hitInside: !!(hit && l.contains(hit)),
       };
     };
-    const times = { add: null, gone: null, snap: null };
+    const times = { add: null, gone: null, snap: null, layers: 0, layersAtAdd: null };
     const t0 = performance.now();
     const obs = new MutationObserver(() => {
       const l = document.querySelector('.fxf-layer');
-      if (l && times.add === null) { times.add = performance.now() - t0; times.snap = snap(); }
+      const n = document.querySelectorAll('.fxf-layer').length;
+      times.layers = Math.max(times.layers, n);
+      if (l && times.add === null) { times.add = performance.now() - t0; times.snap = snap(); times.layersAtAdd = n; }
       if (!l && times.add !== null && times.gone === null) times.gone = performance.now() - t0;
       if (l) seen.push(l.dataset.family + '/' + l.dataset.tier);
     });
@@ -75,7 +77,7 @@ async function playWin(page, stake, ret, windowMs) {
     S.finishRound();
     await new Promise((r) => setTimeout(r, windowMs));
     obs.disconnect();
-    return { bet, rounds: S.getSession().rounds - rounds0, add: times.add, gone: times.gone, snap: times.snap, seen: seen.length };
+    return { bet, rounds: S.getSession().rounds - rounds0, add: times.add, gone: times.gone, snap: times.snap, seen: seen.length, layers: times.layers, layersAtAdd: times.layersAtAdd };
   }, { stake, ret, windowMs });
 }
 
@@ -109,6 +111,8 @@ server.listen(0, '127.0.0.1', async () => {
         if (!r.bet) fail(`${where}: the bet was refused, so no win was played`);
         if (r.rounds !== 1) fail(`${where}: the round was counted ${r.rounds} times, expected once`);
         if (r.add === null) { fail(`${where}: no .fxf-layer was added`); continue; }
+        if (r.layersAtAdd !== 1) fail(`${where}: ${r.layersAtAdd} .fxf-layer elements when the win was shown, expected exactly 1`);
+        if (r.layers !== 1) fail(`${where}: up to ${r.layers} .fxf-layer elements at once during the win, expected exactly 1`);
         const s = r.snap;
         if (r.add > 300) fail(`${where}: the layer came ${Math.round(r.add)} ms after the win, expected at once`);
         if (s.family !== family) fail(`${where}: the layer says family ${s.family}`);
@@ -142,6 +146,7 @@ server.listen(0, '127.0.0.1', async () => {
         const r = await playWin(calm, STAKE, STAKE * mult, WINDOW_CALM);
         if (!r.bet) fail(`${where}: the bet was refused, so no win was played`);
         if (r.rounds !== 1) fail(`${where}: the round was counted ${r.rounds} times, expected once`);
+        if (r.layers !== 0) fail(`${where}: ${r.layers} .fxf-layer elements at once, expected none`);
         if (r.add !== null || r.seen !== 0) fail(`${where}: a .fxf-layer was added (${r.snap && r.snap.family}/${r.snap && r.snap.tier})`);
       }
     }
