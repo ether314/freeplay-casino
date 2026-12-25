@@ -18,8 +18,8 @@ const WINDOW = 2; // lines either side of the click in which a loss result line 
 const BLOCK_EDGE = /^\s*\}/; // a line that closes or changes a block, such as '} else if': a neighboring branch does not count
 
 // Games that still click on a lost round, by file with the number of such clicks (a count, so that moved lines do not matter).
-// tightrope.js is another session's file. Tide Pools and Pack Rip now play 'lose' below the stake and click only on a push or a win.
-const KNOWN_OPEN = { 'clusterpop.js': 1, 'tightrope.js': 1 };
+// Tide Pools, Pack Rip and Tightrope now play 'lose' below the stake and click only on a push or a win.
+const KNOWN_OPEN = { 'clusterpop.js': 1 };
 
 // Returns the 1-based line numbers of the clicks that the rule above flags.
 export function clickOnLoss(src) {
