@@ -73,13 +73,12 @@ function pieces() {
 }
 // the pieces with the family taken off the main view: the cascade applies a rule only when its selector matches, so the count of
 // pieces that still match the arcade selector is the check (a computed value is read too, for the record)
-const ARCADE_PIECE = "[data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg, [data-family='arcade'] [data-isle]:not([data-band]) .bkt-ball";
 function piecesOff() {
   const v = document.querySelector('main.view');
   const saved = v.dataset.family;
   delete v.dataset.family;
   const els = [...document.querySelectorAll('[data-isle]:not([data-band]) .bkt-peg, [data-isle]:not([data-band]) .bkt-ball')];
-  const matches = els.filter((el) => el.matches(ARCADE_PIECE)).length;
+  const matches = els.filter((el) => el.matches("[data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg, [data-family='arcade'] [data-isle]:not([data-band]) .bkt-ball")).length;
   const computed = els.map((el) => getComputedStyle(el).backgroundImage);
   const left = document.querySelectorAll('[data-family]').length;
   v.dataset.family = saved;
