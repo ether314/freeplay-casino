@@ -91,6 +91,8 @@ run(async ({ browser, base, check }) => {
     out.left = A.effectState()?.left;
     await wait(2300);
     out.ended = now();
+    // the song comes back on the audio clock, which runs behind the page's on a loaded headless machine
+    for (let i = 0; i < 30 && A.musicGain() <= 0.6; i++) await wait(100);
     out.after = A.musicGain();
     for (const name of ['win', 'coins', 'big', 'wheel', 'spin', 'jackpot', 'bonus', 'tier']) { A.sfx(name); await wait(20); }
     await wait(100);

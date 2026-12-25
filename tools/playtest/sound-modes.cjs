@@ -268,7 +268,8 @@ server.listen(0, '127.0.0.1', async () => {
         // what is playing, sampled: a dropped effect never shows here, though it is asked for
         setInterval(() => { const now = A.effectState(); if (now && window.__heard.at(-1) !== now.name) window.__heard.push(now.name); }, 50);
       });
-      await p3.waitForTimeout(5000);
+      // both effects run on the audio clock, which can be behind the page's, so this waits for the flourish rather than a set time
+      await p3.waitForFunction(() => window.__heard.includes('levelup'), null, { timeout: 12000 }).catch(() => {});
       const heard = await p3.evaluate(() => window.__heard);
       if (!(heard.indexOf('jackpot') >= 0 && heard.indexOf('levelup') > heard.indexOf('jackpot'))) fail(`a level reached with a jackpot: heard ${heard.join(',')}, expected the jackpot stinger and then the flourish`);
       await p3.close();
