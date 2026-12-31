@@ -1,6 +1,6 @@
 // Checks that each lobby blurb's return figure agrees with its README game-table row, at the blurb's own precision.
 // A blurb that says "96%" or "96.18%" is compared with the README figure rounded half-up to the same number of decimals.
-// Usage: node tools/check-blurbs.mjs      (exits 1 when a figure disagrees)
+// Usage: node tools/check-blurbs.mjs      (exits 1 when a figure disagrees, or when no blurb was compared at all)
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -51,6 +51,8 @@ if (!honestMatch) {
   if (/Player-favou?red[^.]*\(/i.test(honest)) bad.push('Your numbers paragraph lists Player-favored games by name');
 }
 console.log(`blurbs with a return figure and a README row: ${checked}`);
+// Zero compared means the lobby or README format drifted and the figures are not checked at all: a failure, never a pass.
+if (checked === 0) bad.push('no blurb was compared with a README row: the lobby or README format may have drifted');
 if (bad.length) {
   for (const b of bad) console.log(`MISMATCH  ${b}`);
   process.exit(1);
