@@ -25,3 +25,4 @@
   .stacksort .ss-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .stacksort .bj-panel { gap: 6px; }
 }
+.ss-board.idle .ss-rows { opacity: 0.5; }

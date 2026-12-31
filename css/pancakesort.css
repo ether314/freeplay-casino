@@ -22,3 +22,4 @@
   .pancakesort .pk-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .pancakesort .bj-panel { gap: 6px; }
 }
+.pk-board.idle .pk-svg { opacity: 0.5; }

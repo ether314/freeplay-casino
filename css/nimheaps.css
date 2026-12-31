@@ -22,3 +22,4 @@
   .nimheaps .nh-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .nimheaps .bj-panel { gap: 6px; }
 }
+.nh-board.idle .nh-svg { opacity: 0.5; }

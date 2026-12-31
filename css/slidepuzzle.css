@@ -22,3 +22,4 @@
   .slidepuzzle .sp-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .slidepuzzle .bj-panel { gap: 6px; }
 }
+.sp-board.idle svg { opacity: 0.5; }

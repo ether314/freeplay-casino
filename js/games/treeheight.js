@@ -103,7 +103,7 @@ export function mountTree(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     delete board.dataset.height;
     delete board.dataset.order;
     chips7.forEach((c) => { c.className = 'th-key empty'; c.textContent = ''; });
@@ -169,6 +169,9 @@ export function mountTree(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const hintText = () => `Seven keys dropped into a search tree, smaller left, bigger right. ${risk === 'wild' ? 'Wild: height 4 pays nothing, a bare chain pays ' + fmtX(tables()[7]) + '.' : 'Calm: a balanced tree pays ' + fmtX(tables()[3]) + ', a bare chain ' + fmtX(tables()[7]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
+  // before the first deal: a sample tree of the seven keys, dimmed, with no longest path marked (not dealt)
+  draw([4, 2, 6, 1, 3, 5, 7]);
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game treeheight' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),

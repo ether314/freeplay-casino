@@ -25,3 +25,4 @@
   .colorruns .cr-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .colorruns .bj-panel { gap: 6px; }
 }
+.cr-gem.empty { background-image: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 45%), repeating-linear-gradient(45deg, rgba(190, 170, 255, 0.28) 0 6px, rgba(120, 100, 200, 0.14) 6px 12px); border: 2px solid rgba(190, 170, 255, 0.4); } /* the face-down back of an unplayed gem */

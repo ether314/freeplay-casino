@@ -137,7 +137,7 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
     paint();
     message.className = 'dice-message';
     message.textContent = 'Turning…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     turnsEl.textContent = '';
     bandsRow.querySelectorAll('.gt-band').forEach((b) => b.classList.remove('on'));
     const teeth = Array.from({ length: GEARS }, () => TEETH[randInt(TEETH.length)]);
@@ -212,6 +212,9 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const hintText = () => `Three meshed gears. The first turns until every mark is home again. ${risk === 'wild' ? 'Wild: 6 turns or fewer pay nothing, 36 or more pays ' + fmtX(tables()[6]) + '.' : 'Calm: 1 to 2 turns pays ' + fmtX(tables()[0]) + ', 36 or more pays ' + fmtX(tables()[6]) + '.'} A ${pct}% return either way; Space spins.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
+  // before the first deal: three sample gears, dimmed and not turned (not dealt)
+  drawGears([6, 8, 9]);
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game geartrain' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
