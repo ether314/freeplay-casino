@@ -25,3 +25,4 @@
   .subsetsum .sb-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .subsetsum .bj-panel { gap: 6px; }
 }
+.sb-tile.empty { background-image: repeating-linear-gradient(135deg, rgba(255, 233, 168, 0.22) 0 6px, rgba(255, 233, 168, 0.06) 6px 12px); border: 2px solid rgba(255, 233, 168, 0.35); } /* the face-down back of an unplayed tile */
