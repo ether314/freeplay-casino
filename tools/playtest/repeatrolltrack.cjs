@@ -1,6 +1,7 @@
-// Checks Repeat Roll starts the Dice Hall loop (item 176): it rolls one six-sided die, so it belongs with the dice games, not the
-// shared lounge loop it had before. Opens #/repeatroll and #/repeatrollboost on fresh pages and reads the track each one starts,
-// and checks the Dice Hall loop is audible (not silent) once it plays. Serves the repo on a free port for the run only.
+// Checks Repeat Roll starts its dice-family loop (item 176: it rolls one six-sided die, so it belongs with the dice games, not the
+// shared lounge loop). The dice games take turns through the family's loops (js/songs/families.js), and Repeat Roll's turn is Dice
+// Rally. Opens #/repeatroll and #/repeatrollboost on fresh pages, reads the track each one starts and checks it is audible (not
+// silent) once it plays. Serves the repo on a free port for the run only.
 // Usage: node tools/playtest/repeatrolltrack.cjs   (about 10 seconds)
 const http = require('http');
 const fs = require('fs');
@@ -9,7 +10,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const ROUTES = ['repeatroll', 'repeatrollboost'];
-const EXPECT = 'Dice Hall';
+const EXPECT = 'Dice Rally';
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }

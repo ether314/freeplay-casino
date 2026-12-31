@@ -1,5 +1,5 @@
-// Checks which music loop each dice route starts. The two-dice, three-dice and six-symbol rolls play Dice Rally; the other dice
-// games keep Dice Hall. It also prints the mean loudness of the two loops, for balancing (the lane aims for about 0.24 to 0.27).
+// Checks which music loop a sample of dice and card routes starts: the games take turns through their family's loops
+// (js/songs/families.js). It also prints the mean loudness of two routes' loops, for balancing (the lane aims for about 0.24 to 0.27).
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/tracks.cjs   (about 30 seconds)
 //   TRACKS_B=1  (with --all) measures a loop's SECOND time round instead: the new loops of js/audio-extra.js play a second tune on their odd repeat, so the
 //           guard waits out the first repeat and measures the next one (about 30 seconds a loop; loops without a second tune are skipped)
@@ -11,13 +11,14 @@ const path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+// the dice games take turns through the family's loops (js/songs/families.js), a Boost with its game
 const EXPECT = {
-  twodice: 'Dice Rally', twodiceboost: 'Dice Rally', diceduel: 'Dice Rally', dicerun: 'Dice Rally', dicerunboost: 'Dice Rally',
-  sixsymbols: 'Dice Rally', sixsymbolsboost: 'Dice Rally', sixcount: 'Dice Rally',
-  dice: 'Dice Hall', craps: 'Dice Hall', sicbo: 'Dice Hall', fourdice: 'Dice Hall', fourdiceboost: 'Dice Hall',
-  boostdice: 'Dice Hall', chuckaluck: 'Dice Hall',
-  // the three-coin and three-card games carry dice-like names, so they play the coin and card loops
-  exactlytwo: 'Heads or Tails', exactlytwoboost: 'Heads or Tails', faces: 'Card Room', oddthree: 'Card Room', rising: 'Card Room',
+  twodice: 'Total Roll', twodiceboost: 'Total Roll', diceduel: 'Dice Hall', dicerun: 'Lucky Cubes', dicerunboost: 'Lucky Cubes',
+  sixsymbols: 'Rolling Bones', sixsymbolsboost: 'Rolling Bones', sixcount: "Shooter's Shuffle",
+  dice: 'Lucky Cubes', craps: 'Pattern Dice', sicbo: 'Dice Hall', fourdice: "Shooter's Shuffle", fourdiceboost: "Shooter's Shuffle",
+  boostdice: 'Lucky Cubes', chuckaluck: 'Cup and Rattle',
+  // two coin and three-card games: the coin game takes a dice-family turn, the card games card-room ones
+  exactlytwo: 'Total Roll', exactlytwoboost: 'Total Roll', faces: 'Card Room', oddthree: 'Parlor Stroll', rising: "Dealer's Bossa",
 };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -128,7 +129,7 @@ server.listen(0, '127.0.0.1', async () => {
       }, false); // the loudness below is measured fresh, not in this page
       report.routes[id] = { track: row.title, expected: EXPECT[id], ok: row.title === EXPECT[id] };
     }
-    report.loudness = { 'Dice Rally': await freshLoopMean('twodice'), 'Dice Hall': await freshLoopMean('dice') };
+    report.loudness = { twodice: await freshLoopMean('twodice'), dice: await freshLoopMean('dice') };
     report.failed = Object.entries(report.routes).filter(([, r]) => !r.ok).map(([id]) => id);
     console.log(JSON.stringify(report, null, 1));
     if (report.failed.length || report.errors.length) process.exitCode = 1;

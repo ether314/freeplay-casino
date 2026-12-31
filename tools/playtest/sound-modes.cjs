@@ -36,8 +36,8 @@ const WORLDS = [
   ['stardouble', 'Orbit'], ['tworeel', 'Blue Hole'], ['lucky5', 'Clover Reel'], ['cherryscatter', 'Petal Rain'], ['clusterpop', 'Magma Works'],
 ];
 // the puzzle and logic games: four quiet loops, a game and its Boost on the same one (a sample of routes that had no loop before)
-const PUZZLES = ['tangle', 'tangleboost', 'waterjugs', 'slidepuzzle', 'mirrormaze', 'hailstone', 'packrip', 'rollingdieboost', 'zigzag', 'oddone'];
-const PUZZLE_TITLES = ['Thinking Cap', 'Clockwork', 'Quiet Tiles', 'Brain Gym'];
+const PUZZLES = ['tangle', 'tangleboost', 'waterjugs', 'slidepuzzle', 'mirrormaze', 'hailstone', 'bitflip', 'latincheckboost', 'zigzag', 'nimheaps'];
+const PUZZLE_TITLES = ['Thinking Cap', 'Clockwork', 'Quiet Tiles', 'Brain Gym', 'Abacus Garden', 'Graph Paper', 'Origami', 'Chalk Dust'];
 const MODES = { jackpot: 'Jackpot Parade', bigwin: 'Big Win Party', hotstreak: 'On Fire', lowkey: 'Late Night', highroller: 'High Stakes', suspense: 'The Wire', bonusrush: 'Free Spins Frenzy' };
 
 let prevTangle = null;
@@ -77,13 +77,13 @@ server.listen(0, '127.0.0.1', async () => {
     for (const route of PUZZLES) {
       await go(route, 500);
       const n = await now();
-      if (!PUZZLE_TITLES.includes(n.track)) fail(`${route}: plays "${n.track}", expected one of the four puzzle loops`);
+      if (!PUZZLE_TITLES.includes(n.track)) fail(`${route}: plays "${n.track}", expected one of the eight puzzle loops`);
       seen.add(n.track);
       if (route === 'tangleboost' && n.track !== prevTangle) fail(`tangleboost plays "${n.track}", its base game played "${prevTangle}"`);
       if (route === 'tangle') prevTangle = n.track;
     }
-    if (seen.size < 3) fail(`the ${PUZZLES.length} sampled puzzle routes use only ${seen.size} of the four loops`);
-    ok(`puzzles: ${PUZZLES.length} routes with no loop before play ${seen.size} of the four puzzle loops, a Boost with its game`);
+    if (seen.size < 3) fail(`the ${PUZZLES.length} sampled puzzle routes use only ${seen.size} of the eight loops`);
+    ok(`puzzles: ${PUZZLES.length} puzzle routes play ${seen.size} of the eight puzzle loops, a Boost with its game`);
     const shape = await page.evaluate(async (modes) => {
       const A = await import('/js/audio.js');
       const bad = [];
@@ -176,7 +176,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(9400);
     n = await now();
     if (n.mode) fail(`nine seconds after a big win the mode is still ${n.mode}`);
-    if (n.track !== 'Dice Hall') fail(`after the big win the screen's loop did not come back (${n.track})`);
+    if (n.track !== 'Lucky Cubes') fail(`after the big win the screen's loop did not come back (${n.track})`);
     await page.evaluate(() => { window.__sfxLog.length = 0; });
     n = await round(100, 3000);
     await page.waitForTimeout(1500);
