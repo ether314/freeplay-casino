@@ -17,8 +17,13 @@ if (fs.existsSync(webp)) {
     const w = 1 + b.readUIntLE(24, 3);
     const h = 1 + b.readUIntLE(27, 3);
     check(w >= 680 && h >= 380, `pond.webp is ${w}x${h}, expected at least 680x380`);
+  } else if (b.toString('ascii', 12, 16) === 'VP8 ' && b.readUIntBE(23, 3) === 0x9d012a) {
+    // simple lossy format: the frame's width and height are 14-bit little-endian values after the start code
+    const w = b.readUInt16LE(26) & 0x3fff;
+    const h = b.readUInt16LE(28) & 0x3fff;
+    check(w >= 680 && h >= 380, `pond.webp is ${w}x${h}, expected at least 680x380`);
   } else {
-    check(false, 'pond.webp has no VP8X header to read its size from');
+    check(false, 'pond.webp has no VP8X or VP8 header to read its size from');
   }
 }
 
