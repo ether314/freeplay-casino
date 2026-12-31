@@ -251,6 +251,9 @@ function tone(t, dur, bus, o) {
 function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.2, a = 0.001, rev = 0, sweep = 0 } = {}) {
   const src = ctx.createBufferSource();
   src.buffer = noiseBuf;
+  // the buffer is one second of white noise: loop it, so a burst longer than the buffer (cheer's 1.5 s beds) keeps sounding
+  // to its own end instead of stopping where the buffer does; dur below stops the source
+  src.loop = true;
   const fl = ctx.createBiquadFilter();
   fl.type = type;
   fl.Q.value = q;
@@ -1825,7 +1828,9 @@ const SFX = {
     noise(t, 0.09, fxBus, { type: 'bandpass', freq: 1200, sweep: 5000, q: 0.9, gain: 0.22 });
   },
   // sfx('spin', len) takes an optional length in seconds (default 0.7) so a caller can end it before its next effect
-  spin(t, len = 0.7) {
+  spin(t, len0 = 0.7) {
+    // at most 1 s: a longer spin ran past the two-second effect limit with the looped noise (before the loop it stopped at the buffer's 1 s)
+    const len = Math.min(len0, 1);
     noise(t, len, fxBus, { type: 'bandpass', freq: 300, sweep: 2600, q: 1.1, gain: 0.2, a: 0.25, rev: 0.15 });
     tone(t, Math.min(0.6, len), fxBus, { type: 'sawtooth', f: 110, slide: 220, gain: 0.05, a: 0.2, d: 0.3, s: 0.2, r: 0.1, lp: 900 });
   },
@@ -2132,9 +2137,14 @@ function add(table, entries, what) {
     else table[name] = value;
   }
 }
+const packOfSong = new Map(); // a pack song's name -> every song name in its pack (its style, for the Next song button)
+const packStyles = []; // each pack's song names, in pack order: packStyles[0] is the lounge, the floor's house style
 for (const pack of SONG_PACKS) {
   const { songs = {}, screens = {}, modes = {} } = pack(kit);
   add(TRACKS, songs, 'song');
+  const names = Object.keys(songs);
+  for (const name of names) packOfSong.set(name, names);
+  packStyles.push(names);
   for (const name of Object.keys(songs)) addSecondTune(name, TRACKS[name]);
   for (const [id, name] of Object.entries(screens)) screenSongs.set(id, name);
   for (const [mode, names] of Object.entries(modes)) modeSongs.set(mode, [...(modeSongs.get(mode) ?? []), ...names]);
@@ -2240,6 +2250,15 @@ export const sfxWait = (name) => {
  * the second it is last heard at, and its peak.
  */
 export async function renderSfx(name, arg) {
+  return renderOffline((t) => SFX[name](t, arg));
+}
+
+/** Test hook: a bare noise burst of `dur` seconds through the same path as every effect, rendered like renderSfx. */
+export async function renderNoise(dur, opts, floor = 0.001) {
+  return renderOffline((t) => noise(t, dur, fxBus, opts), floor);
+}
+
+async function renderOffline(play, floor = 0.001) {
   if (!ensure()) return null;
   const live = ctx;
   const rate = live.sampleRate;
@@ -2251,7 +2270,7 @@ export async function renderSfx(name, arg) {
     out.gain.value = state.vol * 0.9 * FX_LEVEL;
     out.connect(off.destination);
     fxBus = makeChannel(out, FX_LEVEL, fxIr).input;
-    SFX[name](0.01, arg);
+    play(0.01);
   } finally {
     ctx = live;
     fxBus = bus;
@@ -2264,7 +2283,7 @@ export async function renderSfx(name, arg) {
     for (let i = 0; i < d.length; i++) {
       const a = Math.abs(d[i]);
       if (a > peak) peak = a;
-      if (a > 0.001 && i > last) last = i;
+      if (a > floor && i > last) last = i;
     }
   }
   return { seconds: +(last / rate).toFixed(3), peak: +peak.toFixed(4) };
@@ -2382,12 +2401,41 @@ if (typeof window !== 'undefined') {
 }
 /** The track that should play on the current screen (starts it right away if music is on). */
 let baseTrack = null; // the loop the screen asked for; a mode (setMode) plays over it
+let screenNow = null; // the screen's song now: baseTrack, or the song the Next song button moved to
 let modeNow = null;
 export function setTrack(name) {
   baseTrack = name;
+  screenNow = name;
   modeNow = null; // a new screen, or a game's own track change, ends any mode
   wanted = name;
   syncSong();
+}
+/**
+ * The Next song button: the screen's song becomes the next song of its style (the pack that holds the screen's own song, or the
+ * lounge pack for a screen with a built-in loop), after the one playing. Each press moves on; a new screen starts over (setTrack).
+ * The old song fades out and is silent before the new one starts (syncSong). It is off while a mode plays (a big win, a jackpot ...):
+ * the mode's song keeps the floor, and the song picked here plays again when the mode ends (setMode(null) returns to screenNow).
+ */
+const styleOf = () => packOfSong.get(baseTrack) ?? packStyles[0] ?? [];
+const nextChoice = () => {
+  const names = styleOf();
+  if (names.length < 2 || !wanted) return null;
+  const at = names.indexOf(wanted);
+  for (let k = 1; k <= names.length; k++) {
+    const name = names[(at + k) % names.length];
+    if (name !== wanted && TRACKS[name]) return name;
+  }
+  return null;
+};
+/** Whether the Next song button can move on now (music on, no other tab holds the song, and no mode such as a big win is playing). */
+export const canNext = () => !!nextChoice() && state.music && !elsewhere && !modeNow;
+export function nextSong() {
+  const name = canNext() ? nextChoice() : null;
+  if (!name) return null;
+  screenNow = name;
+  wanted = name;
+  syncSong();
+  return name;
 }
 /** The songs a mode can play: its own loop and the packs' songs for it. */
 export const songsFor = (mode) => [mode, ...(modeSongs.get(mode) ?? [])].filter((name) => TRACKS[name]);
@@ -2399,8 +2447,9 @@ export function setMode(name, track = name) {
   const next = name && TRACKS[track] ? name : null;
   if (next === modeNow) return;
   modeNow = next;
-  wanted = next ? track : baseTrack;
+  wanted = next ? track : screenNow;
   syncSong();
+  notify(); // the Next song button goes off (or back on) with the mode, not only once the new song has started after the fade
 }
 export const getMode = () => modeNow;
 /** Lower everything while a dialog (reality check, break, limit) is on screen. */
