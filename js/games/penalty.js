@@ -41,7 +41,7 @@ function keeperEl() {
   return h('div', { class: 'pen-keeper', 'aria-hidden': 'true' }, keeperSvg());
 }
 
-export function mount(root) {
+export function mount(root, ctx) {
   let busy = false;
   let goals = 0;
   let shots = 0;
@@ -88,7 +88,7 @@ export function mount(root) {
   }
 
   async function shoot(shot) {
-    if (busy || !alive) return;
+    if (busy || !alive || !ctx.ensureNoBreak()) return;
     busy = true;
     shots++;
     resetField();

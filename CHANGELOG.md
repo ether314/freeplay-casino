@@ -1,3 +1,7 @@
+## Games lane: a break closes the nine free-play arcade games (2026-12-31)
+
+- Bingo, Coin Pusher, Gem Breaker, Gem Stack, Gem Swap, Lucky Numbers, Marble Race, Pachinko and Penalty Shootout now show the break dialog at a play press instead of playing, and Bingo's auto caller stops at its next tick. A round already moving (a launched ball, a running race or draw) finishes. An empty purse does not stop them (`ONLY=breakarcade node tools/playtest/features.cjs`).
+
 ## UI lane: Roulette wheel and first number row clear the bet dock on tall phones (2026-12-31)
 
 - On phones 420 px wide and under that are 701 to 900 px tall, the Roulette wheel is 200 px (Roulette Boost was already 200 px), so at 390 by 844 the whole first number row sits above the sticky bet dock: the row is 588 to 636 against a dock top of 638, and it was under the dock at 746 before this change (UI-L530-1, `css/app.css`). `tools/playtest/roulette-phone-fold.cjs` enforces that row at 390 by 844 and fails when any part of it reaches the dock. The same rule applies to 340-px-wide phones in that band, and other phones in the band (375 by 812, for example) are not measured. Phones 601 to 700 px tall are unchanged.
