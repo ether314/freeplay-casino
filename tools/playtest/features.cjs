@@ -7619,11 +7619,11 @@ async function freeGamesOnBreak(t) {
   // Bingo's auto caller plays with no press: its next tick shows the lock, calls nothing and stops
   const auto = await freeGame(t, 'bingo', {});
   await press('Auto call').act(auto);
-  const called = () => auto.evaluate(() => `${document.querySelector('.bingo .gs-score').textContent} balls, ${document.querySelectorAll('.bg-chip').length} chips`);
-  const before = await auto.evaluate(async () => { const s = await import('/js/store.js'); s.startBreak(30); return `${document.querySelector('.bingo .gs-score').textContent} balls, ${document.querySelectorAll('.bg-chip').length} chips`; });
+  const called = () => `${document.querySelector('.bingo .gs-score').textContent} balls, ${document.querySelectorAll('.bg-chip').length} chips`;
+  const before = await auto.evaluate(`(async () => { const s = await import('/js/store.js'); s.startBreak(30); return (${called})(); })()`);
   await auto.waitForTimeout(2600);
-  const after = await called();
-  const stopped = (await auto.locator('button[aria-pressed="true"]').count()) === 0;
+  const after = await auto.evaluate(called);
+  const stopped = (await auto.locator('.bingo button[aria-pressed="true"]').count()) === 0;
   t.check('Bingo’s auto caller stops at the break', (await lockSaid(auto)) && after === before && stopped, `${before} then ${after}, stopped ${stopped}`);
   await auto.context().close();
 
