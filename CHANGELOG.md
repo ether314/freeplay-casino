@@ -1,3 +1,10 @@
+## Sound: each machine keeps its own tune (2026-12-31)
+
+- Eleven games that played a Gem Rush, Vault Rush or Gumdrop Falls tune now play a loop of their own: Dial Window, Track Pick, Press Your Win, Sealed Bid, Three Doors, Four Doors, Ladder, Pick a Box, Combo Lock, Vault Key and Frog Pond. Each Boost plays its base game's loop. Gem Rush, Gem Rush 3D and 3D HD, Pretty Girls, Vault Rush and Gumdrop Falls keep theirs.
+- `tools/playtest/routetracks.cjs` now fails when a route or the Arcade or Play money page plays a signature tune that is not in its decided list, with the reason written there.
+- Checked: `tools/playtest/routetracks.cjs` (no signature strays on any of the routes it sweeps; the check fails on the base commit), `GAMES=<the 22 routes above> SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (clean), and `tools/check-unique.mjs` with `tools/check-args.mjs`.
+- Not checked: a listening test, and the sweep's `noTrack` line, which changed between runs of the same commit (a timing read of the first track after a route opens; not touched here).
+
 ## Feel lane: noise bursts play to their own length (2026-12-31)
 
 - A noise burst longer than the 1 s noise buffer no longer stops where the buffer ends, at a length that changed on each play. The buffer now loops, so the 1.5 s crowd bed in cheer, the 1.4 s crash cymbal in the songs, and the long risers of the cosmos and suspense songs and of some effects sound to their full length. Each effect still stops at its two-second limit.
