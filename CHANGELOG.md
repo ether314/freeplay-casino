@@ -1,3 +1,8 @@
+## Art lane: the cast at the tables (2026-12-24)
+
+- On a wide screen, a dealer, host or mascot now stands in the margin beside each game, reacting when a token round is won or lost; free-play games leave them at rest. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
+- Not checked: a real screen or GPU, and Safari.
+
 ## Art lane: the arcade family's token on the Gem Stack blocks (2026-12-31)
 
 - Gem Stack draws the arcade family's own token in the middle of each block on the arcade route, at the block's height. The block's slab, its size, the physics and the timing are unchanged, and the slab alone stays until the token has loaded and on every other route (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).

@@ -1437,4 +1437,5 @@ Format: `date | lane | files | item unblocked | commit`
 
 
 - 2026-12-24, art lane (galileo) in `js/games/girls.js` (games lane): a winning cell takes its `-win` picture (`winPictures`, `winSrcset`, as `js/games/sins.js` does).
+- 2026-12-25, art lane: cross-lane change for the games lane: `land()` in `js/games/plinko.js` sends `'freeplay:round'` `{ stake, ret }` before `finishRound`, and `js/seats.js` reads it (casino-cast-tables).
 - 2026-12-25, for the feel and art lanes: `js/sound-modes.js` plays no level-up flourish for a level reached while a screen is left, and leaving drops one still waiting (`tools/playtest/levelup-leave.cjs`).
