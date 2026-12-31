@@ -1,6 +1,7 @@
 // The arcade family's playful pieces on the canvas games (js/families.js pieceUrl and familyPicture): on Plinko the pegs are the
 // rendered pellet and the ball the rendered token, on Coin Pusher the coins are the token, on Pachinko the pins are the pellet and
-// the balls the token, and on Gem Breaker the ball is the token (assets/family/arcade-token.webp, arcade-pellet.webp). Checks:
+// the balls the token, on Gem Breaker the ball is the token, and on Gem Stack the token sits on each block's slab (assets/family/
+// arcade-token.webp, arcade-pellet.webp). Checks:
 //   - static: both WebP files exist, js/families.js exports pieceUrl and familyPicture, and the four games import them;
 //   - browser, on each of the four routes at 320, 390 and 1280 px with reduced motion: the game draws the family's picture
 //     (a drawImage call with a loaded arcade-token or arcade-pellet image), and does not draw the picture it replaces
@@ -15,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
-const ROUTES = ['plinko', 'coinpusher', 'pachinko', 'gembreaker'];
+const ROUTES = ['plinko', 'coinpusher', 'pachinko', 'gembreaker', 'gemstack'];
 const WIDTHS = [320, 390, 1280];
 const TOKEN = 'assets/family/arcade-token.webp';
 const PELLET = 'assets/family/arcade-pellet.webp';
@@ -26,6 +27,7 @@ const EXPECT = {
   coinpusher: [TOKEN],
   pachinko: [PELLET, TOKEN],
   gembreaker: [TOKEN],
+  gemstack: [TOKEN],
 };
 
 const problems = [];
@@ -36,7 +38,7 @@ for (const f of [TOKEN, PELLET]) if (!fs.existsSync(path.join(ROOT, f))) fail(`$
 const fam = read('js/families.js');
 if (!/export function pieceUrl\b/.test(fam)) fail('js/families.js does not export pieceUrl');
 if (!/export function familyPicture\b/.test(fam)) fail('js/families.js does not export familyPicture');
-const gameFiles = { plinko: 'js/games/plinko.js', coinpusher: 'js/games/coinpusher.js', pachinko: 'js/games/pachinko.js', gembreaker: 'js/games/gembreaker.js' };
+const gameFiles = { plinko: 'js/games/plinko.js', coinpusher: 'js/games/coinpusher.js', pachinko: 'js/games/pachinko.js', gembreaker: 'js/games/gembreaker.js', gemstack: 'js/games/gemstack.js' };
 for (const [id, f] of Object.entries(gameFiles)) {
   if (!/from ['"]\.\.\/families\.js['"]/.test(read(f))) fail(`${f} (${id}) does not import the family pictures from ../families.js`);
 }
@@ -71,24 +73,36 @@ const RECORD = () => {
 
 // The pictures a route draws still (reduced motion, nothing in the air) and in motion (a round dropped with motion on: the balls
 // are in the air only then, since a reduced-motion round lands at once)
-const STILL = { plinko: [PELLET], coinpusher: [TOKEN], pachinko: [PELLET], gembreaker: [TOKEN] };
+const STILL = { plinko: [PELLET], coinpusher: [TOKEN], pachinko: [PELLET], gembreaker: [TOKEN], gemstack: [TOKEN] };
 const MOTION = { plinko: [TOKEN], pachinko: [TOKEN] };
 
+// Waits until every picture in list has been drawn since the last reset; a picture that does not draw in time throws, so the route
+// fails with a named picture instead of reading a canvas that has not drawn yet
+async function awaitDrawn(p, list, what) {
+  const ok = await p.waitForFunction((l) => l.every((w) => (window.__drawn || []).some((s) => s.endsWith(w))), list, { timeout: 10000 })
+    .then(() => true, () => false);
+  if (!ok) throw new Error(`${what}: the family picture(s) ${list.join(', ')} did not draw within 10 s`);
+  // two animation frames after the wait, so a stray draw in the same frame is recorded too
+  await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+}
+
 // A game draws its own picture until the family's has loaded (the fallback the item asks for), so the first visit only loads the
-// pictures: the route is left for the lobby and mounted again, and only the draws of that second mount are read
-async function readDrawn(p, base, route, wants, play) {
+// pictures: the route is left for the lobby and mounted again, and only the draws of that second mount are read. playWants, when
+// given, are the pictures that must be drawn in motion after a round is dropped
+async function readDrawn(p, base, route, wants, playWants) {
   await p.goto(`${base}reset-wallet`, { waitUntil: 'load' }).catch(() => {});
   await p.goto(`${base}#/${route}`, { waitUntil: 'load' });
-  await p.waitForFunction((list) => list.every((w) => (window.__drawn || []).some((s) => s.endsWith(w))), wants, { timeout: 5000 }).catch(() => {});
+  // warm-up: a timeout here is not a failure, the second mount below fails if the pictures still have not drawn
+  await p.waitForFunction((list) => list.every((w) => (window.__drawn || []).some((s) => s.endsWith(w))), wants, { timeout: 10000 }).catch(() => {});
   await p.evaluate(() => { location.hash = '#/'; });
   await p.waitForTimeout(300);
   await p.evaluate((id) => { window.__drawn = []; window.__cropped = []; location.hash = `#/${id}`; }, route);
-  await p.waitForTimeout(1500);
-  if (play) {
+  await awaitDrawn(p, wants, `${route} at ${p.viewportSize().width}px`);
+  if (playWants) {
     await p.mouse.move(160, 300).catch(() => {});
     await p.mouse.click(160, 300).catch(() => {});
     await p.locator('button.btn-primary.big:not([disabled])').first().click({ timeout: 1500 }).catch(() => {});
-    await p.waitForTimeout(1200);
+    await awaitDrawn(p, playWants, `${route} at ${p.viewportSize().width}px in motion`);
   }
   const { drawn, cropped } = await p.evaluate(() => ({ drawn: window.__drawn, cropped: window.__cropped }));
   for (const src of new Set(cropped)) fail(`${route} at ${p.viewportSize().width}px: ${src} is drawn cropped, not as a whole picture`);
@@ -108,12 +122,12 @@ server.listen(0, '127.0.0.1', async () => {
       await moving.setViewportSize({ width, height: 844 });
       for (const route of ROUTES) {
         try {
-          const drawnStill = await readDrawn(still, base, route, STILL[route], false);
+          const drawnStill = await readDrawn(still, base, route, STILL[route], null);
           if (!drawnStill.length) fail(`${route} at ${width}px: the canvas drew no loaded picture`);
           for (const want of STILL[route]) if (!drawnStill.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family picture ${want} is not drawn`);
           for (const bad of REPLACED) if (drawnStill.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn on the arcade route`);
           if (MOTION[route]) {
-            const drawnMoving = await readDrawn(moving, base, route, STILL[route], true);
+            const drawnMoving = await readDrawn(moving, base, route, STILL[route], MOTION[route]);
             for (const want of MOTION[route]) if (!drawnMoving.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family ball ${want} is not drawn in motion`);
             for (const bad of REPLACED) if (drawnMoving.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn in motion on the arcade route`);
           }
