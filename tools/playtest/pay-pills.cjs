@@ -1,12 +1,13 @@
 // Odds pill plaque check (casino lane, 2026-12-31), a few seconds: on the light page, the odds pills (.ck-pays > .ck-pay) under the card,
 // dice and reel stages wear the gold-edged prize plaque (css/paypillskin.css is linked and each pill has its ivory gradient and brass edge),
 // the ink is readable on the ivory face (WCAG AA, 4.5:1), and every pill fits inside its row with no clipped text, at 320, 390 and 1280 px.
-// Usage: node tools/playtest/pay-pills.cjs [screenshotDir]   (run from the repo root; needs Playwright with Chromium)
+// Usage: node tools/playtest/pay-pills.cjs [screenshotDir]   (needs Playwright with Chromium; serves the repo it sits in)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '../..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
-  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'pay-pills-'));
@@ -16,7 +17,7 @@ const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x
 const INK = [0x3b, 0x2a, 0x14];
 const FACES = [[0xff, 0xfd, 0xf4], [0xff, 0xf4, 0xd2]];
 const EDGE = 'rgb(185, 133, 26)'; // #b9851a, the brass edge
-const ROUTES = ['fivecard', 'reddog', 'triple', 'samecolor'];
+const ROUTES = ['fivecard', 'reddog', 'triple', 'samecolor', 'chuckaluck', 'diceduel', 'tworeel'];
 const WIDTHS = [320, 390, 1280];
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
