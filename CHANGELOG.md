@@ -1,3 +1,8 @@
+## Sound: bright arcade pop on the arcade games, Crash and Plinko (2026-12-31)
+
+- Ten new original synth and chiptune songs, made in code. The 18 free-play arcade games, Crash, Plinko and the Crash and Plinko Boosts each play one; a Boost plays its base game's song, and arcade games next to each other on the shelf play different ones.
+- Checked: `tools/playtest/arcade-songs.cjs` (which route plays what, each song audible, never two at once). Not checked: how they sound on a real speaker or phone.
+
 ## Sound: quiet toasts silence the level-up flourish (2026-12-31)
 
 - With quiet toasts on, a new level plays no level-up flourish either. The level card and its chime were already silent under quiet toasts; the flourish, which plays 2.6 s after the level, was not. Checked by `tools/playtest/levelup-check.cjs` (the quiet case asserts no flourish). Not checked: a real phone.

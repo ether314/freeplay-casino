@@ -260,7 +260,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 ## Music (nobody has listened to Coin Rush)
 
-- [ ] Coin Rush: the loop sounds bright and not tinny, and the lead line reads as a tune. It plays on Gem Stack and Coin Pusher.
+- [ ] Coin Rush: the loop sounds bright and not tinny, and the lead line reads as a tune. It plays on Bucket Pick, Dart Aim and their Boosts (`#/bucketpick`, `#/dartaim`).
       Checked only that it starts and shows its name in the Sound panel.
 
 ## Craps and the lobby (nobody has played them)
