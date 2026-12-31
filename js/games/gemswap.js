@@ -26,7 +26,7 @@ const writeBest = (n) => {
   }
 };
 
-export function mount(root) {
+export function mount(root, ctx) {
   let board = makeBoard(rand);
   let sel = null; // the selected cell, or null
   let busy = false;
@@ -72,7 +72,7 @@ export function mount(root) {
   }
 
   function tap(i) {
-    if (busy) return;
+    if (busy || !ctx.ensureNoBreak()) return;
     if (sel === null) {
       sel = i;
       sfx('click');
@@ -143,7 +143,7 @@ export function mount(root) {
   }
 
   function hint() {
-    if (busy) return;
+    if (busy || !ctx.ensureNoBreak()) return;
     const options = validSwaps(board);
     if (options.length === 0) return;
     const [a, c] = options[randInt(options.length)];
@@ -159,7 +159,7 @@ export function mount(root) {
   }
 
   function newBoard() {
-    if (busy) return;
+    if (busy || !ctx.ensureNoBreak()) return;
     board = makeBoard(rand);
     sel = null;
     score = 0;

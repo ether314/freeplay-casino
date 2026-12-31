@@ -42,11 +42,24 @@ else {
   if (!(outset >= band)) problems.push(`slim tray reaches into the box: outset ${outset} px, band ${band.toFixed(2)} px`);
 }
 
-const entry = read('js/card-skin.js').match(/\[\s*'([^']*)',\s*'css\/boardtrayskin\.css'\s*\]/);
-if (!entry) problems.push('js/card-skin.js: css/boardtrayskin.css is not loaded');
+// the flat stages (Domino Chain's row, Gap Fill's line) are not -board classes: the sheet frames them in its own rule, and the loader must name them too
+const FLAT = ['.dm-row', '.gf-line'];
+const flat = read('css/boardtrayskin.css').match(/^html body :is\(([^)]*)\) \{ border-image: url\('\.\.\/assets\/pieces\/board-tray\.webp'\) 40 \/ 20px \/ 4px round; \}/m);
+if (!flat) problems.push('css/boardtrayskin.css: the flat tray rule for the Domino Chain row and the Gap Fill line is missing');
+else {
+  const list = flat[1].split(',').map((s) => s.trim()).filter(Boolean).sort();
+  if (list.join(' ') !== [...FLAT].sort().join(' ')) problems.push(`flat tray list differs: ${list.join(' ') || '-'}`);
+}
+
+// every css/boardtrayskin.css loader entry counts, not only the first: the union must name the board list and the flat stages, exactly
+const loaderSelectors = [];
+for (const m of read('js/card-skin.js').matchAll(/\[\s*'([^']*)',\s*'css\/boardtrayskin\.css'\s*\]/g)) {
+  loaderSelectors.push(...m[1].split(',').map((s) => s.trim()).filter(Boolean));
+}
+if (!loaderSelectors.length) problems.push('js/card-skin.js: css/boardtrayskin.css is not loaded');
 else if (sceneList) {
-  const a = new Set(sceneList);
-  const b = new Set(entry[1].split(',').map((s) => s.trim()).filter(Boolean));
+  const a = new Set([...sceneList, ...FLAT]);
+  const b = new Set(loaderSelectors);
   const missing = [...a].filter((x) => !b.has(x));
   const extra = [...b].filter((x) => !a.has(x));
   if (missing.length || extra.length) problems.push(`js/card-skin.js list differs: missing ${missing.join(' ') || '-'}; extra ${extra.join(' ') || '-'}`);
