@@ -43,7 +43,8 @@ export function mountWheel(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const wheel = svg('svg', { viewBox: '0 0 200 200', class: 'rsw-svg', 'aria-hidden': 'true' });
   const cells = [];
   const labels = [];
-  // the face is a render (art lane, tools/assets/game-pieces.py) and the rim is the Money Wheel's; the drawn wedges stay on top as the lights. Without the face, they are the wheel
+  // the face is a render (art lane, tools/assets/game-pieces.py) and the rim is the wheel family's (tools/assets/family_wheels.py; the Money
+  // Wheel's if it does not load); the drawn wedges stay on top as the lights. Without the face, they are the wheel
   const face = svg('image', { href: 'assets/pieces/rsw-face.webp', x: '12', y: '12', width: '176', height: '176' });
   face.addEventListener('load', () => wheel.classList.add('has-art'));
   wheel.append(face);
@@ -54,7 +55,9 @@ export function mountWheel(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const t = svg('text', { x: tx.toFixed(1), y: (ty + 3).toFixed(1), class: 'rsw-lab', 'text-anchor': 'middle' });
     cells.push(c); labels.push(t); wheel.append(c, t);
   }
-  wheel.append(svg('circle', { cx: '100', cy: '100', r: '9', class: 'rsw-hub' }), svg('image', { class: 'rsw-rim', href: 'assets/wheel/rim.webp', x: '-5.3', y: '-5.3', width: '210.6', height: '210.6' }));
+  const rim = svg('image', { class: 'rsw-rim', href: 'assets/families/wheels/rim.webp', x: '-5.3', y: '-5.3', width: '210.6', height: '210.6' });
+  rim.addEventListener('error', () => rim.setAttribute('href', 'assets/wheel/rim.webp'), { once: true });
+  wheel.append(svg('circle', { cx: '100', cy: '100', r: '9', class: 'rsw-hub' }), rim);
   const paintLabels = () => labels.forEach((t, s) => { t.textContent = WHEEL[s] < 0 ? '↻' : (tables()[WHEEL[s]] === 0 ? '0' : fmtX(tables()[WHEEL[s]]).slice(1)); });
   paintLabels();
   const handEl = h('div', { class: 'rsw-hand', 'aria-hidden': 'true', text: 'Spin: –' });
