@@ -2,6 +2,8 @@
 // title is read after it starts. Routes on the shared lounge loop ("Velvet Table") are listed, so each can be given a family or a
 // recorded reason to stay on it. The Arcade hub and Play money pages are read too, and fail the sweep if they play one of the lobby's
 // songs. Reads only: no round is played. Serves the repo on a free port for the run only.
+// The signature tunes (Gem Rush, Vault Rush, Gumdrop Falls) belong to their own machines: a route that plays one is listed in
+// SIGNATURE_DECIDED with its reason, and any other route or page that plays one fails the sweep (casino-signature-songs-stay-with-their-games).
 // Usage: node tools/playtest/routetracks.cjs   (about 1 to 2 minutes; ROUTE_JOBS sets how many pages run at once, default 8)
 const http = require('http');
 const fs = require('fs');
@@ -19,6 +21,20 @@ const DECIDED_LOUNGE = {};
 // (Rolling Die and its Boost both sit in PUZZLE_ROUTES in js/audio-extra.js, so they share one quiet loop.)
 const BOOST_DECIDED = {
   slotsboost: 'base Slots picks a random Gem Rush tune (trackFor), so this Boost keeps Gem Rush',
+};
+// the titles of the signature tunes (js/audio.js): Gem Rush and its tunes, Vault Rush and its bonus, Gumdrop Falls and its free spins
+const SIGNATURE = new Set(['Gem Rush Anthem', 'Gem Rush HD Anthem', 'Crown Rush', 'Jackpot Swing', 'Star Scatter Stomp', 'Velvet Crown', 'Vault Heist', 'Hold and Win', 'Gumdrop Falls', 'Sugar Rush']);
+// the routes that may play a signature tune, each with its reason. Gem Rush draws one of its own tunes each time it opens (trackFor).
+const SIGNATURE_DECIDED = {
+  slots: 'Gem Rush draws one of its own tunes each time it opens',
+  slotsboost: "Gem Rush Boost: shares its base game's draw",
+  gem3d: 'Gem Rush 3D is its own machine',
+  girls: 'Pretty Girls is a Gem Rush skin on the same machine',
+  gemhd: 'Gem Rush 3D HD is its own machine',
+  vaultrush: 'Vault Rush is its own machine',
+  vaultboost: "Vault Rush Boost: shares its base game's loop",
+  gumdropfalls: 'Gumdrop Falls is its own machine',
+  gumdropfallsboost: "Gumdrop Falls Boost: shares its base game's loop",
 };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -98,8 +114,12 @@ server.listen(0, '127.0.0.1', async () => {
       .filter((id) => id.endsWith('boost') && report.routes[id.slice(0, -5)] !== undefined && !(id in BOOST_DECIDED))
       .filter((id) => report.routes[id] !== report.routes[id.slice(0, -5)])
       .map((id) => `${id} (${report.routes[id]}) != ${id.slice(0, -5)} (${report.routes[id.slice(0, -5)]})`);
+    // a signature tune belongs to its own machine: any other route, or the Arcade hub or Play money page, that plays one is a stray
+    report.signature = Object.keys(report.routes).filter((id) => SIGNATURE.has(report.routes[id])).sort();
+    report.signatureStrays = report.signature.filter((id) => !(id in SIGNATURE_DECIDED));
+    report.pagesOnSignature = Object.keys(report.pages).filter((id) => SIGNATURE.has(report.pages[id]));
     report.total = ids.length;
-    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0 && report.pagesOnLobby.length === 0;
+    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0 && report.pagesOnLobby.length === 0 && report.signatureStrays.length === 0 && report.pagesOnSignature.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {
