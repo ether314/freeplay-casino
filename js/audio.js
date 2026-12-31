@@ -2132,9 +2132,14 @@ function add(table, entries, what) {
     else table[name] = value;
   }
 }
+const packOfSong = new Map(); // a pack song's name -> every song name in its pack (its style, for the Next song button)
+const packStyles = []; // each pack's song names, in pack order: packStyles[0] is the lounge, the floor's house style
 for (const pack of SONG_PACKS) {
   const { songs = {}, screens = {}, modes = {} } = pack(kit);
   add(TRACKS, songs, 'song');
+  const names = Object.keys(songs);
+  for (const name of names) packOfSong.set(name, names);
+  packStyles.push(names);
   for (const name of Object.keys(songs)) addSecondTune(name, TRACKS[name]);
   for (const [id, name] of Object.entries(screens)) screenSongs.set(id, name);
   for (const [mode, names] of Object.entries(modes)) modeSongs.set(mode, [...(modeSongs.get(mode) ?? []), ...names]);
@@ -2382,12 +2387,41 @@ if (typeof window !== 'undefined') {
 }
 /** The track that should play on the current screen (starts it right away if music is on). */
 let baseTrack = null; // the loop the screen asked for; a mode (setMode) plays over it
+let screenNow = null; // the screen's song now: baseTrack, or the song the Next song button moved to
 let modeNow = null;
 export function setTrack(name) {
   baseTrack = name;
+  screenNow = name;
   modeNow = null; // a new screen, or a game's own track change, ends any mode
   wanted = name;
   syncSong();
+}
+/**
+ * The Next song button: the screen's song becomes the next song of its style (the pack that holds the screen's own song, or the
+ * lounge pack for a screen with a built-in loop), after the one playing. Each press moves on; a new screen starts over (setTrack).
+ * The old song fades out and is silent before the new one starts (syncSong). It ends a mode, as a game's own setTrack does.
+ */
+const styleOf = () => packOfSong.get(baseTrack) ?? packStyles[0] ?? [];
+const nextChoice = () => {
+  const names = styleOf();
+  if (names.length < 2 || !wanted) return null;
+  const at = names.indexOf(wanted);
+  for (let k = 1; k <= names.length; k++) {
+    const name = names[(at + k) % names.length];
+    if (name !== wanted && TRACKS[name]) return name;
+  }
+  return null;
+};
+/** Whether the Next song button can move on now (music on, and no other tab holds the song). */
+export const canNext = () => !!nextChoice() && state.music && !elsewhere;
+export function nextSong() {
+  const name = canNext() ? nextChoice() : null;
+  if (!name) return null;
+  modeNow = null;
+  screenNow = name;
+  wanted = name;
+  syncSong();
+  return name;
 }
 /** The songs a mode can play: its own loop and the packs' songs for it. */
 export const songsFor = (mode) => [mode, ...(modeSongs.get(mode) ?? [])].filter((name) => TRACKS[name]);
@@ -2399,7 +2433,7 @@ export function setMode(name, track = name) {
   const next = name && TRACKS[track] ? name : null;
   if (next === modeNow) return;
   modeNow = next;
-  wanted = next ? track : baseTrack;
+  wanted = next ? track : screenNow;
   syncSong();
 }
 export const getMode = () => modeNow;
