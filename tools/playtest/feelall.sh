@@ -102,4 +102,5 @@ run levelchime node tools/playtest/levelchime.cjs
 run idlequiet  node tools/playtest/idlequiet.cjs
 run reducedsparks node tools/playtest/reducedsparks.cjs
 run forcewin    node tools/playtest/forcewin.cjs
+run plinkomulti node tools/playtest/plinko-multiball.cjs
 exit $fail

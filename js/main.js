@@ -559,6 +559,7 @@ TRACK_FOR.mines = 'minefield';
 TRACK_FOR.scratch = 'scratchfun';
 TRACK_FOR.scratchboost = 'scratchfun';
 TRACK_FOR.wheel = 'wheelspin';
+// Roulette, Baccarat and their Boosts play the pieces in js/songs/orchestra.js (`screens`), which win over these entries
 TRACK_FOR.roulette = 'redblack';
 TRACK_FOR.dragontiger = 'banker';
 TRACK_FOR.dragontigerboost = 'banker';

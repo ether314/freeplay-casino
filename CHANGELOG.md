@@ -1,3 +1,8 @@
+## Feel lane: a Plinko win moment is judged by its own ball (2026-12-31)
+
+- With several Plinko balls in the air, each landing now gets its own win moment: the family tier, the big-win banner and the five-times coin cue use that ball's stake and return, not the session's totals (which held the stakes still falling). A ball at five times its stake gets the coin cue even while another ball is in the air.
+- Checked by `tools/playtest/plinko-multiball.cjs` (three balls, the second lands at five times its stake while the third falls). Not checked: a real screen, sound on a device.
+
 ## UI lane: the numbers boards get a lilac lacquer frame (2026-12-31)
 
 - The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
