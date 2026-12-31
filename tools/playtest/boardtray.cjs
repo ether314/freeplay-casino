@@ -3,6 +3,8 @@
 // padding, that nothing in the board lands on it (offsets, negative margins, scale and rotation included), that it matches the board's rounded corners
 // and is not cut off by a parent or the page edge. The four rim boards (SLIM) take a slimmer tray that must stand outside their box; a piece may reach
 // only as far as the gap between the box and the tray band. Weighing Scale takes the slim tray too, and its beam must stay inside the box at the widest swing the game sends (14 degrees; css/scaleskin.css scales it to 6).
+// Balance Beam's box does not clip, so its beam, post, pans and six chips must stay inside the box with the beam at 15 degrees either way (the game
+// sends up to 14, and the swing's easing overshoots by less than 1).
 // Tightrope's rope is drawn by a pseudo-element, so its two ends are measured on their own.
 // Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
@@ -41,6 +43,26 @@ function beamSwing() {
     const r = beam.getBoundingClientRect();
     const gap = Math.min(r.top - b.top, b.bottom - r.bottom, r.left - b.left, b.right - r.right);
     if (gap < 0) out.push('beam swings ' + (-gap).toFixed(1) + ' px past the board at ' + deg);
+  }
+  beam.style.cssText = prior;
+  return out;
+}
+
+// Balance Beam's pieces at a swing just past the widest the game sends: none may leave the board box, which no longer clips them
+function balanceSwing() {
+  const board = document.querySelector('.bb-board'), beam = board && board.querySelector('.bb-beam');
+  if (!beam || !board.getClientRects().length) return [];
+  if (board.querySelectorAll('.bb-chip').length !== 6) return ['the six chips never landed on the pans'];
+  const prior = beam.style.cssText, out = [];
+  beam.style.transition = 'none';
+  const b = board.getBoundingClientRect();
+  for (const deg of ['15deg', '-15deg']) {
+    beam.style.setProperty('--tilt', deg);
+    for (const k of board.querySelectorAll('.bb-beam, .bb-post, .bb-pan, .bb-chip')) {
+      const r = k.getBoundingClientRect();
+      const gap = Math.min(r.top - b.top, b.bottom - r.bottom, r.left - b.left, b.right - r.right);
+      if (gap < -0.1) out.push(`${k.classList[0]} swings ${(-gap).toFixed(1)} px past the board at ${deg}`);
+    }
   }
   beam.style.cssText = prior;
   return out;
@@ -150,6 +172,7 @@ server.listen(0, '127.0.0.1', async () => {
           await page.waitForTimeout(250);
           const got = await page.evaluate(measure, [sel, ROOM, LANDS, SLIM, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
           for (const p of await page.evaluate(beamSwing).catch(() => [])) fails.push(`${id} ${width}x${height} .wsc-beam: ${p}`);
+          for (const p of await page.evaluate(balanceSwing).catch((e) => [e.message.split('\n')[0]])) fails.push(`${id} ${width}x${height} .bb-board: ${p}`);
           for (const p of await page.evaluate(ropeReach).catch((e) => [e.message.split('\n')[0]])) fails.push(`${id} ${width}x${height} .trp-rope: ${p}`);
           for (const b of got) {
             boards++;
