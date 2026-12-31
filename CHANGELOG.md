@@ -1,3 +1,8 @@
+## Feel lane: long big-win titles fit the banner (2026-12-31)
+
+- A long big-win title ("STRAIGHT ALONG THE EDGE") now takes at most two lines, and the amount stays on the ribbon at 320, 390 and 1280 px, on the table, bracket and slot banners. The title shrinks only when it needs to (`js/fx.js`, `fitBigTitle`; the shrunk title gets `bw-long` in `css/fx-families.css`).
+- Checked: `tools/playtest/bigwin-long-title.cjs` (three routes at three widths: at most two lines, no overflow, amount on the ribbon). Not checked: how the shrunk title reads on a real phone.
+
 ## Feel lane: noise bursts play to their own length (2026-12-31)
 
 - A noise burst longer than the 1 s noise buffer no longer stops where the buffer ends, at a length that changed on each play. The buffer now loops, so the 1.5 s crowd bed in cheer, the 1.4 s crash cymbal in the songs, and the long risers of the cosmos and suspense songs and of some effects sound to their full length. Each effect still stops at its two-second limit.
