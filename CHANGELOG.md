@@ -1,3 +1,8 @@
+## Feel lane: a Plinko win moment is judged by its own ball (2026-12-31)
+
+- With several Plinko balls in the air, each landing now gets its own win moment: the family tier, the big-win banner and the five-times coin cue use that ball's stake and return, not the session's totals (which held the stakes still falling). A ball at five times its stake gets the coin cue even while another ball is in the air.
+- Checked by `tools/playtest/plinko-multiball.cjs` (three balls, the second lands at five times its stake while the third falls). Not checked: a real screen, sound on a device.
+
 ## Features lane: a Back gesture no longer skips the reality check (2026-12-31)
 
 - A Back gesture or another route change still closes the reality check, but no longer counts as an answer: the check opens again within about a second on the next screen (during a live Crash round, when that round ends), until one of its three buttons is chosen. The next interval now counts from that choice, not from when the dialog opened (`tools/playtest/reality-rounds.cjs dice`).

@@ -436,6 +436,12 @@ export function spinning(el, on) {
 // a payout made just after the round is finished, lands first. A game that glowed itself is then left alone.
 let seen = getSession();
 let glowQueued = false;
+// a game with several rounds in flight (Plinko's balls) sends 'freeplay:round' with the closing round's own { stake, ret } before
+// it closes it: the session's totals also hold the stakes still in the air, so they cannot judge one ball (as js/seats.js reads it)
+let sent = null;
+addEventListener('freeplay:round', ({ detail }) => {
+  sent = { stake: (sent?.stake ?? 0) + detail.stake, ret: (sent?.ret ?? 0) + detail.ret };
+});
 subscribe(() => {
   if (!winArt && getSession().wagered > seen.wagered) loadWinArt(); // a first stake is down: have the win art ready before the round ends
   if (glowQueued || getSession().rounds === seen.rounds) return;
@@ -443,9 +449,11 @@ subscribe(() => {
   setTimeout(() => {
     glowQueued = false;
     const now = getSession();
+    const own = sent; // the figures a game sent for the rounds closing now (see above)
+    sent = null;
     if (now.rounds === seen.rounds) return; // settled by leaving its screen: nothing to celebrate on the next one
-    const stake = now.wagered - seen.wagered;
-    const ret = now.won - seen.won;
+    const stake = own ? own.stake : now.wagered - seen.wagered;
+    const ret = own ? own.ret : now.won - seen.won;
     seen = now;
     if (performance.now() - lastGlowAt > 300) glow(document.getElementById('main'), ret, stake);
     // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
@@ -477,6 +485,7 @@ addEventListener('hashchange', () => {
   // the screen being left may pay its round as it unmounts, after this listener; that is not a result to glow on the next screen
   setTimeout(() => {
     seen = getSession();
+    sent = null;
   }, 0);
 });
 
