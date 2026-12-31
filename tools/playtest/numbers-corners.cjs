@@ -119,7 +119,7 @@ server.listen(0, '127.0.0.1', async () => {
             if (b.boardPosition !== 'relative') b.problems.push(`board position ${b.boardPosition}`);
             if (!b.frame) b.problems.push('no lilac frame: the ornament has no frame-numbers border image');
             if (b.frame && b.frameWidth !== '18px') b.problems.push(`frame border ${b.frameWidth}, want 18px`);
-            if (b.frame && b.origin !== 'border-box') b.problems.push(`ornament background origin ${b.origin}, want border-box (the rosettes would move in by the frame's border)`);
+            if (b.frame && !b.origin.split(',').every((v) => v.trim() === 'border-box')) b.problems.push(`ornament background origin ${b.origin}, want border-box (the rosettes would move in by the frame's border)`);
             if (b.layer !== '-1' || b.isolation !== 'isolate') b.problems.push(`ornament can cover pieces: z-index ${b.layer}, board isolation ${b.isolation}`);
             if (!b.hitsSame) b.problems.push('a corner point hits another element with the sheet on than off');
             if (b.moved) b.problems.push(`${b.moved} boxes moved with the sheet on`);
