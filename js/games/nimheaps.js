@@ -103,7 +103,7 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     paint();
     message.className = 'dice-message';
     message.textContent = 'Drawing heaps…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     ['heaps', 'move', 'after'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Nim-sum: –';
     const heaps = Array.from({ length: HEAPS }, () => 1 + randInt(MAX_STICKS));
@@ -191,6 +191,9 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
   const hintEl = h('p', { class: 'hint', text: hintText() });
   draw([0, 0, 0]);
   paint();
+  // before the first deal: three sample heaps, dimmed (not drawn yet)
+  draw([3, 5, 2]);
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game nimheaps' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
