@@ -221,7 +221,7 @@ run(async ({ browser, base, check }) => {
   const packs = await a.evaluate(async () => {
     const A = await import('/js/audio.js');
     const [songPacks, sfxPacks] = [await import('/js/songs/index.js'), await import('/js/sfx/index.js')];
-    return { songs: songPacks.SONG_PACKS.length, sfx: sfxPacks.SFX_PACKS.length, route: A.trackFor('andarbahar', 'lounge'), velvet: A.TRACK_DEFS.velvet?.title };
+    return { songs: songPacks.SONG_PACKS.length, sfx: sfxPacks.SFX_PACKS.length, route: A.trackFor('yacht', 'lounge'), velvet: A.TRACK_DEFS.velvet?.title };
   });
   check(packs.songs === 4 && packs.sfx === 4 && packs.route === 'velvet' && packs.velvet === 'Velvet Corner', `the packs are installed and give their screens their songs (${JSON.stringify(packs)})`);
 

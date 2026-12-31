@@ -6,6 +6,13 @@
 - Checked: `tools/playtest/noise-length.cjs` (12 renders of a 1.5 s noise, each still sounding at 1.3 s), `tools/playtest/sfx-length.cjs`, and `tools/playtest/tracks.cjs --all`.
 - Not checked: a real device or a listening test.
 
+## Sound: the Sound setting holds across tabs, and the first tap starts it on a phone (2026-12-31)
+
+- A Sound setting changed in one open tab now reaches the others at once, without a reload: music and effects on or off, and the volume. The tab that holds the song stops it when another tab turns music off, and the panel and the top-bar button follow.
+- On a phone the first tap starts the sound even when the browser refuses the first start: the unlock keeps listening through the rest of that tap and tries again on each tap until the audio runs, then it stops listening.
+- A dialog that is open before the first press keeps the music ducked when the audio is made, instead of playing at full level until the next dialog.
+- Checked by `tools/playtest/touch-unlock.cjs` (a refused first start on a touch screen), `tools/playtest/sound-sync.cjs` (two tabs of one browser) and the new case in `tools/playtest/duckdialog.cjs`. Not checked: a real phone, or iOS Safari's gesture rules.
+
 ## Feel lane: a Plinko win moment is judged by its own ball (2026-12-31)
 
 - With several Plinko balls in the air, each landing now gets its own win moment: the family tier, the big-win banner and the five-times coin cue use that ball's stake and return, not the session's totals (which held the stakes still falling). A ball at five times its stake gets the coin cue even while another ball is in the air.
@@ -20,6 +27,17 @@
 
 - The odds pills under the card, dice and reel stages (the .ck-pays rows) now wear an ivory face with a brass edge on the light page, in the same family as the paytable's prize card. Sizes, spacing and the grid rules are unchanged, and a table's dark art keeps its own look. Checked: node tools/playtest/pay-pills.cjs at 320, 390 and 1280 px on seven routes (#/fivecard, #/reddog, #/triple, #/samecolor, #/chuckaluck, #/diceduel and #/tworeel): sheet linked, brass-edged face, ink at WCAG AA on the ivory face, no pill clipped. The other .ck-pays rows are styled the same way but not checked.
 - Not checked: a real phone or GPU, and Safari.
+
+## Sound: lobby and progress press cues, one level-up cue (2026-12-31)
+
+- The lobby's Add button on the daily claim card plays one coin when it adds tokens, as the purse's top-up already did.
+- Each press of the lobby banner's previous, next and pause controls, a shelf's back, forward and See all, and the search clear
+  button plays one click; hovering plays none. Arcade cards already clicked.
+- A level-up has one cue, the level-up flourish, and the level-up card no longer rings its own chime. Trade-off: the flourish
+  sounds 2.6 s after the level, so the card is silent at first. A route change within those 2.6 s cancels it, and a level reached
+  by leaving a round (its payout lands on exit) gets no level cue. Accepted for now; the flourish is in js/sound-modes.js, which
+  this change does not edit.
+- Known gap, not fixed: the level-up flourish still plays under quiet toasts (js/sound-modes.js does not check that setting).
 
 ## Sound: one song and one effect at a time (2026-12-31)
 
