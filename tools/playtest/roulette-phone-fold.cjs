@@ -38,6 +38,9 @@ const MEASURE = `(() => {
     dockPos: dockStyle.position,
     wheelBottom: wheel && vis(wheel) ? Math.round(wheel.getBoundingClientRect().bottom) : null,
     rowBottom: Math.round(Math.max(...firstRow.map((r) => r.bottom))),
+    rowTop: Math.round(top),
+    wheelTop: wheel && vis(wheel) ? Math.round(wheel.getBoundingClientRect().top) : null,
+    gridBottom: Math.round(Math.max(...spots.map((r) => r.bottom))),
   };
 })()`;
 
@@ -58,7 +61,7 @@ const MEASURE = `(() => {
       const rowBad = m.rowBottom > m.dockTop;
       const tag = wheelBad || rowBad ? 'COVER' : 'ok   ';
       if (wheelBad || rowBad) bad++;
-      console.log(`${tag} ${id.padEnd(16)} ${w}x${h}  dock top ${m.dockTop}  wheel bottom ${m.wheelBottom}  first row bottom ${m.rowBottom}`);
+      console.log(`${tag} ${id.padEnd(16)} ${w}x${h}  dock top ${m.dockTop}  wheel bottom ${m.wheelBottom}  first row ${m.rowTop}-${m.rowBottom}  wheel top ${m.wheelTop}  board bottom ${m.gridBottom}`);
     }
     await pg.close();
   }
