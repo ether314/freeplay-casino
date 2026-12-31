@@ -1,3 +1,7 @@
+## UI lane: the Sound panel's text reads on its dark panel (2026-12-31)
+
+- The Sound panel's labels (Music, Sound effects, Volume), its Now playing line and its note are light on the panel's dark background, whatever the page theme. They were almost invisible dark ink before. Checked by `tools/playtest/sound-panel-contrast.cjs`: every text node in the open panel reaches 4.5:1 at 390 and 1280 px on the lobby, roulette and blackjack.
+
 ## Art lane: mini-game start cards show the game's cover and a gold title (2026-12-31)
 
 - The start and result cards of the catch, echo, memory, lockpick, strike, whack and reaction games show the game's rendered cover above the title, and the title is set in the display face with a gold finish. The dig and stack cards are unchanged.
