@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { REDS, colorOf, multipleFor, BASE_TOTALS } from './roulette-math.js';
 import { owedRound } from './owed.js';
+import { isQuietWin, quietLine } from './playmode.js';
 
 const ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
 const CHIPS = [100, 500, 1000, 5000];
@@ -260,13 +261,14 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     spots.get('n:' + n).btn.classList.add('hit');
     owed.pay();
     resultGlow(root, ret, stake);
-    sfx(ret > 0 ? 'win' : 'lose');
+    // a return no more than the bet is quiet (README: no win sound), as the Wheel and Keno play it
+    sfx(ret === 0 ? 'lose' : isQuietWin(ret, stake) ? 'click' : 'win');
     resultEl.textContent = String(n);
     resultEl.className = 'rl-result ' + colorOf(n);
     resultEl.removeAttribute('aria-busy');
     addHistory(n);
     const profit = ret - stake;
-    msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : profit > 0 ? `${n} ${colorOf(n)}. You win ${fmt(profit)}.` : `${n} ${colorOf(n)}. You get ${fmt(ret)} back.`;
+    msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : isQuietWin(ret, stake) ? `${n} ${colorOf(n)}. ${quietLine(ret, stake)}.` : `${n} ${colorOf(n)}. You win ${fmt(profit)}.`;
     if (ret >= stake * 10) {
       coinShower(120);
       winBanner('BIG WIN', profit);
