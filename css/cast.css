@@ -1,0 +1,38 @@
+/* The host beside a table (js/seats.js). Light white and gold like the page around it; it hangs on <body> in the margin,
+   so no rule here may move a game's own parts. It takes no pointer: whatever is under it still works. It paints under
+   #app (z-index 1), so that the sticky header passes over it as the page scrolls. */
+.cast-seat { position: absolute; top: 0; left: 0; z-index: 0; margin: 0; pointer-events: none; user-select: none; text-align: center; }
+.cast-seat-window {
+  position: relative;
+  aspect-ratio: 232 / 254;
+  overflow: hidden;
+  border: 3px solid #f0b72a;
+  border-radius: 999px 999px 22px 22px;
+  background:
+    radial-gradient(circle at 50% 34%, #ffffff 0 30%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #fff8e2 0%, #ffedb8 70%, #ffd86b 100%);
+  box-shadow: inset 0 0 0 3px #fffdf7, var(--card-shadow);
+}
+.cast-seat-window img { position: absolute; width: 137.931%; max-width: none; left: -18.966%; top: -20.472%; }
+.cast-seat figcaption {
+  position: relative;
+  margin: -12px 8px 0;
+  padding: 4px 4px 6px;
+  border: 1.5px solid var(--card-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  color: var(--ink);
+  line-height: 1.2;
+}
+.cast-seat figcaption b { display: block; font: 400 1.05rem/1.2 var(--fun); }
+.cast-seat figcaption span { display: block; font: 700 0.72rem/1.3 var(--ui); color: var(--ink2); }
+.cast-seat[data-pose='win'] .cast-seat-window { border-color: var(--mint); }
+.cast-seat[data-pose='lose'] .cast-seat-window { border-color: #b9a8e8; }
+@media (prefers-reduced-motion: no-preference) {
+  .cast-seat[data-pose='win'] img { animation: cast-cheer 0.6s ease-out; }
+  .cast-seat[data-pose='lose'] img { animation: cast-sigh 0.6s ease-out; }
+}
+@keyframes cast-cheer { 40% { transform: translateY(-7%) scale(1.04); } }
+@keyframes cast-sigh { 40% { transform: translateY(4%); } }
+@media print { .cast-seat { display: none; } }

@@ -2,6 +2,15 @@
 
 - Roll and Flip, Repeat Roll, Six Again, Sum to Ten and Two From the Bag play the dice-cup sound once for each throw (each die in Repeat Roll, Six Again and Sum to Ten, the draw in Two From the Bag), instead of a tick on each step of the count. Let It Ride drops the tick before each card reveal and keeps its flip. The dice-cup sound is silent under reduced motion and Turbo, as the single-die Dice game is (`tools/playtest/game-event-sounds.cjs`); the flips still play as before. `tools/check-roll-flip-tick.baseline.json` is now empty.
 
+## Art lane: the cast at the tables (2026-12-24)
+
+- On a wide screen, a dealer, host or mascot now stands in the margin beside each game, reacting when a token round is won or lost; free-play games leave them at rest. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
+- Not checked: a real screen or GPU, and Safari.
+
+## Art lane: the arcade family's token on the Gem Stack blocks (2026-12-31)
+
+- Gem Stack draws the arcade family's own token in the middle of each block on the arcade route, at the block's height. The block's slab, its size, the physics and the timing are unchanged, and the slab alone stays until the token has loaded and on every other route (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
+
 ## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
 
 - Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
@@ -112,6 +121,11 @@
 ## Art lane: rendered lobby covers for thirty tiles (2026-12-24)
 
 - Yacht, Shut the Box, Fan-Tan, Andar Bahar and the dice, coin, number, graph and machine puzzle tiles now show large rendered pieces on a felt in place of a small picture of each game's panel.
+
+## Art lane: a lilac win moment for the numbers games (2026-12-25)
+
+- After a stake on a numbers game, the big-win banner's rays are lilac unless the banner has a color of its own, and a winning result on a numbers screen has a lilac rim. The pulsing glow stays gold.
+- Not checked: a real phone.
 
 ## Games lane: Space deals in Blackjack (2026-12-24)
 

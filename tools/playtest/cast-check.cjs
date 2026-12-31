@@ -5,7 +5,8 @@
 //   - the people differ: at least five skin tones, two presentations, three body types, and an age span of twenty years or more
 //   - every id appears in tools/assets/cast.py, and every picture under assets/cast/ (320 and 160 px, each pose) is a real WebP
 //   - castImage() returns the picture path and refuses an unknown pose or size
-//   - nothing places the cast yet: only js/cast.js itself imports it, and index.html does not mention it (casino-cast-tables does that)
+//   - only js/seats.js (the seats beside the tables) imports it, and index.html does not name it or a picture (cast-seats.cjs checks
+//     the seats themselves)
 // Usage: node tools/playtest/cast-check.cjs
 // Exits 1 on any problem.
 const fs = require('fs');
@@ -86,7 +87,7 @@ const fail = (msg) => problems.push(msg);
     if (!threw) fail(`castImage accepted pose ${pose} size ${size}`);
   }
 
-  // Nothing places the cast yet.
+  // The seats beside the tables are the one place the cast is used.
   const jsDir = path.join(ROOT, 'js');
   const importers = [];
   const walk = (dir) => {
@@ -99,7 +100,7 @@ const fail = (msg) => problems.push(msg);
     }
   };
   walk(jsDir);
-  if (importers.length) fail(`js/cast.js is imported by ${importers.join(', ')} (placing the cast is casino-cast-tables)`);
+  if (importers.join() !== path.join('js', 'seats.js')) fail(`js/cast.js is imported by ${importers.join(', ') || 'nothing'} (expected js/seats.js alone)`);
   if (/\bcast\.js\b|assets\/cast\//.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'))) fail('index.html refers to the cast');
 
   if (problems.length) {
