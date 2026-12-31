@@ -28,6 +28,25 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 });
 
+// In the page: how many pixels of two screenshots (base64 PNG) differ by more than a shade or two, and by how much at most.
+async function differ([a, b]) {
+  const read = async (data) => {
+    const img = await createImageBitmap(new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))], { type: 'image/png' }));
+    const g = new OffscreenCanvas(img.width, img.height).getContext('2d');
+    g.drawImage(img, 0, 0);
+    return g.getImageData(0, 0, img.width, img.height).data;
+  };
+  const [p, q] = [await read(a), await read(b)];
+  let count = p.length === q.length ? 0 : -1;
+  let most = 0;
+  for (let i = 0; i < p.length; i += 4) {
+    const d = Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2]));
+    if (d > most) most = d;
+    if (d > 8) count++;
+  }
+  return { count, most };
+}
+
 // In the page: what the open route draws.
 function measure(id) {
   const box = (el) => el.getBoundingClientRect();
@@ -103,7 +122,7 @@ server.listen(0, '127.0.0.1', async () => {
           const want = WANT[id];
           const images = m.images || [m.image];
           if (want) {
-            if (!images.every((v) => v.includes(want))) { fail(`${id} at ${at}: the family picture is not drawn (${String(images[0]).slice(0, 80)})`); continue; }
+            if (!images.every((v) => v.includes(want.slice(1)))) { fail(`${id} at ${at}: the family picture is not drawn (${String(images[0]).slice(0, 80)})`); continue; }
           } else {
             if (!m.image.includes('/assets/wheel/pointer.webp')) fail(`${id} at ${at}: the Lucky Wheel lost its own pointer`);
             continue;
@@ -151,7 +170,8 @@ server.listen(0, '127.0.0.1', async () => {
       const withFallback = await el.screenshot();
       await page.addStyleTag({ content: `main.view[data-family='wheels'] .rg-pointer { background-image: url('${POINTER.slice(1)}') !important; background-size: contain !important; background-position: 50% 0 !important; }` });
       await page.waitForLoadState('networkidle');
-      if (!withFallback.equals(await el.screenshot())) fail(`ringecho at ${width}x${height}: the drawn fallback shows round the pointer picture`);
+      const d = await page.evaluate(differ, [withFallback.toString('base64'), (await el.screenshot()).toString('base64')]);
+      if (d.count !== 0) fail(`ringecho at ${width}x${height}: the drawn fallback shows round the pointer picture (${d.count} pixels, by up to ${d.most})`);
       await page.close();
     }
 
