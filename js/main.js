@@ -1316,7 +1316,8 @@ function route(moveFocus = false) {
   document.title = game ? `${game.name} · Freeplay` : pageName ? `${pageName} · Freeplay` : 'Freeplay';
   current = (game ? game.mod : page || lobby).mount(view, ctx);
   store.setCurrentGame(game ? game.id : null);
-  setTrack(trackFor(game ? game.id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));
+  // a page goes by its own route id, so a song pack can give it a song (js/songs/lounge.js gives one to Arcade and Play money)
+  setTrack(trackFor(game ? game.id : page ? id : '', TRACK_FOR[game ? game.id : page ? (page === arcadePage || page === lobby.playMoney ? 'lobby' : 'progress') : 'lobby']));
   window.scrollTo(0, 0);
   // a change of screen leaves no focused control: focus moves to the new screen's heading, or to the screen (section 110)
   // on the first load focus stays where it is, so the first Tab reaches the skip link (section UI-V4-3); a route change moves it

@@ -287,10 +287,10 @@ function written(kit) {
   };
 }
 
-// Where they play. '' is the lobby, which takes its four in turn, one each time it opens. The rest are table games, each with a
-// pick of its own that its Boost shares.
+// Where they play. '' is the lobby, which takes its four in turn, one each time it opens. The Arcade hub and Play money have songs
+// the lobby never plays. The rest are table games, each with a pick of its own that its Boost shares.
 const TABLES = { andarbahar: 'lemongrove', fantan: 'promenade', shutbox: 'citrus', yacht: 'velvet', reddog: 'cabana', letitride: 'sundeck', threecard: 'strawhat' };
-const screens = { '': ['lobby', 'harbor', 'goldenhour', 'velvet'] };
+const screens = { '': ['lobby', 'harbor', 'goldenhour', 'velvet'], arcade: 'boardwalk', 'play-money': 'terrace' };
 for (const [id, name] of Object.entries(TABLES)) Object.assign(screens, { [id]: name, [id + 'boost']: name });
 
 export default (kit) => ({ songs: { velvet, ...written(kit) }, screens });
