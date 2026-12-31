@@ -4105,6 +4105,7 @@ const scenarios = {
     await page.evaluate(() => { location.hash = '#/progress'; });
     await page.waitForSelector('.pg-page');
     t.check('and Your numbers stays open', (await page.locator('.modal').count()) === 0 && (await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade?.plays || 0)) === 0);
+    await freeGamesOnBreak(t);
   },
 
   async lightdialogs(t) {
@@ -7504,6 +7505,141 @@ const scenarios = {
     }
   },
 };
+
+// ---- the nine free-play games during a break ------------------------------------------------------
+// Each entry: the ways to play, and `prep` (run before the break starts) where a press needs something chosen first.
+const press = (name) => ({ name, act: (page) => page.locator('.game button', { hasText: new RegExp(`^${name}$`) }).click() });
+const spaceKey = { name: 'Space', act: async (page) => { await page.evaluate(() => document.activeElement?.blur()); await page.keyboard.press('Space'); } };
+const tapCanvas = { name: 'a tap on the board', act: (page) => page.locator('canvas.gs-canvas').click({ position: { x: 100, y: 100 } }) };
+const tapFirst = (selector) => ({ name: `a tap on ${selector}`, act: (page) => page.locator(selector).first().click() });
+const manualDab = async (page) => {
+  await page.locator('.bg-toggle input').uncheck();
+  await press('Call').act(page);
+};
+const FREE_GAMES = {
+  bingo: { plays: [press('Call'), press('Auto call'), spaceKey, press('New card'), { ...tapFirst('.bg-cell'), prep: manualDab }, { ...tapFirst('.bg-toggle input'), prep: manualDab }] },
+  coinpusher: { physics: true, plays: [press('Drop a coin'), spaceKey, tapCanvas] },
+  gembreaker: { physics: true, plays: [press('Launch'), spaceKey, tapCanvas] },
+  gemstack: { physics: true, plays: [press('Drop'), spaceKey, tapCanvas] },
+  gemswap: { plays: [tapFirst('.gw-cell'), press('Hint'), spaceKey, press('New board')] },
+  lottery: { prep: (page) => press('Quick pick').act(page), plays: [press('Draw'), spaceKey] },
+  marbles: { physics: true, prep: (page) => page.locator('.mb-pick').first().click(), plays: [press('Start race'), spaceKey] },
+  pachinko: { physics: true, plays: [press('Drop a ball'), spaceKey, tapCanvas] },
+  penalty: { plays: [tapFirst('.pen-zone')] },
+};
+// Everything a play would change on the screen: its words, its controls and the balls it has drawn.
+const screenNow = () => {
+  const game = document.querySelector('.game');
+  return JSON.stringify([game.innerText, [...game.querySelectorAll('button')].map((b) => [b.disabled, b.className, b.getAttribute('aria-pressed')]), [...game.querySelectorAll('input')].map((i) => i.checked), game.querySelectorAll('.lt-ball, .bg-chip').length]);
+};
+const breakNow = async (page) => page.evaluate(`(async () => { const s = await import('/js/store.js'); s.startBreak(30); return (${screenNow})(); })()`);
+const lockSaid = async (page) => {
+  await page.waitForSelector('.modal', { timeout: 2000 }).catch(() => {});
+  return (await page.locator('.modal').count()) === 1 && /on a break/.test((await page.locator('.modal').textContent()) || '');
+};
+async function freeGame(t, id, seed, { clock } = {}) {
+  const page = await t.page({ seed });
+  if (clock) await page.clock.install();
+  await open(page, t.base, `#/${id}`);
+  await page.waitForSelector(`.game.${id}`);
+  if (FREE_GAMES[id].physics) {
+    await page.waitForFunction(() => window.Matter);
+    await page.waitForTimeout(300);
+  }
+  return page;
+}
+// Starts a break with the game already open, then plays: the lock must be up and the screen as it was.
+async function closedWhenOpen(t, id, play, prep = play.prep || FREE_GAMES[id].prep, o = {}) {
+  const page = await freeGame(t, id, {}, o);
+  if (prep) await prep(page);
+  await page.waitForTimeout(200);
+  const before = await breakNow(page);
+  await play.act(page);
+  if (o.clock) await page.clock.runFor(500);
+  await page.waitForTimeout(400);
+  const ok = (await lockSaid(page)) && (await page.evaluate(screenNow)) === before;
+  await page.context().close();
+  return ok ? '' : `${id}: ${play.name}`;
+}
+// Gem Stack is over after a gem at one end of the swing and a second at the other.
+const toppleStack = async (page) => {
+  const again = page.locator('.game button', { hasText: 'Play again' });
+  for (let i = 0; i < 6 && !(await again.isVisible()); i++) {
+    await page.waitForFunction((left) => { const x = Number(document.querySelector('.gs-canvas').dataset.aim); return left ? x <= 125 : x >= 235; }, i % 2 === 0, { timeout: 15000 });
+    await press('Drop').act(page);
+    await page.waitForFunction(() => [...document.querySelectorAll('.game button')].some((b) => (b.textContent === 'Drop' && !b.disabled) || (b.textContent === 'Play again' && !b.hidden)), null, { timeout: 15000 });
+  }
+};
+// Gem Breaker is over after three balls are lost, with the paddle parked at the side. The page's clock is run forward.
+const loseBreaker = async (page) => {
+  await page.locator('canvas.gs-canvas').hover({ position: { x: 2, y: 300 } });
+  const again = page.locator('.game button', { hasText: 'New game' });
+  for (let i = 0; i < 60 && !(await again.isVisible()); i++) {
+    await spaceKey.act(page);
+    await page.clock.runFor(5000);
+  }
+};
+async function freeGamesOnBreak(t) {
+  const ids = Object.keys(FREE_GAMES);
+  // a break already running: the load says so, and each game says so again at its first play
+  const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });
+  await open(page, t.base, '#/');
+  await page.locator('.modal button', { hasText: 'Back to lobby' }).click();
+  const running = [];
+  for (const id of ids) {
+    await page.evaluate((g) => { location.hash = `#/${g}`; }, id);
+    await page.waitForSelector(`.game.${id}`);
+    if (FREE_GAMES[id].physics) {
+      await page.waitForFunction(() => window.Matter);
+      await page.waitForTimeout(300);
+    }
+    if (FREE_GAMES[id].prep) await FREE_GAMES[id].prep(page);
+    const before = await page.evaluate(screenNow);
+    await FREE_GAMES[id].plays[0].act(page);
+    await page.waitForTimeout(400);
+    if (!(await lockSaid(page)) || (await page.evaluate(screenNow)) !== before) running.push(id);
+    await page.locator('.modal button', { hasText: 'Back to lobby' }).click({ timeout: 2000 }).catch(() => {});
+    await page.evaluate(() => { location.hash = '#/'; });
+    await page.waitForFunction(() => !document.querySelector('.modal') && !document.querySelector('.game'));
+  }
+  await page.context().close();
+  t.check('all nine free-play games are closed during a break', running.length === 0, running.join(', '));
+
+  const open_ = [];
+  for (let i = 0; i < ids.length; i += 3) {
+    await Promise.all(ids.slice(i, i + 3).map(async (id) => {
+      for (const play of FREE_GAMES[id].plays) open_.push(await closedWhenOpen(t, id, play).catch((e) => `${id}: ${play.name} (${e.message.split('\n')[0]})`));
+    }));
+  }
+  open_.push(await closedWhenOpen(t, 'gemstack', press('Play again'), toppleStack));
+  open_.push(await closedWhenOpen(t, 'gembreaker', press('New game'), loseBreaker, { clock: true }));
+  const leaks = open_.filter(Boolean);
+  t.check('a break that starts with a free-play game open stops every way to play it', leaks.length === 0, leaks.join(', '));
+
+  // Bingo's auto caller plays with no press: its next tick shows the lock, calls nothing and stops
+  const auto = await freeGame(t, 'bingo', {});
+  await press('Auto call').act(auto);
+  const called = () => auto.evaluate(() => `${document.querySelector('.bingo .gs-score').textContent} balls, ${document.querySelectorAll('.bg-chip').length} chips`);
+  const before = await auto.evaluate(async () => { const s = await import('/js/store.js'); s.startBreak(30); return `${document.querySelector('.bingo .gs-score').textContent} balls, ${document.querySelectorAll('.bg-chip').length} chips`; });
+  await auto.waitForTimeout(2600);
+  const after = await called();
+  const stopped = (await auto.locator('button[aria-pressed="true"]').count()) === 0;
+  t.check('Bingo’s auto caller stops at the break', (await lockSaid(auto)) && after === before && stopped, `${before} then ${after}, stopped ${stopped}`);
+  await auto.context().close();
+
+  // an empty purse is no break: nothing here stakes tokens
+  const shut = [];
+  for (const id of ids) {
+    const poor = await freeGame(t, id, { balance: 0 });
+    if (FREE_GAMES[id].prep) await FREE_GAMES[id].prep(poor);
+    const was = await poor.evaluate(screenNow);
+    await FREE_GAMES[id].plays[0].act(poor);
+    await poor.waitForTimeout(400);
+    if ((await poor.locator('.modal').count()) || (await poor.evaluate(screenNow)) === was) shut.push(id);
+    await poor.context().close();
+  }
+  t.check('an empty purse does not stop the nine free-play games', shut.length === 0, shut.join(', '));
+}
 
 // ---- runner -------------------------------------------------------------------------------------
 server.listen(0, '127.0.0.1', async () => {
