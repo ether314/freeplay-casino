@@ -115,8 +115,34 @@
 }
 .mg-overlay h3 {
   margin: 0;
+  font-family: var(--display);
   font-size: 1.6rem;
   color: #ffe28a;
+  filter: drop-shadow(0 2px 0 rgba(20, 8, 40, 0.6)); /* the gold finish keeps its edge on the dark card */
+}
+/* the gold finish: the title is painted with the theme's gold token; a browser without background-clip keeps the plain gold colour */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .mg-overlay h3.mg-title {
+    background: var(--gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+/* a game's rendered cover above its start and result title; it keeps the picture's own 510 by 312 shape and never spills sideways */
+.mg .mg-overlay .mg-cover {
+  display: block;
+  flex: 0 0 auto;
+  width: min(100%, 15rem);
+  height: auto;
+  aspect-ratio: 510 / 312;
+  border-radius: 10px;
+  border: 2px solid #d9b25a;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+/* a phone held sideways has no room for a picture above the words: the title and the buttons come first */
+@media (orientation: landscape) and (max-height: 430px) {
+  .mg .mg-overlay .mg-cover { display: none; }
 }
 .mg-overlay p {
   margin: 0;
