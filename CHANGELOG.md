@@ -1,3 +1,9 @@
+## Features lane: Progress money readouts say what they count (2026-12-31)
+
+- The Progress page's chip history filter and its column read "Tokens added" (was "Daily tokens"): a claim is the daily tokens or the Add button, and both add to the purse.
+- When the chip history is full (200 moves, the most kept), the oldest day in the day table is marked "(partial)", with a note under the table that only the last 200 moves are kept. Its Wagered, Won, Net and Tokens added count only the moves still saved.
+- Checked by `tools/playtest/features.cjs` (the `daypartial` scenario, and the filter label in `progress`). Not checked: a real phone.
+
 ## Sound: a Roulette return no more than the bet is quiet (2026-12-31)
 
 - A Roulette or Roulette Boost spin that returns more than nothing but no more than the total bet (a net loss, or a bet returned in full) plays the quiet click, not the win sound, and its line reads "Returned X of your Y bet", as the Wheel and Keno do. A win above the bet keeps the win sound. Checked by `tools/playtest/roulette-quiet-win.cjs` (a forced draw on both routes, five cases: win, quiet, net loss, push, lose).

@@ -15,7 +15,7 @@ const IMPORT_MAX_BYTES = 1024 * 1024; // a real export is well under 100 KB
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
-const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
+const KIND = { bet: 'Bet', win: 'Won', claim: 'Tokens added' }; // a claim is the daily tokens or the Add button, both added to the purse
 const HISTORY_SHOWN = 8; // history rows shown until "Show all"
 const HISTORY_PAGE = 40; // rows "Show all" opens, and how many each "Show older" adds
 const count = (n, one, many = one + 's') => `${n || 0} ${(n || 0) === 1 ? one : many}`;
@@ -105,20 +105,24 @@ export function dayName(date, now = new Date()) {
   return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
 
-export function dailyTotals(history) {
+/** `cap` is the most moves the ledger keeps (store.HISTORY_MAX). A full ledger has dropped older moves, so its oldest day
+ *  may be missing some of them: that row is marked `partial`. */
+export function dailyTotals(history, cap = store.HISTORY_MAX) {
   const byDay = new Map();
   for (const e of history) {
     const d = new Date(e.t);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const row = byDay.get(key) || { key, label: dayName(d), wagered: 0, won: 0, topups: 0 };
+    const row = byDay.get(key) || { key, label: dayName(d), wagered: 0, won: 0, topups: 0, partial: false };
     if (e.k === 'bet') row.wagered += e.a;
     else if (e.k === 'win') row.won += e.a;
     else if (e.k === 'claim') row.topups += e.a;
     byDay.set(key, row);
   }
-  return [...byDay.values()]
+  const days = [...byDay.values()]
     .map((r) => ({ ...r, net: r.won - r.wagered }))
     .sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
+  if (history.length >= cap && days.length) days[days.length - 1].partial = true; // the oldest day, last after the sort
+  return days;
 }
 
 /** This week's three challenges: progress toward each, and a claim button once its goal is met. Each is claimed once. */
@@ -278,9 +282,15 @@ function dayTable(days) {
   const head = h('tr', {}, h('th', { scope: 'col', text: 'Day' }), h('th', { scope: 'col', class: 'num', text: 'Wagered' }), h('th', { scope: 'col', class: 'num', text: 'Won' }), h('th', { scope: 'col', class: 'num', text: 'Net' }), h('th', { scope: 'col', class: 'num', text: 'Tokens added' }));
   const rows = days.map((d) => {
     const cls = 'num ' + (d.net > 0 ? 'up' : d.net < 0 ? 'down' : '');
-    return h('tr', {}, h('td', { text: d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
+    return h('tr', {}, h('td', { text: d.partial ? `${d.label} (partial)` : d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
   });
   return h('div', { class: 'pg-table-wrap pg-days' }, h('table', { class: 'pg-table' }, h('thead', {}, head), h('tbody', {}, rows)));
+}
+
+/** The note under the day table when a row shown there is partial. Empty otherwise. */
+function partialDaysNote(days) {
+  if (!days.some((d) => d.partial)) return '';
+  return h('p', { class: 'muted small pg-days-partial', text: `Partial: only the last ${store.HISTORY_MAX} moves are kept, so the oldest day may be missing its earlier moves.` });
 }
 
 function challengeLine() {
@@ -777,7 +787,7 @@ export function mount(root, ctx) {
     const history = matching.slice(0, listed);
     const older = Math.min(HISTORY_PAGE, matching.length - history.length); // rows one more press would add
     const days = dailyTotals(store.getHistory());
-    const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
+    const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Tokens added']].map(([id, label]) =>
       h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'data-k': 'filter-' + id, 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; listed = HISTORY_PAGE; render(); } }),
     );
 
@@ -888,6 +898,7 @@ export function mount(root, ctx) {
       h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept, listed newest first.` : 'Your bets and wins will be listed here.' }),
       balanceLine([...store.getHistory()]) || '',
       dayTable(allDays ? days : days.slice(0, DAYS_SHOWN)) || '',
+      partialDaysNote(allDays ? days : days.slice(0, DAYS_SHOWN)),
       days.length > DAYS_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-days', 'aria-expanded': String(allDays), text: allDays ? `Show the last ${DAYS_SHOWN} days` : `Show all ${days.length} days`, onclick: () => { allDays = !allDays; render(); } }) : '',
       h('div', { class: 'pg-filters' }, filterBtns, places.length > 1 ? h('label', { class: 'pg-where' }, h('span', { text: 'Where' }), where) : null),
       history.length
