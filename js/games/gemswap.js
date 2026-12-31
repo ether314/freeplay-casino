@@ -1,7 +1,7 @@
 // Gem Swap: a free-play match-three puzzle. Swap two neighbouring gems; three or more in a row or column clear, the gems above
 // fall, and any new matches cascade for more points. Free play: nothing is staked or paid, and rounds are not counted in Your
 // numbers. The rules are in swap-rules.js and their checks are in tools/check-swap.mjs.
-import { h, sleep, reducedMotion, onSpace } from '../ui.js';
+import { h, onSpace, sleepHere } from '../ui.js';
 import { sfx } from '../audio.js';
 import { resultGlow } from '../fx.js';
 import { randInt } from '../rng.js';
@@ -106,7 +106,7 @@ export function mount(root) {
     moves++;
     movesEl.textContent = `Swaps ${moves}`;
     paint();
-    await sleep(reducedMotion() ? 0 : 160);
+    await sleepHere(160, () => alive); // a left screen never resumes this cascade
 
     // The rules settle the whole cascade first; the steps are then shown in turn, exactly as computed.
     const { board: final, steps } = resolve(board, rand);
@@ -119,10 +119,10 @@ export function mount(root) {
       resultGlow(root, gained, 1); // a match is a win: the view glows as it pays (one line, games lane)
       message.className = 'dice-message win';
       message.textContent = step.cascade > 1 ? `Cascade ${step.cascade}! +${gained}` : `+${gained}`;
-      await sleep(reducedMotion() ? 0 : 260);
+      await sleepHere(260, () => alive); // a left screen never resumes this cascade
       board = step.after;
       paint();
-      await sleep(reducedMotion() ? 0 : 140);
+      await sleepHere(140, () => alive); // a left screen never resumes this cascade
     }
     board = final;
     cells.forEach((c) => c.btn.classList.remove('pop'));
@@ -134,7 +134,7 @@ export function mount(root) {
     if (validSwaps(board).length === 0) {
       message.className = 'dice-message';
       message.textContent = 'No moves left. Reshuffling.';
-      await sleep(reducedMotion() ? 0 : 600);
+      await sleepHere(600, () => alive); // a left screen never resumes this cascade
       if (!alive) return;
       board = makeBoard(rand);
     }

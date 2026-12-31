@@ -6,6 +6,7 @@
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
 #   bash tools/lane/art-checks.sh        # about ten minutes (run it in the background); exits 0 when all eight pass, 1 when any fails (each one's own exit code is printed)
 #   bash tools/lane/art-checks.sh --blocks [FILE] # the --quick gate with a time per block (queue 232 (2)); FILE keeps the table too (queue 233 (2)), then its exit code
+#   bash tools/lane/art-checks.sh --verdict-selftest  # the --blocks verdict filter on made-up logs (about a second)
 #   bash tools/lane/art-checks.sh --covers # only the cover blocks (queue 229 (2)), about two and a half minutes
 #   bash tools/lane/art-checks.sh --quick  # the same checks without face-bands (kept for older notes; about five minutes)
 #   bash tools/lane/art-checks.sh --all  # also face-bands and tablet-face-bands (queue 573 item 131: the desktop SPIN, sheen, coin and logo bands; about seven minutes each, so about twenty-five in all)
@@ -28,6 +29,9 @@ if [ "${1:-}" = "--selftest-only" ]; then
   fi
   exit "$st_code"
 fi
+# --verdict-selftest: the --blocks verdict filter run on made-up logs (tools/lane/art-verdict.py --selftest), about a second
+if [ "${1:-}" = "--verdict-selftest" ]; then exec python3 -I "$(dirname "$0")/art-verdict.py" --selftest; fi
+checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore track-turf-light pitch-backdrop table-pool-green board-panels"
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
 if [ "${1:-}" = "--blocks" ]; then
   art_dirty=$(git status --porcelain | wc -l)
@@ -38,66 +42,15 @@ if [ "${1:-}" = "--blocks" ]; then
   for a in "${@:2}"; do if [ "$a" = "--json" ]; then art_json=1; else art_file="$a"; fi; done
   # queue 252 (1): the gate's own exit reaches the filter as a GATE_EXIT line, and the filter writes it to art_exit for the shell's exit
   art_exit=$(mktemp)
-  { bash "$0" --quick 2>&1; echo "GATE_EXIT $?"; } | ART_EXIT_FILE="$art_exit" ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
-import json, os, re, sys, time
-gate_exit = None
-OUT = sys.stderr if os.environ.get('ART_JSON') else sys.stdout  # queue 254 (1): with --json only the verdict object reaches stdout
-def board_nums(text):
-    # queue 253 (1): the board count and findings as integers (null when the board list was not read)
-    m = re.search(r'(\d+) boards', text)
-    f = re.search(r'(\d+) finding', text)
-    return (int(m.group(1)) if m else None, int(f.group(1)) if f else None)
-t = prev = time.time()
-rows = []
-verdicts = []
-table = []
-for line in sys.stdin:
-    now = time.time()
-    gap = now - prev
-    text = line.rstrip()
-    gm = re.match(r'GATE_EXIT (\d+)$', text)
-    if gm:
-        gate_exit = int(gm.group(1))
-        continue
-    table.append('%7.1f  %s%s' % (gap, text[:150], ' [cut at 150]' if len(text) > 150 else ''))
-    if re.search(r'\\bexit \\d+\\b', text):
-        verdicts.append(text[:150])
-        rows.append((gap, text.split()[0]))
-    prev = now
-total = time.time() - t
-bad = [v for v in verdicts if not re.search(r'\\bexit 0\\b', v)]
-def owner_of(name):
-    # queue 241 (1): the lane that owns a block, from where its script lives (tools/assets is art's, tools/playtest is shared)
-    for d, who in (('tools/assets', 'art'), ('tools/playtest', 'shared'), ('tools/lane', 'shared')):
-        if os.path.isdir(d) and any(f.startswith(name + '.') and f.endswith(('.py', '.cjs', '.mjs', '.js', '.sh')) for f in os.listdir(d)):
-            return who
-    return 'unknown'
-
-slow = sorted(rows, reverse=True)[:3]
-boards = os.environ.get('ART_BOARDS', '') or 'board list not read'
-# queue 243 (3): the verdict says whether the owner-less refusal still holds (the selftest-owner-less line of the gate)
-st = [v for v in verdicts if v.startswith('selftest-owner-less')]
-st_state = 'ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st else 'not run')
-boards += ', selftest ' + st_state
-tree ='clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
-if os.environ.get('ART_JSON'):
-    print(json.dumps({'blocks': len(verdicts), 'not_at_exit_0': len(bad), 'total_s': round(total, 1), 'tree': tree, 'boards': board_nums(os.environ.get('ART_BOARDS', ''))[0], 'findings': board_nums(os.environ.get('ART_BOARDS', ''))[1], 'selftest': st_state, 'slowest': [n for g, n in slow], 'gate_exit': gate_exit, 'schema': 'art-gate/1'}, sort_keys=True), flush=True)
-else:
-    print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
-print('VERDICT LINES', flush=True, file=OUT)
-for v in verdicts:
-    print(v, flush=True, file=OUT)
-print('TABLE (time since the previous line, then the line; [cut at 150] marks a shortened line)', flush=True, file=OUT)
-for row in table:
-    print(row, flush=True, file=OUT)
-open(os.environ['ART_EXIT_FILE'], 'w').write(str(gate_exit if gate_exit is not None else 1))
-" | tee "$art_file"
+  # the quick checks are read by name: a block in art_expect that printed no exit line counts as not at exit 0 (queue 232 (2))
+  art_expect="$checks board-panels check-covers check-scene-covers backdrop-boxes tile-dupes track-lane-width first-paint-covers lobby-cover-boxes lobby-desktop-floor lobby-cover-boxes-1920 lobby-cover-boxes-320 lobby-cover-boxes-1920-3 lobby-cover-boxes-1280-3 selftest-owner-less json-shapes packrip-check_mascots packrip-row_hues"
+  # the verdict filter is tools/lane/art-verdict.py (queue 232 (2), queue 251 (1)); the gate's own exit reaches it as a GATE_EXIT line, and it writes the exit for this shell
+  { bash "$0" --quick 2>&1; echo "GATE_EXIT $?"; } | ART_EXIT_FILE="$art_exit" ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" ART_EXPECT="$art_expect" python3 -I -u "$(dirname "$0")/art-verdict.py" | tee "$art_file"
   art_code=$(cat "$art_exit"); rm -f "$art_exit"
   exit "$art_code"
 fi
 cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
-checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore track-turf-light pitch-backdrop table-pool-green board-panels"
 # board-panels joined at queue 573 item 165 (the puzzle-board texture list in css/scene.css equals the boards the game stylesheets paint; about a second)
 # table-pool-green joined at queue 573 item 163 (the table masters keep their green light pool; about a second)
 # pitch-backdrop joined at queue 573 item 161 as pitch-turf-lift, and replaced it at queue item 17 (2026-12-15: the Penalty pitch is drawn by tools/assets/pitch-backdrop.py; --check says the masters equal the script's output and the two webp copies read 41.5 dB or better; about five seconds)

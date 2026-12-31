@@ -79,10 +79,11 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         dieEl.textContent = FACES[randInt(6)];
-        sfx('tick');
         await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }

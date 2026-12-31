@@ -529,7 +529,7 @@ export function mount(root, ctx) {
     binderBtn.hidden = false; binderLabel();
     const best = Math.max(...rarities);
     if (ret <= stake) {
-      sfx(ret === 0 ? 'lose' : 'click');
+      sfx(ret < stake ? 'lose' : 'click');
       message.className = 'dice-message' + (ret < stake ? ' lose' : '');
       message.textContent = isQuietWin(ret, stake) ? `Pack total ×${total.toFixed(2)}. ${quietLine(ret, stake)}.` : `Pack total ×${total.toFixed(2)}.`;
     } else {

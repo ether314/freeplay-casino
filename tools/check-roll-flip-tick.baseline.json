@@ -1,0 +1,10 @@
+{
+  "roll-or-flip-tick": {
+    "js/games/letitride.js": 1,
+    "js/games/repeatroll.js": 1,
+    "js/games/rollflip.js": 1,
+    "js/games/sixagain.js": 1,
+    "js/games/sumtoten.js": 1,
+    "js/games/twobag.js": 1
+  }
+}
