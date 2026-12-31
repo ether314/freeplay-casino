@@ -1,3 +1,9 @@
+## Art lane: mini-game start cards show the game's cover and a gold title (2026-12-31)
+
+- The start and result cards of the catch, echo, memory, lockpick, strike, whack and reaction games show the game's rendered cover above the title, and the title is set in the display face with a gold finish. The dig and stack cards are unchanged.
+- The cover is hidden on a short landscape stage and on a short portrait stage (320 by 568), so Start stays on screen there. On a 390 by 844 phone the cover moves Start down, to about 230 px above the bottom edge.
+- Checked by `tools/playtest/minigame-intro.cjs`: the start card of each of the seven games at 320 and 390 px (the picture, its place above the title, the gold title, Start on screen), and that dig and stack keep their old card. Not checked: the result card, which uses the same markup but was not played, or how the gold reads on a real screen.
+
 ## Sound: a Next song button in the Sound panel (2026-12-31)
 
 - The Sound panel has a Next song button. Each press plays another song of the screen's own style (the roulette table moves through the orchestra songs, the arcade games through the arcade pop, and a screen with a built-in loop through the sunny lounge songs). The old song fades out and is silent before the new one starts, and a new screen starts over with its own song. Off with music off, while another tab holds the song, and while a mode such as a big win or jackpot plays: the mode's song keeps the floor, and the song picked plays again when the mode ends.

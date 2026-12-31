@@ -77,6 +77,8 @@ const held = new Map();
 // each game's skin stylesheet, the same one js/card-skin.js asks for by the board's class
 const SKINS = { whack: 'whack', catch: 'catch', stack: 'stack', memory: 'gempairs', echo: 'gemecho', lockpick: 'lockpick', strike: 'strike', reaction: 'reaction', dig: 'gemdig' };
 const PICTURE_WAIT_MS = 12000; // after this Start opens anyway: a picture that never comes must not close the game
+// The games whose start and result cards show their rendered cover (assets/tables/cover-<id>.webp) above the title.
+const COVERED = new Set(['catch', 'echo', 'memory', 'lockpick', 'strike', 'whack', 'reaction']);
 export function preload(sources) {
   for (const src of sources) {
     if (held.has(src)) continue;
@@ -301,7 +303,9 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     const earned = played && store.getState().settings.quietToasts ? ACHIEVEMENTS.filter((a) => store.getState().achievements[a.id] && !hadBefore.has(a.id)) : [];
     const unlocked = earned.length ? `Unlocked: ${earned.map((a) => `${a.name} (+${a.xp} XP)`).join(', ')}.` : '';
     overlay.replaceChildren(
-      h('h3', { text: heading }),
+      // the game's own rendered cover above its title (decorative: the heading names the game)
+      ...(COVERED.has(id) ? [h('img', { class: 'mg-cover', src: `assets/tables/cover-${id}.webp`, alt: '', width: '510', height: '312', decoding: 'async' })] : []),
+      h('h3', { class: COVERED.has(id) ? 'mg-title' : null, text: heading }), // null: a game without a cover keeps its old title
       h('p', { text }),
       ...(beat ? [h('p', { class: 'mg-beat small', text: beat })] : []),
       ...(extra ? [extra] : []), // a game's own picture of the round, under its words
