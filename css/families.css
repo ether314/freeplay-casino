@@ -86,7 +86,7 @@
    (tools/playtest/numbers-corners.cjs measures that with these rules off and on). The list is the tray's board list (css/boardtrayskin.css); a board
    added to the tray gets its corners here too, and that check fails if the two lists differ.
    The lilac frame (--fam-frame, assets/family/frame-numbers.webp, tools/assets/family_puzzles.py) is the same ::after's border image: an 18 px border
-   round the padding box: a thin lilac lacquer line (about 2.7 px) on each straight edge, 7 to 9.5 px in from the box edge, just inside the walnut-and-brass
+   round the padding box: a thin lilac lacquer line (about 2.7 px) on each straight edge, 7 to 9.7 px in from the box edge, just inside the walnut-and-brass
    tray (on the five rim boards, whose slim tray stands outside the box, the line sits that far inside the box edge). The corners of the picture are clear, so each rosette shows whole. background-origin: border-box keeps the rosettes where they were (the
    border is inside the ::after's own box). The band sits under every piece and label, and it moves no box.
    A picture, not a motion, so reduced motion has nothing to switch off. */

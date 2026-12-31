@@ -1,7 +1,7 @@
 ## UI lane: the numbers boards get a lilac lacquer frame (2026-12-31)
 
 - The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
-- Not checked: a real phone or GPU; on the five rim boards, whose slim tray stands outside the box, the line sits 7 to 9.5 px inside the box edge.
+- Not checked: a real phone or GPU; on the five rim boards, whose slim tray stands outside the box, the line sits 7 to 9.7 px inside the box edge.
 
 ## Games lane: a break closes the nine free-play arcade games (2026-12-31)
 
