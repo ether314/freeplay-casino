@@ -46,6 +46,8 @@ const OWN_STAGE = { wheels: [
   { route: 'ringecho', part: '.rg-pointer', picture: 'families/wheels/pointer.webp' },
   { route: 'twinwheels', part: '.twn-wheel', pseudo: '::after', picture: 'families/wheels/pointer.webp' },
 ] };
+// the stage pictures that may hang over their part: only Orbit Match's rim does so by its own box (Compass Pick's had it already, from css/dialskin.css)
+const OVERHANG = ['.ob-stage::before'];
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
@@ -138,15 +140,18 @@ async function look({ id, theme, tokens, ownBackdrop, ownPieces, ownCloth, ownSt
   return { out: out.slice(0, 3), isles: isles.length, cloth };
 }
 
-// In the page: the sideways overflow of the page and the game parts whose content spills out of them.
-async function spill() {
+// In the page: the sideways overflow of the page and the game parts whose content spills out of them. A documented stage picture on a ::before or
+// ::after may hang over its part on purpose (Orbit Match's rim): it counts in the page's width, and is taken away while the parts are measured.
+async function spill(overhang) {
   await document.fonts.ready;
   const els = [...document.querySelectorAll('main.view [data-isle], main.view [data-isle] *')];
-  return {
-    page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    spilled: els.flatMap((el, i) => (!(el instanceof SVGElement) && el.clientWidth > 0 && getComputedStyle(el).overflowX === 'visible' && el.scrollWidth > el.clientWidth + 2
-      ? [`${i}:${el.tagName.toLowerCase()}.${[...el.classList].join('.')} ${el.scrollWidth}/${el.clientWidth}`] : [])),
-  };
+  const page = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  const hide = document.head.appendChild(document.createElement('style'));
+  hide.textContent = overhang.map((s) => `main.view[data-family] ${s} { display: none !important; }`).join('\n');
+  const spilled = els.flatMap((el, i) => (!(el instanceof SVGElement) && el.clientWidth > 0 && getComputedStyle(el).overflowX === 'visible' && el.scrollWidth > el.clientWidth + 2
+    ? [`${i}:${el.tagName.toLowerCase()}.${[...el.classList].join('.')} ${el.scrollWidth}/${el.clientWidth}`] : []));
+  hide.remove();
+  return { page, spilled };
 }
 
 async function open(page, id) {
@@ -203,11 +208,11 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.isles && (samples.get(family) || []).length < 3) samples.set(family, [...(samples.get(family) || []), id]);
         // on, off, on again: a picture or a 3D table still arriving must not be read as the lettering's doing
         const setFamily = (f) => page.evaluate((f) => { const v = document.querySelector('main.view'); if (f) v.dataset.family = f; else delete v.dataset.family; }, f);
-        const on = await page.evaluate(spill);
+        const on = await page.evaluate(spill, OVERHANG);
         await setFamily('');
-        const off = await page.evaluate(spill);
+        const off = await page.evaluate(spill, OVERHANG);
         await setFamily(family);
-        const again = await page.evaluate(spill);
+        const again = await page.evaluate(spill, OVERHANG);
         const wider = Math.min(on.page, again.page) - off.page;
         if (wider > 1) fail(`${id} at 320px: the family makes the page ${wider}px wider`);
         const bare = (x) => x.replace(/ .*/, '');
