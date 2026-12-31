@@ -65,7 +65,7 @@ Now in place:
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
 
 Open:
-- Item 210: time the runner's five parts (50 checks): parts 1 to 3 are timed; parts 4 and 5 are not yet.
+- Item 210: time the runner's five parts (51 checks): parts 1 to 3 are timed; parts 4 and 5 are not yet.
 - Item 169: each session records its usage figures before it starts a section.
 - Item 199: a real usage pause ends with the lane resumed at its restart time: record it at the next pause (`usage-pause.cjs`).
 - Item 156 (this list is its check): every OPEN item in the Backlog is listed here, and no finished item is.
@@ -75,7 +75,7 @@ three-coin coin-pusher pulse is not driven (its physics decides it). Pachinko ha
 
 ## Checks index (run from the repo root)
 
-One command runs the 50 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks in four parts (`FEELALL_PART=1` to `4`, 12 checks each, all PASS): part 1 took 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s.
+One command runs the 51 quick checks below: `bash tools/playtest/feelall.sh` (exits 1 on any failure). Timed on 2026-11-25 with 48 checks in four parts (`FEELALL_PART=1` to `4`, 12 checks each, all PASS): part 1 took 4 min 58 s, part 2 2 min 15 s, part 3 1 min 57 s, part 4 2 min 50 s.
 
 Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong to other lanes or are shared (`smoke.cjs`), and are not listed.
 
@@ -112,6 +112,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `roulette-sfx.cjs` | `node tools/playtest/roulette-sfx.cjs` | a roulette spin is a short launch effect and a short drop as the ball lands, 3D and flat | about 30 s |
 | `stackdrop.cjs` | `node tools/playtest/stackdrop.cjs` | each Space press on the stack route drops one block with one sound; a held key adds none | about 10 s |
 | `bigwin.cjs` | `node tools/playtest/bigwin.cjs` | a 10x round shows BIG WIN and a 30x round MEGA WIN, each once, with one fanfare | about 15 s |
+| `plinko-multiball.cjs` | `node tools/playtest/plinko-multiball.cjs` | with other Plinko balls in the air, a five-times ball gets its own coin cue and small family layer, also when it lands in the same task as a zero ball; the first ball at twice its stake gets none | about 10 s |
 | `plinkocoins.cjs` | `node tools/playtest/plinkocoins.cjs` | on the plinko route a five-times round plays one coin cue and a four-times round none | about 10 s |
 | `roundglow.cjs` | `node tools/playtest/roundglow.cjs` | a push shows no glow or banner; a loss glows the view once; a small win glows once and no banner | about 15 s |
 | `dailycoins.cjs` | `node tools/playtest/dailycoins.cjs` | the daily tokens COLLECT plays one coin shower and the button goes | about 10 s |
