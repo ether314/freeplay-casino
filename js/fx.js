@@ -326,9 +326,11 @@ subscribe(() => {
 });
 
 // ---- big win title fit: a long title wraps to three lines at phone width and pushes the amount off the ribbon ----
-// Shrinks the title, in steps, until it sits on at most two lines and no word runs past its box. It starts from the size the
-// stylesheet gives (so every banner style is kept) and shrinks only when it must; a shrunk title gets the class `bw-long`
-// (css/fx-families.css). Reads layout, so it runs after the banner is in the page, and again once the display font has loaded.
+// Shrinks the title, in steps, until it sits on at most two lines and no word runs past its box, but never below 24 px: a title
+// too long for two lines even at 24 px keeps more than two lines (CHANGELOG.md says so). It starts from the size the stylesheet
+// gives for the banner's own classes (the gem-tier size included, so every banner style is kept) and shrinks only when it must;
+// a shrunk title gets the class `bw-long` (css/fx-families.css). Reads layout, so winBanner calls it a frame after the banner is
+// in the page and tagged, and again once the display font has loaded.
 const BW_TITLE_MAX_LINES = 2;
 const BW_TITLE_MIN_PX = 24;
 function fitBigTitle(node) {
@@ -367,7 +369,8 @@ export function winBanner(title, amount, tone = null, sub = null) {
   const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: arcade ? 'assets/family/arcade-prize.webp' : 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
   const titleNode = el.querySelector('.bw-title');
-  fitBigTitle(titleNode);
+  // the callers tag the banner (gem-tier, see js/games/slots.js and gem3d.js) right after this returns, so the first fit waits one frame
+  requestAnimationFrame(() => { if (titleNode.isConnected) fitBigTitle(titleNode); });
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (titleNode.isConnected) fitBigTitle(titleNode); });
   if (arcade) el.classList.add('bw-arcade');
   if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)

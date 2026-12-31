@@ -1,7 +1,7 @@
 ## Feel lane: long big-win titles fit the banner (2026-12-31)
 
-- A long big-win title ("STRAIGHT ALONG THE EDGE") now takes at most two lines, and the amount stays on the ribbon at 320, 390 and 1280 px, on the table, bracket and slot banners. The title shrinks only when it needs to (`js/fx.js`, `fitBigTitle`; the shrunk title gets `bw-long` in `css/fx-families.css`).
-- Checked: `tools/playtest/bigwin-long-title.cjs` (three routes at three widths: at most two lines, no overflow, amount on the ribbon). Not checked: how the shrunk title reads on a real phone.
+- A long big-win title ("STRAIGHT ALONG THE EDGE") now shrinks to take at most two lines, and the amount stays on the ribbon at 320, 390 and 1280 px, on the table, bracket, slot and gem-tier banners. The title shrinks only when it needs to, and never below 24 px: a title too long for two lines even at 24 px keeps more than two lines (`js/fx.js`, `fitBigTitle`; the shrunk title gets `bw-long` in `css/fx-families.css`).
+- Checked: `tools/playtest/bigwin-long-title.cjs` (three routes at three widths, plus a gem-tier banner, which keeps its own size unless it must shrink, and a 48-character title that must stop at the 24 px floor). Not checked: how the shrunk title reads on a real phone.
 
 ## Feel lane: noise bursts play to their own length (2026-12-31)
 
