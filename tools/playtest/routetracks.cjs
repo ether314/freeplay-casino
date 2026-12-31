@@ -27,7 +27,7 @@ const SIGNATURE = new Set(['Gem Rush Anthem', 'Gem Rush HD Anthem', 'Crown Rush'
 // the routes that may play a signature tune, each with its reason. Gem Rush draws one of its own tunes each time it opens (trackFor).
 const SIGNATURE_DECIDED = {
   slots: 'Gem Rush draws one of its own tunes each time it opens',
-  slotsboost: "Gem Rush Boost: shares its base game's draw",
+  slotsboost: "Gem Rush Boost always plays the Gem Rush loop (TRACK_FOR slotsboost: 'gem'); base Slots draws one of five tunes each time it opens",
   gem3d: 'Gem Rush 3D is its own machine',
   girls: 'Pretty Girls is a Gem Rush skin on the same machine',
   gemhd: 'Gem Rush 3D HD is its own machine',
@@ -69,8 +69,9 @@ server.listen(0, '127.0.0.1', async () => {
             location.hash = '#/' + route;
             // a fresh page has music off and no loop running: turn it on, as tracks.cjs does, then read the loop the route started
             A.setMusic(true);
-            await wait(700);
-            return A.getState().track;
+            let t = null;
+            for (let i = 0; i < 4 && !t; i++) { await wait(700); t = A.getState().track; }
+            return t;
           }, id);
         } catch (e) {
           report.errors.push(id + ': ' + e.message.split('\n')[0]);
@@ -89,8 +90,9 @@ server.listen(0, '127.0.0.1', async () => {
       const A = await import('/js/audio.js');
       location.hash = '#/' + id;
       A.setMusic(true);
-      await new Promise((r) => setTimeout(r, 700));
-      return A.getState().track;
+      let t = null;
+      for (let i = 0; i < 4 && !t; i++) { await new Promise((r) => setTimeout(r, 700)); t = A.getState().track; }
+      return t;
     }, route);
     const lobbySongs = new Set();
     report.pages = {};
@@ -118,8 +120,10 @@ server.listen(0, '127.0.0.1', async () => {
     report.signature = Object.keys(report.routes).filter((id) => SIGNATURE.has(report.routes[id])).sort();
     report.signatureStrays = report.signature.filter((id) => !(id in SIGNATURE_DECIDED));
     report.pagesOnSignature = Object.keys(report.pages).filter((id) => SIGNATURE.has(report.pages[id]));
+    // the signature check on its own, so a reader can see it apart from the timing reads above
+    report.signatureOk = report.signatureStrays.length === 0 && report.pagesOnSignature.length === 0;
     report.total = ids.length;
-    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0 && report.pagesOnLobby.length === 0 && report.signatureStrays.length === 0 && report.pagesOnSignature.length === 0;
+    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0 && report.pagesOnLobby.length === 0 && report.signatureOk;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {
