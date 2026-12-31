@@ -3,11 +3,12 @@
 // Deal, Spin, Roll, the mine-count buttons) on a short phone window, so they cannot be seen or tapped until the page is scrolled.
 // The sibling check tools/ui/sticky-cover.cjs covers the game's picture; this one covers its controls.
 //
-// For each route and viewport: a dock is an element whose computed position is sticky or fixed and whose bottom edge sits on the
-// viewport's bottom edge (within 2 px), that is at most half the viewport high, and that is not a modal. A control is a visible
-// button, [role=button], input, select, textarea or link inside .game that has no pinned ancestor of its own (it is in flow). Its centre
-// is hit-tested with elementFromPoint; the control is covered when the element at that point is inside a dock that does not
-// contain the control. A control whose centre is below the fold is not judged: it is reached by scrolling, not hidden at rest.
+// For each route and viewport: a dock is a sticky or fixed element, not a modal, that starts below the top edge of the viewport
+// (so the top bar is not one) and is at most half the viewport high. A control is a visible button, [role=button], input, select,
+// textarea or link inside .game that has no pinned ancestor of its own (it is in flow). The centre of its part inside the viewport is
+// hit-tested with elementFromPoint; the control is covered when the element there is inside a dock that does not contain the control.
+// A control with no part in the viewport at rest is not judged: it is reached by scrolling.
+// KNOWN_COVERS lists the accepted instances, each with its reason, as overlap-check.cjs does; a new cover fails the run.
 //
 // Usage: node tools/ui/sticky-dock-controls.cjs [--viewports 320x568] [--ids a,b] [--report FILE] [--css CSS]
 //   --viewports  comma list of WxH, default 320x568 (the short phone where the class was seen)
@@ -26,6 +27,10 @@ const EXTRA_CSS = arg('--css');
 const ids = arg('--ids')
   ? arg('--ids').split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s, i, a) => a.indexOf(s) === i)
   : execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean);
+// accepted instances: route@WxH, then the control label prefixes and the reason
+const KNOWN_COVERS = {
+  // filled in after the base run, see the build log
+};
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const srv = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -49,26 +54,25 @@ const srv = http.createServer((q, r) => {
       const res = await pg.evaluate(() => {
         const H = innerHeight, W = innerWidth;
         const pinned = (e) => { const p = getComputedStyle(e).position; return p === 'sticky' || p === 'fixed'; };
-        const onBottom = (r) => r.height > 0 && Math.abs(r.bottom - H) <= 2 && r.height <= H / 2;
-        // docks: bottom-pinned sticky or fixed elements that are not a modal
+        // docks: sticky or fixed elements below the top edge that are not a modal and are at most half the viewport high
         const docks = [...document.querySelectorAll('body *')].filter((e) => {
           if (!pinned(e) || e.closest('.modal-backdrop, .modal, [role=dialog], dialog')) return false;
           const r = e.getBoundingClientRect();
-          return getComputedStyle(e).display !== 'none' && onBottom(r);
+          return getComputedStyle(e).display !== 'none' && r.height > 0 && r.top > 2 && r.height <= H / 2;
         });
         const label = (e) => (e.getAttribute('aria-label') || e.textContent || e.value || e.id || e.className || e.tagName).toString().replace(/\s+/g, ' ').trim().slice(0, 30) || e.tagName;
-        const cls = (e) => (typeof e.className === 'string' ? e.className : (e.className && e.className.baseVal) || '').trim().slice(0, 30) || e.tagName;
         const controls = [...document.querySelectorAll('.game button, .game [role=button], .game input, .game select, .game textarea, .game a[href]')].filter((e) => {
           const cs = getComputedStyle(e), r = e.getBoundingClientRect();
           if (cs.display === 'none' || cs.visibility === 'hidden' || r.width <= 0 || r.height <= 0) return false;
           for (let p = e.parentElement; p; p = p.parentElement) if (pinned(p)) return false; // not in flow
-          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-          return cx >= 0 && cy >= 0 && cx < W && cy < H; // centre at rest, in the viewport
+          return r.right > 0 && r.bottom > 0 && r.left < W && r.top < H; // some part in the viewport at rest
         });
+        const cls = (e) => (typeof e.className === 'string' ? e.className : (e.className && e.className.baseVal) || '').trim().slice(0, 30) || e.tagName;
         const out = [];
         for (const c of controls) {
           const r = c.getBoundingClientRect();
-          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          const l = Math.max(r.left, 0), t = Math.max(r.top, 0), rr = Math.min(r.right, W), bb = Math.min(r.bottom, H);
+          const hit = document.elementFromPoint((l + rr) / 2, (t + bb) / 2);
           if (!hit) continue;
           const dock = docks.find((d) => d.contains(hit) && !d.contains(c));
           if (dock) out.push({ control: label(c), dock: cls(dock) });
@@ -76,7 +80,11 @@ const srv = http.createServer((q, r) => {
         return { controls: controls.length, docks: docks.length, out };
       });
       screens++; judged += res.controls;
-      for (const o of res.out) rows.push(`${id || 'lobby'} ${vp.width}x${vp.height}  ${o.control} is covered by ${o.dock}`);
+      const key = `${id || 'lobby'}@${vp.width}x${vp.height}`;
+      for (const o of res.out) {
+        if ((KNOWN_COVERS[key] || []).some((k) => o.control.startsWith(k))) continue;
+        rows.push(`${key}  ${o.control} is covered by ${o.dock}`);
+      }
       await pg.close();
     }
   }
