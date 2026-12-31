@@ -819,10 +819,9 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   return true;
 }
 
-// ---- navigation sounds on the lobby and the progress page: a click on a tile or a page control. Only these elements, so the game
-// screens keep their own sounds and nothing is doubled (the Turbo and Auto spins controls are listed below for that reason: they play no sound of their own).
+// ---- press clicks: one 'click' for each press of a control in NAV_CLICK. The list covers the lobby, the progress page, and the game
+// screen's Turbo, Auto spins, Stop and setup options, and the header's Your numbers button.
 // Hovering and focusing play nothing: an effect answers a press or a game event.
-// The game screen's Turbo, Auto spins, Stop and setup options, and the header's Your numbers button, also answer a press with one click.
 const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a, .fb-prev, .fb-next, .fb-pause, .shelf-step, .shelf-all, .no-match-clear, .pm-turbo, .pm-auto, .pm-stop, .pm-opt, .numbers-btn';
 document.addEventListener('click', (e) => {
   // collecting the daily tokens is a small win: coins fall, the same as a big round

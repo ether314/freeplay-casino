@@ -51,10 +51,11 @@ server.listen(0, '127.0.0.1', async () => {
     await press(browser, base, report, 'turbo', '.pm-turbo');
     await press(browser, base, report, 'auto', '.pm-auto', async (page, out) => {
       // the setup dialog opens after the press: one option press inside it plays one click
+      // the option must be found: a dialog that never opens fails the check instead of skipping the option press
       const opt = page.locator('.pm-opt').first();
-      out.setupOptionFound = await opt.count();
-      if (!out.setupOptionFound) return;
       await opt.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+      out.setupOptionFound = await page.locator('.pm-opt').count();
+      if (!out.setupOptionFound) return;
       await page.evaluate(() => { window.__sfxLog = []; });
       await opt.click({ force: true });
       await page.waitForTimeout(250);
@@ -63,7 +64,7 @@ server.listen(0, '127.0.0.1', async () => {
     await press(browser, base, report, 'numbers', '.numbers-btn');
     const one = (k) => report[k] && report[k].found === 1 && report[k].onHover === 0 && report[k].onPress === 1;
     report.ok = report.errors.length === 0 && ['turbo', 'auto', 'numbers'].every(one)
-      && (!report.auto.setupOptionFound || report.auto.setupOptionOnPress === 1);
+      && report.auto.setupOptionFound >= 1 && report.auto.setupOptionOnPress === 1;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {
