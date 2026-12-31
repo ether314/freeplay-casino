@@ -58,8 +58,10 @@ Now in place:
 - **Mini-games and arcade:** a round start chip, score pops and penalty buzzes, a new-best fanfare, a memory match chime and glow, a stack
   drop thud, a stacked block's glow, a reaction chime and buzz, a catch-lives buzz, a lottery miss sound, a marble loss, a gem swap's match glow.
 - **Mute:** the Sound toggle silences every cue, the new ones included; the sound log still records each call (items 18, 101).
-- **Navigation:** click sounds on tiles, filters, progress controls and achievement rows; a chime and sparkles on
-  achievement unlocks and level-ups; a coin on daily token and XP claims.
+- **Navigation:** click sounds on tiles, filters, progress controls, achievement rows, the lobby banner, shelf steps, See all and
+  search clear; a chime and sparkles on achievement unlocks; a coin on daily token and XP claims and on the lobby's Add button.
+  A level-up has one cue, the level-up flourish, 2.6 s after the level: the level-up card itself is silent. A route change within
+  those 2.6 s cancels it, and so does a level reached on leaving a round (accepted trade-off, see CHANGELOG).
 - **Reduced motion:** every visual is off, the result pulse's animation included (item 97); the sounds still play.
 - **Vault bonus:** the entry keeps the game's fanfare, and the end plays one payout rattle; the bonus music plays while BONUS shows (item 107).
 - **Checks:** see the Checks index below. Smoke: the full lobby, 196 routes, no errors, after the last sound change (the fourth full run).
@@ -124,6 +126,9 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `choicestick.cjs` | `node tools/playtest/choicestick.cjs` | the music and sound-effect choices survive a reload | about 10 s |
 | `duckdialog.cjs` | `node tools/playtest/duckdialog.cjs` | the sound is ducked while the break or limit dialog is open, and returns when it closes | about 10 s |
 | `levelchime.cjs` | `node tools/playtest/levelchime.cjs` | a round that raises the level and unlocks an achievement plays the fanfare and the chime once each | about 10 s |
+| `levelup-check.cjs` | `node tools/playtest/levelup-check.cjs` | a level-up card is silent (the flourish is the one cue); quiet toasts show no card; a route change within 2.6 s cancels the flourish | about 20 s |
+| `topup-sound.cjs` | `node tools/playtest/topup-sound.cjs` | the purse's Add and the lobby claim card's Add each play one coin when they add tokens | about 15 s |
+| `nav-click.cjs` | `node tools/playtest/nav-click.cjs` | each press of the banner, shelf, See all, search clear and an Arcade card plays one click; hovering plays none | about 20 s |
 | `idlequiet.cjs` | `node tools/playtest/idlequiet.cjs` | the lobby plays no sound for ten seconds with no input | about 15 s |
 | `reducedsparks.cjs` | `node tools/playtest/reducedsparks.cjs` | an achievement unlock adds sparkles with normal motion and none under reduced motion | about 10 s |
 | `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |

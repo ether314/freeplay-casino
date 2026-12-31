@@ -1,5 +1,5 @@
-// Checks the press sound on the lobby and the Arcade page: each press of a banner control, a shelf control, the search clear
-// button and an Arcade card plays exactly one 'click'; hovering plays none. Each press runs on a fresh page state for its own
+// Checks the press sound on the lobby and the Arcade page: each press of a banner control (previous, next, pause), a shelf control
+// (back, forward, See all), the search clear button and an Arcade card plays exactly one 'click'; hovering plays none. Each press runs on a fresh page state for its own
 // count. Serves the repo on a free port for the run only. Nothing is paid.
 // Usage: node tools/playtest/nav-click.cjs   (about 20 seconds)
 const http = require('http');
@@ -47,13 +47,16 @@ server.listen(0, '127.0.0.1', async () => {
   const report = { errors: [] };
   try {
     await press(browser, base, report, 'bannerNext', '#/', null, '.fb-next');
+    await press(browser, base, report, 'bannerPrev', '#/', null, '.fb-prev');
     await press(browser, base, report, 'bannerPause', '#/', null, '.fb-pause');
     await press(browser, base, report, 'shelfForward', '#/', null, '.shelf-fwd');
+    await press(browser, base, report, 'shelfBack', '#/', null, '.shelf-back');
+    await press(browser, base, report, 'shelfAll', '#/', null, '.shelf-all');
     await press(browser, base, report, 'searchClear', '#/', (page) => page.fill('input[type="search"]', 'zzqxv-no-such-game'), '.no-match-clear');
     await press(browser, base, report, 'arcadeCard', '#/arcade', null, '.arcade-card');
     const c = report;
     const one = (k) => c[k] && c[k].found === 1 && c[k].onHover === 0 && c[k].onPress === 1;
-    report.ok = report.errors.length === 0 && ['bannerNext', 'bannerPause', 'shelfForward', 'searchClear', 'arcadeCard'].every(one);
+    report.ok = report.errors.length === 0 && ['bannerNext', 'bannerPrev', 'bannerPause', 'shelfForward', 'shelfBack', 'shelfAll', 'searchClear', 'arcadeCard'].every(one);
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {

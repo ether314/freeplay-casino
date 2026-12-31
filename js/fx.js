@@ -792,7 +792,8 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   }
   document.body.append(card);
   if (!calm) confetti(compact ? 18 : 48); // a short shower on the compact chip
-  // no chime here: the level-up flourish (js/sound-modes.js) is the one level cue, 2.6 s after the level, on any screen it sounds
+  // no chime here: the level-up flourish (js/sound-modes.js) is the one level cue. It sounds 2.6 s after the level, so the card is silent
+  // at first; a route change within those 2.6 s cancels it, and so does a level reached while leaving a round (accepted, see CHANGELOG)
   timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
   return true;
 }
