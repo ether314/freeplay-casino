@@ -2368,6 +2368,10 @@ export const musicGain = () => (musicBus ? musicBus.gain.value : null);
 export const trackState = () => (song ? [{ name: song.name, stopping: song.stopping, gain: +(song.bus.gain.value * song.ch.out.gain.value).toFixed(3) }] : []);
 /** Whether the sound is ducked for a dialog (a read-only check for the tests). */
 export const isDucked = () => ducked;
+/** The master output's gain now, or null before the audio context exists (a read-only check for the tests). */
+export const outGain = () => (master ? master.gain.value : null);
+/** Whether the audio context exists yet (a read-only check for the tests). */
+export const started = () => !!ctx;
 export function duck(on) {
   ducked = !!on;
   if (master) master.gain.setTargetAtTime(state.vol * 0.9 * (ducked ? 0.25 : 1), ctx.currentTime, 0.15);
