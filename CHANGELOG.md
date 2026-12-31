@@ -1,7 +1,7 @@
 ## Sound: a Next song button in the Sound panel (2026-12-31)
 
-- The Sound panel has a Next song button. Each press plays another song of the screen's own style (the roulette table moves through the orchestra songs, the arcade games through the arcade pop, and a screen with a built-in loop through the sunny lounge songs). The old song fades out and is silent before the new one starts, and a new screen starts over with its own song. Off with music off, or while another tab holds the song.
-- Checked: `tools/playtest/next-song.cjs` (four presses each change the song, silent first; a new screen plays its own song again; the button is disabled with music off). Not checked: how the change sounds on a real speaker or phone.
+- The Sound panel has a Next song button. Each press plays another song of the screen's own style (the roulette table moves through the orchestra songs, the arcade games through the arcade pop, and a screen with a built-in loop through the sunny lounge songs). The old song fades out and is silent before the new one starts, and a new screen starts over with its own song. Off with music off, while another tab holds the song, and while a mode such as a big win or jackpot plays: the mode's song keeps the floor, and the song picked plays again when the mode ends.
+- Checked: `tools/playtest/next-song.cjs` (four presses each change the song, silent first; a new screen plays its own song again; the button is disabled with music off and during a big win, and the picked song returns when the big win ends). Not checked: how the change sounds on a real speaker or phone.
 
 ## Sound: bright arcade pop on the arcade games, Crash and Plinko (2026-12-31)
 

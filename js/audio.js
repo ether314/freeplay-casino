@@ -2399,7 +2399,8 @@ export function setTrack(name) {
 /**
  * The Next song button: the screen's song becomes the next song of its style (the pack that holds the screen's own song, or the
  * lounge pack for a screen with a built-in loop), after the one playing. Each press moves on; a new screen starts over (setTrack).
- * The old song fades out and is silent before the new one starts (syncSong). It ends a mode, as a game's own setTrack does.
+ * The old song fades out and is silent before the new one starts (syncSong). It is off while a mode plays (a big win, a jackpot ...):
+ * the mode's song keeps the floor, and the song picked here plays again when the mode ends (setMode(null) returns to screenNow).
  */
 const styleOf = () => packOfSong.get(baseTrack) ?? packStyles[0] ?? [];
 const nextChoice = () => {
@@ -2412,12 +2413,11 @@ const nextChoice = () => {
   }
   return null;
 };
-/** Whether the Next song button can move on now (music on, and no other tab holds the song). */
-export const canNext = () => !!nextChoice() && state.music && !elsewhere;
+/** Whether the Next song button can move on now (music on, no other tab holds the song, and no mode such as a big win is playing). */
+export const canNext = () => !!nextChoice() && state.music && !elsewhere && !modeNow;
 export function nextSong() {
   const name = canNext() ? nextChoice() : null;
   if (!name) return null;
-  modeNow = null;
   screenNow = name;
   wanted = name;
   syncSong();

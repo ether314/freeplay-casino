@@ -8,6 +8,8 @@
 //   - four presses each change "Now playing" to another song of js/songs/orchestra.js
 //   - each change is silent first: the song log shows the old song silent, then exactly one new start
 //   - going to the baccarat table and back starts the roulette table's own song again
+//   - a big win (a 10x round through the store) plays its mode song: the Next song button is disabled, a settle in the mode keeps the
+//     mode song, and when the mode ends the song picked before it plays again (not the screen's loop)
 // Exit 1 on any failure.
 const http = require('http');
 const fs = require('fs');
@@ -85,6 +87,37 @@ server.listen(0, '127.0.0.1', async () => {
     const back = (await nowText()).replace(PREFIX, '');
     if (back !== firstTitle) fail(`back on roulette the song is "${back}", not its own "${firstTitle}"`);
     else ok(`back on roulette the table plays its own "${back}" again`);
+
+    // a big win plays its mode song over the picked one: Next is off during the mode, and the pick comes back when it ends
+    await page.locator('.snd-panel label', { hasText: 'Music' }).locator('input').check();
+    await page.waitForTimeout(400);
+    const picked = (await nowText()).replace(PREFIX, '');
+    if (!STYLE_TITLES.has(picked)) fail(`before the big win, "${picked}" is not an orchestra song`);
+    await page.evaluate(async () => {
+      const S = await import('/js/store.js');
+      if (S.getState().balance < 600) S.topUp();
+      S.placeBet(100);
+      S.payout(1000);
+      S.finishRound();
+    });
+    await page.waitForTimeout(400);
+    const mode = await page.evaluate(async () => (await import('/js/audio.js')).getMode());
+    if (mode !== 'bigwin') fail(`a 10x round gave mode ${mode}, not bigwin`);
+    if (!(await next.isDisabled())) fail('Next song is enabled during a big win');
+    else ok('a big win plays its mode song and the Next song button is disabled');
+    await page.evaluate(async () => {
+      const S = await import('/js/store.js');
+      S.placeBet(100);
+      S.finishRound();
+    });
+    await page.waitForTimeout(400);
+    const during = (await page.evaluate(async () => (await import('/js/audio.js')).getMode()));
+    if (during !== 'bigwin') fail(`a settle in the big win ended the mode (now ${during})`);
+    await page.waitForTimeout(9000);
+    const after = (await nowText()).replace(PREFIX, '');
+    if (after !== picked) fail(`after the big win the song is "${after}", not the picked "${picked}"`);
+    else ok(`after the big win the picked "${picked}" plays again`);
+    if (await next.isDisabled()) fail('Next song stays disabled after the big win ends');
 
     // music off: the button is disabled
     await page.locator('.snd-panel label', { hasText: 'Music' }).locator('input').uncheck();
