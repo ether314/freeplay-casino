@@ -493,6 +493,18 @@ const scenarios = {
     labels = await page.locator('.pg-days tbody tr td:first-child').allTextContents();
     t.check('short ledger: no day is marked partial', labels.length > 0 && labels.every((l) => !/\(partial\)/.test(l)), JSON.stringify(labels));
     t.check('short ledger: no partial note', (await page.locator('.pg-days-partial').count()) === 0);
+    // Exactly 200 moves and nothing dropped: the ledger is full but no day is missing moves, so no day is marked.
+    const exact = Array.from({ length: 200 }, (_, i) => ({ t: now - (200 - i) * 40 * 60000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 10000 }));
+    page = await t.page({ seed: { history: exact } });
+    await open(page, t.base, '#/progress');
+    labels = await page.locator('.pg-days tbody tr td:first-child').allTextContents();
+    t.check('exact 200 moves, none dropped: no day is marked partial', labels.length > 0 && labels.every((l) => !/\(partial\)/.test(l)), JSON.stringify(labels));
+    t.check('exact 200 moves, none dropped: no partial note', (await page.locator('.pg-days-partial').count()) === 0);
+    // The same 200 moves after the cap has dropped some (the saved flag says so): the oldest day is marked again.
+    page = await t.page({ seed: { history: exact, historyCut: true } });
+    await open(page, t.base, '#/progress');
+    labels = await page.locator('.pg-days tbody tr td:first-child').allTextContents();
+    t.check('200 moves after a drop: the oldest kept day is marked partial', labels.length > 1 && /\(partial\)/.test(labels[labels.length - 1]), JSON.stringify(labels));
   },
 
   async storehardening(t) {

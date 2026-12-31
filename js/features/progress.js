@@ -105,9 +105,9 @@ export function dayName(date, now = new Date()) {
   return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
 
-/** `cap` is the most moves the ledger keeps (store.HISTORY_MAX). A full ledger has dropped older moves, so its oldest day
- *  may be missing some of them: that row is marked `partial`. */
-export function dailyTotals(history, cap = store.HISTORY_MAX) {
+/** `cut` is true once the ledger has dropped moves to stay within store.HISTORY_MAX (store's historyCut). Then its oldest day
+ *  may be missing some of them: that row is marked `partial`. A ledger that exactly fills the cap has dropped nothing. */
+export function dailyTotals(history, cut = false) {
   const byDay = new Map();
   for (const e of history) {
     const d = new Date(e.t);
@@ -121,7 +121,7 @@ export function dailyTotals(history, cap = store.HISTORY_MAX) {
   const days = [...byDay.values()]
     .map((r) => ({ ...r, net: r.won - r.wagered }))
     .sort((a, b) => (a.key < b.key ? 1 : a.key > b.key ? -1 : 0));
-  if (history.length >= cap && days.length) days[days.length - 1].partial = true; // the oldest day, last after the sort
+  if (cut && days.length) days[days.length - 1].partial = true; // the oldest day, last after the sort
   return days;
 }
 
@@ -786,7 +786,7 @@ export function mount(root, ctx) {
     where.value = place;
     const history = matching.slice(0, listed);
     const older = Math.min(HISTORY_PAGE, matching.length - history.length); // rows one more press would add
-    const days = dailyTotals(store.getHistory());
+    const days = dailyTotals(store.getHistory(), store.getState().historyCut);
     const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Tokens added']].map(([id, label]) =>
       h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'data-k': 'filter-' + id, 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; listed = HISTORY_PAGE; render(); } }),
     );
