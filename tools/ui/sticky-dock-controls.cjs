@@ -29,7 +29,11 @@ const ids = arg('--ids')
   : execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean);
 // accepted instances: route@WxH, then the control label prefixes and the reason
 const KNOWN_COVERS = {
-  // filled in after the base run, see the build log
+  // roulette's 0 cell sits under the sticky bet bar at 320 by 568 at rest and is reached by scrolling (overlap-check.cjs, set 1653)
+  'roulette@320x568': ['Bet on 0'],
+  'rouletteboost@320x568': ['Bet on 0'],
+  // Pack Rip's set chips sit under the sticky action panel at 320 by 568 at rest; the All chip is the way to the sets that do not fit (packrip.cjs)
+  'packrip@320x568': ['Cindervale', 'Gloomwood'],
 };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const srv = http.createServer((q, r) => {
