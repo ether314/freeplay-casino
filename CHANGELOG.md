@@ -1,3 +1,8 @@
+## Looks: Balance Beam's lilac frame sits on its tray's inner edge (2026-12-31)
+
+- On Balance Beam and its Boost, the board's thin lilac line now lies on the box edge, just inside the slim walnut-and-brass tray, as on Weighing Scale and Zigzag. It was 7 to 8 px inside, because the board cut off everything outside its box. The board no longer clips; its beam, post, pans and chips stay inside it on their own.
+- Checked by `tools/playtest/numbers-corners.cjs` (the frame is 8 px out and the board does not clip it) and `tools/playtest/boardtray.cjs` (with the beam at 15 degrees either way, past the game's 14, every piece is inside the box). Not checked: a real phone.
+
 ## Sound: a Roulette return no more than the bet is quiet (2026-12-31)
 
 - A Roulette or Roulette Boost spin that returns more than nothing but no more than the total bet (a net loss, or a bet returned in full) plays the quiet click, not the win sound, and its line reads "Returned X of your Y bet", as the Wheel and Keno do. A win above the bet keeps the win sound. Checked by `tools/playtest/roulette-quiet-win.cjs` (a forced draw on both routes, five cases: win, quiet, net loss, push, lose).
