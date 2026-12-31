@@ -1,6 +1,6 @@
 // Checks the level-up reveal: a new level shows one coin card and no chime of its own; the level-up flourish (js/sound-modes.js)
-// is the one level cue, 2.6 s after the level; a new title says so; quiet toasts show no card and play no chime (the flourish
-// still plays under quiet toasts, a known gap left unasserted); a route change within the 2.6 s cancels the flourish (accepted);
+// is the one level cue, 2.6 s after the level; a new title says so; quiet toasts show no card, play no chime and no flourish;
+// a route change within the 2.6 s cancels the flourish (accepted);
 // reduced motion keeps the card without the confetti; the close button and the timeout both remove it.
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/levelup-check.cjs   (about 20 seconds)
 const http = require('http');
@@ -53,7 +53,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => !document.querySelector('.lvl-reveal'), null, { timeout: 8000 });
     report.cases.afterTimeout = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
     await page.evaluate(async () => { (await import('/js/store.js')).setSetting('quietToasts', true); });
-    // quiet toasts: no card and no chime are asserted; the flourish is not, since js/sound-modes.js does not check quietToasts (a new item)
+    // quiet toasts: no card, no chime and no level-up flourish (js/sound-modes.js skips it under quietToasts)
     report.cases.quiet = await grant(page, 'levelup-check-c', 150);
     await context.close();
 
@@ -105,7 +105,7 @@ server.listen(0, '127.0.0.1', async () => {
       && c.newTitle.reveals === 1 && c.newTitle.title === 'Regular' && c.newTitle.chimes === 0 && c.newTitle.levelups === 1
       && c.progress.reveals === 1 && c.progress.chimes === 0 && c.progress.levelups === 1
       && c.afterTimeout === 0
-      && c.quiet.reveals === 0 && c.quiet.chimes === 0
+      && c.quiet.reveals === 0 && c.quiet.chimes === 0 && c.quiet.levelups === 0
       && c.leaveWindow.levelups === 0 && c.leaveWindow.chimes === 0
       && c.reduced.reveals === 1 && c.reduced.calm && c.reduced.confetti === 0
       && c.afterClose === 0

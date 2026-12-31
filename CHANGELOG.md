@@ -1,3 +1,7 @@
+## Sound: quiet toasts silence the level-up flourish (2026-12-31)
+
+- With quiet toasts on, a new level plays no level-up flourish either. The level card and its chime were already silent under quiet toasts; the flourish, which plays 2.6 s after the level, was not. Checked by `tools/playtest/levelup-check.cjs` (the quiet case asserts no flourish). Not checked: a real phone.
+
 ## Sound: the Sound setting holds across tabs, and the first tap starts it on a phone (2026-12-31)
 
 - A Sound setting changed in one open tab now reaches the others at once, without a reload: music and effects on or off, and the volume. The tab that holds the song stops it when another tab turns music off, and the panel and the top-bar button follow.

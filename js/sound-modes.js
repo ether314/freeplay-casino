@@ -139,8 +139,9 @@ export function startSoundModes() {
   let level = levelFor(getState().xp);
   subscribe((_, remote) => {
     const now = levelFor(getState().xp);
-    // a level reached in another tab sounds there; one reached by leaving a round stays silent (the card or toast is unaffected)
-    if (now > level && !remote && !leaving) later('levelup', undefined, 2600, true);
+    // a level reached in another tab sounds there; one reached by leaving a round stays silent (the card or toast is unaffected);
+    // quiet toasts silence it too, as they silence the level card and its chime
+    if (now > level && !remote && !leaving && !getState().settings.quietToasts) later('levelup', undefined, 2600, true);
     level = now;
   });
   onSfx((name, arg) => {
