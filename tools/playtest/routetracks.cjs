@@ -1,6 +1,7 @@
 // Sweeps the lobby and reports the music loop each route starts (item 177). Each lobby route opens on a fresh page and its track's
 // title is read after it starts. Routes on the shared lounge loop ("Velvet Table") are listed, so each can be given a family or a
-// recorded reason to stay on it. Reads only: no round is played. Serves the repo on a free port for the run only.
+// recorded reason to stay on it. The Arcade hub and Play money pages are read too, and fail the sweep if they play one of the lobby's
+// songs. Reads only: no round is played. Serves the repo on a free port for the run only.
 // Usage: node tools/playtest/routetracks.cjs   (about 1 to 2 minutes; ROUTE_JOBS sets how many pages run at once, default 8)
 const http = require('http');
 const fs = require('fs');
@@ -63,6 +64,28 @@ server.listen(0, '127.0.0.1', async () => {
       await page.close();
     };
     await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, worker));
+    // the pages that are not games: the lobby's songs (it takes them in turn, so it is opened several times), then each page's
+    const menu = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    menu.on('pageerror', (e) => report.errors.push('pageerror: ' + e.message));
+    await menu.goto(base + '#/', { waitUntil: 'load' });
+    await menu.waitForTimeout(500);
+    const open = (route) => menu.evaluate(async (id) => {
+      const A = await import('/js/audio.js');
+      location.hash = '#/' + id;
+      A.setMusic(true);
+      await new Promise((r) => setTimeout(r, 700));
+      return A.getState().track;
+    }, route);
+    const lobbySongs = new Set();
+    report.pages = {};
+    for (let i = 0; i < 6; i++) {
+      lobbySongs.add(await open('lobby'));
+      await open('progress');
+    }
+    for (const id of ['arcade', 'play-money']) report.pages[id] = await open(id);
+    await menu.close();
+    report.lobbySongs = [...lobbySongs];
+    report.pagesOnLobby = Object.keys(report.pages).filter((id) => !report.pages[id] || lobbySongs.has(report.pages[id]));
     const byTrack = {};
     for (const [id, t] of Object.entries(report.routes)) (byTrack[t ?? 'none'] ||= []).push(id);
     report.counts = Object.fromEntries(Object.entries(byTrack).map(([t, list]) => [t, list.length]));
@@ -76,7 +99,7 @@ server.listen(0, '127.0.0.1', async () => {
       .filter((id) => report.routes[id] !== report.routes[id.slice(0, -5)])
       .map((id) => `${id} (${report.routes[id]}) != ${id.slice(0, -5)} (${report.routes[id.slice(0, -5)]})`);
     report.total = ids.length;
-    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0;
+    report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0 && report.pagesOnLobby.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {
