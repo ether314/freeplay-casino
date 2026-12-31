@@ -5,6 +5,8 @@
 //   - the rosette lies under everything in the board (z-index -1 inside an isolated board), so it covers no piece or label;
 //   - the rosette is not a click target: a point on each corner reaches the board's own element or a piece of it, never the ::after
 //     (elementFromPoint is taken with the ::after hidden and shown, and the hit must not change);
+//   - the lilac frame (--fam-frame: assets/family/frame-numbers.webp, drawn as the ::after's border image, 18 px wide, inside the walnut-and-brass
+//     tray, its band from 7 px in) is on every such board, and its corners stay the rosettes' (background-origin border-box);
 //   - nothing moves: the board and everything in it keep their boxes with css/families.css off and on (the sheet also carries the tokens and
 //     backdrops, which change no box);
 //   - with the family taken off the screen (main.view[data-family] removed), no board shows the rosette.
@@ -26,12 +28,17 @@ const TRAY = BOARDS.filter((b) => !BARE.includes(b));
 const NUMBERS = read('js/families.js').match(/numbers: `([^`]*)`/)[1].trim().split(/\s+/);
 const SIZES = [[320, 640], [390, 844], [1280, 900]];
 const PIC = 'corner-numbers.webp';
+const FRAME = 'frame-numbers.webp';
 const problems = [];
 const fail = (m) => { if (problems.length < 80) problems.push(m); };
 
 const picPath = path.join(ROOT, 'assets', 'family', PIC);
 if (!fs.existsSync(picPath)) fail(`assets/family/${PIC} is missing`);
 else if (fs.statSync(picPath).size >= 2048) fail(`assets/family/${PIC} is ${fs.statSync(picPath).size} bytes, the corner is meant to stay under 2 KB`);
+const framePath = path.join(ROOT, 'assets', 'family', FRAME);
+if (!fs.existsSync(framePath)) fail(`assets/family/${FRAME} is missing`);
+else if (fs.statSync(framePath).size >= 2048) fail(`assets/family/${FRAME} is ${fs.statSync(framePath).size} bytes, the frame is meant to stay under 2 KB`);
+if (!/--fam-frame: url\('\.\.\/assets\/family\/frame-numbers\.webp'\)/.test(read('css/families.css'))) fail('css/families.css: --fam-frame does not point at assets/family/frame-numbers.webp');
 
 const LISTS = [...read('css/families.css').matchAll(/^\[data-family='numbers'\] :is\(([^)]*)\)/gm)].map((m) => m[1].split(',').map((s) => s.trim()).sort().join(' '));
 if (LISTS.length !== 2 || LISTS.some((l) => l !== [...TRAY].sort().join(' '))) fail(`css/families.css: the rosette rules (${LISTS.length}, want 2) do not list the same boards as the tray (css/boardtrayskin.css)`);
@@ -58,7 +65,7 @@ function measure([sel]) {
     const after = getComputedStyle(el, '::after');
     const pic = (after.backgroundImage.match(/corner-numbers/g) || []).length;
     const own = getComputedStyle(el);
-    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, problems: [] };
+    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, frame: after.borderImageSource.includes(FRAME.replace('.webp', '')), frameWidth: after.borderTopWidth, origin: after.backgroundOrigin, problems: [] };
     // the four corners: a point just inside each corner must reach the same element with the rosette on or off
     const r = el.getBoundingClientRect();
     const corners = [[r.left + 9, r.top + 9], [r.right - 9, r.top + 9], [r.left + 9, r.bottom - 9], [r.right - 9, r.bottom - 9]];
@@ -110,6 +117,9 @@ server.listen(0, '127.0.0.1', async () => {
             if (b.position !== 'absolute') b.problems.push(`ornament position ${b.position}`);
             if (b.pointer !== 'none') b.problems.push(`ornament pointer-events ${b.pointer}`);
             if (b.boardPosition !== 'relative') b.problems.push(`board position ${b.boardPosition}`);
+            if (!b.frame) b.problems.push('no lilac frame: the ornament has no frame-numbers border image');
+            if (b.frame && b.frameWidth !== '18px') b.problems.push(`frame border ${b.frameWidth}, want 18px`);
+            if (b.frame && b.origin !== 'border-box') b.problems.push(`ornament background origin ${b.origin}, want border-box (the rosettes would move in by the frame's border)`);
             if (b.layer !== '-1' || b.isolation !== 'isolate') b.problems.push(`ornament can cover pieces: z-index ${b.layer}, board isolation ${b.isolation}`);
             if (!b.hitsSame) b.problems.push('a corner point hits another element with the sheet on than off');
             if (b.moved) b.problems.push(`${b.moved} boxes moved with the sheet on`);
