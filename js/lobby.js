@@ -1,6 +1,7 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
 import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS, TOP_UP_COINS } from './store.js';
+import { sfx } from './audio.js';
 import { progressCard, rewardStrip } from './features/progress.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 import { bestNote } from './features/arcade.js';
@@ -599,6 +600,7 @@ export function mount(root, ctx) {
             text: `Add ${fmt(TOP_UP_COINS)}`,
             onclick: () => {
               const gained = store.topUp();
+              if (gained) sfx('coin'); // the same coin the lock dialog's top-up plays: one per top-up that adds tokens
               toast(gained ? `+${fmt(gained)} in tokens` : 'Your purse is already at the daily amount or more.');
               renderClaim();
             },
