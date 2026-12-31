@@ -1,3 +1,8 @@
+## UI lane: Roulette bet dock fits the 341 to 380 px phones at 1x (2026-12-31)
+
+- Roulette and Boost at 341 to 380 px wide and 701 to 820 px tall no longer zoom the game to 85%. The bet dock is two rows of three (TOTAL BET with Undo; Clear, Repeat last and Spin), the wheel is 144 px and the first number row sits above the dock at 1x (341 by 701: row 462 to 510 against a dock top of 515; 380 by 701: 438 to 486 against 529). Phones 390 px wide and wider are unchanged.
+- Checked by `tools/playtest/roulette-phone-fold.cjs`, which now covers the band (341 by 701, 341 by 820, 360 by 780, 375 by 812, 380 by 701, 380 by 820) and fails on any zoom there. Not checked: a real phone.
+
 ## Feel lane: noise bursts play to their own length (2026-12-31)
 
 - A noise burst longer than the 1 s noise buffer no longer stops where the buffer ends, at a length that changed on each play. The buffer now loops, so the 1.5 s crowd bed in cheer, the 1.4 s crash cymbal in the songs, and the long risers of the cosmos and suspense songs and of some effects sound to their full length. Each effect still stops at its two-second limit.
