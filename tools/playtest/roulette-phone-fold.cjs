@@ -59,7 +59,7 @@ const MEASURE = `(() => {
       if (!m) { console.log(`SKIP ${id} at ${w}x${h}: no roulette table found`); continue; }
       checked++;
       const wheelBad = m.wheelBottom !== null && m.wheelBottom > m.dockTop;
-      const rowBad = w === 390 && h === 844 && m.rowTop >= m.dockTop;
+      const rowBad = w === 390 && h === 844 && m.rowBottom > m.dockTop;
       const tag = wheelBad || rowBad ? 'COVER' : 'ok   ';
       if (wheelBad || rowBad) bad++;
       console.log(`${tag} ${id.padEnd(16)} ${w}x${h}  dock top ${m.dockTop}  wheel bottom ${m.wheelBottom}  first row ${m.rowTop}-${m.rowBottom}  wheel top ${m.wheelTop}  board bottom ${m.gridBottom}`);
