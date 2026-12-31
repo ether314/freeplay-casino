@@ -99,9 +99,9 @@ def phone_picture(outdir):
     # the crowd: large heads, bright against the navy rows, in rows that sit on each stand
     palette = [(255, 230, 120), (120, 240, 255), (255, 120, 140), (255, 255, 255), (255, 170, 90), (150, 255, 170)]
     rows = [
-        (22, range(190, 532, 15), 5.0),     # top row, on the back stand
-        (38, range(102, 622, 14), 5.0),     # middle row
-        (55, range(4, 720, 13), 4.6),       # front row, the closest heads
+        (22, range(190, 532, 17), 6.2),     # top row, on the back stand
+        (38, range(102, 622, 16), 6.2),     # middle row
+        (55, range(4, 720, 15), 6.0),       # front row, the closest heads
     ]
     for cy, xs, r in rows:
         for x in xs:
