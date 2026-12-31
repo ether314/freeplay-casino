@@ -1,6 +1,7 @@
 // The arcade family's playful pieces on the canvas games (js/families.js pieceUrl and familyPicture): on Plinko the pegs are the
 // rendered pellet and the ball the rendered token, on Coin Pusher the coins are the token, on Pachinko the pins are the pellet and
-// the balls the token, and on Gem Breaker the ball is the token (assets/family/arcade-token.webp, arcade-pellet.webp). Checks:
+// the balls the token, on Gem Breaker the ball is the token, and on Gem Stack the token sits on each block's slab (assets/family/
+// arcade-token.webp, arcade-pellet.webp). Checks:
 //   - static: both WebP files exist, js/families.js exports pieceUrl and familyPicture, and the four games import them;
 //   - browser, on each of the four routes at 320, 390 and 1280 px with reduced motion: the game draws the family's picture
 //     (a drawImage call with a loaded arcade-token or arcade-pellet image), and does not draw the picture it replaces
@@ -15,7 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
-const ROUTES = ['plinko', 'coinpusher', 'pachinko', 'gembreaker'];
+const ROUTES = ['plinko', 'coinpusher', 'pachinko', 'gembreaker', 'gemstack'];
 const WIDTHS = [320, 390, 1280];
 const TOKEN = 'assets/family/arcade-token.webp';
 const PELLET = 'assets/family/arcade-pellet.webp';
@@ -26,6 +27,7 @@ const EXPECT = {
   coinpusher: [TOKEN],
   pachinko: [PELLET, TOKEN],
   gembreaker: [TOKEN],
+  gemstack: [TOKEN],
 };
 
 const problems = [];
@@ -36,7 +38,7 @@ for (const f of [TOKEN, PELLET]) if (!fs.existsSync(path.join(ROOT, f))) fail(`$
 const fam = read('js/families.js');
 if (!/export function pieceUrl\b/.test(fam)) fail('js/families.js does not export pieceUrl');
 if (!/export function familyPicture\b/.test(fam)) fail('js/families.js does not export familyPicture');
-const gameFiles = { plinko: 'js/games/plinko.js', coinpusher: 'js/games/coinpusher.js', pachinko: 'js/games/pachinko.js', gembreaker: 'js/games/gembreaker.js' };
+const gameFiles = { plinko: 'js/games/plinko.js', coinpusher: 'js/games/coinpusher.js', pachinko: 'js/games/pachinko.js', gembreaker: 'js/games/gembreaker.js', gemstack: 'js/games/gemstack.js' };
 for (const [id, f] of Object.entries(gameFiles)) {
   if (!/from ['"]\.\.\/families\.js['"]/.test(read(f))) fail(`${f} (${id}) does not import the family pictures from ../families.js`);
 }
@@ -71,7 +73,7 @@ const RECORD = () => {
 
 // The pictures a route draws still (reduced motion, nothing in the air) and in motion (a round dropped with motion on: the balls
 // are in the air only then, since a reduced-motion round lands at once)
-const STILL = { plinko: [PELLET], coinpusher: [TOKEN], pachinko: [PELLET], gembreaker: [TOKEN] };
+const STILL = { plinko: [PELLET], coinpusher: [TOKEN], pachinko: [PELLET], gembreaker: [TOKEN], gemstack: [TOKEN] };
 const MOTION = { plinko: [TOKEN], pachinko: [TOKEN] };
 
 // A game draws its own picture until the family's has loaded (the fallback the item asks for), so the first visit only loads the
