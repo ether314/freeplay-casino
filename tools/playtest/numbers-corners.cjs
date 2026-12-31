@@ -6,7 +6,7 @@
 //   - the rosette is not a click target: a point on each corner reaches the board's own element or a piece of it, never the ::after
 //     (elementFromPoint is taken with the ::after hidden and shown, and the hit must not change);
 //   - the lilac frame (--fam-frame: assets/family/frame-numbers.webp, drawn as the ::after's border image, 18 px wide, inside the walnut-and-brass
-//     tray, its band from 7 px in) is on every such board, and its corners stay the rosettes' (background-origin border-box);
+//     tray; its band's placement is arithmetic from the picture, not measured here) is on every such board, and its corners stay the rosettes' (background-origin border-box);
 //   - nothing moves: the board and everything in it keep their boxes with css/families.css off and on (the sheet also carries the tokens and
 //     backdrops, which change no box);
 //   - with the family taken off the screen (main.view[data-family] removed), no board shows the rosette.
@@ -86,6 +86,20 @@ function measure([sel]) {
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
+  // the pictures must decode to their drawn sizes, not just exist: a truncated or unsupported WebP would leave the rosette and the frame
+  // invisible while every computed-style check stays green
+  const pics = await browser.newPage();
+  await pics.goto(base, { waitUntil: 'load' });
+  for (const [file, w, h] of [[PIC, 36, 36], [FRAME, 40, 40]]) {
+    const got = await pics.evaluate(async (src) => {
+      const im = new Image();
+      im.src = src;
+      try { await im.decode(); } catch (e) { return { err: String(e) }; }
+      return { w: im.naturalWidth, h: im.naturalHeight };
+    }, base + 'assets/family/' + file);
+    if (got.err || got.w !== w || got.h !== h) fail(`assets/family/${file} does not decode to ${w} x ${h} (${got.err || got.w + ' x ' + got.h})`);
+  }
+  await pics.close();
   const sel = TRAY.join(', ');
   const ids = (process.env.GAMES || NUMBERS.join(',')).split(',').filter(Boolean);
   const queue = [...ids];

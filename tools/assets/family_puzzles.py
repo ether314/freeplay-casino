@@ -5,8 +5,8 @@
 # opaque; a tile's own border-radius clips its corners. Deterministic (no random terms), NumPy and Pillow only, the same method as family-backdrops.py.
 # The numbers family's board corner (css/families.css, --fam-corner): assets/family/corner-numbers.webp, 36 x 36 (drawn at 18 px), a rosette:
 # a brass ring round a lilac lacquer boss with a small sheen. It is radially symmetric, so one picture serves all four corners of a board.
-# The numbers family's frame (css/families.css, --fam-frame): assets/family/frame-numbers.webp, 40 x 40 (drawn at 60 px: a nine-slice with
-# 12 px corners, so 18 px at 1.5x). A thin lilac lacquer band 1.8 px wide, 4 to 5.8 px in from each edge of the picture, on the four straight
+# The numbers family's frame (css/families.css, --fam-frame): assets/family/frame-numbers.webp, 40 x 40, used as a nine-slice with a 12 px
+# slice and an 18 px border (1.5x). A thin lilac lacquer band 1.8 px wide, 4 to 5.8 px in from each edge of the picture, on the four straight
 # edges only (the 12 px corner squares stay clear, so the rosettes sit on the corners and the band runs between them). Drawn just inside the
 # walnut-and-brass tray (css/boardtrayskin.css), which reaches 7 px in from the box edge. Deterministic, NumPy and Pillow only.
 # Run from the repo root:  python3 tools/assets/family_puzzles.py
