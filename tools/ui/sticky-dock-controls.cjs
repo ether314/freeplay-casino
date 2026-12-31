@@ -22,13 +22,17 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null);
-// accepted instances: route@WxH, then the control label prefixes and the reason
+// accepted instances: route@WxH, then the control label prefixes and the reason. The positions were measured by this check at
+// 320 by 568 (vertical extent in px); each control is reached by scrolling.
 const KNOWN_COVERS = {
-  // roulette's 0 cell sits under the sticky bet bar at 320 by 568 at rest and is reached by scrolling (overlap-check.cjs, set 1653)
+  // roulette's 0 cell (556 to 604) has its whole on-screen part under the sticky bet bar (344 to 568); overlap-check.cjs set 1653
+  // records the same family at 320 by 640
   'roulette@320x568': ['Bet on 0'],
   'rouletteboost@320x568': ['Bet on 0'],
-  // Pack Rip's set chips sit under the sticky action panel at 320 by 568 at rest; the All chip is the way to the sets that do not fit (packrip.cjs)
-  'packrip@320x568': ['Cindervale', 'Gloomwood'],
+  // Pack Rip's sticky action panel starts at 428: the Cindervale and Gloomwood set chips (446 to 490) are wholly under it (the All
+  // chip is the way to the sets that do not fit, packrip.cjs); the Tidepool and Sandmere chips (400 to 444) have their bottom 16 px
+  // under it and the pack button (259 to 494) its bottom 66 px, so both stay tappable above the panel
+  'packrip@320x568': ['Cindervale', 'Gloomwood', 'Tidepool', 'Sandmere', 'Rip open the Sprout Pack'],
 };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 // Serves the repo's files and nothing else: the decoded path must stay under ROOT ('..%2F' survives URL parsing, so the check
