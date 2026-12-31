@@ -1,6 +1,7 @@
 // Checks that a Plinko win moment is judged by each ball's own stake while other balls are still falling. Three balls go in
 // at 500 cents each. The first lands at twice its stake: no cue. The second lands at five times its stake while the third is
-// still in the air: it must get the five-times 'coins' cue and a small family win layer, as if it were alone. Each landing
+// still in the air: it must get the five-times 'coins' cue and a small family win layer, as if it were alone. Then a five-times
+// ball and a zero ball land in one task: the five-times ball still gets its own cue and layer, not the pair judged as 2.5 times. Each landing
 // goes through the store the way js/games/plinko.js land() sends it: payout, the 'freeplay:round' event with the ball's own
 // figures, then finishRound. Serves the repo on a free port for the run only.
 // Usage: node tools/playtest/plinko-multiball.cjs   (about 10 seconds)
@@ -49,11 +50,22 @@ server.listen(0, '127.0.0.1', async () => {
       land(500, 2500); // the second ball lands at five times its stake while the third still falls
       await wait(300);
       const atFive = { coins: coins(), tiers: tiers.slice() };
-      return { afterTwo, atFive };
+      // two more balls in the air; a five-times ball and a zero ball land in the same task (a stalled frame): the five-times
+      // ball must still get its own coin cue and small layer, judged on its own, not on the pair's summed 2.5 times
+      S.placeBet(500); S.placeBet(500);
+      await wait(50);
+      window.__sfxLog = [];
+      tiers.length = 0;
+      land(500, 2500); land(500, 0);
+      await wait(300);
+      const together = { coins: coins(), tiers: tiers.slice() };
+      return { afterTwo, atFive, together };
     });
     const r = report.result;
     report.ok = r.afterTwo.coins === 0 && r.afterTwo.tiers.length === 0
-      && r.atFive.coins === 1 && r.atFive.tiers.includes('small') && report.errors.length === 0;
+      && r.atFive.coins === 1 && r.atFive.tiers.includes('small')
+      && r.together.coins === 1 && r.together.tiers.length === 1 && r.together.tiers[0] === 'small'
+      && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {

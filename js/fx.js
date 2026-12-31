@@ -436,11 +436,14 @@ export function spinning(el, on) {
 // a payout made just after the round is finished, lands first. A game that glowed itself is then left alone.
 let seen = getSession();
 let glowQueued = false;
-// a game with several rounds in flight (Plinko's balls) sends 'freeplay:round' with the closing round's own { stake, ret } before
-// it closes it: the session's totals also hold the stakes still in the air, so they cannot judge one ball (as js/seats.js reads it)
-let sent = null;
+// a game with several rounds in flight (Plinko's balls) sends 'freeplay:round' with each closing round's own { stake, ret } before
+// it closes it: the session's totals also hold the stakes still in the air, so they cannot judge one ball. Every round sent in the
+// same pass is judged on its own; the pass celebrates the strongest one (js/seats.js still reads the pass as one result)
+const tierOf = (stake, ret) => (stake > 0 && ret >= stake * 3 ? (ret >= stake * 30 ? 'mega' : ret >= stake * 10 ? 'big' : 'small') : null);
+const TIER_RANK = { mega: 3, big: 2, small: 1 };
+let sent = [];
 addEventListener('freeplay:round', ({ detail }) => {
-  sent = { stake: (sent?.stake ?? 0) + detail.stake, ret: (sent?.ret ?? 0) + detail.ret };
+  sent.push({ stake: detail.stake, ret: detail.ret });
 });
 subscribe(() => {
   if (!winArt && getSession().wagered > seen.wagered) loadWinArt(); // a first stake is down: have the win art ready before the round ends
@@ -449,25 +452,34 @@ subscribe(() => {
   setTimeout(() => {
     glowQueued = false;
     const now = getSession();
-    const own = sent; // the figures a game sent for the rounds closing now (see above)
-    sent = null;
+    const own = sent; // the rounds a game sent for the rounds closing now (see above), each judged on its own
+    sent = [];
     if (now.rounds === seen.rounds) return; // settled by leaving its screen: nothing to celebrate on the next one
-    const stake = own ? own.stake : now.wagered - seen.wagered;
-    const ret = own ? own.ret : now.won - seen.won;
+    const rounds = own.length ? own : [{ stake: now.wagered - seen.wagered, ret: now.won - seen.won }];
     seen = now;
+    // the strongest round of the pass is the one shown: its tier first, then the bigger net gain (a loss still glows the view)
+    let best = null;
+    let coinCue = false; // a round at five times its stake or more (under ten) gets the coin sound, whichever ball it was
+    for (const r of rounds) {
+      const rank = TIER_RANK[tierOf(r.stake, r.ret)] ?? 0;
+      const bestRank = best ? TIER_RANK[tierOf(best.stake, best.ret)] ?? 0 : -1;
+      if (!best || rank > bestRank || (rank === bestRank && r.ret - r.stake > best.ret - best.stake)) best = r;
+      if (r.stake > 0 && r.ret >= r.stake * 5 && r.ret < r.stake * 10) coinCue = true;
+    }
+    const { stake, ret } = best;
     if (performance.now() - lastGlowAt > 300) glow(document.getElementById('main'), ret, stake);
     // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
     // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
-    if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
+    if (coinCue && location.hash === '#/plinko') sfx('coins', 20);
     // the win moment is the route's family's own (js/fx-families.js): small from three times the stake, big from ten, mega from thirty.
     // A game that showed its own big win just now keeps it, so the family moment is not stacked on top of it.
     const family = familyOf(location.hash.replace(/^#\//, ''));
-    const tier = stake > 0 && ret >= stake * 3 ? (ret >= stake * 30 ? 'mega' : ret >= stake * 10 ? 'big' : 'small') : null;
+    const tier = tierOf(stake, ret);
     const bigShown = performance.now() - lastBigAt <= 300;
     if (family && tier && (tier === 'small' || !bigShown)) celebrate(document.getElementById('main'), family, tier, reducedMotion());
     // a route with no family keeps the shared chip burst (item 172) and the coin shower below
     else if (tier === 'small') chipBurst(document.getElementById('main'));
-    if (stake > 0 && ret >= stake * 10 && !bigShown) {
+    if ((tier === 'big' || tier === 'mega') && !bigShown) {
       // thirty times the stake or more is a mega win, the same as the slot machines show
       const mega = ret >= stake * 30;
       if (!family) {
@@ -485,7 +497,7 @@ addEventListener('hashchange', () => {
   // the screen being left may pay its round as it unmounts, after this listener; that is not a result to glow on the next screen
   setTimeout(() => {
     seen = getSession();
-    sent = null;
+    sent = [];
   }, 0);
 });
 
