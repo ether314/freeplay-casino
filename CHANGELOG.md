@@ -1,3 +1,7 @@
+## Art lane: the arcade family's token on the Gem Stack blocks (2026-12-31)
+
+- Gem Stack draws the arcade family's own token in the middle of each block on the arcade route, at the block's height. The block's slab, its size, the physics and the timing are unchanged, and the slab alone stays until the token has loaded and on every other route (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
+
 ## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
 
 - Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
