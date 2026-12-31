@@ -1,5 +1,7 @@
 ## UI lane: Roulette wheel and first number row clear the bet dock on tall phones (2026-12-31)
 
+- At 360 by 780 (Roulette and Boost), the bet dock no longer covers the first number row: the game zooms to 85% on phones 341 to 380 px wide and 701 to 820 px tall, so the whole row sits above the dock. The fold check now enforces the first row at 360 by 780 as well as at 390 by 844.
+
 - On phones 420 px wide and under that are 701 to 900 px tall, the Roulette wheel is 200 px (Roulette Boost was already 200 px), so at 390 by 844 the whole first number row sits above the sticky bet dock: the row is 588 to 636 against a dock top of 638, and it was under the dock at 746 before this change (UI-L530-1, `css/app.css`). `tools/playtest/roulette-phone-fold.cjs` enforces that row at 390 by 844 and fails when any part of it reaches the dock. The same rule applies to 340-px-wide phones in that band, and other phones in the band (375 by 812, for example) are not measured. Phones 601 to 700 px tall are unchanged.
 - Not fixed yet: at 360 by 780 the dock is 260 px tall and still covers the whole first number row (593 to 641 against a dock top of 520). Tracked as a new item.
 
