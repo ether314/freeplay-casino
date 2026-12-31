@@ -1,3 +1,7 @@
+## UI lane: Roulette wheel and first number row clear the bet dock on tall phones (2026-12-31)
+
+- On phones 420 px wide and under that are 701 to 900 px tall, the Roulette wheel is 220 px (Roulette Boost 200 px), so the first number row shows above the sticky bet dock at 390 by 844 (UI-L530-1, `css/app.css`). Phones 601 to 700 px tall and 340 px and under are unchanged; the check is `tools/playtest/roulette-phone-fold.cjs`.
+
 ## Art lane: the arcade family's token on the Gem Stack blocks (2026-12-31)
 
 - Gem Stack draws the arcade family's own token in the middle of each block on the arcade route, at the block's height. The block's slab, its size, the physics and the timing are unchanged, and the slab alone stays until the token has loaded and on every other route (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
