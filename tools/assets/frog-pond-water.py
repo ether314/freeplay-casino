@@ -3,7 +3,7 @@
 #
 #   python3 tools/assets/frog-pond-water.py [--out assets/pieces]
 # Writes pond.webp (680 x 420, opaque, about 2x the board's 340 px width). Needs python3-pil (Pillow with WebP support). Deterministic: the
-# same seed gives the same picture. The bottom third is darkened so the bet labels and the note stay readable on it.
+# same seed gives the same picture. The bottom 38% (from 0.62 H down) is darkened so the bet labels and the note stay readable on it.
 import math
 import os
 import random
@@ -75,7 +75,7 @@ for cx, cy, s in ((300, 200, 15), (110, 300, 11), (560, 230, 13)):
 flowers = flowers.filter(ImageFilter.GaussianBlur(0.5))
 img = Image.alpha_composite(img, flowers)
 
-# 5. the bottom third darkens, so the bet labels and the note keep their contrast
+# 5. the bottom 38% (from 0.62 H down) darkens, so the bet labels and the note keep their contrast
 shade = Image.new('RGBA', (W, H), (0, 0, 0, 0))
 sd = ImageDraw.Draw(shade)
 for y in range(int(H * 0.62), H):
