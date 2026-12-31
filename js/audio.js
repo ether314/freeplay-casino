@@ -1636,8 +1636,15 @@ const FAMILIES = [
 ];
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
 const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];
+const turns = new Map(); // how often each screen with a list of songs has opened
 export function trackFor(id, track) {
-  if (screenSongs.has(id)) return screenSongs.get(id);
+  const pick = screenSongs.get(id);
+  if (Array.isArray(pick)) {
+    const n = turns.get(id) || 0;
+    turns.set(id, n + 1);
+    return pick[n % pick.length];
+  }
+  if (pick) return pick;
   const world = worldTrack(id); // the nine small slots each play their own world's loop
   if (world) return world;
   if (id === 'slots') return GEM_RUSH_TUNES[Math.floor(Math.random() * GEM_RUSH_TUNES.length)];
