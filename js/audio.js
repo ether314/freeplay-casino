@@ -251,6 +251,9 @@ function tone(t, dur, bus, o) {
 function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.2, a = 0.001, rev = 0, sweep = 0 } = {}) {
   const src = ctx.createBufferSource();
   src.buffer = noiseBuf;
+  // the buffer is one second of white noise: loop it, so a burst longer than the buffer (cheer's 1.5 s beds) keeps sounding
+  // to its own end instead of stopping where the buffer does; dur below stops the source
+  src.loop = true;
   const fl = ctx.createBiquadFilter();
   fl.type = type;
   fl.Q.value = q;
@@ -1825,7 +1828,9 @@ const SFX = {
     noise(t, 0.09, fxBus, { type: 'bandpass', freq: 1200, sweep: 5000, q: 0.9, gain: 0.22 });
   },
   // sfx('spin', len) takes an optional length in seconds (default 0.7) so a caller can end it before its next effect
-  spin(t, len = 0.7) {
+  spin(t, len0 = 0.7) {
+    // at most 1 s: a longer spin ran past the two-second effect limit with the looped noise (before the loop it stopped at the buffer's 1 s)
+    const len = Math.min(len0, 1);
     noise(t, len, fxBus, { type: 'bandpass', freq: 300, sweep: 2600, q: 1.1, gain: 0.2, a: 0.25, rev: 0.15 });
     tone(t, Math.min(0.6, len), fxBus, { type: 'sawtooth', f: 110, slide: 220, gain: 0.05, a: 0.2, d: 0.3, s: 0.2, r: 0.1, lp: 900 });
   },
@@ -2245,6 +2250,15 @@ export const sfxWait = (name) => {
  * the second it is last heard at, and its peak.
  */
 export async function renderSfx(name, arg) {
+  return renderOffline((t) => SFX[name](t, arg));
+}
+
+/** Test hook: a bare noise burst of `dur` seconds through the same path as every effect, rendered like renderSfx. */
+export async function renderNoise(dur, opts, floor = 0.001) {
+  return renderOffline((t) => noise(t, dur, fxBus, opts), floor);
+}
+
+async function renderOffline(play, floor = 0.001) {
   if (!ensure()) return null;
   const live = ctx;
   const rate = live.sampleRate;
@@ -2256,7 +2270,7 @@ export async function renderSfx(name, arg) {
     out.gain.value = state.vol * 0.9 * FX_LEVEL;
     out.connect(off.destination);
     fxBus = makeChannel(out, FX_LEVEL, fxIr).input;
-    SFX[name](0.01, arg);
+    play(0.01);
   } finally {
     ctx = live;
     fxBus = bus;
@@ -2269,7 +2283,7 @@ export async function renderSfx(name, arg) {
     for (let i = 0; i < d.length; i++) {
       const a = Math.abs(d[i]);
       if (a > peak) peak = a;
-      if (a > 0.001 && i > last) last = i;
+      if (a > floor && i > last) last = i;
     }
   }
   return { seconds: +(last / rate).toFixed(3), peak: +peak.toFixed(4) };
