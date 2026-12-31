@@ -1,9 +1,15 @@
 // Plays Horse Race and Horse Race Boost: each round backs the next horse, sets a stake and races. 12 rounds each, reports messages and errors.
+// Also measures the phone layout at 390 by 844 and 320 by 568: the grandstand band, and where the Race button ends (main: 787 px at 390, 714 px at 320).
 // Usage: node tools/playtest/horses.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
+// The Race button must end no lower than on main at each phone width. 390 by 844 is also held above the 844 px fold.
+const PHONES = [
+  { w: 390, h: 844, maxRaceBottom: 787, fold: 844 },
+  { w: 320, h: 568, maxRaceBottom: 714, fold: null },
+];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -17,40 +23,47 @@ server.listen(0, '127.0.0.1', async () => {
   const fails = [];
   try {
     for (const id of ['horses', 'horsesboost']) {
+      for (const ph of PHONES) {
+        const tag = `${id} at ${ph.w} px`;
+        const page = await browser.newPage({ viewport: { width: ph.w, height: ph.h } });
+        await page.goto(base + '#/' + id, { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        // Phone: the grandstand band shows above the lanes, and the Race button ends no lower than on main.
+        const phone = await page.evaluate(() => {
+          const track = document.querySelector('.hr-track');
+          const cs = getComputedStyle(track, '::before');
+          const race = [...document.querySelectorAll('button')].find((b) => /^\s*Race\s*$/.test(b.textContent));
+          return {
+            shown: cs.display !== 'none' && cs.content !== 'none',
+            h: parseFloat(cs.height),
+            bg: cs.backgroundImage,
+            raceBottom: race ? race.getBoundingClientRect().bottom : null,
+            trackBottom: track.getBoundingClientRect().bottom,
+            messageBottom: document.querySelector(".dice-message").getBoundingClientRect().bottom,
+            picksTop: document.querySelector(".hr-picks").getBoundingClientRect().top,
+            picksBottom: document.querySelector(".hr-picks").getBoundingClientRect().bottom,
+            laneH: track.querySelector(".hr-lane").getBoundingClientRect().height,
+            laneTop: track.querySelector(".hr-lane").getBoundingClientRect().top,
+            pickH: document.querySelector(".hr-pick").getBoundingClientRect().height,
+            pickRows: new Set([...document.querySelectorAll(".hr-pick")].map((b) => Math.round(b.getBoundingClientRect().top))).size,
+            titleBottom: document.querySelector(".game-head").getBoundingClientRect().bottom,
+            hrScreenTop: document.querySelector(".hr-screen").getBoundingClientRect().top,
+          };
+        });
+        if (!phone.shown) fails.push(`${tag}: the grandstand band is hidden on a phone`);
+        if (phone.shown && (phone.h < 32 || phone.h > 40)) fails.push(`${tag}: the phone band is ${phone.h} px tall, want 32 to 40`);
+        if (phone.shown && !phone.bg.includes('race-stage-phone')) fails.push(`${tag}: the phone band is not the race-stage-phone picture`);
+        if (phone.raceBottom === null || phone.raceBottom > ph.maxRaceBottom) fails.push(`${tag}: the Race button ends at ${phone.raceBottom} px, lower than the ${ph.maxRaceBottom} px it ends at on main`);
+        if (ph.fold !== null && (phone.raceBottom === null || phone.raceBottom > ph.fold)) fails.push(`${tag}: the Race button ends at ${phone.raceBottom} px, below the ${ph.fold} px fold`);
+        out[`${id}-phone-${ph.w}`] = phone;
+        await page.close();
+      }
       const errors = [];
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
       await page.goto(base + '#/' + id, { waitUntil: 'load' });
       await page.waitForTimeout(800);
-      // Phone (390 by 844): the grandstand band shows above the lanes, and the Race button still ends above the 844 px fold.
-      const phone = await page.evaluate(() => {
-        const track = document.querySelector('.hr-track');
-        const cs = getComputedStyle(track, '::before');
-        const race = [...document.querySelectorAll('button')].find((b) => /^\s*Race\s*$/.test(b.textContent));
-        return {
-          shown: cs.display !== 'none' && cs.content !== 'none',
-          h: parseFloat(cs.height),
-          bg: cs.backgroundImage,
-          raceBottom: race ? race.getBoundingClientRect().bottom : null,
-          trackBottom: track.getBoundingClientRect().bottom,
-          messageBottom: document.querySelector(".dice-message").getBoundingClientRect().bottom,
-          picksTop: document.querySelector(".hr-picks").getBoundingClientRect().top,
-          picksBottom: document.querySelector(".hr-picks").getBoundingClientRect().bottom,
-          laneH: track.querySelector(".hr-lane").getBoundingClientRect().height,
-          laneTop: track.querySelector(".hr-lane").getBoundingClientRect().top,
-          pickH: document.querySelector(".hr-pick").getBoundingClientRect().height,
-          pickRows: new Set([...document.querySelectorAll(".hr-pick")].map((b) => Math.round(b.getBoundingClientRect().top))).size,
-          titleBottom: document.querySelector(".game-head").getBoundingClientRect().bottom,
-          hrScreenTop: document.querySelector(".hr-screen").getBoundingClientRect().top,
-        };
-      });
-      if (!phone.shown) fails.push(`${id}: the grandstand band is hidden on a 390 px phone`);
-      if (phone.shown && (phone.h < 32 || phone.h > 40)) fails.push(`${id}: the phone band is ${phone.h} px tall, want 32 to 40`);
-      if (phone.shown && !phone.bg.includes('race-stage-phone')) fails.push(`${id}: the phone band is not the race-stage-phone picture`);
-      if (phone.raceBottom === null || phone.raceBottom > 844) fails.push(`${id}: the Race button ends at ${phone.raceBottom} px, below the 844 px fold`);
-      if (phone.raceBottom === null || phone.raceBottom > 787) fails.push(`${id}: the Race button ends at ${phone.raceBottom} px, lower than the 787 px it ends at on main`);
-      out[id + "-phone"] = phone;
       const msgs = [];
       for (let i = 0; i < 12; i++) {
         await page.locator('button', { hasText: /^\s*Clear\s*$/ }).first().click({ timeout: 1500 }).catch(() => {});
