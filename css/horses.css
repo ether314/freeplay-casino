@@ -27,3 +27,5 @@
 @media (max-width: 560px) { body .hr-track { gap: 4px; padding: 12px; } }
 /* Phone spacing (2026-12-25): the 36 px band pushes the picker and bet panel down, so on phones the picker row gap goes from 8 to 4 px, the bet panel top margin from 16 to 4 px and its gap from 14 to 4 px. Measured in the sandbox at 390 by 844: the Race button ends at 787 px, as on main, with the band shown. Desktop is unchanged. */
 @media (max-width: 560px) { body .game:is(.horses, .horsesboost) .hr-picks { row-gap: 4px; } body .game:is(.horses, .horsesboost) .bj-panel { margin-top: 4px; gap: 4px; } }
+/* Phone spacing at 320 (2026-12-31): at 320 wide the six picks sit on one row, and that row already had its 4 px gap on main, so the picker row gap gives nothing back there. The band's 26 px then leaves the Race button 4 px lower than on main (measured in the sandbox at 320 by 568: 706.7 px against main's 702.7; at 320 by 844: 714.7 against 710.7). The horse screen's track-to-message gap goes from 12 to 8 px below 341 px wide, which takes those 4 px back. 390 by 844 is unchanged (787 px). */
+@media (max-width: 340px) { body .game:is(.horses, .horsesboost) .hr-screen { gap: 8px; } }

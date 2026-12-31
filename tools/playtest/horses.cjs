@@ -1,14 +1,16 @@
 // Plays Horse Race and Horse Race Boost: each round backs the next horse, sets a stake and races. 12 rounds each, reports messages and errors.
-// Also measures the phone layout at 390 by 844 and 320 by 568: the grandstand band, and where the Race button ends (main: 787 px at 390, 714 px at 320).
+// Also measures the phone layout at 390 by 844 and at 320 wide (568 and 844 tall): the grandstand band, and where the Race button ends.
 // Usage: node tools/playtest/horses.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
-// The Race button must end no lower than on main at each phone width. 390 by 844 is also held above the 844 px fold.
+// The Race button must end no lower than on main at the same size (main measured at 390 by 844: 787; at 320 by 568: 702.67; at 320 by 844: 710.67).
+// 390 by 844 is also held above the 844 px fold.
 const PHONES = [
   { w: 390, h: 844, maxRaceBottom: 787, fold: 844 },
-  { w: 320, h: 568, maxRaceBottom: 714, fold: null },
+  { w: 320, h: 568, maxRaceBottom: 702.7, fold: null },
+  { w: 320, h: 844, maxRaceBottom: 710.7, fold: null },
 ];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -24,7 +26,7 @@ server.listen(0, '127.0.0.1', async () => {
   try {
     for (const id of ['horses', 'horsesboost']) {
       for (const ph of PHONES) {
-        const tag = `${id} at ${ph.w} px`;
+        const tag = `${id} at ${ph.w} by ${ph.h} px`;
         const page = await browser.newPage({ viewport: { width: ph.w, height: ph.h } });
         await page.goto(base + '#/' + id, { waitUntil: 'load' });
         await page.waitForTimeout(800);
@@ -55,7 +57,7 @@ server.listen(0, '127.0.0.1', async () => {
         if (phone.shown && !phone.bg.includes('race-stage-phone')) fails.push(`${tag}: the phone band is not the race-stage-phone picture`);
         if (phone.raceBottom === null || phone.raceBottom > ph.maxRaceBottom) fails.push(`${tag}: the Race button ends at ${phone.raceBottom} px, lower than the ${ph.maxRaceBottom} px it ends at on main`);
         if (ph.fold !== null && (phone.raceBottom === null || phone.raceBottom > ph.fold)) fails.push(`${tag}: the Race button ends at ${phone.raceBottom} px, below the ${ph.fold} px fold`);
-        out[`${id}-phone-${ph.w}`] = phone;
+        out[`${id}-phone-${ph.w}x${ph.h}`] = phone;
         await page.close();
       }
       const errors = [];
