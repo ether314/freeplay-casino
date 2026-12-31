@@ -114,7 +114,7 @@ export function mountMagic(root, ctx, { pays: calmPays, wild: wildPays, title, p
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     ['grid', 'lines'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Magic lines: –';
     const grid = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -178,8 +178,10 @@ export function mountMagic(root, ctx, { pays: calmPays, wild: wildPays, title, p
 
   const hintText = () => `The numbers 1 to 9 on a board; rows, columns and diagonals adding to 15 are magic. ${risk === 'wild' ? 'Wild: no magic line pays nothing, a magic square pays ' + fmtX(tables()[8]) + '.' : 'Calm: none pays ' + fmtX(tables()[0]) + ', a magic square ' + fmtX(tables()[8]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
-  draw([], 0);
+  // before the first deal: a sample board of the numbers 1 to 9, dimmed and with no magic line drawn (not dealt)
+  draw([5, 1, 9, 3, 8, 4, 7, 2, 6], CELLS);
   paint();
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game magicsquare' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),

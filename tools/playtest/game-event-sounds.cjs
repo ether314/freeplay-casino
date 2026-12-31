@@ -62,6 +62,18 @@ for (const game of COIN_GAMES) {
   check(flipLine.test(src), `${game} has no 'flip' effect at the start of each coin reveal, gated for turbo, one for the round with reduced motion`);
 }
 
+// the roll and flip games that kept a tick for each step play their own effect instead: one 'dice' for each throw (gated for reduced motion and turbo),
+// the coin and card reveals keep their 'flip', and no game plays a tick for each step of its roll
+const ROLL_GAMES = ['rollflip', 'repeatroll', 'sixagain', 'sumtoten', 'twobag', 'letitride'];
+for (const game of ROLL_GAMES) {
+  const src = fs.readFileSync(path.join(GAMES, game + '.js'), 'utf8');
+  check(!src.includes("sfx('tick')"), `${game} ticks for each step of a roll or flip`);
+}
+for (const game of ['rollflip', 'repeatroll', 'sixagain', 'sumtoten', 'twobag']) {
+  const src = fs.readFileSync(path.join(GAMES, game + '.js'), 'utf8');
+  check(src.includes("if (!reducedMotion() && !store.turboOn()) sfx('dice');"), `${game} has no dice effect for each throw, gated for reduced motion and turbo`);
+}
+
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
