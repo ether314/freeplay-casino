@@ -24,6 +24,15 @@ const SPY = () => {
     return disconnect.apply(this, args);
   };
   window.__live = (name) => into.get(bus[name])?.size || 0;
+  // every source started, so a part that joins the effect playing can be told from one that was dropped
+  window.__started = 0;
+  for (const proto of [OscillatorNode.prototype, AudioBufferSourceNode.prototype]) {
+    const start = proto.start;
+    proto.start = function (...args) {
+      window.__started++;
+      return start.apply(this, args);
+    };
+  }
   window.__songLog = [];
 };
 
@@ -120,6 +129,73 @@ run(async ({ browser, base, check }) => {
   });
   check(short.left > 0 && short.left < 0.5, `a short noise effect ends when its sound does (${short.left} s left at its start)`);
   check(short.off.state === null && short.off.live === 0, `switching effects off cuts the one playing (${JSON.stringify(short.off)})`);
+
+  // a cue that follows another effect is heard: it replaces it, or sounds inside it when it is a part of it
+  const cues = await a.evaluate(async () => {
+    const A = await import('/js/audio.js');
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const after = async (first, ms, next, arg) => {
+      A.stopSfx();
+      await wait(50);
+      A.sfx(first);
+      await wait(ms);
+      const before = window.__started;
+      A.sfx(next, arg);
+      const now = A.effectState();
+      return { name: now?.name, left: now?.left, started: window.__started - before, live: window.__live('fx') };
+    };
+    const out = {
+      replaced: [await after('gfwin', 600, 'gfpop'), await after('gfbombland', 60, 'gfdrop')].map((r) => r.name),
+      parts: [await after('big', 450, 'countup', 14), await after('gfbig', 500, 'gfstar', 0), await after('gfbig', 690, 'gfstar', 2), await after('gfbomb', 205, 'gffly')],
+      dropped: await after('jackpot', 100, 'countup', 14),
+    };
+    A.stopSfx();
+    return out;
+  });
+  check(`${cues.replaced}` === 'gfpop,gfbombland', `the candy burst follows its win and a bomb's landing outlasts the next thud (${cues.replaced})`);
+  check(cues.parts.every((p) => p.started > 0 && p.live === 1 && p.left > 0 && p.left <= 2) && `${cues.parts.map((p) => p.name)}` === 'big,gfbig,gfbig,gfbomb', `count-up, stars and flying number sound inside their effect (${cues.parts.map((p) => `${p.name} ${p.started} ${p.left}`).join(', ')})`);
+  check(cues.dropped.started === 0 && cues.dropped.name === 'jackpot', `a part whose effect is not playing is still dropped under a higher one (${cues.dropped.name}, ${cues.dropped.started})`);
+
+  // the stingers of js/sound-modes.js wait out a higher effect, and the song is back once each effect has ended
+  for (const [what, name] of [['high stakes', 'highrollin'], ['level up', 'levelup'], ['100x win', 'jackpot']]) {
+    const page = await (await browser.newContext()).newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(base + '#/dice', { waitUntil: 'load' });
+    await page.waitForTimeout(800);
+    const seen = await page.evaluate(async (name) => {
+      const A = await import('/js/audio.js');
+      const S = await import('/js/store.js');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      await A.setSoundOn(true);
+      await wait(900);
+      const heard = new Set();
+      let quiet = performance.now();
+      let low = 0;
+      const sample = setInterval(() => {
+        const playing = A.effectState();
+        if (playing) {
+          heard.add(playing.name);
+          quiet = performance.now();
+        } else if (performance.now() - quiet > 700) low += A.musicGain() < 0.6 ? 1 : 0;
+      }, 20);
+      if (name === 'levelup') {
+        S.unlockAchievement('one-song-check', 200);
+        await wait(1500);
+        A.sfx('jackpot', 2);
+      } else {
+        S.placeBet(name === 'jackpot' ? 100 : 3000);
+        S.payout(name === 'jackpot' ? 10000 : 6000);
+        S.finishRound();
+        if (name === 'highrollin') A.sfx('win'); // the game's own result sound
+      }
+      await wait(6500);
+      clearInterval(sample);
+      return { heard: [...heard], low };
+    }, name);
+    check(seen.heard.includes(name), `${what}: ${name} is heard (${seen.heard})`);
+    check(seen.low === 0, `${what}: the song is not left dipped after an effect ends (${seen.low} low samples)`);
+    await page.context().close();
+  }
 
   // a mode that ends while the tab is hidden does not come back with the tab
   const hidden = await a.evaluate(async () => {

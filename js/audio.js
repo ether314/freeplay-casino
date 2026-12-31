@@ -7,7 +7,7 @@
 // The rules (tools/playtest/one-song-check.cjs and sfx-length.cjs hold the engine to them):
 //   - one song at a time, never a bed or a layer under it: the next starts only when the last is silent (no crossfade), and two
 //     open tabs never both play (js/one-tab.js);
-//   - one effect at a time, two seconds at most with its tail: a new one replaces it unless its priority is lower, and the song
+//   - one effect at a time, two seconds at most with its tail: a new one replaces it unless its priority is lower (a part joins it: PART_OF), and the song
 //     dips while it plays.
 // New songs and effects go in the packs under js/songs/ and js/sfx/.
 
@@ -2104,11 +2104,14 @@ installExtra({ TRACKS, SFX, INST, DRUM, FAMILIES, tone, noise, parseMelody, midi
 const PRIORITY = {
   click: 0, tick: 0, toggle: 0, popup: 0, countup: 0, peg: 0,
   coin: 2, coins: 2, chime: 2, lose: 2, push: 2, cashout: 2, gemring: 2, shimmer: 2, dicepoint: 2, gemget: 2, streakend: 2, lowkeyin: 2,
-  gflolly: 2, gfwin: 2, gfbomb: 2, gfmult: 2,
+  gflolly: 2, gfbombland: 2, gfwin: 2, gfpop: 2, gfbomb: 2, gfmult: 2,
   win: 3, tier: 3, bust: 3, bonus: 3, royal: 3, blackjack: 3, natural: 3, sevenout: 3, mineboom: 3, boom: 3, levelup: 3, streakup: 3, gfscatter: 3, gfstar: 3,
   big: 4, megawin: 4, freespin: 4, gfbig: 4, gftrigger: 4, gfretrigger: 4, gftotal: 4,
   jackpot: 5,
 };
+// A part of a longer effect, asked for at its own moment: while that effect plays, the part sounds inside it (and inside its two
+// seconds) instead of replacing it or being dropped. The count-up in the big-win fanfare, the win screen's stars, a bomb's flying number.
+const PART_OF = { countup: 'big', gfstar: 'gfbig', gffly: 'gfbomb' };
 
 // the packs (js/songs/, js/sfx/): more songs, the screens that play them, and more effects
 const screenSongs = new Map();
@@ -2163,7 +2166,11 @@ export function sfx(name, arg) {
 function playSfx(name, fn, arg) {
   const now = ctx.currentTime;
   const priority = PRIORITY[name] ?? 1;
-  if (!fn || (voice && now < voice.end && priority < voice.priority)) return;
+  if (!fn) return;
+  if (voice && now < voice.end) {
+    if (PART_OF[name] === voice.name) return playPart(fn, arg);
+    if (priority < voice.priority) return;
+  }
   cutVoice();
   const ch = makeChannel(fxOut, FX_LEVEL, fxIr);
   const at = now + 0.025; // the one before it has faded out by then
@@ -2175,12 +2182,23 @@ function playSfx(name, fn, arg) {
   try {
     fn(at, arg);
   } finally {
-    const mine = { name, priority, ch, end: Math.min(until || at + FX_MAX, at + FX_MAX) };
+    const limit = at + FX_MAX;
+    const mine = { name, priority, ch, limit, end: Math.min(until || limit, limit) };
     voice = mine;
     setTimeout(() => {
       if (voice === mine) voice = null;
       killChannel(ch);
     }, (FX_MAX + 0.3) * 1000);
+    dip();
+  }
+}
+function playPart(fn, arg) {
+  fxBus = voice.ch.input;
+  until = 0;
+  try {
+    fn(ctx.currentTime + 0.025, arg);
+  } finally {
+    voice.end = Math.min(Math.max(voice.end, until), voice.limit);
     dip();
   }
 }
@@ -2199,6 +2217,12 @@ export function stopSfx() {
 }
 /** The effect playing now, with the seconds left of it, or null. */
 export const effectState = () => (voice && ctx.currentTime < voice.end ? { name: voice.name, priority: voice.priority, left: +(voice.end - ctx.currentTime).toFixed(3) } : null);
+
+/** Seconds until `name` would be heard rather than dropped: 0 unless an effect of a higher priority is playing. */
+export const sfxWait = (name) => {
+  const playing = effectState();
+  return playing && (PRIORITY[name] ?? 1) < playing.priority ? playing.left : 0;
+};
 
 /**
  * Renders one effect on its own, off line and without the engine's two-second cut, for tools/playtest/sfx-length.cjs:
@@ -2330,20 +2354,14 @@ export function setMode(name) {
 }
 export const getMode = () => modeNow;
 /** Lower everything while a dialog (reality check, break, limit) is on screen. */
-// the music (not the sound effects) drops to 30% while an effect plays, or for as long as duckMusicFor asks; then it comes back
-let holdUntil = 0;
+// the music (not the sound effects) drops to 30% while an effect plays; then it comes back
 function dip() {
   if (!ctx || !musicBus) return;
   const now = ctx.currentTime;
-  const end = Math.max(now, holdUntil, voice?.end ?? 0);
+  const end = Math.max(now, voice?.end ?? 0);
   musicBus.gain.cancelScheduledValues(now);
   if (end > now) musicBus.gain.setTargetAtTime(MUSIC_LEVEL * DIP, now, 0.03);
   musicBus.gain.setTargetAtTime(MUSIC_LEVEL, end, 0.15);
-}
-export function duckMusicFor(ms) {
-  if (!ctx) return;
-  holdUntil = ctx.currentTime + ms / 1000;
-  dip();
 }
 export const musicGain = () => (musicBus ? musicBus.gain.value : null);
 /** The loop that sounds or is fading out, with its gain (for tests of the fades): never more than one. */
