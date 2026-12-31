@@ -2113,8 +2113,9 @@ const PRIORITY = {
 // seconds) instead of replacing it or being dropped. The count-up in the big-win fanfare, the win screen's stars, a bomb's flying number.
 const PART_OF = { countup: 'big', gfstar: 'gfbig', gffly: 'gfbomb' };
 
-// the packs (js/songs/, js/sfx/): more songs, the screens that play them, and more effects
+// the packs (js/songs/, js/sfx/): more songs, the screens that play them, the sound modes they serve, and more effects
 const screenSongs = new Map();
+const modeSongs = new Map(); // a mode's name -> the pack songs that can play for it, besides its own loop
 const kit = { tone, noise, INST, DRUM, parseMelody, midi, mtof, build, bus: () => fxBus };
 function add(table, entries, what) {
   for (const [name, value] of Object.entries(entries)) {
@@ -2123,10 +2124,11 @@ function add(table, entries, what) {
   }
 }
 for (const pack of SONG_PACKS) {
-  const { songs = {}, screens = {} } = pack(kit);
+  const { songs = {}, screens = {}, modes = {} } = pack(kit);
   add(TRACKS, songs, 'song');
   for (const name of Object.keys(songs)) addSecondTune(name, TRACKS[name]);
   for (const [id, name] of Object.entries(screens)) screenSongs.set(id, name);
+  for (const [mode, names] of Object.entries(modes)) modeSongs.set(mode, [...(modeSongs.get(mode) ?? []), ...names]);
 }
 for (const pack of SFX_PACKS) {
   const { sfx: effects = {}, priority = {} } = pack(kit);
@@ -2344,12 +2346,17 @@ export function setTrack(name) {
   wanted = name;
   syncSong();
 }
-/** A mode (jackpot, hot streak, high stakes ...) plays its own loop over the screen's; setMode(null), setTrack (a new screen) or a game's own setTrack ends it. */
-export function setMode(name) {
-  const next = name && TRACKS[name] ? name : null;
+/** The songs a mode can play: its own loop and the packs' songs for it. */
+export const songsFor = (mode) => [mode, ...(modeSongs.get(mode) ?? [])].filter((name) => TRACKS[name]);
+/**
+ * A mode (jackpot, hot streak, high stakes ...) plays a song of its own over the screen's: `track`, or the loop of the mode's name.
+ * Asking for the mode already on keeps its song. setMode(null), setTrack (a new screen) or a game's own setTrack ends it.
+ */
+export function setMode(name, track = name) {
+  const next = name && TRACKS[track] ? name : null;
   if (next === modeNow) return;
   modeNow = next;
-  wanted = next || baseTrack;
+  wanted = next ? track : baseTrack;
   syncSong();
 }
 export const getMode = () => modeNow;

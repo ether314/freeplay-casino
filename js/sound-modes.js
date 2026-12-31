@@ -1,7 +1,8 @@
 // Sound modes (art lane, 2026-12-14; the owner: "make tons of new sounds based on different modes of the game like jackpot ... the music is just too
 // monotonous"). One loop for a whole evening gets old, so the music follows how the play is going. This file watches the rounds the store records
-// and the sounds the games already ask for, and asks js/audio.js to play a mode's loop over the screen's own (setMode); the screen's loop comes back
+// and the sounds the games already ask for, and asks js/audio.js to play a mode's song over the screen's own (setMode); the screen's loop comes back
 // when the mode ends, and a new screen ends any mode (setTrack). No game calls anything here: a game is covered without being listed.
+// A mode has several songs (its own loop and the song packs'); each time it is entered it plays another one than the last time.
 //
 //   jackpot     a win of 60 times the stake or more (a bigger fanfare at 100x): 16 to 20 seconds
 //   bigwin      a win of 10 times the stake or more: 9 seconds (12 from 30x, with a mega-win stinger)
@@ -14,7 +15,7 @@
 // Screens that direct their own music (Gumdrop Falls' tumble and free-spin loops, the Vault Rush machines' Hold and Win loop) are left alone. The Gem Rush machines and Girls keep
 // a tune for the whole visit, so the modes apply there (the first version of this file skipped them by mistake).
 import { getSession, getState, levelFor, subscribe } from './store.js';
-import { getMode, onSfx, setMode, sfx, sfxWait } from './audio.js';
+import { getMode, onSfx, setMode, sfx, sfxWait, songsFor } from './audio.js';
 
 const OWN = /^(gumdropfalls|vaultrush)(boost)?$/; // the two that change their own loop (Gumdrop's tumble and free-spin loops, the vault's Hold and Win loop in js/fx.js)
 const PRIORITY = { jackpot: 6, bigwin: 5, bonusrush: 5, suspense: 4, highroller: 3, hotstreak: 2, lowkey: 1 };
@@ -24,6 +25,7 @@ const routeId = () => location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || '';
 let timed = null; // { name, until } a mode that lasts a while
 let steady = null; // a mode that lasts while its condition does (high stakes, a streak)
 let timer = 0;
+const lastSong = new Map(); // a mode -> the song it played the last time it was entered
 let wins = 0;
 let losses = 0;
 let seen = null;
@@ -38,11 +40,18 @@ function choose() {
   for (const m of [timed && timed.name, steady]) if (m && (!best || PRIORITY[m] > PRIORITY[best])) best = m;
   return best;
 }
+// one of the mode's songs, picked at random, but never the one it played the last time
+function pickSong(mode) {
+  const songs = songsFor(mode).filter((name) => name !== lastSong.get(mode));
+  const song = songs[Math.floor(Math.random() * songs.length)] ?? mode;
+  lastSong.set(mode, song);
+  return song;
+}
 function apply() {
   clearTimeout(timer);
   if (OWN.test(routeId())) return;
   const mode = choose();
-  if (mode !== getMode()) setMode(mode);
+  if (mode !== getMode()) setMode(mode, mode && pickSong(mode));
   if (timed) timer = setTimeout(apply, Math.max(50, timed.until - performance.now() + 20));
 }
 function hold(name, ms) {
