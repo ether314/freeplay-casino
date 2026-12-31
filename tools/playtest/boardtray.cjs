@@ -12,7 +12,9 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' };
 const SHEET = fs.readFileSync(path.join(ROOT, 'css', 'boardtrayskin.css'), 'utf8');
-const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
+// the two stages that are not `-board` classes: Domino Chain's row and Gap Fill's line, framed by their own rule in css/boardtrayskin.css
+const STAGES = ['.dm-row', '.gf-line'];
+const BOARDS = [...SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim()), ...STAGES];
 const SLIM = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: url/m)[1].split(',').map((s) => s.trim().slice(1));
 // The band reaches 7 px in from the box edge. A board's padding and border give it that room, but Lattice Walk's landscape layout leaves 5 px at the
 // bottom. A piece may sit 1 px into the lip (LANDS); Star Pair's row is wider than its board, with or without the tray, and in landscape covers 2.5 px.
