@@ -9,6 +9,7 @@
 // A part is marked once, when it is added. Shared controls (the "kit" below) are never marked: the stylesheet restyles them.
 
 import { familyOf } from './families.js';
+import { startSeats } from './seats.js';
 
 // The shared controls and text that css/theme.css restyles for the light page.
 const KIT = [
@@ -96,6 +97,7 @@ function setFamily() {
 export function startTheme() {
   setFamily();
   addEventListener('hashchange', setFamily);
+  startSeats(); // a dealer or host beside each table, where there is room (js/seats.js)
   sweep(document.body);
   fitBack();
   let again = 0;
