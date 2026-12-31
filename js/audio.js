@@ -2238,11 +2238,11 @@ export async function renderSfx(name, arg) {
 }
 
 /** Test hook: a bare noise burst of `dur` seconds through the same path as every effect, rendered like renderSfx. */
-export async function renderNoise(dur, opts) {
-  return renderOffline((t) => noise(t, dur, fxBus, opts));
+export async function renderNoise(dur, opts, floor = 0.001) {
+  return renderOffline((t) => noise(t, dur, fxBus, opts), floor);
 }
 
-async function renderOffline(play) {
+async function renderOffline(play, floor = 0.001) {
   if (!ensure()) return null;
   const live = ctx;
   const rate = live.sampleRate;
@@ -2267,7 +2267,7 @@ async function renderOffline(play) {
     for (let i = 0; i < d.length; i++) {
       const a = Math.abs(d[i]);
       if (a > peak) peak = a;
-      if (a > 0.001 && i > last) last = i;
+      if (a > floor && i > last) last = i;
     }
   }
   return { seconds: +(last / rate).toFixed(3), peak: +peak.toFixed(4) };
