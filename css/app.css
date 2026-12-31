@@ -1662,11 +1662,12 @@ body input.game-search:not(:placeholder-shown) { padding-right: 36px; }
   .game.roulette.boost .wheel-wrap.is3d canvas { width: 200px !important; height: 200px !important; }
 }
 /* UI-L531-1: phones 341 to 380 px wide and 701 to 820 px tall, laid out at 1x (no zoom; the 360 by 780 zoom is gone). The dock was three rows
-   (chips, TOTAL BET with Undo, Clear with Repeat last, then Spin) and 186 to 218 px tall at 60 px chips, and it covered the first number row
+   (chips, TOTAL BET with Undo, Clear with Repeat last, then Spin) and 206 to 260 px tall at 1x in the band (60 px chips), and it covered the first number row
    (341 by 701: row 576 to 624 against a dock top of 441). Now the bet line is two rows of three (TOTAL BET, the total and Undo; then Clear,
    Repeat last and Spin), the chips are 44 px, the buttons and the dock padding are tighter, the wheel is 144 px (Boost too) and the result
-   circle 56 px. The dock is 172 to 186 px and the first row ends 5 to 20 px above it at the band's corners (341 by 701: row 462 to 510,
-   dock top 515). Measured by tools/playtest/roulette-phone-fold.cjs. Wider and taller phones keep their size. */
+   circle 56 px. The dock is 172 to 186 px. The first row clears it on all six band routes, by 5 to 6 px at 341 by 701 (row 462 to 510,
+   dock top 515), 22 to 43 px at 380 by 701 and 107 to 145 px at the 820 corners. Measured by tools/playtest/roulette-phone-fold.cjs.
+   Wider and taller phones keep their size. */
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 701px) and (max-height: 820px) {
   body .game.roulette .wheel-wrap.is3d, body .game.roulette.boost .wheel-wrap.is3d { width: 144px; height: 144px; }
   body .game.roulette .wheel-wrap.is3d canvas, body .game.roulette.boost .wheel-wrap.is3d canvas { width: 144px !important; height: 144px !important; }
