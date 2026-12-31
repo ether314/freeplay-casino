@@ -43,7 +43,7 @@ function melody() {
 
 const velvet = {
   title: 'Velvet Corner',
-  gain: 0.9,
+  gain: 1.05,
   bpm: 96,
   swing: 0,
   bars: 8,
