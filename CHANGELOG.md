@@ -1,6 +1,6 @@
 ## Games lane: roll and flip games play one effect per roll, not a tick (2026-12-31)
 
-- Roll and Flip, Repeat Roll, Six Again, Sum to Ten and Two From the Bag play the dice-cup sound once for each throw (each die in Repeat Roll, Six Again and Sum to Ten, the draw in Two From the Bag), instead of a tick on each step of the count. Let It Ride drops the tick before each card reveal and keeps its flip. All of them are silent under reduced motion and Turbo, as the single-die Dice game is (`tools/playtest/game-event-sounds.cjs`). `tools/check-roll-flip-tick.baseline.json` is now empty.
+- Roll and Flip, Repeat Roll, Six Again, Sum to Ten and Two From the Bag play the dice-cup sound once for each throw (each die in Repeat Roll, Six Again and Sum to Ten, the draw in Two From the Bag), instead of a tick on each step of the count. Let It Ride drops the tick before each card reveal and keeps its flip. The dice-cup sound is silent under reduced motion and Turbo, as the single-die Dice game is (`tools/playtest/game-event-sounds.cjs`); the flips still play as before. `tools/check-roll-flip-tick.baseline.json` is now empty.
 
 ## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
 
