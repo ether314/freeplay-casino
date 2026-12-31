@@ -113,7 +113,10 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(400);
     const during = (await page.evaluate(async () => (await import('/js/audio.js')).getMode()));
     if (during !== 'bigwin') fail(`a settle in the big win ended the mode (now ${during})`);
-    await page.waitForTimeout(9000);
+    // wait for the mode to end (a big win holds 9 s), then for the picked song to come back
+    await page.evaluate(async () => { window.__audio = await import('/js/audio.js'); });
+    await page.waitForFunction(() => !window.__audio.getMode(), null, { timeout: 30000, polling: 250 });
+    await page.waitForTimeout(1500);
     const after = (await nowText()).replace(PREFIX, '');
     if (after !== picked) fail(`after the big win the song is "${after}", not the picked "${picked}"`);
     else ok(`after the big win the picked "${picked}" plays again`);

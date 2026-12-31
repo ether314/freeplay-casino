@@ -2449,6 +2449,7 @@ export function setMode(name, track = name) {
   modeNow = next;
   wanted = next ? track : screenNow;
   syncSong();
+  notify(); // the Next song button goes off (or back on) with the mode, not only once the new song has started after the fade
 }
 export const getMode = () => modeNow;
 /** Lower everything while a dialog (reality check, break, limit) is on screen. */
