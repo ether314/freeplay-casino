@@ -802,7 +802,7 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
 
 // ---- navigation sounds on the lobby and the progress page: a click on a tile or a page control. Only these elements, so the game
 // screens keep their own sounds and nothing is doubled. Hovering and focusing play nothing: an effect answers a press or a game event.
-const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a';
+const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a, .fb-prev, .fb-next, .fb-pause, .shelf-step, .shelf-all, .no-match-clear';
 document.addEventListener('click', (e) => {
   // collecting the daily tokens is a small win: coins fall, the same as a big round
   if (e.target.closest?.('.claim .btn-primary')) {
