@@ -158,6 +158,9 @@ run(async ({ browser, base, check }) => {
   await b.keyboard.press('Shift');
   await b.waitForTimeout(1400);
   const second = await live();
+  const panel = (page) => page.evaluate(() => document.querySelector('.snd-now')?.textContent || '');
+  const told = [await panel(a), await panel(b)];
+  check(told[0] === 'Playing in another tab' && told[1].startsWith('Now playing: '), `the silent tab's sound panel says where the song is (${told.join(' | ')})`);
   await a.keyboard.press('Shift');
   await a.waitForTimeout(1400);
   const back = await live();
