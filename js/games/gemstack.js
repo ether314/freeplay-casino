@@ -89,7 +89,7 @@ function drawBlock(g, x, y, angle, c, alpha = 1) {
   g.restore();
 }
 
-export function mount(root) {
+export function mount(root, ctx) {
   let M = null;
   let engine = null;
   let alive = true;
@@ -144,7 +144,7 @@ export function mount(root) {
   }
 
   function drop() {
-    if (phase !== 'aim') return;
+    if (phase !== 'aim' || !ctx.ensureNoBreak()) return;
     const c = COLORS[colorIdx % COLORS.length];
     colorIdx++;
     const body = M.Bodies.rectangle(aimX(), camY + SPAWN_Y, BLOCK_W, BLOCK_H, { chamfer: { radius: 6 }, friction: 0.7, frictionStatic: 1, restitution: 0.05, density: 0.004, label: 'gem' });
@@ -220,7 +220,7 @@ export function mount(root) {
   }
 
   function restart() {
-    if (!M) return;
+    if (!M || !ctx.ensureNoBreak()) return;
     M.Composite.clear(engine.world, true); // keeps the ground
     tower = [];
     falling = null;

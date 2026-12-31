@@ -11,7 +11,7 @@ const random = () => randInt(1_000_000) / 1_000_000;
 const fmtOdds = (p) => `1 in ${Math.round(1 / p).toLocaleString('en-US')}`;
 const atLeastThree = [3, 4, 5, 6].reduce((sum, k) => sum + oddsOfMatches(k), 0);
 
-export function mount(root) {
+export function mount(root, ctx) {
   let picks = new Set();
   let busy = false;
   let alive = true; // false once the player has left this screen: the draw stops, with no later sound or effect
@@ -92,7 +92,7 @@ export function mount(root) {
   }
 
   async function draw() {
-    if (busy || picks.size !== PICKS) return;
+    if (busy || picks.size !== PICKS || !ctx.ensureNoBreak()) return;
     busy = true;
     paint();
     cells.forEach((c) => c.btn.classList.remove('drawn', 'hit'));

@@ -1,3 +1,7 @@
+## Games lane: a break closes the nine free-play arcade games (2026-12-31)
+
+- Bingo, Coin Pusher, Gem Breaker, Gem Stack, Gem Swap, Lucky Numbers, Marble Race, Pachinko and Penalty Shootout now show the break dialog at a play press instead of playing, and Bingo's auto caller stops at its next tick. A round already moving (a launched ball, a running race or draw) finishes. An empty purse does not stop them (`ONLY=breakarcade node tools/playtest/features.cjs`).
+
 ## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
 
 - Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).

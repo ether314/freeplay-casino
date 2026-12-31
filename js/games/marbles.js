@@ -26,7 +26,7 @@ const NAMES = ['Red', 'Gold', 'Green', 'Blue', 'Violet'];
 // the rack before a race: the start's staircase (same x as start()), lifted so all five sit on the track above the first ramp
 const IDLE_SPOT = (i) => ({ x: 100 + i * 12, y: 24 + (4 - i) * 12 });
 
-export function mount(root) {
+export function mount(root, ctx) {
   let M = null;
   let engine = null;
   let ready = false;
@@ -99,7 +99,7 @@ export function mount(root) {
   }
 
   function start() {
-    if (!ready || racing || pick === null) return;
+    if (!ready || racing || pick === null || !ctx.ensureNoBreak()) return;
     clearRace();
     racing = true;
     t = 0;

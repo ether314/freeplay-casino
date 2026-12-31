@@ -31,7 +31,7 @@ const BIG_DROP = 3; // this many coins pushed off within one window is a big dro
 const DROP_WINDOW_MS = 600; // coins that fall this close together count as one drop
 const CELEBRATE_GAP_MS = 1500; // a burst and plaque never stack: at most one this often
 
-export function mount(root) {
+export function mount(root, ctx) {
   let M = null;
   let engine = null;
   let plate = null;
@@ -85,7 +85,7 @@ export function mount(root) {
   }
 
   function dropAt(x) {
-    if (!ready || !alive) return;
+    if (!ready || !alive || !ctx.ensureNoBreak()) return;
     const c = M.Bodies.circle(clamp(x), 40, COIN_R, { restitution: 0.12, friction: 0.25, frictionAir: 0.01, density: 0.0025, label: 'coin' });
     M.Composite.add(engine.world, c);
     coins.push(c);
