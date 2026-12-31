@@ -220,12 +220,9 @@ function route(node, bus, rev = 0, del = 0) {
     node.connect(g).connect(echoSend(ch));
   }
 }
-const heardUntil = (at) => {
-  if (at > until) until = at;
-};
 const stopAt = (source, at) => {
   source.stop(at);
-  heardUntil(at);
+  if (at > until) until = at;
 };
 
 function tone(t, dur, bus, o) {
@@ -270,7 +267,6 @@ function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.
   src.connect(fl).connect(g);
   route(g, bus, rev);
   src.start(t, Math.random() * 0.5, dur + 0.05);
-  heardUntil(t + dur + 0.05);
   if (t + dur + 0.05 > until) until = t + dur + 0.05;
 }
 
