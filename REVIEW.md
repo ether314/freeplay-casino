@@ -24,6 +24,8 @@ person's decision, not a check that has been done, so the boxes stay unticked. I
 open for anyone to check later, but they no longer block work.
 
 ## Sound (nobody has listened)
+- [ ] One song and one effect at a time (2026-12-24): play a few rounds with two tabs open. Do the shortened win fanfares still feel like wins, is the song's
+      dip under each effect comfortable, and do the roulette launch and ball drop read as one spin?
 - [ ] Let It Ride win (`#/letitride`, 390 px): the coin shower of a win covers most of the result line ("Pair of tens or better. You win ₿18.00.") and part of the balance for a second or so after the round resolves. Found by the art lane on 2026-11-25 with `tools/playtest/letitride-result.cjs`. The cards and the result are readable once the shower thins. Feel lane: keep the coins off the result line and the balance (a shorter shower, or one that falls below the table).
 
 - [ ] New synthesized effects in `js/audio.js`: `flip`, `tick`, `bust`, `cashout`, `scratch`. Check they are audible, not too loud,

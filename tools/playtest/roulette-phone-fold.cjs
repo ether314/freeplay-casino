@@ -3,8 +3,8 @@
 //
 // Usage: node tools/playtest/roulette-phone-fold.cjs [--viewports 390x844,360x780] [--ids roulette,rouletteboost]   (from the repo root)
 // For each route and viewport it prints the wheel's bottom, the first number row and the dock's top. It exits 1 when the wheel reaches
-// below the dock's top edge, or, at 390 by 844 (the reference phone), when the whole first number row sits under the dock. At 360 by 780
-// the dock is 260 px tall, so no wheel that still reads as a wheel leaves a full row above it: those numbers are printed, not enforced.
+// below the dock's top edge, or, at the two reference phones (390 by 844 and 360 by 780), when the whole first number row sits under the dock.
+// At 360 by 780 the dock was 260 px tall and covered the first row (593 to 641 against a dock top of 520); the band's CSS now zooms the game.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 
@@ -59,7 +59,7 @@ const MEASURE = `(() => {
       if (!m) { console.log(`SKIP ${id} at ${w}x${h}: no roulette table found`); continue; }
       checked++;
       const wheelBad = m.wheelBottom !== null && m.wheelBottom > m.dockTop;
-      const rowBad = w === 390 && h === 844 && m.rowBottom > m.dockTop;
+      const rowBad = ((w === 390 && h === 844) || (w === 360 && h === 780)) && m.rowBottom > m.dockTop;
       const tag = wheelBad || rowBad ? 'COVER' : 'ok   ';
       if (wheelBad || rowBad) bad++;
       console.log(`${tag} ${id.padEnd(16)} ${w}x${h}  dock top ${m.dockTop}  wheel bottom ${m.wheelBottom}  first row ${m.rowTop}-${m.rowBottom}  wheel top ${m.wheelTop}  board bottom ${m.gridBottom}`);

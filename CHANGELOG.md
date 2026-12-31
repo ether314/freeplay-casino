@@ -3,14 +3,36 @@
 - The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
 - Not checked: a real phone or GPU; on the five rim boards, whose slim tray stands outside the box, the line sits about 7 to 10 px inside the box edge, by arithmetic from the picture (a 1 px board border), not measured in the browser.
 
+## Art lane: the odds pills are gold-edged prize plaques (2026-12-31)
+
+- The odds pills under the card, dice and reel stages (the .ck-pays rows) now wear an ivory face with a brass edge on the light page, in the same family as the paytable's prize card. Sizes, spacing and the grid rules are unchanged, and a table's dark art keeps its own look. Checked: node tools/playtest/pay-pills.cjs at 320, 390 and 1280 px on seven routes (#/fivecard, #/reddog, #/triple, #/samecolor, #/chuckaluck, #/diceduel and #/tworeel): sheet linked, brass-edged face, ink at WCAG AA on the ivory face, no pill clipped. The other .ck-pays rows are styled the same way but not checked.
+- Not checked: a real phone or GPU, and Safari.
+
+## Sound: one song and one effect at a time (2026-12-31)
+
+- Only one song ever plays, in one tab and across tabs, and the lounge tune that played under every screen is now a song of its own.
+- One effect at a time, two seconds at most, with the song dipped under it. The long fanfares are shorter.
+- A roulette spin is a launch sound and a ball drop; a crash flight ticks only at 2x, 5x, 10x and up; hovering makes no sound.
+
+## Features lane: a Back gesture no longer skips the reality check (2026-12-31)
+
+- A Back gesture or another route change still closes the reality check, but no longer counts as an answer: the check opens again within about a second on the next screen (during a live Crash round, when that round ends), until one of its three buttons is chosen. The next interval now counts from that choice, not from when the dialog opened (`tools/playtest/reality-rounds.cjs dice`).
+
+## Art lane: the walnut-and-brass tray on Domino Chain and Gap Fill (2026-12-31)
+
+- Domino Chain's row and Gap Fill's line now sit in the same walnut-and-brass tray as the other puzzle boards, instead of a flat black panel. Padding and border widths are unchanged, so nothing moves. Checked: the boardtray measurements (`tools/playtest/boardtray.cjs`, `tools/check-boardtray.mjs`), and a smoke run on both routes.
+- Not checked: a real screen or GPU, and Safari.
+
 ## Games lane: a break closes the nine free-play arcade games (2026-12-31)
 
 - Bingo, Coin Pusher, Gem Breaker, Gem Stack, Gem Swap, Lucky Numbers, Marble Race, Pachinko and Penalty Shootout now show the break dialog at a play press instead of playing, and Bingo's auto caller stops at its next tick. A round already moving (a launched ball, a running race or draw) finishes. An empty purse does not stop them (`ONLY=breakarcade node tools/playtest/features.cjs`).
 
 ## UI lane: Roulette wheel and first number row clear the bet dock on tall phones (2026-12-31)
 
+- At 360 by 780 (Roulette and Boost), the bet dock no longer covers the first number row: the game zooms to 85% at that size only, so the whole row (516 to 557 against a dock top of 604) sits above the dock. The fold check now enforces the first row at 360 by 780 as well as at 390 by 844. Other phones in the 341 to 380 px band are unchanged and not measured.
+
 - On phones 420 px wide and under that are 701 to 900 px tall, the Roulette wheel is 200 px (Roulette Boost was already 200 px), so at 390 by 844 the whole first number row sits above the sticky bet dock: the row is 588 to 636 against a dock top of 638, and it was under the dock at 746 before this change (UI-L530-1, `css/app.css`). `tools/playtest/roulette-phone-fold.cjs` enforces that row at 390 by 844 and fails when any part of it reaches the dock. The same rule applies to 340-px-wide phones in that band, and other phones in the band (375 by 812, for example) are not measured. Phones 601 to 700 px tall are unchanged.
-- Not fixed yet: at 360 by 780 the dock is 260 px tall and still covers the whole first number row (593 to 641 against a dock top of 520). Tracked as a new item.
+- Not fixed yet: on phones 341 to 380 px wide and 701 to 820 px tall other than 360 by 780 (375 by 812, for example) the dock is 260 px tall and may still cover the first number row; those phones are not measured. Tracked as a new item.
 
 ## Games lane: roll and flip games play one effect per roll, not a tick (2026-12-31)
 
