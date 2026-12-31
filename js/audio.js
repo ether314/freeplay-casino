@@ -251,6 +251,9 @@ function tone(t, dur, bus, o) {
 function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.2, a = 0.001, rev = 0, sweep = 0 } = {}) {
   const src = ctx.createBufferSource();
   src.buffer = noiseBuf;
+  // the buffer is one second of white noise: loop it, so a burst longer than the buffer (cheer's 1.5 s beds) keeps sounding
+  // to its own end instead of stopping where the buffer does; dur below stops the source
+  src.loop = true;
   const fl = ctx.createBiquadFilter();
   fl.type = type;
   fl.Q.value = q;
