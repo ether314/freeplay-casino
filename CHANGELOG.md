@@ -1,3 +1,8 @@
+## Art lane: the walnut-and-brass tray on Domino Chain and Gap Fill (2026-12-31)
+
+- Domino Chain's row and Gap Fill's line now sit in the same walnut-and-brass tray as the other puzzle boards, instead of a flat black panel. Padding and border widths are unchanged, so nothing moves. Checked: the boardtray measurements (`tools/playtest/boardtray.cjs`, `tools/check-boardtray.mjs`), and a smoke run on both routes.
+- Not checked: a real screen or GPU, and Safari.
+
 ## Art lane: the cast at the tables (2026-12-24)
 
 - On a wide screen, a dealer, host or mascot now stands in the margin beside each game, reacting when a token round is won or lost; free-play games leave them at rest. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
