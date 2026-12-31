@@ -114,11 +114,12 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice effect for the race, not a tick per die roll step; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     for (const step of result.steps) {
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
           die.textContent = String(randInt(FACES) + 1);
-          sfx('tick');
           await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }

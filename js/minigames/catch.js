@@ -163,7 +163,7 @@ export function mount(root, ctx) {
   }
 
   function start() {
-    if (!ctx.ensurePlayable()) return;
+    if (!ctx.ensureNoBreak()) return;
     roundCrowns = 0;
     roundBombs = 0;
     items.forEach((it) => it.el.remove());

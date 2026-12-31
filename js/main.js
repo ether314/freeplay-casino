@@ -55,7 +55,7 @@ const GAMES = [
   { id: 'gumdropfalls', name: 'Gumdrop Falls', cat: 'slots', badge: 'NEW', blurb: 'Cascades · pay anywhere · multiplier bombs · 96% return', mod: lazy('./games/gumdropfalls.js'), art: artGumdropFalls },
   { id: 'gumdropfallsboost', name: 'Gumdrop Falls Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · cascades · every pay about 6% higher · 102% return', mod: lazy('./games/gumdropfalls-boost.js'), art: artGumdropFallsBoost },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: lazy('./games/blackjack.js'), art: lobby.artBlackjack },
-  { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: lazy('./games/blackjack-boost.js'), art: lobby.artBlackjack },
+  { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.20 to 1 · 102% return', mod: lazy('./games/blackjack-boost.js'), art: lobby.artBlackjack },
   { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: lazy('./games/diceclimb.js'), art: lobby.artOneDie },
   { id: 'diceclimbboost', name: 'Dice Climb Boost', cat: 'bonus', blurb: 'Player-favored · pick safe rolls · 102% return', mod: lazy('./games/diceclimb-boost.js'), art: lobby.artOneDie },
   { id: 'sumtoten', name: 'Sum to Ten', cat: 'table', blurb: 'Roll until 10 · predict the rolls · 96% return', mod: lazy('./games/sumtoten.js'), art: lobby.artSumToTen },
@@ -545,7 +545,7 @@ const GAMES = [
 ];
 dressLobbyCards(GAMES); // each small slot's lobby `art` becomes its world's cover (js/slot-covers.js)
 
-const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', rouletteboost: 'lounge', dice: 'lounge', crash: 'gem', crashboost: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
+const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', rouletteboost: 'lounge', dice: 'lounge', crash: 'gem', crashboost: 'crash', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'keno', slotsboost: 'gem', vaultboost: 'vault' };
 TRACK_FOR.hiloboost = 'lounge';
 for (const sin of SINS) TRACK_FOR[sin.id] = 'sins';
 TRACK_FOR.girls = 'gem';
@@ -871,64 +871,64 @@ TRACK_FOR.luckypairs = 'lounge';
 TRACK_FOR.luckypairsboost = 'lounge';
 TRACK_FOR.diceorder = 'lounge';
 TRACK_FOR.diceorderboost = 'lounge';
-TRACK_FOR.latticewalk = 'lounge';
-TRACK_FOR.latticewalkboost = 'lounge';
-TRACK_FOR.urndraw = 'lounge';
-TRACK_FOR.urndrawboost = 'lounge';
-TRACK_FOR.ropeslides = 'lounge';
-TRACK_FOR.ropeslidesboost = 'lounge';
-TRACK_FOR.threedoors = 'lounge';
-TRACK_FOR.threedoorsboost = 'lounge';
-TRACK_FOR.tilematch = 'lounge';
-TRACK_FOR.tilematchboost = 'lounge';
-TRACK_FOR.fourdoors = 'lounge';
-TRACK_FOR.fourdoorsboost = 'lounge';
-TRACK_FOR.treasuredig = 'lounge';
-TRACK_FOR.treasuredigboost = 'lounge';
-TRACK_FOR.hotcold = 'lounge';
-TRACK_FOR.hotcoldboost = 'lounge';
-TRACK_FOR.balloonpump = 'lounge';
-TRACK_FOR.balloonpumpboost = 'lounge';
-TRACK_FOR.pairflip = 'lounge';
-TRACK_FOR.pairflipboost = 'lounge';
-TRACK_FOR.dialwindow = 'lounge';
-TRACK_FOR.dialwindowboost = 'lounge';
-TRACK_FOR.bucketpick = 'lounge';
-TRACK_FOR.bucketpickboost = 'lounge';
-TRACK_FOR.bracketpick = 'lounge';
-TRACK_FOR.bracketpickboost = 'lounge';
-TRACK_FOR.trackpick = 'lounge';
-TRACK_FOR.trackpickboost = 'lounge';
-TRACK_FOR.hintshop = 'lounge';
-TRACK_FOR.hintshopboost = 'lounge';
+TRACK_FOR.latticewalk = 'walk';
+TRACK_FOR.latticewalkboost = 'walk';
+TRACK_FOR.urndraw = 'bag';
+TRACK_FOR.urndrawboost = 'bag';
+TRACK_FOR.ropeslides = 'paddock';
+TRACK_FOR.ropeslidesboost = 'paddock';
+TRACK_FOR.threedoors = 'vaultbonus';
+TRACK_FOR.threedoorsboost = 'vaultbonus';
+TRACK_FOR.tilematch = 'patterns';
+TRACK_FOR.tilematchboost = 'patterns';
+TRACK_FOR.fourdoors = 'vaultbonus';
+TRACK_FOR.fourdoorsboost = 'vaultbonus';
+TRACK_FOR.treasuredig = 'minefield';
+TRACK_FOR.treasuredigboost = 'minefield';
+TRACK_FOR.hotcold = 'redblack';
+TRACK_FOR.hotcoldboost = 'redblack';
+TRACK_FOR.balloonpump = 'crash';
+TRACK_FOR.balloonpumpboost = 'crash';
+TRACK_FOR.pairflip = 'felt';
+TRACK_FOR.pairflipboost = 'felt';
+TRACK_FOR.dialwindow = 'gemjackpot';
+TRACK_FOR.dialwindowboost = 'gemjackpot';
+TRACK_FOR.bucketpick = 'arcade';
+TRACK_FOR.bucketpickboost = 'arcade';
+TRACK_FOR.bracketpick = 'keno';
+TRACK_FOR.bracketpickboost = 'keno';
+TRACK_FOR.trackpick = 'gemcrown';
+TRACK_FOR.trackpickboost = 'gemcrown';
+TRACK_FOR.hintshop = 'progress';
+TRACK_FOR.hintshopboost = 'progress';
 TRACK_FOR.nextcard = 'lounge';
 TRACK_FOR.nextcardboost = 'lounge';
-TRACK_FOR.presswin = 'lounge';
-TRACK_FOR.presswinboost = 'lounge';
+TRACK_FOR.presswin = 'gemstomp';
+TRACK_FOR.presswinboost = 'gemstomp';
 TRACK_FOR.twinwheels = 'lounge';
 TRACK_FOR.twinwheelsboost = 'lounge';
-TRACK_FOR.scratchsix = 'lounge';
-TRACK_FOR.scratchsixboost = 'lounge';
-TRACK_FOR.combolock = 'lounge';
-TRACK_FOR.combolockboost = 'lounge';
-TRACK_FOR.dartaim = 'lounge';
-TRACK_FOR.dartaimboost = 'lounge';
-TRACK_FOR.frogpond = 'lounge';
-TRACK_FOR.frogpondboost = 'lounge';
-TRACK_FOR.sealedbid = 'lounge';
-TRACK_FOR.sealedbidboost = 'lounge';
-TRACK_FOR.respinwheel = 'lounge';
-TRACK_FOR.respinwheelboost = 'lounge';
-TRACK_FOR.videopoker = 'lounge';
-TRACK_FOR.videopokerboost = 'lounge';
-TRACK_FOR.andarbahar = 'lounge';
-TRACK_FOR.andarbaharboost = 'lounge';
-TRACK_FOR.fantan = 'lounge';
-TRACK_FOR.fantanboost = 'lounge';
-TRACK_FOR.shutbox = 'lounge';
-TRACK_FOR.shutboxboost = 'lounge';
-TRACK_FOR.yacht = 'lounge';
-TRACK_FOR.yachtboost = 'lounge';
+TRACK_FOR.scratchsix = 'scratchfun';
+TRACK_FOR.scratchsixboost = 'scratchfun';
+TRACK_FOR.combolock = 'vault';
+TRACK_FOR.combolockboost = 'vault';
+TRACK_FOR.dartaim = 'arcade';
+TRACK_FOR.dartaimboost = 'arcade';
+TRACK_FOR.frogpond = 'candy';
+TRACK_FOR.frogpondboost = 'candy';
+TRACK_FOR.sealedbid = 'gemvelvet';
+TRACK_FOR.sealedbidboost = 'gemvelvet';
+TRACK_FOR.respinwheel = 'wheelspin';
+TRACK_FOR.respinwheelboost = 'wheelspin';
+TRACK_FOR.videopoker = 'poker';
+TRACK_FOR.videopokerboost = 'poker';
+TRACK_FOR.andarbahar = 'felt';
+TRACK_FOR.andarbaharboost = 'felt';
+TRACK_FOR.fantan = 'banker';
+TRACK_FOR.fantanboost = 'banker';
+TRACK_FOR.shutbox = 'tumble';
+TRACK_FOR.shutboxboost = 'tumble';
+TRACK_FOR.yacht = 'rally';
+TRACK_FOR.yachtboost = 'rally';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
@@ -1068,6 +1068,13 @@ function ensurePlayable() {
   showLock(r);
   return false;
 }
+// The free mini-games stake nothing, so an empty purse (kind 'broke') does not stop them. A break the player asked for still does.
+function ensureNoBreak() {
+  const r = store.lockReason();
+  if (!r || r.kind !== 'break') return true;
+  showLock(r);
+  return false;
+}
 
 // ---- wallet bar -------------------------------------------------------------------------------
 const balEl = h('span', { class: 'bal-num' });
@@ -1138,10 +1145,11 @@ function openNumbers() {
     h('div', { class: 'setting' }, h('span', {}, 'Turbo and Auto spins: ', quickState), quickBtn),
     h('p', { class: 'muted small', text: 'Real-money sites in the UK and Ontario ban both because speed means more rounds an hour. Turning them off works right away. Turning them back on only takes effect tomorrow, so a bad session cannot talk you into it.' }),
     h('h3', { text: 'Take a break' }),
-    h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, 'aria-label': 'Take a break for ' + label.toLowerCase(), onclick: () => {
+    h('div', { class: 'setting wrap' }, [['30 minutes', 30], ['2 hours', 120], ['Rest of today', 'day']].map(([label, v]) => h('button', { class: 'btn btn-ghost', text: label, 'aria-label': 'Take a break for ' + label.toLowerCase(), onclick: (e) => {
       toast(store.startBreak(v) ? 'Break started' : 'Your longer break still stands');
+      // The dialog's own Close (as pageLink does): modal()'s close() removes its listeners and returns the focus to "Your numbers".
+      e.currentTarget.closest('.modal').querySelector('.modal-actions button').click();
       location.hash = '#/';
-      document.querySelector('.modal-backdrop')?.remove();
     } }))),
   );
   modal({ title: 'Your numbers', body, className: 'wide', actions: [{ label: 'Close', value: true, primary: true }] });
@@ -1287,7 +1295,7 @@ startTheme(); // light theme: marks each game's own dark parts (js/theme.js)
 startCardSkin(); // every card game's cards wear Blackjack's faces and back (js/card-skin.js, art lane)
 startSoundModes(); // the music follows the play: jackpot, big win, hot streak, high stakes ... (js/sound-modes.js, art lane)
 
-const ctx = { store, games: GAMES, ensurePlayable, roundSettled: realityCheck };
+const ctx = { store, games: GAMES, ensurePlayable, ensureNoBreak, roundSettled: realityCheck };
 let current = null;
 let leftGame = null; // the game the last route showed, so the lobby can put focus back on its tile (UI-V13-4)
 function route(moveFocus = false) {

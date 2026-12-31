@@ -101,7 +101,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     }
     board.classList.remove('stroke');
     const win = wins(pop, t);
-    if (!win) { balloon.classList.add('popped'); balloon.querySelector('b').textContent = 'POP'; counter.textContent = `Popped on pump ${pop}`; sfx('click'); }
+    if (!win) { balloon.classList.add('popped'); balloon.querySelector('b').textContent = 'POP'; counter.textContent = `Popped on pump ${pop}`; }
     else { balloon.classList.add('whole'); counter.textContent = `Whole after ${k} pumps (it would have popped on ${pop})`; }
     await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 350, () => !dead);
     if (dead) return;

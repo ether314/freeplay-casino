@@ -135,7 +135,11 @@ export function startSoundModes() {
   });
   onSfx((name, arg) => {
     // the big-win banner (js/fx.js) rolls its amount up: a run of rising ticks while it counts
-    if (name === 'big') setTimeout(() => sfx('countup', 14), 450);
+    // not later(): the count-up also plays on the screens whose music this file leaves alone; a screen left in its 450 ms wait drops it
+    if (name === 'big') {
+      const id = setTimeout(() => { pendingStingers.delete(id); sfx('countup', 14); }, 450);
+      pendingStingers.add(id);
+    }
     if (OWN.test(routeId())) return;
     if (name === 'bonus') hold('bonusrush', 14000);
     else if (name === 'tension') hold('suspense', Math.max(2000, Math.min(8000, Number(arg) || 2500)));
