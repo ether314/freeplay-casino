@@ -81,7 +81,7 @@ function ensure() {
   if (!AC) return false;
   ctx = new AC();
   master = ctx.createGain();
-  master.gain.value = state.vol * 0.9;
+  master.gain.value = state.vol * 0.9 * (ducked ? 0.25 : 1); // a dialog open before the first press keeps the duck
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -16;
   comp.knee.value = 14;
@@ -2319,19 +2319,26 @@ export function setSoundOn(on) {
  * screen's music, so sound is on for everyone from their first interaction, on every screen.
  */
 let gestureListening = false;
+const GESTURES = ['pointerdown', 'pointerup', 'click', 'keydown', 'touchend'];
 export function listenForFirstGesture() {
   if (gestureListening || typeof window === 'undefined') return;
   gestureListening = true;
-  const unlock = () => {
-    for (const ev of ['pointerdown', 'keydown', 'touchend']) document.removeEventListener(ev, unlock, true);
-    if (!ensure()) return;
+  // Every gesture tries again until the context runs: a touch's first pointerdown may not count as a user activation, so the
+  // first resume() can be refused. The listeners go only once the context runs.
+  const drop = () => {
+    for (const ev of GESTURES) document.removeEventListener(ev, unlock, true);
+  };
+  function unlock() {
+    if (!ensure()) return drop();
     ctx.resume().then(() => {
+      if (ctx.state !== 'running') return;
+      drop();
       claimSong();
       syncSong();
       notify();
     }, () => {});
-  };
-  for (const ev of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(ev, unlock, true);
+  }
+  for (const ev of GESTURES) document.addEventListener(ev, unlock, true);
 }
 export function setFx(on) {
   state.fx = !!on;
@@ -2345,6 +2352,33 @@ export function setVolume(v) {
   save();
   if (master) master.gain.setTargetAtTime(state.vol * 0.9 * (ducked ? 0.25 : 1), ctx.currentTime, 0.05);
   notify();
+}
+/**
+ * Another tab saved the Sound setting (a storage event): take it, move this tab's sound to it and update the panel and the top bar.
+ * This tab never claims the song for it: the tab the player is using keeps it, and this one stays silent.
+ */
+function adoptSaved(raw) {
+  let saved;
+  try {
+    saved = JSON.parse(raw);
+  } catch {
+    return;
+  }
+  if (!saved || saved.v !== SETTINGS_VERSION) return;
+  state.music = !!saved.music;
+  state.fx = !!saved.fx;
+  if (typeof saved.vol === 'number' && Number.isFinite(saved.vol)) state.vol = Math.max(0, Math.min(1, saved.vol));
+  if (master) master.gain.setTargetAtTime(state.vol * 0.9 * (ducked ? 0.25 : 1), ctx.currentTime, 0.05);
+  if (!state.fx) stopSfx();
+  // music turned on in another tab starts nothing here: that tab claims the song, and the claim silences this one.
+  // Only a music-off (or a changed song) is acted on, so this tab never starts a song the other tab just took.
+  if (!state.music) syncSong();
+  notify();
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY && e.newValue) adoptSaved(e.newValue);
+  });
 }
 /** The track that should play on the current screen (starts it right away if music is on). */
 let baseTrack = null; // the loop the screen asked for; a mode (setMode) plays over it
@@ -2384,6 +2418,10 @@ export const musicGain = () => (musicBus ? musicBus.gain.value : null);
 export const trackState = () => (song ? [{ name: song.name, stopping: song.stopping, gain: +(song.bus.gain.value * song.ch.out.gain.value).toFixed(3) }] : []);
 /** Whether the sound is ducked for a dialog (a read-only check for the tests). */
 export const isDucked = () => ducked;
+/** The master output's gain now, or null before the audio context exists (a read-only check for the tests). */
+export const outGain = () => (master ? master.gain.value : null);
+/** Whether the audio context exists yet (a read-only check for the tests). */
+export const started = () => !!ctx;
 export function duck(on) {
   ducked = !!on;
   if (master) master.gain.setTargetAtTime(state.vol * 0.9 * (ducked ? 0.25 : 1), ctx.currentTime, 0.15);

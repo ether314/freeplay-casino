@@ -30,7 +30,21 @@ server.listen(0, '127.0.0.1', async () => {
     await page.evaluate(() => [...document.querySelectorAll('.modal-backdrop button')].find((b) => b.textContent.trim() === 'Back to lobby')?.click());
     await page.waitForTimeout(400);
     report.duckedAfterClose = await page.evaluate(async () => (await import('/js/audio.js')).isDucked());
-    report.ok = report.duckedWithDialog === true && report.duckedAfterClose === false && report.errors.length === 0;
+    // a dialog open before the first press: the audio context is made under the dialog, and the sound must stay ducked
+    const fresh = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    fresh.on('pageerror', (e) => report.errors.push(e.message));
+    await fresh.addInitScript(() => { localStorage.setItem('freeplay.v1', JSON.stringify({ breakUntil: Date.now() + 600000 })); });
+    await fresh.goto(base + '#/lobby', { waitUntil: 'load' });
+    await fresh.waitForSelector('.modal-backdrop', { timeout: 10000 }).catch(() => {});
+    await fresh.waitForTimeout(400);
+    report.startedUnderDialog = await fresh.evaluate(async () => (await import('/js/audio.js')).started());
+    await fresh.mouse.click(5, 5); // the first press (the dialog cannot be dismissed by a press outside it)
+    await fresh.waitForTimeout(400);
+    report.outGainUnderDialog = await fresh.evaluate(async () => (await import('/js/audio.js')).outGain());
+    // the volume is 0.7 by default: 0.7 * 0.9 * 0.25 with the dialog's duck
+    report.duckedOutGainUnderDialog = report.outGainUnderDialog !== null && Math.abs(report.outGainUnderDialog - 0.7 * 0.9 * 0.25) < 0.005;
+    report.ok = report.duckedWithDialog === true && report.duckedAfterClose === false && report.startedUnderDialog === false
+      && report.duckedOutGainUnderDialog === true && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {

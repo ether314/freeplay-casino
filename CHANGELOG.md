@@ -3,6 +3,17 @@
 - Ten new original synth and chiptune songs, made in code. The 18 free-play arcade games, Crash, Plinko and the Crash and Plinko Boosts each play one; a Boost plays its base game's song, and arcade games next to each other on the shelf play different ones.
 - Checked: `tools/playtest/arcade-songs.cjs` (which route plays what, each song audible, never two at once). Not checked: how they sound on a real speaker or phone.
 
+## Sound: quiet toasts silence the level-up flourish (2026-12-31)
+
+- With quiet toasts on, a new level plays no level-up flourish either. The level card and its chime were already silent under quiet toasts; the flourish, which plays 2.6 s after the level, was not. Checked by `tools/playtest/levelup-check.cjs` (the quiet case asserts no flourish). Not checked: a real phone.
+
+## Sound: the Sound setting holds across tabs, and the first tap starts it on a phone (2026-12-31)
+
+- A Sound setting changed in one open tab now reaches the others at once, without a reload: music and effects on or off, and the volume. The tab that holds the song stops it when another tab turns music off, and the panel and the top-bar button follow.
+- On a phone the first tap starts the sound even when the browser refuses the first start: the unlock keeps listening through the rest of that tap and tries again on each tap until the audio runs, then it stops listening.
+- A dialog that is open before the first press keeps the music ducked when the audio is made, instead of playing at full level until the next dialog.
+- Checked by `tools/playtest/touch-unlock.cjs` (a refused first start on a touch screen), `tools/playtest/sound-sync.cjs` (two tabs of one browser) and the new case in `tools/playtest/duckdialog.cjs`. Not checked: a real phone, or iOS Safari's gesture rules.
+
 ## Feel lane: a Plinko win moment is judged by its own ball (2026-12-31)
 
 - With several Plinko balls in the air, each landing now gets its own win moment: the family tier, the big-win banner and the five-times coin cue use that ball's stake and return, not the session's totals (which held the stakes still falling). A ball at five times its stake gets the coin cue even while another ball is in the air.
