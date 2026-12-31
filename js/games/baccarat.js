@@ -1,6 +1,6 @@
 // Baccarat (punto banco): bet on the Player, the Banker or a Tie. The rules are in baccarat-rules.js and the odds are
 // checked in tools/simulate-baccarat.mjs: Player 98.77%, Banker 98.94%, Tie 85.88%.
-import { h, sleep, fmt, toast, onSpace, CURRENCY } from '../ui.js';
+import { h, sleepHere, fmt, toast, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -47,6 +47,7 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
   let zone = 'player';
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let road = [];
   const offSpace = onSpace(() => deal());
 
@@ -140,7 +141,7 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
       hands[who].cards.append(cardEl(ranks[k], SUITS[randInt(4)]));
       hands[who].total.textContent = String(total(values.slice(0, seen[who])));
       sfx('card');
-      await sleep(DEAL_MS);
+      await sleepHere(DEAL_MS, () => !dead);
     }
 
     const winner = res.winner;
@@ -205,6 +206,7 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

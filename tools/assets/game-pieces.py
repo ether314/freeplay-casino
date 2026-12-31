@@ -1358,7 +1358,7 @@ def p_chair_5():
 
 
 def p_chair_empty():
-    chair("chair-empty", "#3a3444", lit=False)
+    chair("chair-empty", "#ece2f8")  # lilac-ivory velvet, lit gilt: an empty seat reads as waiting, not dimmed
 
 
 # ---------------- Rope Knots: a coil of dyed rope for each numbered end, and an overhand knot in hemp for a tied pair
@@ -1810,7 +1810,7 @@ def p_hat_6():
 
 
 def p_hat_empty():
-    tophat("hat-empty", "#2a2533")
+    tophat("hat-empty", "#e4dbf3")  # pale lilac felt: a hat not dealt yet, still lit like the coloured ones
 
 
 # ---------------- Roulette: the dolly, the clear marker a croupier sets on the winning number

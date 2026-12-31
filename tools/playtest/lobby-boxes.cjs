@@ -7,6 +7,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execSync } = require('child_process');
 const { chromium } = require(execSync('npm root -g').toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2' };
 const DEFAULT = '320x568@2,390x844@2.75,412x915@2.625,768x1024@2,1024x768@1.5,1280x800@1';
@@ -17,7 +18,7 @@ const srv = http.createServer((q, s) => {
 });
 srv.listen(0, '127.0.0.1', async () => {
   const port = srv.address().port;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   for (const view of WINDOWS) {
     const [size, dpr] = view.split('@');
     const [W, H] = size.split('x');

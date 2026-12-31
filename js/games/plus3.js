@@ -1,7 +1,7 @@
 // 21 Plus Three: your two cards and the dealer's up card make a three-card poker hand, which pays. A straight flush pays
 // 40 to 1, three of a kind 30 to 1, a straight 9.16 to 1 and a flush 5 to 1; a pair returns the stake. Return 95.9964%,
 // exact over every deal (tools/simulate-plus3.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountPlus3(root, ctx, { table, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   const backEl = () => h('div', { class: 'pr-back', style: BACK });
@@ -97,7 +98,7 @@ export function mountPlus3(root, ctx, { table, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < 3; i++) {
-      if (!reducedMotion()) await sleep(DRAW_MS / 3);
+      if (!reducedMotion()) await sleepHere(DRAW_MS / 3, () => !dead);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
     }
@@ -152,6 +153,7 @@ export function mountPlus3(root, ctx, { table, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

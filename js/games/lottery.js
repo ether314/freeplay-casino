@@ -1,6 +1,6 @@
 // Lucky Numbers: pick six numbers from 1 to 49, then watch six balls come out one at a time. Free play: no prize money. The
 // screen shows the exact odds of each number of matches (rules in lottery-rules.js, checked in tools/check-lottery.mjs).
-import { h, sleep, reducedMotion, onSpace } from '../ui.js';
+import { h, onSpace, sleepHere } from '../ui.js';
 import { sfx } from '../audio.js';
 import { resultGlow, chipBurst } from '../fx.js';
 import { randInt } from '../rng.js';
@@ -14,6 +14,7 @@ const atLeastThree = [3, 4, 5, 6].reduce((sum, k) => sum + oddsOfMatches(k), 0);
 export function mount(root) {
   let picks = new Set();
   let busy = false;
+  let alive = true; // false once the player has left this screen: the draw stops, with no later sound or effect
   let draws = 0;
   let best = 0;
   const offSpace = onSpace(() => {
@@ -103,7 +104,7 @@ export function mount(root) {
       const ball = h('span', { class: 'lt-ball', text: String(n) });
       drawRow.append(ball);
       sfx('tick');
-      await sleep(reducedMotion() ? 0 : BALL_MS);
+      await sleepHere(BALL_MS, () => alive); // never resolves after unmount, so the rest of the draw stays silent
       shown.push(n);
       cells.find((c) => c.n === n).btn.classList.add('drawn');
       if (mine.includes(n)) ball.classList.add('hit');
@@ -139,6 +140,7 @@ export function mount(root) {
   );
   return {
     unmount() {
+      alive = false;
       offSpace();
       busy = true;
     },

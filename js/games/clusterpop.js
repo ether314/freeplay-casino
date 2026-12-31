@@ -107,9 +107,14 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
       sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = 'No two gems touch. Not this time.';
-    } else if (isQuietWin(ret, stake) || ret < stake) {
+    } else if (ret < stake) {
+      // a return under the stake is a loss: the lose effect, never the button click
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = `${found.length === 1 ? 'A cluster' : found.length + ' clusters'} of ${found.map((c) => c.size).join(' and ')}. Pays ×${total.toFixed(2)}. ${quietLine(ret, stake)}.`;
+    } else if (isQuietWin(ret, stake)) {
       sfx('click');
-      message.className = 'dice-message' + (ret < stake ? ' lose' : '');
+      message.className = 'dice-message';
       message.textContent = `${found.length === 1 ? 'A cluster' : found.length + ' clusters'} of ${found.map((c) => c.size).join(' and ')}. Pays ×${total.toFixed(2)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(best >= 6 ? 'tier' : 'cashout', 2);

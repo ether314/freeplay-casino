@@ -1,6 +1,6 @@
 // Cherry Scatter: a three-reel slot with a two-row window. Cherries pay anywhere in the window: three 1.5×, four 3×, five 12×,
 // six 65.5× the stake. Return 96.02%, exact over all 8,000 reel stops (tools/simulate-cherryscatter.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -32,6 +32,7 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => spin());
 
   // Three reels, two cells each: cells[reel][row].
@@ -83,12 +84,12 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         for (let r = 0; r < 3; r++) show(r, windowAt(randInt(STOPS)));
         sfx('tick');
-        await sleep(TICK_MS);
+        await sleepHere(TICK_MS, () => !dead);
       }
     }
     stops.forEach((s, r) => show(r, windowAt(s)));
     sfx('spin');
-    await sleep(reducedMotion() ? 0 : 250);
+    await sleepHere(reducedMotion() ? 0 : 250, () => !dead);
 
     owed.pay();
     if (ret === 0) {
@@ -130,6 +131,7 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

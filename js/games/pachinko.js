@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
 import { drawSphere, spriteCanvas } from '../ball-sprite.js';
+import { familyPicture, pieceUrl } from '../families.js';
 
 const W = 360;
 const H = 540;
@@ -189,8 +190,9 @@ export function mount(root) {
     // pins
     // each pin is a brass nail head (art lane, assets/pieces/pk-pin.webp) with its own small shadow, drawn from one sprite made once per pixel
     // ratio; a lit stud stands in until the picture loads
-    const pinPic = spriteCanvas('assets/pieces/pk-pin.webp', Math.round(PIN_R * 2.3 * dpr));
-    if (!pinSprite || pinSprite.dpr !== dpr || (pinPic && !pinSprite.rendered)) {
+    const pinUrl = pieceUrl('pellet', 'assets/pieces/pk-pin.webp'); // the arcade family's pellet on its route, the brass nail head elsewhere
+    const pinPic = spriteCanvas(pinUrl, Math.round(PIN_R * 2.3 * dpr));
+    if (!pinSprite || pinSprite.dpr !== dpr || (pinPic && (!pinSprite.rendered || pinSprite.url !== pinUrl))) {
       const size = Math.ceil(PIN_R * 2 + 6);
       const c = document.createElement('canvas');
       c.width = c.height = Math.round(size * dpr);
@@ -211,7 +213,7 @@ export function mount(root) {
         pg.arc(size / 2, size / 2, PIN_R, 0, Math.PI * 2);
         pg.fill();
       }
-      pinSprite = { canvas: c, size, dpr, rendered: !!pinPic };
+      pinSprite = { canvas: c, size, dpr, rendered: !!pinPic, url: pinUrl };
     }
     for (const body of engine.world.bodies) {
       if (body.label !== 'pin') continue;
@@ -235,6 +237,7 @@ export function mount(root) {
     g.fillRect(0, BIN_TOP, W, 3);
 
     // balls
+    const token = familyPicture('token'); // the arcade family's token on its route, the lit sphere elsewhere
     for (const b of balls) {
       g.fillStyle = b.c;
       g.shadowColor = b.c;
@@ -246,6 +249,11 @@ export function mount(root) {
       // a lit-sphere look (art lane): a soft highlight up and to the left, and a shaded lower edge
       const bx = b.body.position.x;
       const by = b.body.position.y;
+      // the token is one picture, not a two-layer sphere sheet: drawn whole, over the ball's colored glow
+      if (token) {
+        g.drawImage(token, bx - BALL_R, by - BALL_R, BALL_R * 2, BALL_R * 2);
+        continue;
+      }
       if (drawSphere(g, 'assets/balls/chrome.webp', bx, by, BALL_R)) continue; // the rendered sphere's light over the ball's color (js/ball-sprite.js); the gradient below is the fallback
       const sheen = g.createRadialGradient(bx - BALL_R * 0.35, by - BALL_R * 0.4, 0.4, bx, by, BALL_R);
       sheen.addColorStop(0, 'rgba(255, 255, 255, 0.9)');

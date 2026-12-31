@@ -1,6 +1,6 @@
 // Pick a Rank: choose one rank, then draw two cards from a fresh deck. Both cards your rank pays 211.16:1; anything else loses.
 // Return 96.00%, exact over every rank and pair of cards (tools/simulate-pickrank.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -32,6 +32,7 @@ export function mountPickRank(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let chosen = -1; // rank index 0..12, -1 = none yet
   const offSpace = onSpace(() => deal());
 
@@ -107,7 +108,7 @@ export function mountPickRank(root, ctx, { pay, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < 2; i++) {
-      if (!reducedMotion()) await sleep(DRAW_MS / 2);
+      if (!reducedMotion()) await sleepHere(DRAW_MS / 2, () => !dead);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
     }
@@ -149,6 +150,7 @@ export function mountPickRank(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -40,4 +40,4 @@ Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run of 
 | `tools/assets/puzzle-covers.py` | puzzle games (the rest, about 90) | drawn | varies | needs its own composition |
 
 The Blackjack cover is not in this folder: it is `assets/blackjack/cover-blackjack.webp`, from `tools/assets/blackjack-cover.py` and `.cjs` (another generator, 510 px).
-The dice covers are `assets/dice/cover-<id>.webp`, from `tools/assets/dice-covers.py` (a 680 by 416 composition from 192 px sprite cells; no 1020 px master).
+The dice and coin covers are `assets/dice/cover-<id>.webp` and `assets/coins/cover-<id>.webp`, rendered table scenes from `tools/assets/dice-cover-scenes.py` and `coin-cover-scenes.py` (510 by 312; no 1020 px master).

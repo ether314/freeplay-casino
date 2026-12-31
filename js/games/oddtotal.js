@@ -1,6 +1,6 @@
 // Odd Total: roll two dice. An odd total pays 0.92:1; an even total loses. Return 96%, exact over all 36 rolls
 // (tools/simulate-oddtotal.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountOddTotal(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => roll());
 
   const diceEls = [0, 1].map(() => h('div', { class: 'ck-die', text: FACES[0] }));
@@ -73,11 +74,12 @@ export function mountOddTotal(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
-        sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
@@ -120,6 +122,7 @@ export function mountOddTotal(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

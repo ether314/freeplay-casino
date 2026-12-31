@@ -11,6 +11,7 @@ const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 && arg
 const width = Number(opt('--width', '320'));
 const only = opt('--ids', '').split(',').filter(Boolean);
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 // One scripted round per game. Each step is [kind, selector-or-text].
 // kind: 'click' (plain click), 'pick' (click a number), 'wait' (ms).
@@ -70,7 +71,7 @@ async function step(page, [kind, arg]) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   // UI-W379-3: --height sets the viewport height (default 640); 844 with --height 390 checks a phone held sideways
   const hi = process.argv.indexOf('--height');
   const height = (hi >= 0 && Number(process.argv[hi + 1])) || 640;

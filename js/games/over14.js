@@ -1,6 +1,6 @@
 // Over Fourteen: two cards dealt face up. Values (ace 1, king 13) that add to 15 or more pay 1.08:1; otherwise the stake is lost.
 // Return 96.00%, exact over all 2,652 ordered pairs (tools/simulate-over14.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountOver14(root, ctx, { pay, title, subtitle, note, hitLabel = 
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost()];
@@ -85,11 +86,11 @@ export function mountOver14(root, ctx, { pay, title, subtitle, note, hitLabel = 
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     slots[1] = cardEl(c2);
     show();
     sfx('card');
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     owed.pay();
     const total = valueOf(c1) + valueOf(c2);
     if (!won) {
@@ -129,6 +130,7 @@ export function mountOver14(root, ctx, { pay, title, subtitle, note, hitLabel = 
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

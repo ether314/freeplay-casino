@@ -6,6 +6,7 @@
 // Exits 1 on any lone cell that is not in KNOWN_WIDOWS. A known widow stays printed, with its reason, so it is not hidden.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
@@ -35,7 +36,7 @@ const srv = http.createServer((q, r) => {
 (async () => {
   await new Promise((ok) => srv.listen(0, ok));
   const port = srv.address().port;
-  const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions({ headlessShell: true, legacyExe: process.env.CHROMIUM }), args: ['--no-sandbox'] });
   let bad = 0;
   for (const g of GRIDS.filter((x) => IDS.includes(x.id))) {
     for (const w of WIDTHS) {

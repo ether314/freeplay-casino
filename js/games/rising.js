@@ -1,6 +1,6 @@
 // Rising Three: three cards are dealt one at a time. Each card must rank strictly higher than the one before. A win pays
 // 5.95:1; any other sequence loses. Return 95.94%, exact over all 132,600 ordered draws (tools/simulate-rising.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountRising(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost(), ghost()];
@@ -86,7 +87,7 @@ export function mountRising(root, ctx, { pay, title, subtitle, note }) {
       slots[i] = cardEl(card);
       show();
       sfx('card');
-      if (!reducedMotion() && i < 2) await sleep(DEAL_MS);
+      if (!reducedMotion() && i < 2) await sleepHere(DEAL_MS, () => !dead);
     }
     owed.pay();
     if (!won) {
@@ -124,6 +125,7 @@ export function mountRising(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

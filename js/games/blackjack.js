@@ -1,6 +1,6 @@
 // Blackjack: 6 decks, dealer stands on all 17s, blackjack pays 3:2, double on any two cards.
 // (No split, insurance or surrender yet.)
-import { h, fmt, sleep, toast, CURRENCY, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, CURRENCY, onSpace } from '../ui.js';
 import { coinShower, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { createBlackjackScene } from '../bj3d.js';
@@ -184,7 +184,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     container.append(el);
     sfx('card');
     updateTotals();
-    await sleep(380);
+    await sleepHere(380, () => alive);
     return el;
   }
 
@@ -193,7 +193,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     holeHidden = false;
     holeEl?.classList.remove('down');
     updateTotals();
-    await sleep(scene ? 120 : 520);
+    await sleepHere(scene ? 120 : 520, () => alive);
   }
 
   async function deal() {

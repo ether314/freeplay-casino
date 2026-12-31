@@ -3,7 +3,7 @@
 // The rule is simple: pick a win chance from 1% to 98%. Under mode wins when the roll is at or below the chance,
 // over mode wins when the roll is above 100 minus the chance. Either way the payout is 96 / chance, so the
 // return to player is 96% for every chance you can pick. Rolls use the same crypto RNG as the other games.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -156,8 +156,7 @@ export function mount(root, ctx) {
       const v = i === steps - 1 ? target : randInt(100) + 1;
       rollEl.textContent = String(v);
       placeMarker(v);
-      sfx('tick');
-      await sleep(ROLL_MS / steps);
+      await sleepHere(ROLL_MS / steps, () => alive);
     }
   }
 
@@ -179,6 +178,8 @@ export function mount(root, ctx) {
     const r = randInt(100) + 1;
     // UI-V3-1 (cross-lane change for the games lane): the rolling number changes about 14 times while it animates, and each change is a polite announcement. aria-busy holds them back, so a screen reader reads the final number once.
     rollEl.setAttribute('aria-busy', 'true');
+    // one dice-cup effect per throw, not a tick per frame of the count; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     // the round is decided: leaving while it plays pays it (js/games/owed.js)
     const won = isWin(mode, chance, r);
     const ret = won ? payoutFor(stake, chance, rtp) : 0;
@@ -215,15 +216,15 @@ export function mount(root, ctx) {
 
     busy = false;
     paint();
-    await sleep(120);
+    await sleepHere(120, () => alive);
   }
 
   const readout = h(
     'div',
     { class: 'dice-readout' },
     h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'MULTIPLIER' }), multEl),
-    h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PAYOUT ON WIN' }), payoutEl),
-    h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PROFIT ON WIN' }), profitEl),
+    h('div', { class: 'dice-stat' }, h('span', { class: 'label' }, h('span', { class: 'lbl-wide', text: 'PAYOUT ON WIN' }), h('span', { class: 'lbl-narrow', text: 'PAYOUT' })), payoutEl),
+    h('div', { class: 'dice-stat' }, h('span', { class: 'label' }, h('span', { class: 'lbl-wide', text: 'PROFIT ON WIN' }), h('span', { class: 'lbl-narrow', text: 'PROFIT' })), profitEl),
   );
 
   const table = h(

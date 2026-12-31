@@ -1,6 +1,6 @@
 // Both High: two cards dealt face up. Both values 10 or more (ace is 1) pay 9.6:1; anything else loses. Return 95.93%, exact over all 2,652
 // ordered pairs (tools/simulate-bothhigh.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountBothHigh(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost()];
@@ -85,11 +86,11 @@ export function mountBothHigh(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     slots[1] = cardEl(c2);
     show();
     sfx('card');
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     owed.pay();
     if (!won) {
       sfx('lose');
@@ -126,6 +127,7 @@ export function mountBothHigh(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -10,6 +10,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
 const srv = http.createServer((q, s) => {
@@ -46,7 +47,7 @@ const reading = (file, w) => {
 };
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const jobs = [];
   for (const id of IDS) for (const v of VIEWS) for (const c of CASES) jobs.push({ id, ...v, c });
   const results = [];

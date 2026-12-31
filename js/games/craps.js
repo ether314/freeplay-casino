@@ -1,6 +1,6 @@
 // Craps, pass line only: one bet, resolved in one press. The rules are in craps-rules.js and the odds are checked in
 // tools/simulate-craps.mjs (the return is 98.59%). The whole round is decided first, then each roll is shown in turn.
-import { h, sleep, fmt, toast, onSpace, CURRENCY } from '../ui.js';
+import { h, sleepHere, fmt, toast, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -31,6 +31,7 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => shoot());
 
   const dice = [dieEl(), dieEl()];
@@ -92,7 +93,7 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
       const total = a + b;
       dice.forEach((d) => d.el.classList.add('rolling'));
       sfx('dice');
-      await sleep(ROLL_MS);
+      await sleepHere(ROLL_MS, () => !dead);
       dice.forEach((d) => d.el.classList.remove('rolling'));
       setDice(a, b);
       if (i === 0) {
@@ -104,7 +105,7 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
       } else if (total === res.point) addLog(`${total}: point made`, 'win');
       else if (total === 7) addLog('7: seven out', 'lose');
       else addLog(`${total}`);
-      if (i < res.rolls.length - 1) await sleep(PAUSE_MS);
+      if (i < res.rolls.length - 1) await sleepHere(PAUSE_MS, () => !dead);
     }
 
     owed.pay();
@@ -138,6 +139,7 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
   setDice(1, 1);
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

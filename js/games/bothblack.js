@@ -1,6 +1,6 @@
 // Both Black: two cards dealt face up. Two black cards pay 2.92:1; anything else loses. Return 96.08%, exact over all 2,652 ordered pairs
 // (tools/simulate-bothblack.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountBothBlack(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost()];
@@ -84,11 +85,11 @@ export function mountBothBlack(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     slots[1] = cardEl(c2);
     show();
     sfx('card');
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     owed.pay();
     if (!won) {
       sfx('lose');
@@ -125,6 +126,7 @@ export function mountBothBlack(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

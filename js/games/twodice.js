@@ -81,10 +81,11 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
-        sfx('tick');
         await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
@@ -121,7 +122,7 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       h('div', { class: 'ck-screen' }, h('div', { class: 'ck-dice' }, diceEls), message),
       h('div', { class: 'ck-picks' }, h('span', { class: 'label', text: 'YOUR TOTAL' }), pickBtns),
-      h('div', { class: 'dice-panel' }, h('div', { class: 'dice-stat' }, h('span', { class: 'label', text: 'PAYS ON A WIN (FOR A ₿1 STAKE)' }), payEl)),
+      h('div', { class: 'dice-panel' }, h('div', { class: 'dice-stat' }, h('span', { class: 'label' }, h('span', { class: 'lbl-wide', text: 'PAYS ON A WIN (FOR A ₿1 STAKE)' }), h('span', { class: 'lbl-narrow', text: 'PAYS ON ₿1 WIN' })), payEl)),
       h(
         'div',
         { class: 'bj-panel' },
