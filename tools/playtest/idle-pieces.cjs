@@ -6,18 +6,18 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
-// piece: the elements that are the drawn pieces (min: how many at least); face: the empty slots that must carry a rendered back (a background image)
+// board: the game's board element (must carry the idle class and a 'not ... yet' label, and no result markers); piece: the elements that are the drawn pieces (min: how many at least); face: the empty slots that must carry a rendered back (a background image)
 const GAMES = [
-  ['stacksort', { piece: '.ss-tile:not(.empty)', min: 6 }],
-  ['pancakesort', { piece: '.pk-cake', min: 6 }],
-  ['treeheight', { piece: '.th-node', min: 7 }],
-  ['geartrain', { piece: '.gt-gear[data-teeth]', min: 3 }],
-  ['nimheaps', { piece: '.nh-stick', min: 3 }],
-  ['magicsquare', { piece: '.ms-cell', min: 9 }],
-  ['slidepuzzle', { piece: '.sp-tile', min: 5 }],
-  ['latincheck', { piece: '.lc-cell', min: 9 }],
-  ['cheapestroute', { piece: '.cr-cell:not(.empty)', min: 9 }],
-  ['symmetrygrid', { piece: '.sg2-cell.light, .sg2-cell.dark', min: 9 }],
+  ['stacksort', { board: '.ss-board', piece: '.ss-tile:not(.empty)', min: 6 }],
+  ['pancakesort', { board: '.pk-board', piece: '.pk-cake', min: 6 }],
+  ['treeheight', { board: '.th-board', piece: '.th-node', min: 7 }],
+  ['geartrain', { board: '.gt-board', piece: '.gt-gear[data-teeth]', min: 3 }],
+  ['nimheaps', { board: '.nh-board', piece: '.nh-stick', min: 3 }],
+  ['magicsquare', { board: '.ms-board', piece: '.ms-cell', min: 9 }],
+  ['slidepuzzle', { board: '.sp-board', piece: '.sp-tile', min: 5 }],
+  ['latincheck', { board: '.lc-board', piece: '.lc-cell', min: 9 }],
+  ['cheapestroute', { board: '.cr-board', piece: '.cr-cell:not(.empty)', min: 9 }],
+  ['symmetrygrid', { board: '.sg2-board', piece: '.sg2-cell.light, .sg2-cell.dark', min: 9 }],
   ['zigzag', { face: '.zz-bar.empty' }],
   ['colorruns', { face: '.cr-gem.empty' }],
   ['chainreact', { face: '.crx-tile.empty' }],
@@ -52,13 +52,26 @@ server.listen(0, '127.0.0.1', async () => {
             backed = el ? getComputedStyle(el).backgroundImage : 'missing';
           }
           const dealt = !!document.querySelector('section.game .done, section.game .win, section.game .lose');
-          return { msgClass, pieces, backed, dealt };
+          const board = s.board ? document.querySelector('section.game ' + s.board) : null;
+          const boardState = board ? {
+            idle: board.classList.contains('idle'),
+            label: board.getAttribute('aria-label') || '',
+            markers: board.querySelectorAll('.win, .lose, .done, [class*="outline"], [class*="tint"]').length,
+          } : null;
+          return { msgClass, pieces, backed, dealt, boardState };
         }, spec);
         checked++;
         const label = route;
         if (spec.piece) {
           if (got.pieces < spec.min) failures.push(`${label}: ${got.pieces} pieces before the first deal (want at least ${spec.min})`);
           else console.log(`ok: ${label} shows ${got.pieces} pieces before the first deal`);
+          const bs = got.boardState;
+          if (!bs) failures.push(`${label}: board element not found (${spec.board})`);
+          else {
+            if (!bs.idle) failures.push(`${label}: board lacks the idle class`);
+            if (!/\bnot\b.*\byet\b/i.test(bs.label)) failures.push(`${label}: board label does not read as not dealt yet (${bs.label})`);
+            if (bs.markers) failures.push(`${label}: ${bs.markers} result, win, lose, done or outline/tint element(s) on the idle board`);
+          }
         } else if (got.backed === 'none' || got.backed === 'missing') {
           failures.push(`${label}: the empty slots have no rendered back (${got.backed})`);
         } else {
