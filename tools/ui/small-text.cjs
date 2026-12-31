@@ -3,25 +3,17 @@
 // and the shared classes that account for them, so a fix can go to one rule in css/app.css.
 // Usage: node tools/ui/small-text.cjs [--below 11] [--width 390] [--height 844] [--list]  (--list prints every element: route, class, parent class, size, text)
 // A measurement: it exits 0, and the count is written in the lane notes before and after any change.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const HEIGHT = Number((process.argv.includes('--height') && process.argv[process.argv.indexOf('--height') + 1]) || 844);
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
 // --seed-recent (set 1682): the lobby's Recently played chips render, as in overlap-check.
 const BELOW = Number((process.argv.includes('--below') && process.argv[process.argv.indexOf('--below') + 1]) || 11);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 // --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
 // the lobby ('') is measured too: it was missing from this list before, so its small text was never counted
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
@@ -61,7 +53,7 @@ const SMALL = `((below) => {
 })(${BELOW})`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -75,7 +67,7 @@ const SMALL = `((below) => {
       const pg = await ctx.newPage();
       // set 1682: --seed-recent stores four game ids in freeplay.recent before each page's scripts run, so the lobby's Recently played chips render.
       if (process.argv.includes('--seed-recent')) await ctx.addInitScript(() => { try { localStorage.setItem('freeplay.recent', JSON.stringify(['packrip', 'keno', 'dice', 'slots'])); } catch (e) { /* private window */ } });
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       // UI-L486-1: 1.2 s, not 0.4 s. The 3D wheel replaces the 2D one after the page loads; at 0.4 s, under six workers, the 2D labels
       // (9.2 units) were still drawn and were counted (the roulette and rouletteboost counts)
       await pg.waitForTimeout(1200);

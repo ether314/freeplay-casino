@@ -7,39 +7,22 @@
 // It is a measurement: it prints the counts and the ids of the stacked and the spanned routes, and exits 0.
 //
 // Route ids come from `audit.cjs list`. Four pages run at once.
-const http = require('http');
-const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const TYPES = {
-  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.woff2': 'font/woff2',
-  '.woff': 'font/woff', '.ttf': 'font/ttf',
-};
 const widthArg = process.argv.find((a) => a.startsWith('--width='));
 const WIDTH = widthArg ? Number(widthArg.split('=')[1]) : 390;
 
-const server = http.createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (p.endsWith('/')) p += 'index.html';
-  const f = path.join(ROOT, p);
-  if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
-  fs.readFile(f, (err, data) => {
-    if (err) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
-    res.end(data);
-  });
-});
+const server = repoServer(ROOT);
 
 const ids = execFileSync(process.execPath, [path.join(ROOT, 'tools/ui/audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter((s) => /^[a-z0-9-]+$/i.test(s));
 
 (async () => {
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  await listen(server);
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   const results = [];

@@ -4,9 +4,10 @@
 // check runs at each width and prints every row count.
 // Usage: node tools/ui/grid-widows.cjs [--widths 320,360,390] [--ids lottery]
 // Exits 1 on any lone cell that is not in KNOWN_WIDOWS. A known widow stays printed, with its reason, so it is not hidden.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { chromium } = require('playwright');
 const { chromiumOptions } = require('../chromium.cjs');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
@@ -22,26 +23,17 @@ const GRIDS = [
 const KNOWN_WIDOWS = {
   'lottery@360': 'UI-W32 Vision 3 (2026-12-03): six columns at 360 px keep the 44 px cells; 49 numbers leave number 49 alone on the ninth row. Seven columns need 326 px of grid width, and a 360 px phone has 306 px.',
 };
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.woff2': 'font/woff2' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch({ ...chromiumOptions({ headlessShell: true, legacyExe: process.env.CHROMIUM }), args: ['--no-sandbox'] });
   let bad = 0;
   for (const g of GRIDS.filter((x) => IDS.includes(x.id))) {
     for (const w of WIDTHS) {
       const p = await b.newPage({ viewport: { width: w, height: HEIGHT } });
-      await p.goto(`http://localhost:${port}/#/${g.route !== undefined ? g.route : g.id}`, { waitUntil: 'load' });
+      await p.goto(`http://127.0.0.1:${port}/#/${g.route !== undefined ? g.route : g.id}`, { waitUntil: 'load' });
       await p.waitForTimeout(700);
       const rows = await p.evaluate((sel) => {
         const cells = [...document.querySelectorAll(sel)].filter((c) => c.getBoundingClientRect().height > 0);

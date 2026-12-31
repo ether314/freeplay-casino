@@ -4,23 +4,17 @@
 // border-image-width, so text a few pixels into that width is still on the felt. A child is measured by what shows of it: an ancestor with a
 // hidden overflow (a reel window) cuts it first. Serves the repo itself.
 //   node tools/ui/frame-spill.cjs [--widths 320,390,768,1280] [--ids a,b] [--slack 3]     exits 1 on any
-const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const opt = (n, d) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : d);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
 (async () => {
-  const server = http.createServer((q, r) => {
-    const rel = decodeURIComponent(q.url.split('?')[0]);
-    const file = path.join(ROOT, rel === '/' ? 'index.html' : rel);
-    if (!file.startsWith(ROOT)) return r.writeHead(403).end();
-    fs.readFile(file, (e, d) => (e ? r.writeHead(404).end() : r.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' }).end(d)));
-  });
-  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+  const server = repoServer(ROOT);
+  await listen(server);
   const base = `http://127.0.0.1:${server.address().port}/`;
   const main = fs.readFileSync(path.join(ROOT, 'js/main.js'), 'utf8');
   const ids = opt('--ids') ? opt('--ids').split(',') : [...new Set([...main.matchAll(/\bid:\s*'([a-z0-9]+)'/g)].map((m) => m[1]))];

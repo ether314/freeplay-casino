@@ -4,9 +4,10 @@
 // Usage: node tools/ui/sticky-cover.cjs [--viewports 320x568,390x568] [--ids a,b] [--report FILE] [--css CSS]
 // For each route and viewport: the panel's box is intersected with each visible picture's box; a cover above 20% of the picture's
 // visible area is printed. Exits 1 when any row is printed; exit 0 means every picture shows at least 80% clear of pinned panels.
-const http = require('http'), fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null);
@@ -17,17 +18,12 @@ const EXTRA_CSS = arg('--css');
 const ids = arg('--ids')
   ? arg('--ids').split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim()))
   : execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); r.end(d); });
-});
+const srv = repoServer(ROOT);
 // the picture selectors: the game's main visual, in the order a player's eye meets them
 const PICTURES = '.game .wheel-wrap, .game .kn-board, .game .mn-screen, .game .bac-table, .game .bac-felt, .game .dice-table, .game .slot-machine, .game .reels, .game canvas';
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -37,7 +33,7 @@ const PICTURES = '.game .wheel-wrap, .game .kn-board, .game .mn-screen, .game .b
       // a fresh page per route, as in landscape-check.cjs (a reused page keeps the last route's tall elements)
       const pg = await b.newPage({ viewport: { width: vp.width, height: vp.height } });
       if (EXTRA_CSS) await pg.addInitScript((css) => document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }), EXTRA_CSS);
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(1200);
       const res = await pg.evaluate((sel) => {
         const vis = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, a: r.width * r.height }; };

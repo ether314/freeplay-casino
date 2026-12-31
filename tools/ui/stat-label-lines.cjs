@@ -7,8 +7,9 @@
 // Exits 1 on any finding, 2 on a crash. Only labels that are shown are measured; a hidden wide or narrow span is skipped.
 // Usage: node tools/ui/stat-label-lines.cjs [--ids a,b] [--width N] [--height N] [--report FILE]
 // The file server and the verdict have their own test, which needs no browser: node tools/ui/stat-label-lines-test.cjs
-const http = require('http'), fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
+const { repoServer, listen: listenLoopback } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 // Open wraps on base, printed on every run as KNOWN and not counted as a failure. Each names the route and the label text, so a new
@@ -18,25 +19,8 @@ const KNOWN_WRAPS = [];
 const isKnown = (id, text) => KNOWN_WRAPS.some((k) => k.id === id && k.text === text);
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
 const WIDTH = Number(arg('--width', 320)), HEIGHT = Number(arg('--height', 568));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.glb': 'model/gltf-binary' };
-// Serves the repo's files and nothing else: the decoded path must stay under ROOT ('..%2F' survives URL parsing, so the check
-// comes after decoding).
-const srv = http.createServer((q, r) => {
-  const end = (status) => { r.writeHead(status); r.end(); };
-  let name;
-  try { name = decodeURIComponent(new URL(q.url, 'http://x').pathname); } catch { return end(400); }
-  if (name.includes('\0')) return end(400);
-  if (name.endsWith('/')) name += 'index.html';
-  const p = path.resolve(ROOT, '.' + name);
-  if (p !== ROOT && !p.startsWith(ROOT + path.sep)) return end(403);
-  fs.readFile(p, (e, d) => {
-    if (e) return end(404);
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
-// Loopback only: the server is for this run's own browser.
-const listen = () => new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+const srv = repoServer(ROOT);
+const listen = () => listenLoopback(srv);
 
 // The verdict on one measured label: the lines that fail the run, and the lines only printed as KNOWN.
 function judge(id, x, width) {

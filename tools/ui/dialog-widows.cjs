@@ -5,21 +5,13 @@
 // Usage: node tools/ui/dialog-widows.cjs
 // Exits 1 when any widow is found. A fix is a CSS rule in css/app.css (text-wrap: pretty on the dialog
 // paragraphs), then the script is run again and its count written in the lane notes.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 // --ids a,b limits the routes (route ids as audit.cjs lists them); without it, every route
@@ -61,7 +53,7 @@ const WIDOWS = `(() => {
 const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) => e.textContent.trim().toLowerCase() === '${label}' && e.offsetParent !== null)`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
   const b = await chromium.launch();
@@ -71,7 +63,7 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
     const pg = await b.newPage({ viewport: { width: WIDTH, height: 844 } });
     while (next < ids.length) {
       const id = ids[next++];
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(400);
       for (const label of ['your numbers', 'paytable']) {
         const has = await pg.evaluate(`!!(${FIND(label)})`);

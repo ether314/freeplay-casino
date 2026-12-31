@@ -10,13 +10,13 @@
 // It reads each paragraph inside a game screen, word by word, with the Range rectangles, so a line break is measured, not
 // guessed. The script exits 1 on any split. A fix is a copy change in the game's own file (a non-breaking space between the
 // words, written as   in the source), which the games lane owns: name the file in the commit and log it in cross-lane.md.
-const http = require('http'), fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const { chromiumOptions } = require('../chromium.cjs');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 const argv = process.argv.slice(2);
 const opt = (name) => { const i = argv.indexOf('--' + name); return i >= 0 ? argv[i + 1] : null; };
 const list = (v) => String(v).split(',').map((x) => x.trim()).filter(Boolean);
@@ -39,15 +39,7 @@ const families = (list) => {
   return [...groups.entries()].sort(([x], [y]) => x.localeCompare(y)).map(([k, v]) => `${k}: ${v.join(', ')}`);
 };
 
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 
 let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean).filter((id) => !['lobby', 'progress', 'arcade', 'play-money'].includes(id));
@@ -112,7 +104,7 @@ if (LOBBY) ids = ['lobby'];
   let code = 0;
   const lines = [];
   let browser;
-  await new Promise((res) => srv.listen(0, '127.0.0.1', res));
+  await listen(srv);
   const base = `http://127.0.0.1:${srv.address().port}/`;
   try {
     browser = await chromium.launch({ ...chromiumOptions({ headlessShell: true }), args: ['--no-sandbox'] });

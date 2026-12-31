@@ -4,15 +4,16 @@
 // (row.hidden), so the check counts visible rows and reads the page's own count line.
 // Exit 0 when the visible rows and the count line agree at every step; exit 1 otherwise.
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
+const { repoServer, listen } = require('./serve.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
-const srv = http.createServer((q, r) => { let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
+const srv = repoServer(ROOT);
 const SEED = 'whack';
 const TOTAL = 9;
 (async () => {
+  await listen(srv);
   const b = await chromium.launch({ args: ['--no-sandbox'] });
-  const base = `http://localhost:${srv.address().port}`;
+  const base = `http://127.0.0.1:${srv.address().port}`;
   const failures = [];
   const fail = (msg) => failures.push(msg);
   for (const width of [1280, 390]) {

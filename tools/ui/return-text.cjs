@@ -8,22 +8,14 @@
 // rounds differently is printed as a MISMATCH. The script exits 1 on any mismatch.
 // Routes without a header return (the cashier and other non-game screens) are skipped and counted. A
 // fix is a copy change in the game's own file, which the games lane owns: name the file in the commit.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const MODE = process.argv.includes('--paytable') ? 'paytable' : process.argv.includes('--lobby') ? 'lobby' : 'header';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 // --ids a,b limits the routes (route ids as audit.cjs lists them); without it, every route
@@ -70,7 +62,7 @@ const returnFigures = (text) => {
 };
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
 
@@ -79,7 +71,7 @@ const returnFigures = (text) => {
   let tileCount = 0;
   if (MODE === 'lobby' || MODE === 'paytable') {
     const lp = await b.newPage({ viewport: { width: 390, height: 844 } });
-    await lp.goto(`http://localhost:${port}/`, { waitUntil: 'load' });
+    await lp.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
     await lp.waitForTimeout(500);
     const tiles = await lp.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => {
       const m = t.innerText.match(/(\d+(?:\.\d+)?)%\s*return/i);
@@ -97,7 +89,7 @@ const returnFigures = (text) => {
     const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
     while (next < ids.length) {
       const id = ids[next++];
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(400);
       let r;
       if (MODE === 'header') {

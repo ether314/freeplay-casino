@@ -5,9 +5,10 @@
 // as the minimum spacing; the lane's goal is 8 px, a stricter bar for a phone held in one hand).
 // Usage: node tools/ui/tap-gap.cjs [--width N] [--height N] [--gap 8] [--ids a,b] [--list]
 // A measurement: it exits 0 and prints the count. The lane's own controls are fixed in css/app.css; other files go to their lane.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
@@ -15,16 +16,7 @@ const WIDTH = Number(arg('--width', 390));
 const HEIGHT = Number(arg('--height', 844));
 const GAP = Number(arg('--gap', 8));
 const SMALL = Number(arg('--small', 44)); // a target is small when its shorter side is under this; --small 9999 measures every control (a check that the tool sees pairs)
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 ALL_IDS.unshift('');
@@ -70,7 +62,7 @@ const PAIRS = `((gap, small) => {
 })(${GAP}, ${SMALL})`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -80,7 +72,7 @@ const PAIRS = `((gap, small) => {
       const id = ids[next++];
       const ctx = await b.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
       const pg = await ctx.newPage();
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       // the same settle wait as small-text: the 3D pictures and the roulette wheel swap in after load
       await pg.waitForTimeout(1200);
       rows.push({ id, pairs: await pg.evaluate(PAIRS) });

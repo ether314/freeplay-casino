@@ -9,10 +9,10 @@
 // one build agree except where a screen keeps moving (drifting clouds, 3D tiles that draw late). Dump one build twice and give the second
 // dump as NOISE: an element that differs between A and NOISE is noise and is not counted. Run each dump from the checkout to measure
 // (the baseline from a `git worktree` of the older commit). About 5 seconds a screen.
-const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
+const { chromium } = require('playwright'); const fs = require('fs');
+const { repoServer, listen } = require('./serve.cjs');
 const ROOT = process.cwd();
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.glb': 'model/gltf-binary' };
-const server = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]); if (p === '/') p = '/index.html'; fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
+const server = repoServer(ROOT);
 const [mode, ...rest] = process.argv.slice(2);
 if (mode === 'compare') {
   const [a, b, noise] = rest.map((f) => (f ? JSON.parse(fs.readFileSync(f, 'utf8')) : null));
@@ -30,14 +30,14 @@ if (mode === 'compare') {
   process.exit(bad ? 1 : 0);
 }
 if (mode !== 'dump' || rest.length < 2) { console.log('usage: style-diff.cjs dump OUT.json "route@WIDTH[:dlg]" ... | compare A.json B.json [NOISE.json]'); process.exit(2); }
-server.listen(0, async () => {
+listen(server).then(async () => {
   const browser = await chromium.launch(); const out = {};
   for (const spec of rest.slice(1)) {
     const [route, size] = spec.split('@'); const [w, how] = size.split(':');
     const ctx = await browser.newContext({ viewport: { width: +w, height: +w < 600 ? 844 : 900 }, reducedMotion: 'reduce' });
     await ctx.addInitScript(() => { let x = 123456789; const next = () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x >>> 0; }; crypto.getRandomValues = (b) => { for (let i = 0; i < b.length; i++) b[i] = next(); return b; }; Math.random = () => next() / 4294967296; });
     const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(String(e).slice(0, 160)));
-    await page.goto(`http://localhost:${server.address().port}/#/${route === '-' ? '' : route}`); await page.waitForTimeout(4500);
+    await page.goto(`http://127.0.0.1:${server.address().port}/#/${route === '-' ? '' : route}`); await page.waitForTimeout(4500);
     if (how === 'dlg') { const b = page.locator('button', { hasText: /paytable/i }).first(); if (await b.count()) { await b.click(); await page.waitForTimeout(900); } }
     out[spec] = await page.evaluate(() => {
       const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h; };

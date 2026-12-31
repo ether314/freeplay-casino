@@ -10,9 +10,10 @@
 // columns at 320 and 390 px; a list of one column at those widths means that rule has been lost.
 
 const { chromium } = require('playwright');
-const http = require('http');
+
 const fs = require('fs');
 const path = require('path');
+const { repoServer, listen } = require('./serve.cjs');
 
 const root = path.resolve(__dirname, '..', '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt; };
@@ -21,20 +22,11 @@ const WIDOWS = process.argv.includes('--widows');
 const heights = { 320: 568, 390: 844, 1280: 800 };
 const ids = fs.readFileSync(path.join(root, 'js/features/achievements.js'), 'utf8').match(/id: '([^']+)'/g).map((m) => m.slice(5, -1));
 
-const srv = http.createServer((q, r) => {
-  let p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); return r.end(); }
-    const type = p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : p.endsWith('.html') ? 'text/html' : 'application/octet-stream';
-    r.writeHead(200, { 'Content-Type': type });
-    r.end(d);
-  });
-});
+const srv = repoServer(root);
 
 (async () => {
-  await new Promise((res) => srv.listen(0, res));
-  const base = `http://localhost:${srv.address().port}/index.html#/progress`;
+  await listen(srv);
+  const base = `http://127.0.0.1:${srv.address().port}/index.html#/progress`;
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   for (const w of widths) {
     const ctx = await browser.newContext({ viewport: { width: w, height: heights[w] || 844 } });

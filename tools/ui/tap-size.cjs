@@ -5,15 +5,11 @@
 // Usage: node tools/ui/tap-size.cjs [--width N] [--ids a,b] [route ids...]    (no ids: every route; --width defaults to 390)
 // Measures only; it exits 0. The lane's own controls are fixed in css/app.css; other files are handed to their lane.
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
-const ROOT = '/home/user/freeplay-casino';
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(d); });
-});
+const { repoServer, listen } = require('./serve.cjs');
+const ROOT = path.resolve(__dirname, '../..');
+const srv = repoServer(ROOT);
 // --width N sets the viewport (default 390); the other arguments are route ids
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
 // --height N sets the viewport height (default 844; 640 for a short phone, the twenty-eighth set item 1)
@@ -23,9 +19,9 @@ const HEIGHT = Number((process.argv.includes('--height') && process.argv[process
 const JSON_OUT = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
 const argv = process.argv.slice(2).filter((a, i, all) => a !== '--width' && all[i - 1] !== '--width' && a !== '--height' && all[i - 1] !== '--height' && a !== '--ids' && all[i - 1] !== '--ids' && a !== '--json' && all[i - 1] !== '--json')
   .concat(process.argv.includes('--ids') ? [process.argv[process.argv.indexOf('--ids') + 1]] : []);
-const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, ['/home/user/freeplay-casino/tools/ui/audit.cjs', 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
+const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((s) => s.trim()).filter(Boolean));
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -34,7 +30,7 @@ const ids = argv.length ? argv.join(',').split(',').filter(Boolean) : [''].conca
     const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
     while (next < ids.length) {
       const id = ids[next++];
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(900); // the boards fade and scale in; measure them settled
       const r = await pg.evaluate(() => {
         const out = []; let n = 0;

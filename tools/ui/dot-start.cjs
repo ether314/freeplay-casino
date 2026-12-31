@@ -4,20 +4,12 @@
 // Usage: node tools/ui/dot-start.cjs [--ids a,b] [--widths 320,390] [--height 844] [--control]
 //   --control  adds a button that breaks its dot onto a second line on purpose, and passes only if that is reported.
 // Exits 1 on any finding (or, with --control, when the control is not reported). Found in backlog item 4 (Top Die).
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
 const widths = (arg('--widths') || '390').split(',').map(Number);
 const control = process.argv.includes('--control');
@@ -51,11 +43,11 @@ function findDots() {
 }
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const lp = await b.newPage({ viewport: { width: 390, height: 844 } });
-  await lp.goto(`http://localhost:${port}/`, { waitUntil: 'load' });
+  await lp.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
   await lp.waitForTimeout(400);
   let ids = await lp.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => (t.getAttribute('href') || '').replace(/^#\//, '')));
   if (arg('--ids')) { const want = new Set(arg('--ids').split(',').map((x) => x.trim())); ids = ids.filter((id) => want.has(id)); }
@@ -70,7 +62,7 @@ function findDots() {
   for (const w of widths) {
     const pg = await b.newPage({ viewport: { width: w, height } });
     for (const id of ids) {
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(200);
       screens++;
       for (const f of await pg.evaluate(findDots)) findings.push(`${id}@${w} "${f.text}" at ${f.at.join(',')}`);
@@ -84,7 +76,7 @@ function findDots() {
       }
     }
     if (control) {
-      await pg.goto(`http://localhost:${port}/#/topdie`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/topdie`, { waitUntil: 'load' });
       await pg.evaluate(() => {
         const box = document.createElement('div');
         box.id = 'dot-control';

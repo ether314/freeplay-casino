@@ -17,8 +17,9 @@
 //   --css        adds a stylesheet to every page: a rule that pins a dock, to prove the check fires
 // Prints one row per covered control and a summary line. Exits 1 when any row is printed, 2 on a crash, 0 otherwise.
 // The file server and the in-page verdict have their own test: node tools/ui/sticky-dock-controls-test.cjs
-const http = require('http'), fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
+const { repoServer, listen: listenLoopback } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null);
@@ -34,25 +35,8 @@ const KNOWN_COVERS = {
   // under it and the pack button (259 to 494) its bottom 66 px, so both stay tappable above the panel
   'packrip@320x568': ['Cindervale', 'Gloomwood', 'Tidepool', 'Sandmere', 'Rip open the Sprout Pack'],
 };
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
-// Serves the repo's files and nothing else: the decoded path must stay under ROOT ('..%2F' survives URL parsing, so the check
-// comes after decoding).
-const srv = http.createServer((q, r) => {
-  const end = (status) => { r.writeHead(status); r.end(); };
-  let name;
-  try { name = decodeURIComponent(new URL(q.url, 'http://x').pathname); } catch { return end(400); }
-  if (name.includes('\0')) return end(400);
-  if (name.endsWith('/')) name += 'index.html';
-  const p = path.resolve(ROOT, '.' + name);
-  if (p !== ROOT && !p.startsWith(ROOT + path.sep)) return end(403);
-  fs.readFile(p, (e, d) => {
-    if (e) return end(404);
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
-// Loopback only: the server is for this run's own browser.
-const listen = () => new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+const srv = repoServer(ROOT);
+const listen = () => listenLoopback(srv);
 
 // Runs in the page: the judged controls, and each one a dock covers.
 function measure() {

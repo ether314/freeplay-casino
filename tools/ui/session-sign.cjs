@@ -4,14 +4,15 @@
 // "−" (U+2212) with "down", and neither with a level 0 balance. Exits 1 if the chip ever disagrees with its colour
 // class (the run is repeated up to 40 rounds).
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
+const { repoServer, listen } = require('./serve.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
-const srv = http.createServer((q, r) => { let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
+const srv = repoServer(ROOT);
 (async () => {
+  await listen(srv);
   const b = await chromium.launch({ args: ['--no-sandbox'] });
   const pg = await b.newPage({ viewport: { width: 1280, height: 800 } });
-  await pg.goto(`http://localhost:${srv.address().port}/#/dice`, { waitUntil: 'load' });
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/#/dice`, { waitUntil: 'load' });
   await pg.waitForTimeout(600);
   const chip = () => pg.evaluate(() => { const e = document.querySelector('.net'); return e ? { text: e.textContent, cls: e.className } : null; });
   const seen = { plus: 0, minus: 0, zero: 0 }; let bad = [];

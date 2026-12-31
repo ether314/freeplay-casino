@@ -4,24 +4,16 @@
 // Usage: node tools/ui/clip-scan.cjs [--width N] [--height N] [--ids a,b] [--list] [--control]
 // --control adds one label that is clipped on purpose to each route, and passes only if the scan finds it (a check that the tool sees clips).
 // It exits 1 on any clipped text, and 0 otherwise. Truncated text (with an ellipsis) is counted but does not fail.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
 const WIDTH = Number(arg('--width', 320));
 const HEIGHT = Number(arg('--height', 568));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 ALL_IDS.unshift('');
@@ -61,7 +53,7 @@ const SCAN = `(() => {
 })()`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -71,7 +63,7 @@ const SCAN = `(() => {
       const id = ids[next++];
       const ctx = await b.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
       const pg = await ctx.newPage();
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       // the same settle wait as small-text: the 3D pictures and the roulette wheel swap in after load
       await pg.waitForTimeout(1200);
       // --control: a 40 px box with a long label, clipped on purpose; the scan must find it on each route

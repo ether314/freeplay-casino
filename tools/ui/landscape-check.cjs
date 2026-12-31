@@ -6,25 +6,17 @@
 // Usage: node tools/ui/landscape-check.cjs [--viewports 320x568]
 // Exits 1 when any finding row is printed (LOBBY rows are measurements and never fail the run). The BELOW rows of table games are recorded as limits in the lane notes,
 // not fixed by changing the game's layout.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 // --viewports 320x568,390x844 replaces the two landscape sizes (the smallest portrait phone is 320 by 568)
 const VIEWPORTS = process.argv.includes('--viewports')
   ? process.argv[process.argv.indexOf('--viewports') + 1].split(',').map((v) => { const [w, h] = v.split('x').map(Number); return { width: w, height: h }; })
   : [{ width: 844, height: 390 }, { width: 667, height: 375 }];
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 // the lobby ('' is the hash-less lobby route) is checked too, first
 // --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
 const ids = process.argv.includes('--ids')
@@ -36,7 +28,7 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
 const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start','bet','race','start race','call','launch','drop','drop a ball','drop a coin','buy card','rip pack']`;  // set 1507: the same labels as fold-check.cjs (Call, Drop, Launch, Rip pack, Buy card, Start race were missing)
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -49,7 +41,7 @@ const ACTIONS = `['roll','spin','deal','draw','flip','play','walk','pick','start
       const { vp, id } = jobs[next++];
       // a fresh page per route: a page reused across routes keeps the last route's tall elements (M2: blackjackboost read 698 px)
       const pg = await b.newPage({ viewport: { width: vp.width, height: vp.height } });
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(1000);
       // set 1386: wait for the route's own screen (and a short settle) before measuring; with several pages open at once a route's first layout could lag the fixed 1 s wait (blackjackboost read 642 px in a full sweep, 0 px alone)
       await pg.waitForSelector('.game, .tile', { timeout: 6000 }).catch(() => {});

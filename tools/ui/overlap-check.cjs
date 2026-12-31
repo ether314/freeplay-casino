@@ -12,9 +12,10 @@
 // Prints one OVERLAP row per pair and a summary line. Exits 1 when any pair overlaps, 0 otherwise.
 // Added in set 1569 of the ui lane: the landscape check measures sideways scroll and reach, not overlap,
 // so it could not see the keno bet row described in the Blocked item (queue 1343).
-const http = require('http'), fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 // --check-keys: scans this file's KNOWN_OVERLAPS blocks for a route or a property name written twice. A repeated name in an object
 // literal is not an error in JavaScript: the later list silently replaces the earlier one (set 1658 found this in the 667 by 375 block).
 // The check reads the source, runs before any browser starts, and exits 1 on a repeat.
@@ -43,16 +44,7 @@ const arg = (name, def) => (process.argv.includes(name) ? process.argv[process.a
 const WIDTH = Number(arg('--width', 390));
 const HEIGHT = Number(arg('--height', 844));
 const FILTER = arg('--filter', null); // set 1899: a lobby filter chip to click first, e.g. --filter "Player-favored"
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 const ids = process.argv.includes('--ids')
   ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s, i, a) => a.indexOf(s) === i)
   : [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
@@ -181,19 +173,19 @@ const MEASURE = () => {
 };
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
   let overlaps = 0, controls = 0, covered = 0, knownCount = 0;
   const rows = [];
   if (process.argv.includes('--seed-recent')) {
-    await pg.goto(`http://localhost:${port}/#/`, { waitUntil: 'load' });
+    await pg.goto(`http://127.0.0.1:${port}/#/`, { waitUntil: 'load' });
     await pg.evaluate((k) => localStorage.setItem('freeplay.recent', JSON.stringify(k)), ['packrip', 'keno', 'dice', 'slots']);
     await pg.reload({ waitUntil: 'load' });
   }
   for (const id of ids) {
-    await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+    await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
     // Set 1899: --filter NAME clicks the lobby filter chip whose label starts with NAME before measuring (the lobby only)
     if (FILTER && id === 'lobby') {

@@ -36,10 +36,10 @@
 //   contrast  (mode `contrast` only) text under WCAG AA, measured on the pixels behind it; see contrastOf
 // Exit code: 0 no findings, 1 findings, 2 the run itself failed.
 // Entries in KNOWN_LIMITS are printed but do not fail the run. Each one says why it is accepted.
-const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const LOBBY_SIZES = [[320, 720], [360, 780], [390, 844], [768, 1024], [1024, 900], [1280, 900]];
@@ -55,13 +55,7 @@ const WORKERS = 8;
 const KNOWN_LIMITS = [
 ];
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.glb': 'model/gltf-binary' };
-const server = http.createServer((req, res) => {
-  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
-  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
-  fs.createReadStream(p).pipe(res);
-});
+const server = repoServer(ROOT);
 
 // ---- arguments ----
 const argv = process.argv.slice(2);
@@ -1063,7 +1057,7 @@ async function header(browser, base) {
   return { findings, screens };
 }
 
-server.listen(0, '127.0.0.1', async () => {
+listen(server).then(async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   let code = 0;
   let browser;

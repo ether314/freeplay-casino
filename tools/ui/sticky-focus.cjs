@@ -5,20 +5,21 @@
 // above the bar's 20, so it shows over the bar on purpose. Usage: node tools/ui/sticky-focus.cjs [ids...]
 // (default: the lobby and the first 20 routes). Exits 1 on any covered control.
 const { chromium } = require('playwright');
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
+const { repoServer, listen } = require('./serve.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
-const srv = http.createServer((q, r) => { let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
+const srv = repoServer(ROOT);
 const { execSync } = require('child_process');
 const all = execSync('node tools/ui/audit.cjs list', { cwd: ROOT }).toString().split('\n').filter(Boolean);
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['lobby', ...all.slice(0, 20)];
 (async () => {
+  await listen(srv);
   const b = await chromium.launch({ args: ['--no-sandbox'] });
   let total = 0, covered = 0; const rows = [];
   for (const w of [390, 1280]) {
     for (const id of ids) {
       const pg = await b.newPage({ viewport: { width: w, height: w < 700 ? 844 : 800 } });
-      await pg.goto(`http://localhost:${srv.address().port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${srv.address().port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(400);
       const res = await pg.evaluate(() => {
         const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };

@@ -6,22 +6,14 @@
 // A Close that cannot be brought inside its box, or that is past the viewport edge, is printed as OUTSIDE and the check exits 1.
 // Usage: node tools/ui/close-box.cjs [--widths 320,390] [--ids a,b]
 // The shape follows tools/ui/focus-return.cjs (same route list and labels).
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const { chromiumOptions } = require('../chromium.cjs');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 const argv = process.argv;
 const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
@@ -33,14 +25,14 @@ const FIND = (label) => `[...document.querySelectorAll('button, a')].find((e) =>
 const CLOSE = `(() => { const d = document.querySelector('[role="dialog"]'); if (!d) return null; return [...d.querySelectorAll('button')].find((e) => e.offsetParent !== null && e.textContent.trim().toLowerCase() === 'close') || null; })()`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch({ ...chromiumOptions({ headlessShell: true }) });
   const rows = [];
   for (const width of WIDTHS) {
     const pg = await b.newPage({ viewport: { width, height: 844 } });
     for (const id of ids) {
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(400);
       for (const label of ['your numbers', 'paytable']) {
         if (!(await pg.evaluate(`!!(${FIND(label)})`))) continue;

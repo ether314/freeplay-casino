@@ -7,24 +7,16 @@
 // --clearance N (set 724, 2026-12-08): also prints CLEAR for each route whose action button ends within N px of the fold, so a
 // button that is on screen but touches the bottom edge (no room for the phone's own browser bar) is listed. Off unless given.
 // Exits 1 when any route is printed. A route with no action button or no stage is counted as skipped.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? Number(process.argv[process.argv.indexOf(name) + 1]) : dflt);
 const CLEARANCE = arg('--clearance', 0);
 const GAP_MIN = arg('--gap-min', 8), GAP_MAX = arg('--gap-max', 24), FOLD = arg('--height', 844), WIDTH = arg('--width', 390);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 // --ids a,b limits the run to those routes ('lobby' is the empty route); without it, every route
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
@@ -78,7 +70,7 @@ const MEASURE = `(() => {
 })()`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -89,7 +81,7 @@ const MEASURE = `(() => {
     if (process.argv.includes('--seed-recent')) await pg.addInitScript(() => { try { localStorage.setItem('freeplay.recent', JSON.stringify(['packrip', 'keno', 'dice', 'slots'])); } catch (e) { /* private window */ } });
     while (next < ids.length) {
       const id = ids[next++];
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       // 1200 ms (was 400): with six pages at once a slow route was measured before its button drew, so Bingo's Call was missed on the full run.
       await pg.waitForTimeout(1200);
       let r = await pg.evaluate(MEASURE);

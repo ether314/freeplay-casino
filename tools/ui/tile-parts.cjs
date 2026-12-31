@@ -7,26 +7,18 @@
 //   --seed-best stores a best score for the 18 arcade games before the run, so the best-score pills render
 //   (a fresh page has none). Added in set 1880.
 // Prints one row per overlapping pair and a summary. Exits 1 on any overlap, 0 otherwise. Added in set 1879 (ui lane).
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, def) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : def);
 const WIDTH = Number(arg('--width', 390));
 const HEIGHT = Number(arg('--height', 844));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
@@ -35,7 +27,7 @@ const srv = http.createServer((q, r) => {
     const best = Object.fromEntries(ids.map((id) => [id, 100]));
     await pg.addInitScript((best) => { try { localStorage.setItem('freeplay.v1', JSON.stringify({ arcade: { best, plays: 1, counts: {}, recent: {}, xp: 0, lastPlayed: {} } })); } catch (e) {} }, best);
   }
-  await pg.goto(`http://localhost:${port}/#/`, { waitUntil: 'load' });
+  await pg.goto(`http://127.0.0.1:${port}/#/`, { waitUntil: 'load' });
   await pg.waitForTimeout(1200);
   // Set 1899: --filter NAME clicks the lobby filter chip whose label starts with NAME (its tiles are the ones measured)
   if (process.argv.includes('--filter')) {

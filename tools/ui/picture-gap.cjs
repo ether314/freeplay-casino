@@ -3,25 +3,17 @@
 // Usage: node tools/ui/picture-gap.cjs [--min 10]
 // Prints one line per route, then a summary. Exits 1 when any picture sits closer than --min px to a
 // neighbour (default 10). Gaps above 10 are not faults; they are listed so a change can be judged.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
 // --height N sets the viewport height (default 844; the twenty-eighth set item 4 runs 640)
 const HEIGHT = Number((process.argv.includes('--height') && process.argv[process.argv.indexOf('--height') + 1]) || 844);
 const MIN = Number((process.argv.includes('--min') && process.argv[process.argv.indexOf('--min') + 1]) || 10);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 let ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 // --ids a,b limits the routes (route ids as audit.cjs lists them); without it, every route
@@ -29,7 +21,7 @@ const idsFilter = process.argv.includes('--ids') ? new Set(process.argv[process.
 if (idsFilter) ids = ids.filter((id) => idsFilter.has(id));
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -38,7 +30,7 @@ if (idsFilter) ids = ids.filter((id) => idsFilter.has(id));
     const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
     while (next < ids.length) {
       const id = ids[next++];
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(500);
       const r = await pg.evaluate(() => {
         const vis = (e) => e && e.getBoundingClientRect().height > 0 && getComputedStyle(e).display !== 'none';

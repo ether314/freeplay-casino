@@ -5,25 +5,17 @@
 // Usage: node tools/ui/overlap.cjs [--widths 320,390] [--height 568] [--ids a,b] [--root .game-head|.stage] [--control]
 // --control plants two overlapping labels in each route's header, and passes only if the check finds them (a check that sees overlaps).
 // It exits 1 on any overlap, 2 when the --control check misses, and 0 otherwise.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
 const WIDTHS = arg('--widths', '320,390').split(',').map(Number);
 const HEIGHT = Number(arg('--height', 568));
 const ROOT_SEL = arg('--root', '.game-head');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 const ids = process.argv.includes('--ids')
@@ -56,7 +48,7 @@ const SCAN = `(() => {
 })()`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const jobs = [];
@@ -68,7 +60,7 @@ const SCAN = `(() => {
       const { w, id } = jobs[next++];
       const ctx = await b.newContext({ viewport: { width: w, height: HEIGHT } });
       const pg = await ctx.newPage();
-      await pg.goto(`http://localhost:${port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id === 'lobby' ? '' : id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(900);
       if (process.argv.includes('--control')) await pg.evaluate((sel) => {
         const h = document.querySelector(sel); if (!h) return;

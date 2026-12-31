@@ -10,25 +10,17 @@
 // `--control` plants a dark ring (#34346a) on every page and passes only if the tool reports it (a ring that cannot be seen on dark art).
 // Usage: node tools/ui/focus-contrast.cjs [--width N] [--height N] [--ids a,b] [--list] [--all] [--css-only] [--control]  (--all prints every control's ratio)
 // It exits 1 on any control under 3:1, and 0 otherwise.
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, dflt) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : dflt);
 const WIDTH = Number(arg('--width', 390));
 const HEIGHT = Number(arg('--height', 844));
 const MIN = 3;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 const ALL_IDS = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n').map((s) => s.trim()).filter(Boolean);
 ALL_IDS.unshift('');
@@ -105,7 +97,7 @@ const lum = (c) => {
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const rows = [];
@@ -115,7 +107,7 @@ const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) +
       const id = ids[next++];
       const ctx = await b.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
       const pg = await ctx.newPage();
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       if (process.argv.includes('--control')) await pg.addStyleTag({ content: ':focus-visible { outline-color: #34346a !important; }' });
       await pg.waitForTimeout(900);
       const seen = new Set();

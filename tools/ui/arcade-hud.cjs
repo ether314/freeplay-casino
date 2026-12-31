@@ -8,11 +8,11 @@
 //        node tools/ui/arcade-hud.cjs --widths 320,360,390,480  (the phone widths where the value is nowrap, 480 px and below)
 //        node tools/ui/arcade-hud.cjs --control          (first makes one value too wide on purpose; exit 0 only if that is reported)
 // A fix belongs in the game's own file (its label and value strings), or in css/minigames.css and css/app.css (the stat box).
-const http = require('http'), fs = require('fs'), path = require('path');
+const path = require('path');
 const { chromium } = require('playwright');
+const { repoServer, listen } = require('./serve.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const CONTROL = process.argv.includes('--control');
 // set 1757: --height H sets the viewport height (default 844), so the landscape band can be checked
 const HEIGHT = process.argv.includes('--height') ? Number(process.argv[process.argv.indexOf('--height') + 1]) || 844 : 844;
@@ -24,15 +24,7 @@ const IDS = ['catch', 'dig', 'echo', 'lockpick', 'memory', 'reaction', 'stack', 
 const CONTROL_ID = 'reaction';
 const CONTROL_TEXT = '99 of 99 rounds left here';
 
-const srv = http.createServer((q, r) => {
-  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (p.endsWith('/')) p += 'index.html';
-  fs.readFile(p, (e, d) => {
-    if (e) { r.writeHead(404); r.end(); return; }
-    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-    r.end(d);
-  });
-});
+const srv = repoServer(ROOT);
 
 // Page code: for each stat box, how far each label's and value's text runs outside the box (px), and whether the overlay says "null".
 const MEASURE = `(() => {
@@ -54,7 +46,7 @@ const MEASURE = `(() => {
 })()`;
 
 (async () => {
-  await new Promise((ok) => srv.listen(0, ok));
+  await listen(srv);
   const port = srv.address().port;
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 390, height: HEIGHT } });
@@ -62,7 +54,7 @@ const MEASURE = `(() => {
   for (const width of WIDTHS) {
     await pg.setViewportSize({ width, height: HEIGHT });
     for (const id of IDS) {
-      await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+      await pg.goto(`http://127.0.0.1:${port}/#/${id}`, { waitUntil: 'load' });
       await pg.waitForTimeout(500);
       if (CONTROL && id === CONTROL_ID) {
         await pg.evaluate((t) => { document.querySelector('.mg-time').textContent = t; }, CONTROL_TEXT);
