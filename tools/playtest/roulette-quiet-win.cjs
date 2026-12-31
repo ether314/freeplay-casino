@@ -6,14 +6,20 @@
 //   quiet: red 5.00 + 10.00 on 5        returns 10.00 on 15.00   -> 'click', "Returned"
 //   loss:  red 5.00 + 15.00 on 5        returns 10.00 on 20.00   -> 'click', "Returned" (a net loss with a return above zero)
 //   lose:  15.00 on 5 only              returns 0                -> 'lose', "No win this time"
+//   push:  a return equal to the stake is quiet too, so it plays the click and reads "Returned X of your X bet". The chip is 1.00 here,
+//          because Boost's red pays 2.1x, not 2x: a base red of 10.00 plus 10.00 on 5 returns 20.00 on 20.00, but the Boost needs
+//          a red of 10.00 plus 11.00 on 5 (returns 21.00 on 21.00). Each route gets its own bets (boostBets).
 // Usage: node tools/playtest/roulette-quiet-win.cjs   (about 1 minute; run from anywhere, it serves the repo itself)
 const { run } = require('./sound-serve.cjs');
 
 const ROUTES = ['#/roulette', '#/rouletteboost'];
+const times = (k, key) => Array(k).fill(key);
 const CASES = [
   { name: 'win', bets: ['red'], want: 'win', msg: /You win/ },
   { name: 'quiet', bets: ['red', 'n:5', 'n:5'], want: 'click', msg: /Returned/ },
   { name: 'net loss', bets: ['red', 'n:5', 'n:5', 'n:5'], want: 'click', msg: /Returned/ },
+  { name: 'push', chip: 100, bets: [...times(10, 'red'), ...times(10, 'n:5')], boostBets: [...times(10, 'red'), ...times(11, 'n:5')],
+    want: 'click', msg: /Returned (.+?) of your \1 bet/ },
   { name: 'lose', bets: ['n:5'], want: 'lose', msg: /No win this time/ },
 ];
 
@@ -34,11 +40,17 @@ run(async ({ browser, base, check }) => {
       });
       await page.goto(base + route, { waitUntil: 'load' });
       await page.waitForTimeout(1200);
-      for (const key of c.bets) {
+      const bets = route === '#/rouletteboost' && c.boostBets ? c.boostBets : c.bets;
+      const chip = c.chip || 500;
+      if (chip !== 500) {
+        await page.locator(`.chip.c${chip}`).first().click();
+        await page.waitForTimeout(120);
+      }
+      for (const key of bets) {
         await page.locator(`button.spot[data-key="${key}"]`).first().click();
         await page.waitForTimeout(120);
       }
-      const stake = c.bets.length * 500;
+      const stake = bets.length * chip;
       const placed = ((await page.locator('.bet-amount').first().textContent()) || '').trim();
       const placedOk = placed.includes((stake / 100).toFixed(2));
       const before = await page.evaluate(() => window.__sfxLog.length);
