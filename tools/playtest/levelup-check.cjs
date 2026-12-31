@@ -31,10 +31,11 @@ server.listen(0, '127.0.0.1', async () => {
     const S = await import('/js/store.js');
     window.__sfxLog = [];
     S.unlockAchievement(id, xp);
-    await new Promise((r) => setTimeout(r, 900));
+    await new Promise((r) => setTimeout(r, 3100)); // the level-up flourish (js/sound-modes.js) waits 2.6 s after the level
     return {
       reveals: document.querySelectorAll('.lvl-reveal').length,
       chimes: window.__sfxLog.filter((c) => c.name === 'chime').length,
+      levelups: window.__sfxLog.filter((c) => c.name === 'levelup').length,
       title: document.querySelector('.lvl-title')?.textContent || null,
       coin: document.querySelector('.lvl-coin')?.getAttribute('src') || null,
       confetti: document.querySelectorAll('.fx-canvas').length,
@@ -74,10 +75,16 @@ server.listen(0, '127.0.0.1', async () => {
       await context.close();
     }
 
+    // the progress page: one card, one level-up effect and no chime of the card's own
+    ({ context, page } = await open(false, '#/progress'));
+    report.cases.progress = await grant(page, 'levelup-check-progress', 25);
+    await context.close();
+
     const c = report.cases;
     report.ok = report.errors.length === 0
-      && c.levelTwo.reveals === 1 && c.levelTwo.chimes === 1 && /rank-1\.webp/.test(c.levelTwo.coin || '') && !c.levelTwo.title
-      && c.newTitle.reveals === 1 && c.newTitle.title === 'Regular' && c.newTitle.chimes === 1
+      && c.levelTwo.reveals === 1 && c.levelTwo.chimes === 0 && c.levelTwo.levelups === 1 && /rank-1\.webp/.test(c.levelTwo.coin || '') && !c.levelTwo.title
+      && c.newTitle.reveals === 1 && c.newTitle.title === 'Regular' && c.newTitle.chimes === 0 && c.newTitle.levelups === 1
+      && c.progress.reveals === 1 && c.progress.chimes === 0 && c.progress.levelups === 1
       && c.afterTimeout === 0
       && c.quiet.reveals === 0 && c.quiet.chimes === 0
       && c.reduced.reveals === 1 && c.reduced.calm && c.reduced.confetti === 0
