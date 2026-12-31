@@ -8,6 +8,12 @@
 .anb-row.winner { background: rgba(255, 212, 71, 0.18); box-shadow: inset 0 0 0 2px #ffd447; }
 .anb-label { color: #ffe08a; font-weight: 800; font-size: 13px; min-width: 46px; }
 .anb-cards { position: relative; flex: 1; min-width: 0; height: calc(var(--anb-w) * 1.4); }
+/* before the first deal only: the card shoe at the right of the felt and two dimmed card backs in each row. "Before the first deal" is the joker slot still
+   holding its ghost card (js/games/andarbahar.js never puts it back), so neither returns while a later round is dealt or under a result that left a row empty.
+   Both are absolutely placed, so the stage height does not change. */
+.anb-stage { position: relative; }
+.anb-stage:has(.anb-joker .ghost)::after { content: ''; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: calc(var(--anb-w) * 1.5); height: calc(var(--anb-w) * 1.25); background: url('../assets/table/card-shoe.webp') center / contain no-repeat; pointer-events: none; }
+.anb-stage:has(.anb-joker .ghost) .anb-cards:empty::before { content: ''; position: absolute; top: 0; left: 0; width: calc(var(--anb-w) * 2 + 6px); height: calc(var(--anb-w) * 1.4); opacity: 0.45; background: url('../assets/families/cards/back.webp') 0 0 / var(--anb-w) calc(var(--anb-w) * 1.4) no-repeat, url('../assets/families/cards/back.webp') calc(var(--anb-w) + 6px) 0 / var(--anb-w) calc(var(--anb-w) * 1.4) no-repeat; }
 .andarbahar .hl-card { width: var(--anb-w); height: calc(var(--anb-w) * 1.4); padding: 3px 4px; box-sizing: border-box; border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
 .andarbahar .hl-r { font-size: calc(var(--anb-w) * 0.34); }
 .andarbahar .hl-s { font-size: calc(var(--anb-w) * 0.3); }
