@@ -49,6 +49,7 @@ server.listen(0, '127.0.0.1', async () => {
       if (phone.shown && (phone.h < 32 || phone.h > 40)) fails.push(`${id}: the phone band is ${phone.h} px tall, want 32 to 40`);
       if (phone.shown && !phone.bg.includes('race-stage-phone')) fails.push(`${id}: the phone band is not the race-stage-phone picture`);
       if (phone.raceBottom === null || phone.raceBottom > 844) fails.push(`${id}: the Race button ends at ${phone.raceBottom} px, below the 844 px fold`);
+      if (phone.raceBottom === null || phone.raceBottom > 787) fails.push(`${id}: the Race button ends at ${phone.raceBottom} px, lower than the 787 px it ends at on main`);
       out[id + "-phone"] = phone;
       const msgs = [];
       for (let i = 0; i < 12; i++) {
