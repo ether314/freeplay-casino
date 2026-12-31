@@ -30,7 +30,7 @@ const ROD = new Image();
 ROD.src = 'assets/pieces/gem-paddle.webp';
 const BRICK_SCORE = [50, 40, 30, 20, 10]; // the top row is worth most
 
-export function mount(root) {
+export function mount(root, ctx) {
   let M = null;
   let engine = null;
   let alive = true;
@@ -136,7 +136,7 @@ export function mount(root) {
 
   function launch() {
     if (!ready || !alive) return;
-    if (!launched) {
+    if (!launched && ctx.ensureNoBreak()) {
       launched = true;
       const angle = (Math.random() - 0.5) * 0.5;
       M.Body.setVelocity(ball, { x: Math.sin(angle) * speed, y: -Math.cos(angle) * speed });
@@ -206,6 +206,7 @@ export function mount(root) {
   }
 
   function newGame() {
+    if (!ctx.ensureNoBreak()) return;
     lives = LIVES;
     level = 1;
     speed = 5.2;

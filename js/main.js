@@ -1162,7 +1162,6 @@ let realityOpen = false;
 async function reality() {
   realityOpen = true;
   duck(true);
-  store.ackReality();
   const st = store.getState();
   const se = store.getSession();
   const choice = await modal({
@@ -1177,6 +1176,9 @@ async function reality() {
     ],
   });
   duck(false);
+  // A route change (the phone's Back gesture) closes the dialog with undefined. That is no answer: the check stays due, so the next
+  // realityCheck() asks again. A chosen button starts the next interval.
+  if (choice !== undefined) store.ackReality();
   if (choice === 'day' || choice === 30) {
     store.startBreak(choice);
     // leave the game first and let the route run: a hash change after the lock opens would close it and take its focus

@@ -102,9 +102,10 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect for the draw, not a tick per frame of the shake; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let t = 0; t < 2; t++) {
-        sfx('tick');
         await sleepHere(ROLL_MS / 3, () => !dead);
       }
     }

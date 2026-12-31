@@ -4,6 +4,28 @@
 - One effect at a time, two seconds at most, with the song dipped under it. The long fanfares are shorter.
 - A roulette spin is a launch sound and a ball drop; a crash flight ticks only at 2x, 5x, 10x and up; hovering makes no sound.
 
+## Features lane: a Back gesture no longer skips the reality check (2026-12-31)
+
+- A Back gesture or another route change still closes the reality check, but no longer counts as an answer: the check opens again within about a second on the next screen (during a live Crash round, when that round ends), until one of its three buttons is chosen. The next interval now counts from that choice, not from when the dialog opened (`tools/playtest/reality-rounds.cjs dice`).
+
+## Art lane: the walnut-and-brass tray on Domino Chain and Gap Fill (2026-12-31)
+
+- Domino Chain's row and Gap Fill's line now sit in the same walnut-and-brass tray as the other puzzle boards, instead of a flat black panel. Padding and border widths are unchanged, so nothing moves. Checked: the boardtray measurements (`tools/playtest/boardtray.cjs`, `tools/check-boardtray.mjs`), and a smoke run on both routes.
+- Not checked: a real screen or GPU, and Safari.
+
+## Games lane: a break closes the nine free-play arcade games (2026-12-31)
+
+- Bingo, Coin Pusher, Gem Breaker, Gem Stack, Gem Swap, Lucky Numbers, Marble Race, Pachinko and Penalty Shootout now show the break dialog at a play press instead of playing, and Bingo's auto caller stops at its next tick. A round already moving (a launched ball, a running race or draw) finishes. An empty purse does not stop them (`ONLY=breakarcade node tools/playtest/features.cjs`).
+
+## UI lane: Roulette wheel and first number row clear the bet dock on tall phones (2026-12-31)
+
+- On phones 420 px wide and under that are 701 to 900 px tall, the Roulette wheel is 200 px (Roulette Boost was already 200 px), so at 390 by 844 the whole first number row sits above the sticky bet dock: the row is 588 to 636 against a dock top of 638, and it was under the dock at 746 before this change (UI-L530-1, `css/app.css`). `tools/playtest/roulette-phone-fold.cjs` enforces that row at 390 by 844 and fails when any part of it reaches the dock. The same rule applies to 340-px-wide phones in that band, and other phones in the band (375 by 812, for example) are not measured. Phones 601 to 700 px tall are unchanged.
+- Not fixed yet: at 360 by 780 the dock is 260 px tall and still covers the whole first number row (593 to 641 against a dock top of 520). Tracked as a new item.
+
+## Games lane: roll and flip games play one effect per roll, not a tick (2026-12-31)
+
+- Roll and Flip, Repeat Roll, Six Again, Sum to Ten and Two From the Bag play the dice-cup sound once for each throw (each die in Repeat Roll, Six Again and Sum to Ten, the draw in Two From the Bag), instead of a tick on each step of the count. Let It Ride drops the tick before each card reveal and keeps its flip. The dice-cup sound is silent under reduced motion and Turbo, as the single-die Dice game is (`tools/playtest/game-event-sounds.cjs`); the flips still play as before. `tools/check-roll-flip-tick.baseline.json` is now empty.
+
 ## Art lane: the cast at the tables (2026-12-24)
 
 - On a wide screen, a dealer, host or mascot now stands in the margin beside each game, reacting when a token round is won or lost; free-play games leave them at rest. Phones and narrow windows look as before. Odds, payouts and timing are unchanged.
@@ -16,6 +38,10 @@
 ## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
 
 - Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
+
+## Idle boards: the fifteen games show their own pieces before the first deal (2026-12-31)
+
+- Stack Sort, Pancake Sort, Tree Height, Gear Train, Nim Heaps, Magic Square, Slide Puzzle, Latin Check, Cheapest Route and Symmetry Grid show a dimmed sample of their own pieces on the empty board before the first deal. Zigzag, Color Runs, Chain Reaction, Subset Sum and Mirror Run show a face-down back in their empty slots. Boost versions too. The samples carry no result, count or win tint; the deal, the pays and the return are unchanged.
 
 ## UI lane: Two Dice Total stat label reads one line at 320 px (2026-12-25)
 

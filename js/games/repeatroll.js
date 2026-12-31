@@ -112,10 +112,11 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
     for (let i = 0; i < rolls.length; i++) {
       const face = rolls[i];
       const isRepeat = rolls.indexOf(face) < i;
+      // one dice-cup effect per throw, not a tick per frame of the count; skipped under reduced motion and Turbo
+      if (!reducedMotion() && !store.turboOn()) sfx('dice');
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
-          sfx('tick');
           await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }

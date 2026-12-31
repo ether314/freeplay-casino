@@ -25,7 +25,7 @@ const PIN_BOUNCE = 0.2;
 const BALL_BOUNCE = 0.2;
 const AIR_DRAG = 0.02;
 
-export function mount(root) {
+export function mount(root, ctx) {
   let M = null;
   let engine = null;
   let ready = false;
@@ -95,7 +95,7 @@ export function mount(root) {
   }
 
   function dropAt(x) {
-    if (!ready || !alive) return;
+    if (!ready || !alive || !ctx.ensureNoBreak()) return;
     if (balls.length >= MAX_BALLS) {
       message.className = 'dice-message';
       message.textContent = 'Plenty in play. Wait for a few to land.';

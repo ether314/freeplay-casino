@@ -26,7 +26,7 @@ const writeBest = (n) => {
   }
 };
 
-export function mount(root) {
+export function mount(root, ctx) {
   let card = makeCard(random);
   let order = drawOrder(random);
   let calls = 0; // balls called so far
@@ -57,6 +57,11 @@ export function mount(root) {
   const autoBtn = h('button', { class: 'btn btn-ghost', type: 'button', 'aria-pressed': 'false', text: 'Auto call', onclick: () => toggleAuto() });
   const dabInput = h('input', { type: 'checkbox', checked: true, 'aria-label': 'Auto-dab called numbers' });
   dabInput.addEventListener('change', () => {
+    // turning auto-dab on can complete a line, so it is a play too
+    if (!ctx.ensureNoBreak()) {
+      dabInput.checked = autoDab;
+      return;
+    }
     autoDab = dabInput.checked;
     dabbed = new Set();
     checkWin();
@@ -72,7 +77,7 @@ export function mount(root) {
   }
 
   function tap(i) {
-    if (won || autoDab) return;
+    if (won || autoDab || !ctx.ensureNoBreak()) return;
     const v = card[i];
     if (v === FREE || !called.has(v)) {
       message.className = 'dice-message lose';
@@ -110,6 +115,11 @@ export function mount(root) {
   }
 
   function call() {
+    if (!ctx.ensureNoBreak()) {
+      stopAuto(); // the auto caller's next tick ends it here
+      paint();
+      return;
+    }
     if (won || calls >= 75) {
       if (!won) {
         message.className = 'dice-message';
@@ -146,7 +156,7 @@ export function mount(root) {
   function toggleAuto() {
     if (autoCall) stopAuto();
     else {
-      if (awayFromTable()) return;
+      if (awayFromTable() || !ctx.ensureNoBreak()) return;
       autoCall = true;
       autoBtn.setAttribute('aria-pressed', 'true');
       autoBtn.textContent = 'Stop auto';
@@ -171,6 +181,7 @@ export function mount(root) {
   }
 
   function newCard() {
+    if (!ctx.ensureNoBreak()) return;
     stopAuto();
     card = makeCard(random);
     order = drawOrder(random);

@@ -18,3 +18,7 @@ html body .game:is(.clusterpop, .clusterpopboost) .cp-board { border-image: none
    measures it). The box keeps its flat panel and its padding; the outset moves no box. Weighing Scale's beam stays inside its box because css/scaleskin.css
    scales its swing to 6 degrees at the game's widest tilt and narrows its arms. tools/check-boardtray.mjs checks the band clears the box. */
 html body :is(.bb-board, .frg-board, .rdl-board, .wsc-board, .zz-board) { border-image: url('../assets/pieces/board-tray.webp') 40 / 9px / 7px round; }
+/* Domino Chain's row (.dm-row) and Gap Fill's line (.gf-line) are flat panels too, but not `-board` classes, so css/scene.css and the list above
+   leave them out (tools/check-boardtray.mjs needs those lists equal). They get the same standard tray here, with the same 20 px band and 4 px outset:
+   their padding and border stay as set, and tools/playtest/boardtray.cjs measures that. Loaded by js/card-skin.js with the sheet above. */
+html body :is(.dm-row, .gf-line) { border-image: url('../assets/pieces/board-tray.webp') 40 / 20px / 4px round; }
