@@ -1215,7 +1215,10 @@ function soundControl() {
   const fx = h('input', { type: 'checkbox' });
   const vol = h('input', { type: 'range', min: 0, max: 100, step: 1, 'aria-label': 'Volume' });
   const now = h('div', { class: 'snd-now muted small' });
-  const panel = h('div', { class: 'snd-panel', hidden: true }, h('label', {}, music, 'Music'), h('label', {}, fx, 'Sound effects'), h('label', { class: 'vol' }, 'Volume', vol), now, h('p', { class: 'muted small', text: 'All music is original and made live in your browser. Press M any time to turn sound on or off.' }));
+  // Next song: another song of this screen's style (js/audio.js nextSong); off with music off or while another tab holds the song
+  const next = h('button', { class: 'snd-next', type: 'button', title: 'Play another song suited to this screen' }, 'Next song');
+  next.addEventListener('click', () => audio.nextSong());
+  const panel = h('div', { class: 'snd-panel', hidden: true }, h('label', {}, music, 'Music'), h('label', {}, fx, 'Sound effects'), h('label', { class: 'vol' }, 'Volume', vol), now, next, h('p', { class: 'muted small', text: 'All music is original and made live in your browser. Press M any time to turn sound on or off.' }));
   const wrap = h('div', { class: 'sound' }, toggle, more, panel);
   const setOpen = (open) => {
     panel.hidden = !open;
@@ -1247,6 +1250,7 @@ function soundControl() {
     wrap.classList.toggle('on', on);
     wrap.classList.toggle('off', !on);
     now.textContent = st.music ? (st.track ? 'Now playing: ' + st.track : st.elsewhere ? 'Playing in another tab' : 'Starting\u2026') : 'Music is off';
+    next.disabled = !audio.canNext();
   };
   audio.onChange(sync);
   sync(audio.getState());

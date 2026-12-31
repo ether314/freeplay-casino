@@ -5,6 +5,31 @@
 - Checked: `tools/playtest/routetracks.cjs` (no signature strays on any of the routes it sweeps; the check fails on the base commit), `GAMES=<the 22 routes above> SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (clean), and `tools/check-unique.mjs` with `tools/check-args.mjs`.
 - Not checked: a listening test, and the sweep's `noTrack` line, which changed between runs of the same commit (a timing read of the first track after a route opens; not touched here).
 
+## Feel lane: long big-win titles fit the banner (2026-12-31)
+
+- A long big-win title ("STRAIGHT ALONG THE EDGE") now shrinks to take at most two lines, and the amount stays on the ribbon at 320, 390 and 1280 px, on the table, bracket, slot and gem-tier banners. The title shrinks only when it needs to, and never below 24 px: a title too long for two lines even at 24 px keeps more than two lines (`js/fx.js`, `fitBigTitle`; the shrunk title gets `bw-long` in `css/fx-families.css`).
+- Checked: `tools/playtest/bigwin-long-title.cjs` (three routes at three widths, plus a gem-tier banner, which keeps its own size unless it must shrink, and a 48-character title that must stop at the 24 px floor). Not checked: how the shrunk title reads on a real phone.
+
+## Art lane: mini-game start cards show the game's cover and a gold title (2026-12-31)
+
+- The start and result cards of the catch, echo, memory, lockpick, strike, whack and reaction games show the game's rendered cover above the title, and the title is set in the display face with a gold finish. The dig and stack cards are unchanged.
+- The cover is hidden on a short landscape stage and on a short portrait stage (320 by 568), so Start stays on screen there. On a 390 by 844 phone the cover moves Start down, to about 230 px above the bottom edge.
+- Checked by `tools/playtest/minigame-intro.cjs`: the start card of each of the seven games at 320 and 390 px (the picture, its place above the title, the gold title, Start on screen), and that dig and stack keep their old card. Not checked: the result card, which uses the same markup but was not played, or how the gold reads on a real screen.
+
+## Sound: a Next song button in the Sound panel (2026-12-31)
+
+- The Sound panel has a Next song button. Each press plays another song of the screen's own style (the roulette table moves through the orchestra songs, the arcade games through the arcade pop, and a screen with a built-in loop through the sunny lounge songs). The old song fades out and is silent before the new one starts, and a new screen starts over with its own song. Off with music off, while another tab holds the song, and while a mode such as a big win or jackpot plays: the mode's song keeps the floor, and the song picked plays again when the mode ends.
+- Checked: `tools/playtest/next-song.cjs` (four presses each change the song, silent first; a new screen plays its own song again; the button is disabled with music off and during a big win, and the picked song returns when the big win ends). Not checked: how the change sounds on a real speaker or phone.
+
+## Sound: a Roulette return no more than the bet is quiet (2026-12-31)
+
+- A Roulette or Roulette Boost spin that returns more than nothing but no more than the total bet (a net loss, or a bet returned in full) plays the quiet click, not the win sound, and its line reads "Returned X of your Y bet", as the Wheel and Keno do. A win above the bet keeps the win sound. Checked by `tools/playtest/roulette-quiet-win.cjs` (a forced draw on both routes, five cases: win, quiet, net loss, push, lose).
+
+## UI lane: Roulette bet dock fits the 341 to 380 px phones at 1x (2026-12-31)
+
+- Roulette and Boost at 341 to 380 px wide and 701 to 820 px tall no longer zoom the game to 85%. The bet dock is two rows of three (TOTAL BET with Undo; Clear, Repeat last and Spin), the wheel is 144 px and the first number row sits above the dock at 1x (341 by 701: row 462 to 510 against a dock top of 515; 380 by 701: 438 to 486 against 529). Phones 390 px wide and wider are unchanged.
+- Checked by `tools/playtest/roulette-phone-fold.cjs`, which now covers the band (341 by 701, 341 by 820, 360 by 780, 375 by 812, 380 by 701, 380 by 820) and fails on any zoom there. Not checked: a real phone.
+
 ## Feel lane: noise bursts play to their own length (2026-12-31)
 
 - A noise burst longer than the 1 s noise buffer no longer stops where the buffer ends, at a length that changed on each play. The buffer now loops, so the 1.5 s crowd bed in cheer, the 1.4 s crash cymbal in the songs, and the long risers of the cosmos and suspense songs and of some effects sound to their full length. Each effect still stops at its two-second limit.
