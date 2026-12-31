@@ -1,3 +1,9 @@
+## Sound: one song and one effect at a time (2026-12-31)
+
+- Only one song ever plays, in one tab and across tabs, and the lounge tune that played under every screen is now a song of its own.
+- One effect at a time, two seconds at most, with the song dipped under it. The long fanfares are shorter.
+- A roulette spin is a launch sound and a ball drop; a crash flight ticks only at 2x, 5x, 10x and up; hovering makes no sound.
+
 ## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
 
 - Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).

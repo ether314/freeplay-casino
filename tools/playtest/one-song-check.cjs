@@ -103,6 +103,45 @@ run(async ({ browser, base, check }) => {
   check(fx.left > 0 && fx.left <= 2 && fx.ended === null, `an effect is over within two seconds (${fx.left} left at its start, then ${fx.ended})`);
   check(fx.before > 0.6 && fx.during < 0.35 && fx.after > 0.6, `the song dips while an effect plays (${[fx.before, fx.during, fx.after].map((v) => v.toFixed(2)).join(', ')})`);
 
+  // a short effect made only of noise is over when its noise is: it does not hold the dip or the priority for two seconds
+  const short = await a.evaluate(async () => {
+    const A = await import('/js/audio.js');
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    A.stopSfx();
+    A.sfx('card');
+    const left = A.effectState()?.left;
+    A.sfx('big');
+    await wait(100);
+    await A.setFx(false);
+    await wait(150);
+    const off = { state: A.effectState(), live: window.__live('fx') };
+    await A.setFx(true);
+    return { left, off };
+  });
+  check(short.left > 0 && short.left < 0.5, `a short noise effect ends when its sound does (${short.left} s left at its start)`);
+  check(short.off.state === null && short.off.live === 0, `switching effects off cuts the one playing (${JSON.stringify(short.off)})`);
+
+  // a mode that ends while the tab is hidden does not come back with the tab
+  const hidden = await a.evaluate(async () => {
+    const A = await import('/js/audio.js');
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const show = (v) => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v });
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    A.setMode('jackpot');
+    await wait(900);
+    show('hidden');
+    await wait(200);
+    A.setMode(null);
+    await wait(200);
+    show('visible');
+    await wait(900);
+    delete document.visibilityState;
+    return { playing: A.trackState().map((s) => s.name), live: window.__live('music') };
+  });
+  check(hidden.live === 1 && hidden.playing.length === 1 && hidden.playing[0] !== 'jackpot', `the tab comes back to the screen's song, not the mode that ended (${hidden.playing}, ${hidden.live})`);
+
   const packs = await a.evaluate(async () => {
     const A = await import('/js/audio.js');
     const [songPacks, sfxPacks] = [await import('/js/songs/index.js'), await import('/js/sfx/index.js')];
