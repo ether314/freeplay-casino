@@ -42,13 +42,17 @@ server.listen(0, '127.0.0.1', async () => {
     await a.evaluate(async () => (await import('/js/audio.js')).setVolume(0.3));
     await b.waitForTimeout(400);
     report.bAfterVolume = await state(b);
+    // record every song start in tab b from the moment tab a turns music on: tab b must never start one there
+    await b.evaluate(() => { window.__songLog = []; });
     await a.evaluate(async () => (await import('/js/audio.js')).setMusic(true));
     await b.waitForTimeout(900);
     report.bAfterMusicOn = await state(b);
     report.aAfterMusicOn = await state(a);
+    report.bStartsAfterMusicOn = await b.evaluate(() => window.__songLog.filter((e) => e.ev === 'start').length);
     const r = report;
     r.ok = r.bBefore.songs === 1 && r.bAfterMusicOff.music === false && r.bAfterMusicOff.songs === 0 && r.bAfterMusicOff.shownMusic === false
-      && r.bAfterVolume.vol === 30 && r.bAfterMusicOn.elsewhere === true && r.bAfterMusicOn.songs === 0 && r.aAfterMusicOn.songs === 1 && r.errors.length === 0;
+      && r.bAfterVolume.vol === 30 && r.bAfterMusicOn.elsewhere === true && r.bAfterMusicOn.songs === 0 && r.aAfterMusicOn.songs === 1
+      && r.bStartsAfterMusicOn === 0 && r.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {

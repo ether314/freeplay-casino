@@ -2359,7 +2359,9 @@ function adoptSaved(raw) {
   if (typeof saved.vol === 'number' && Number.isFinite(saved.vol)) state.vol = Math.max(0, Math.min(1, saved.vol));
   if (master) master.gain.setTargetAtTime(state.vol * 0.9 * (ducked ? 0.25 : 1), ctx.currentTime, 0.05);
   if (!state.fx) stopSfx();
-  syncSong();
+  // music turned on in another tab starts nothing here: that tab claims the song, and the claim silences this one.
+  // Only a music-off (or a changed song) is acted on, so this tab never starts a song the other tab just took.
+  if (!state.music) syncSong();
   notify();
 }
 if (typeof window !== 'undefined') {
