@@ -44,6 +44,8 @@ const MEASURE = `(() => {
     wheelTop: wheel && vis(wheel) ? Math.round(wheel.getBoundingClientRect().top) : null,
     gridBottom: Math.round(Math.max(...spots.map((r) => r.bottom))),
     dockHeight: Math.round(dock.getBoundingClientRect().height),
+    chipsHeight: Math.round((dock.querySelector('.chips') || dock).getBoundingClientRect().height),
+    betLineHeight: Math.round((dock.querySelector('.bet-line') || dock).getBoundingClientRect().height),
     zoom: parseFloat(getComputedStyle(game).zoom) || 1,
   };
 })()`;
@@ -67,7 +69,7 @@ const MEASURE = `(() => {
       const zoomBad = inBand && m.zoom !== 1;
       const tag = wheelBad || rowBad || zoomBad ? 'COVER' : 'ok   ';
       if (wheelBad || rowBad || zoomBad) bad++;
-      console.log(`${tag} ${id.padEnd(16)} ${w}x${h}  dock top ${m.dockTop}  dock height ${m.dockHeight}  zoom ${m.zoom}  wheel bottom ${m.wheelBottom}  first row ${m.rowTop}-${m.rowBottom}  wheel top ${m.wheelTop}  board bottom ${m.gridBottom}`);
+      console.log(`${tag} ${id.padEnd(16)} ${w}x${h}  dock top ${m.dockTop}  dock height ${m.dockHeight} (chips ${m.chipsHeight}, bet line ${m.betLineHeight})  zoom ${m.zoom}  wheel bottom ${m.wheelBottom}  first row ${m.rowTop}-${m.rowBottom}  wheel top ${m.wheelTop}  board bottom ${m.gridBottom}`);
     }
     await pg.close();
   }
