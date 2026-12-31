@@ -1819,7 +1819,9 @@ const SFX = {
     noise(t, 0.09, fxBus, { type: 'bandpass', freq: 1200, sweep: 5000, q: 0.9, gain: 0.22 });
   },
   // sfx('spin', len) takes an optional length in seconds (default 0.7) so a caller can end it before its next effect
-  spin(t, len = 0.7) {
+  spin(t, len0 = 0.7) {
+    // at most 1 s: a longer spin ran past the two-second effect limit with the looped noise (before the loop it stopped at the buffer's 1 s)
+    const len = Math.min(len0, 1);
     noise(t, len, fxBus, { type: 'bandpass', freq: 300, sweep: 2600, q: 1.1, gain: 0.2, a: 0.25, rev: 0.15 });
     tone(t, Math.min(0.6, len), fxBus, { type: 'sawtooth', f: 110, slide: 220, gain: 0.05, a: 0.2, d: 0.3, s: 0.2, r: 0.1, lp: 900 });
   },
