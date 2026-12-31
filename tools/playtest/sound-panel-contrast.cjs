@@ -1,5 +1,5 @@
 // The Sound panel's text is readable on the panel's own dark background (css/scene.css .snd-panel): every text node in the open
-// panel reaches a 4.5:1 contrast ratio (WCAG AA, normal text) at 390 and 1280 px wide, on the lobby and two game routes.
+// panel that is not a disabled control reaches a 4.5:1 contrast ratio (WCAG AA, normal text) at 390 and 1280 px wide, on the lobby and two game routes.
 //
 //   node tools/playtest/sound-panel-contrast.cjs        (about 20 seconds)
 //
@@ -7,8 +7,9 @@
 // The background is the panel's own dark gradient: the colour stops of its first linear-gradient are read from the computed style,
 // and a translucent background of the text's own element (the Next song button) is blended over each stop. The text is checked
 // against every stop and the worst ratio counts. A disabled control is exempt (WCAG 1.4.3 exempts inactive components).
-// The site has one theme (CLAUDE.md: no dark-mode switch) and the panel sits outside any game island ([data-isle]); both are
-// asserted, so a future theme or island that reaches the panel fails here instead of passing silently.
+// The site has one theme (CLAUDE.md: no dark-mode switch). The check reads the panel's real background as it renders, so a restyled
+// panel is measured as it is drawn; no theme is asserted. Only the island placement is asserted: the panel must sit outside any
+// game island ([data-isle]), and a panel inside one fails here.
 // Serves the repo on a free port for the run only. Exit 1 on any failure.
 const http = require('http');
 const fs = require('fs');

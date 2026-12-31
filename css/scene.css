@@ -150,7 +150,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .snd-panel input[type='checkbox'] { width: 20px; height: 20px; accent-color: #f7c948; }
 .snd-panel input[type='range'] { flex: 1; accent-color: #f7c948; }
 .snd-panel p { margin: 0; }
-/* the panel is dark whatever the page theme is: its text is light and its muted notes are a light lilac (contrast 4.5:1 or more, tools/playtest/sound-panel-contrast.cjs) */
+/* the panel is dark whatever the page theme is: its text is light and its muted notes are a light warm beige (contrast 4.5:1 or more, tools/playtest/sound-panel-contrast.cjs) */
 .snd-panel { color: #fffaf2; }
 .snd-panel .muted { color: #d9cfbf; }
 .snd-now { min-height: 18px; }

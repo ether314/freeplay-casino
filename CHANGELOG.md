@@ -1,6 +1,6 @@
 ## UI lane: the Sound panel's text reads on its dark panel (2026-12-31)
 
-- The Sound panel's labels (Music, Sound effects, Volume), its Now playing line and its note are light on the panel's dark background, whatever the page theme. They were almost invisible dark ink before. Checked by `tools/playtest/sound-panel-contrast.cjs`: every text node in the open panel reaches 4.5:1 at 390 and 1280 px on the lobby, roulette and blackjack.
+- The Sound panel's labels (Music, Sound effects, Volume), its Now playing line and its note are light on the panel's dark background, whatever the page theme. They were almost invisible dark ink before. Checked by `tools/playtest/sound-panel-contrast.cjs`: every text node in the open panel that is not a disabled control reaches 4.5:1 at 390 and 1280 px on the lobby, roulette and blackjack. The Next song label is exempt while its button is disabled (no next song, or music off), and is checked when enabled.
 
 ## Art lane: mini-game start cards show the game's cover and a gold title (2026-12-31)
 
