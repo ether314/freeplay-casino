@@ -15,6 +15,9 @@
 .rsw-rim { display: none; pointer-events: none; }
 .rsw-svg.has-art { overflow: visible; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5)); }
 .rsw-svg.has-art .rsw-rim { display: inline; }
+/* the brass hub cap: the middle of the Money Wheel's rim picture, nothing else of it */
+.rsw-cap { display: none; pointer-events: none; clip-path: circle(10% at 50% 50%); }
+.rsw-svg.has-art .rsw-cap { display: inline; }
 .rsw-svg.has-art .rsw-hub { display: none; }
 .rsw-svg.has-art .rsw-cell { fill: transparent; stroke: none; }
 .rsw-svg.has-art .rsw-cell.lit { fill: rgba(255, 210, 92, 0.85); }

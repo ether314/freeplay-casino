@@ -35,6 +35,6 @@
   .orbitmatch .ob-slot.inner { width: 30px; height: 30px; margin: -15px 0 0 -15px; transform: rotate(var(--a)) translateY(-44px) rotate(calc(-1 * var(--a))); }
   .orbitmatch .dice-message, .orbitmatch .bj-panel, .orbitmatch .hint { grid-column: 2; width: 100%; margin: 0; }
   .orbitmatch .hint { display: none; }
-  .orbitmatch .ob-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .orbitmatch .ob-risk { grid-column: 1; grid-row: 5; margin: 8px 0 0; } /* clear of the family rim, which hangs 10px out of the stage (css/families/wheels.css) */
   .orbitmatch .bj-panel { gap: 6px; }
 }

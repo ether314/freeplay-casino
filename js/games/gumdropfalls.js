@@ -7,7 +7,7 @@
 // This file is the show: the round is decided first (playRound), then acted out. The win is paid once, when the round's show ends, or at
 // once if the player leaves the screen before then.
 import { h, fmt, modal, countUp, reducedMotion, onSpace, toast } from '../ui.js';
-import { sfx, duckMusicFor, setTrack } from '../audio.js';
+import { sfx, setTrack } from '../audio.js';
 import { randInt } from '../rng.js';
 import { createPlayControls, isTurbo, isQuietWin, quietLine } from './playmode.js';
 import * as M from './gumdropfalls-math.js';
@@ -716,7 +716,6 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     plaque.style.setProperty('--lift', `${Math.round(big.offsetHeight / 2 - (plaque.offsetTop + plaque.offsetHeight / 2))}px`);
     // Turbo shortens the win screen with everything else (0.55 of the count, the star beats and the hold); reduced motion keeps its own short count and its full reading time
     const pace = calm() ? 1 : speed();
-    duckMusicFor(4200 * pace);
     sfx('gfbig', mult >= 100 ? 3 : mult >= 50 ? 2 : mult >= 25 ? 1 : 0);
     const ms = calm() ? 200 : Math.min(4200, 1500 + Math.log10(Math.max(10, mult)) * 900) * pace;
     let skipped = false;
@@ -829,7 +828,6 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       if (round.triggered) {
         await pause(350);
         sfx('gftrigger');
-        duckMusicFor(2600);
         await card([h('div', { class: 'gdf-card-kicker', text: `${round.first.lollies} LOLLIPOPS` }), h('div', { class: 'gdf-card-num', text: String(M.FREE_SPINS) }), h('div', { class: 'gdf-card-title', text: 'FREE SPINS' }), h('div', { class: 'gdf-card-note', text: 'Candy bombs multiply each spin’s cascade win' })], { hold: 3200, cls: 'intro' });
         inFree = true;
         setTrack('candyfree');

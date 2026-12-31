@@ -3,6 +3,7 @@
 // The arcade games then carry on (which also shows they were still running); the auto callers stay stopped. Quick Draw and Gem Echo
 // give one cue and then wait for a tap, so it is "carries on" that catches a round that ran on behind the dialog there.
 // Crash and Crash Boost hold the check back instead: tools/playtest/crash-reality.cjs. A new timed round belongs in one of the two.
+// The dice case is about the answer instead: a Back gesture closes the dialog without one, so the check must come back.
 // Usage: node tools/playtest/reality-rounds.cjs [id ...]   (needs Playwright with Chromium). Exit 1 when any check fails.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -118,7 +119,31 @@ async function autoSpins(page, id) {
   check(`${id}: the run stays ended once it is closed`, (await read()) === after && !(await page.locator('.pm-status').isVisible()));
 }
 
-const CASES = { ...Object.fromEntries(ARCADE.map((id) => [id, arcade])), gembreaker: gemBreaker, bingo, slots: autoSpins };
+// A route change closes every dialog. That is not an answer: the check comes back on the next screen until a button is chosen.
+async function backGesture(page, id) {
+  await page.evaluate(() => { location.hash = '#/keno'; }); // something to go Back from
+  await due(page);
+  await dialogUp(page);
+  await page.locator('.modal-backdrop').evaluate((el) => { el.dataset.first = '1'; }); // to tell the next dialog from this one
+  await page.goBack();
+  await page.locator('.modal-backdrop[data-first]').waitFor({ state: 'detached', timeout: 5000 });
+  // no more play time is added here: only an unanswered check can come back this soon
+  const again = await dialogUp(page).then(() => true, () => false);
+  check(`${id}: the check comes back after a Back gesture`, again && new URL(page.url()).hash === '#/' + id, page.url());
+  if (!again) return;
+  await keepPlaying(page);
+  await page.waitForTimeout(2500); // two more of the once-a-second looks
+  check(`${id}: Keep playing answers it`, (await page.locator('.modal-backdrop').count()) === 0);
+  await due(page);
+  await dialogUp(page);
+  await page.waitForTimeout(700);
+  await page.getByRole('button', { name: 'Take 30 minutes' }).click({ timeout: 3000 });
+  await page.locator('.modal.lock').waitFor({ timeout: 5000 });
+  await page.waitForTimeout(2500);
+  check(`${id}: taking a break answers it, with no check over the break screen`, (await page.locator('.modal-backdrop').count()) === 1);
+}
+
+const CASES = { ...Object.fromEntries(ARCADE.map((id) => [id, arcade])), gembreaker: gemBreaker, bingo, slots: autoSpins, dice: backGesture };
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;

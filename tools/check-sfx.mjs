@@ -27,7 +27,8 @@ let sfxFiles = [];
 try { sfxFiles = readdirSync(join(root, 'js', 'sfx')).filter((f) => f.endsWith('.js')).map((f) => join('js', 'sfx', f)); } catch { /* none */ }
 for (const file of sfxFiles) {
   const src = readFileSync(join(root, file), 'utf8');
-  for (const m of src.matchAll(/^\s{2}([a-zA-Z][a-zA-Z0-9]*)\s*\(/gm)) defined.add(m[1]);
+  // a pack's effects sit inside its sfx object, at any depth: each is written name(t, ...) {
+  for (const m of src.matchAll(/^\s+([a-zA-Z][a-zA-Z0-9_]*)\s*\(t\b[^)]*\)\s*\{/gm)) defined.add(m[1]);
 }
 
 const used = new Map(); // name -> files
