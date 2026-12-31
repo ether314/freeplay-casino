@@ -24,7 +24,11 @@ person's decision, not a check that has been done, so the boxes stay unticked. I
 open for anyone to check later, but they no longer block work.
 
 ## Sound (nobody has listened)
-- [ ] The orchestra pieces (`js/songs/orchestra.js`, 2026-12-31): listen to `#/roulette` and `#/baccarat`, then bring on a big win, a hot streak, a run of losses and a bonus twice each. Do the sixteen pieces sound like a casino orchestra, does each fit its moment, and are any two too alike? `tools/playtest/mode-songs.cjs` checks which song plays and `tracks.cjs --all` its level, not how it sounds.
+- [ ] The orchestra pieces (`js/songs/orchestra.js`, 2026-12-31): listen to `#/roulette` and `#/baccarat`, then bring on each of the seven modes below until both of its orchestra pieces have played (a mode has three songs, so at least three times; "Now playing" in the sound menu names the piece). Go to another screen between tries. Do the sixteen pieces sound like a casino orchestra, does each fit its moment, and are any two too alike? `tools/playtest/mode-songs.cjs` checks which song plays and `tracks.cjs --all` its level, not how it sounds.
+  - Big win: a win of 10 to 59 times the stake (a single number on `#/roulette` pays 36x).
+  - Jackpot: a win of 60 times or more. It is rare in play, so in the browser console: `const S = await import('./js/store.js'); S.placeBet(100); S.payout(10000); S.finishRound();`
+  - High stakes: a stake of 25.00 or more. Hot streak: three wins in a row. Run of losses: six in a row.
+  - Suspense and bonus: in the browser console, `const A = await import('./js/audio.js'); A.sfx('tension', 8000);` and, on another screen, `A.sfx('bonus');` (in play: a rare card on `#/packrip`, three bells on `#/bellbonus`).
 - [ ] One song and one effect at a time (2026-12-24): play a few rounds with two tabs open. Do the shortened win fanfares still feel like wins, is the song's
       dip under each effect comfortable, and do the roulette launch and ball drop read as one spin?
 - [ ] Let It Ride win (`#/letitride`, 390 px): the coin shower of a win covers most of the result line ("Pair of tens or better. You win ₿18.00.") and part of the balance for a second or so after the round resolves. Found by the art lane on 2026-11-25 with `tools/playtest/letitride-result.cjs`. The cards and the result are readable once the shower thins. Feel lane: keep the coins off the result line and the balance (a shorter shower, or one that falls below the table).

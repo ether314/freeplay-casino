@@ -1,6 +1,7 @@
 // The casino orchestra pack (js/songs/orchestra.js) and the choice of a song for each play mode (js/sound-modes.js). It plays real rounds
 // through the store and reads the song the engine plays:
-//   - GRAND SCREENS: Roulette and Baccarat, their Boosts included, start their own orchestra piece.
+//   - GRAND SCREENS: Roulette and Baccarat, their Boosts included, start their own orchestra piece; Hot and Cold,
+//     Dragon Tiger and Fan Tan keep the table loops.
 //   - VARIETY: each of the seven modes is entered twenty times, each time on a new screen. Every entry plays one of the mode's three songs,
 //     never the one it played the time before, and all three are heard.
 //   - SILENCE: with the songs left to sound, each one is silent before the next starts, and never two lead into the music bus.
@@ -19,6 +20,8 @@ const MODES = {
   bonusrush: ['Free Spins Frenzy', 'Carnival Galop', 'Confetti Scherzo'],
 };
 const SCREENS = { roulette: 'Grand Hall Overture', rouletteboost: 'Grand Hall Overture', baccarat: 'Chandelier Promenade', baccaratboost: 'Chandelier Promenade' };
+// the screens that still play the two table loops the orchestra pieces took over from Roulette and Baccarat
+const LOOPS = { hotcold: 'Red and Black', hotcoldboost: 'Red and Black', dragontiger: 'Banker Waltz', dragontigerboost: 'Banker Waltz', fantan: 'Banker Waltz', fantanboost: 'Banker Waltz' };
 const ENTRIES = 20;
 
 // runs in the page before the engine: the music bus is known by its level (0.72), and what leads into it is kept
@@ -87,7 +90,7 @@ run(async ({ browser, base, check }) => {
   const newScreen = (ms) => go(['dice', 'hilo'][screen++ % 2], ms);
 
   // ---- the grand screens ----
-  for (const [route, title] of Object.entries(SCREENS)) {
+  for (const [route, title] of Object.entries({ ...SCREENS, ...LOOPS })) {
     await go(route, 900);
     const n = await now();
     check(n.track === title, `${route} plays "${n.track}" (expected "${title}")`);

@@ -763,7 +763,7 @@ const TRACKS = {
     },
   },
 
-  // a swing tune for roulette: B-flat major, 100 bpm, a vibes lead over a walking upright bass
+  // a swing tune for Hot and Cold and its Boost (Roulette plays the piece js/songs/orchestra.js gives it): B-flat major, 100 bpm, a vibes lead over a walking upright bass
   redblack: {
     title: 'Red and Black',
     gain: 0.75,
@@ -801,7 +801,7 @@ const TRACKS = {
     },
   },
 
-  // a graceful table tune for Baccarat and Dragon Tiger: E major, 90 bpm, a soft piano and a vibes lead
+  // a graceful table tune for Dragon Tiger, Fan Tan and their Boosts (Baccarat plays js/songs/orchestra.js's piece): E major, 90 bpm, a soft piano and a vibes lead
   banker: {
     title: 'Banker Waltz',
     bpm: 90,
@@ -1623,7 +1623,7 @@ const FAMILIES = [
   [/^twobag(boost)?$/, 'bag'], // Two From the Bag and its boost: the Bag Draw loop (item 180)
   [/^(bingo|lottery|lockpick|memory)$/, 'arcade'],
   [/^minesboost$/, 'minefield'],
-  [/^rouletteboost$/, 'redblack'],
+  [/^rouletteboost$/, 'redblack'], // overridden: a pack's screen song (js/songs/orchestra.js) is read first
   [/^pickthree(boost)?$/, 'keno'], // pick numbers, count the matches: the keno loop
   [/^vaultkey(boost)?$/, 'vault'], // find the key, then open a vault door
   [/coin|heads|tails|exactlytwo|firsttail|longestrun|rollflip/, 'cointoss'], // the coin games (Exactly Two counts three coins) get their own loop, before the dice rule
