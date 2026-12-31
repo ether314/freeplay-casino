@@ -5,6 +5,10 @@
 # opaque; a tile's own border-radius clips its corners. Deterministic (no random terms), NumPy and Pillow only, the same method as family-backdrops.py.
 # The numbers family's board corner (css/families.css, --fam-corner): assets/family/corner-numbers.webp, 36 x 36 (drawn at 18 px), a rosette:
 # a brass ring round a lilac lacquer boss with a small sheen. It is radially symmetric, so one picture serves all four corners of a board.
+# The numbers family's frame (css/families.css, --fam-frame): assets/family/frame-numbers.webp, 40 x 40 (drawn at 60 px: a nine-slice with
+# 12 px corners, so 18 px at 1.5x). A thin lilac lacquer band 1.8 px wide, 4 to 5.8 px in from each edge of the picture, on the four straight
+# edges only (the 12 px corner squares stay clear, so the rosettes sit on the corners and the band runs between them). Drawn just inside the
+# walnut-and-brass tray (css/boardtrayskin.css), which reaches 7 px in from the box edge. Deterministic, NumPy and Pillow only.
 # Run from the repo root:  python3 tools/assets/family_puzzles.py
 import os
 
@@ -77,9 +81,36 @@ def render_corner():
     return Image.fromarray(out, 'RGBA')
 
 
+def render_frame():
+    # a band 4.0 to 5.8 px in from each edge, on the straight parts only: rows (or columns) 12 to 28 of the 40 px square
+    F = 40
+    idx = np.arange(F, dtype=float)
+
+    def overlap(lo, hi):
+        # how much of each pixel row (or column) lies between lo and hi
+        return np.clip(np.minimum(idx + 1, hi) - np.maximum(idx, lo), 0, 1)
+
+    near = overlap(4.0, 5.8)          # the band, counted from the top or the left
+    far = overlap(F - 5.8, F - 4.0)   # the same band, counted from the bottom or the right
+    span = ((idx >= 12) & (idx < 28)).astype(float)
+    cover = np.maximum.reduce([
+        np.outer(near, span),         # top edge: rows near the top, columns 12 to 28
+        np.outer(far, span),          # bottom edge
+        np.outer(span, near),         # left edge: rows 12 to 28, columns near the left
+        np.outer(span, far),          # right edge
+    ])
+    lacquer = ACCENT * 0.55 + SOFT * 0.45   # the lilac lacquer, lighter than the accent, darker than the soft tint
+    out = np.zeros((F, F, 4), float)
+    out[..., :3] = lacquer
+    out[..., 3] = np.clip(cover, 0, 1) * 240
+    return Image.fromarray(out.astype(np.uint8), 'RGBA')
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     render().save(os.path.join(OUT, 'tile-numbers.webp'), 'WEBP', quality=90, method=6)
     print('wrote', os.path.join(OUT, 'tile-numbers.webp'))
     render_corner().save(os.path.join(OUT, 'corner-numbers.webp'), 'WEBP', quality=92, method=6)
     print('wrote', os.path.join(OUT, 'corner-numbers.webp'))
+    render_frame().save(os.path.join(OUT, 'frame-numbers.webp'), 'WEBP', quality=95, method=6)
+    print('wrote', os.path.join(OUT, 'frame-numbers.webp'))
