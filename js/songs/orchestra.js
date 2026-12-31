@@ -51,7 +51,7 @@ export default ({ INST, DRUM, parseMelody }) => {
   const songs = {
     // ----- the grand screens -----
     orchgrandhall: piece({
-      title: 'Grand Hall Overture', gain: 0.62, bpm: 96,
+      title: 'Grand Hall Overture', gain: 1.1, bpm: 96,
       chords: ['C', 'F', 'G', 'C', 'Am', 'Dm', 'G7', 'C'],
       bass: 'march', bassInst: 'tuba', leadInst: 'brass', strings: 0, timp: 'x.......g.......',
       drums: { snare: '....g.......g.gg' },
@@ -67,7 +67,7 @@ export default ({ INST, DRUM, parseMelody }) => {
       ],
     }),
     orchchandelier: piece({
-      title: 'Chandelier Promenade', gain: 0.85, bpm: 84,
+      title: 'Chandelier Promenade', gain: 1.3, bpm: 84,
       chords: ['F', 'Dm', 'Gm7', 'C7', 'F', 'Am', 'Bb C7', 'F'],
       bass: 'walk', bassInst: 'upright', leadInst: 'fiddle', strings: 0,
       comp: { inst: 'pizz', pat: '..x...x...x...x.', vel: 0.5 },
@@ -85,7 +85,7 @@ export default ({ INST, DRUM, parseMelody }) => {
     }),
     // ----- jackpot -----
     orchfanfare: piece({
-      title: 'Golden Fanfare', gain: 0.55, bpm: 132,
+      title: 'Golden Fanfare', gain: 0.98, bpm: 132,
       chords: ['Bb', 'Eb', 'Bb', 'F7', 'Bb', 'Gm', 'Eb F7', 'Bb'],
       bass: 'march', bassInst: 'tuba', leadInst: 'brass', timp: 'x...x...x...x.gg', sparkle: true,
       comp: { inst: 'brass', pat: '....x.......x...', vel: 0.4 },
@@ -102,7 +102,7 @@ export default ({ INST, DRUM, parseMelody }) => {
       ],
     }),
     orchcoronation: piece({
-      title: 'Coronation Gold', gain: 0.55, bpm: 112,
+      title: 'Coronation Gold', gain: 0.98, bpm: 112,
       chords: ['D', 'A', 'Bm', 'G', 'D', 'G', 'A7', 'D'],
       bass: 'march', bassInst: 'tuba', leadInst: 'brass', strings: 12, timp: 'x.......x.....gg', gong: true,
       drums: { snare: 'x..gx.g.x..gx.gg', kick: 'x.......x.......' },
@@ -119,7 +119,7 @@ export default ({ INST, DRUM, parseMelody }) => {
     }),
     // ----- high stakes -----
     orchwager: piece({
-      title: 'Midnight Wager', gain: 0.75, bpm: 78,
+      title: 'Midnight Wager', gain: 1.3, bpm: 78,
       chords: ['Cm', 'Ab', 'Fm', 'G7', 'Cm', 'Eb', 'Fm G7', 'Cm'],
       bass: 'walk', bassInst: 'upright', leadInst: 'brass', strings: -12, timp: 'g..g............',
       drums: { hat: 'g...g...g...g...' },
@@ -135,7 +135,7 @@ export default ({ INST, DRUM, parseMelody }) => {
       ],
     }),
     orchnerves: piece({
-      title: 'Nerves of Brass', gain: 0.65, bpm: 100,
+      title: 'Nerves of Brass', gain: 1.33, bpm: 100,
       chords: ['Gm', 'Gm', 'Cm', 'D7', 'Gm', 'Eb', 'Cm D7', 'Gm'],
       bass: 'habanera', bassInst: 'upright', leadInst: 'brass',
       comp: { inst: 'pizz', pat: '..x.x.x...x.x.x.', vel: 0.5 },
@@ -153,7 +153,7 @@ export default ({ INST, DRUM, parseMelody }) => {
     }),
     // ----- big win -----
     orchchampagne: piece({
-      title: 'Champagne March', gain: 0.6, bpm: 120,
+      title: 'Champagne March', gain: 1.17, bpm: 120,
       chords: ['G', 'D7', 'D7', 'G', 'C', 'G', 'A7 D7', 'G'],
       bass: 'march', bassInst: 'tuba', leadInst: 'brass', sparkle: true,
       comp: { inst: 'pizz', pat: '....x.......x...', vel: 0.55 },
@@ -170,7 +170,7 @@ export default ({ INST, DRUM, parseMelody }) => {
       ],
     }),
     orchbravo: piece({
-      title: 'Bravo Encore', gain: 0.6, bpm: 126,
+      title: 'Bravo Encore', gain: 0.9, bpm: 126,
       chords: ['A', 'F#m', 'D', 'E7', 'A', 'Dbm', 'D E7', 'A'],
       bass: 'eighths', bassInst: 'upright', leadInst: 'fiddle', strings: 0, timp: 'x.......x.......',
       comp: { inst: 'brass', pat: 'X.....x.....x...', vel: 0.35 },
@@ -188,7 +188,7 @@ export default ({ INST, DRUM, parseMelody }) => {
     }),
     // ----- hot streak -----
     orchgallop: piece({
-      title: 'Galloping Strings', gain: 0.65, bpm: 138,
+      title: 'Galloping Strings', gain: 0.72, bpm: 138,
       chords: ['Em', 'C', 'D', 'Bm', 'Em', 'C', 'Am B7', 'Em'],
       bass: 'gallop', bassInst: 'upright', leadInst: 'fiddle', strings: 0,
       comp: { inst: 'brass', pat: 'X.......x.......', vel: 0.35 },
@@ -238,9 +238,9 @@ export default ({ INST, DRUM, parseMelody }) => {
       ],
     }),
     orchlantern: piece({
-      title: 'Lantern Serenade', gain: 0.95, bpm: 66, swing: 0.1,
+      title: 'Lantern Serenade', gain: 1.6, bpm: 66, swing: 0.1,
       chords: ['F', 'C', 'Dm', 'Bb', 'F', 'Gm', 'C7', 'F'],
-      bass: 'march', bassInst: 'upright', leadInst: 'fiddle',
+      bass: 'march', bassInst: 'upright', leadInst: 'fiddle', strings: 0,
       comp: { inst: 'pizz', pat: '....x.x.....x.x.', vel: 0.45 },
       drums: { shaker: 'g.......g.......' },
       melody: [
@@ -256,7 +256,7 @@ export default ({ INST, DRUM, parseMelody }) => {
     }),
     // ----- suspense -----
     orchbreath: piece({
-      title: 'Held Breath', gain: 0.75, bpm: 90,
+      title: 'Held Breath', gain: 1.15, bpm: 90,
       chords: ['Bm', 'Bm', 'C', 'C', 'Bm', 'Bm', 'Em', 'F#7'],
       bass: 'hold', bassInst: 'upright', leadInst: 'flute', strings: -12, timp: 'g.g.g...........',
       drums: {},
@@ -272,7 +272,7 @@ export default ({ INST, DRUM, parseMelody }) => {
       ],
     }),
     orchlastcard: piece({
-      title: 'The Last Card', gain: 0.6, bpm: 104,
+      title: 'The Last Card', gain: 1.05, bpm: 104,
       chords: ['Dm', 'Dm', 'Eb', 'Eb', 'Gm', 'Gm', 'A7', 'A7'],
       bass: 'eighths', bassInst: 'upright', leadInst: 'brass', timp: 'x..x............',
       comp: { inst: 'pizz', pat: '..x...x...x...x.', vel: 0.45 },
@@ -290,7 +290,7 @@ export default ({ INST, DRUM, parseMelody }) => {
     }),
     // ----- bonus rush -----
     orchgalop: piece({
-      title: 'Carnival Galop', gain: 0.65, bpm: 148,
+      title: 'Carnival Galop', gain: 1.15, bpm: 148,
       chords: ['F', 'C7', 'C7', 'F', 'Bb', 'F', 'G7 C7', 'F'],
       bass: 'march', bassInst: 'tuba', leadInst: 'fiddle',
       comp: { inst: 'brass', pat: '....x.......x...', vel: 0.4 },
@@ -307,7 +307,7 @@ export default ({ INST, DRUM, parseMelody }) => {
       ],
     }),
     orchconfetti: piece({
-      title: 'Confetti Scherzo', gain: 0.65, bpm: 140,
+      title: 'Confetti Scherzo', gain: 0.82, bpm: 140,
       chords: ['Bb', 'Gm', 'Cm', 'F7', 'Bb', 'D7', 'Eb F7', 'Bb'],
       bass: 'eighths', bassInst: 'upright', leadInst: 'glock', strings: 0,
       comp: { inst: 'brass', pat: 'X..x..x...x.x...', vel: 0.35 },
