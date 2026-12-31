@@ -28,12 +28,8 @@ for (const [, id, name, cat, blurb, lazyFile, ident] of entries) {
   if (hits.length) bad.push(`TOUCHES BALANCE  ${name} (${id}): ${[...new Set(hits)].join(', ')}`);
 }
 console.log(`free-play games checked: ${checked}`);
-if (checked === 0) {
-  console.log('no free-play game was checked: the lobby format in js/main.js may have drifted');
-  process.exit(1);
-}
-if (bad.length) {
-  for (const b of bad) console.log(b);
-  process.exit(1);
-}
+for (const b of bad) console.log(b);
+// Zero checked means the lobby format drifted and nothing was really checked: a failure, never a pass.
+if (checked === 0) console.log('no free-play game was checked: the lobby format in js/main.js may have drifted');
+if (checked === 0 || bad.length) process.exit(1);
 console.log('no free-play game calls placeBet, payout or finishRound');
