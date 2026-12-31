@@ -103,10 +103,11 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
     for (const face of rolls) {
       const el = h('div', { class: 'sa-die', style: BLANK, text: '·', 'aria-label': 'Die' });
       row.append(el);
+      // one dice-cup effect per throw, not a tick per frame of the count; skipped under reduced motion and Turbo
+      if (!reducedMotion() && !store.turboOn()) sfx('dice');
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
           el.textContent = String(randInt(6) + 1);
-          sfx('tick');
           await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }
