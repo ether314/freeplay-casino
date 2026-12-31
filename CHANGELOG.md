@@ -1,3 +1,8 @@
+## Art lane: the odds pills are gold-edged prize plaques (2026-12-31)
+
+- The odds pills under the card, dice and reel stages (Chuck-a-luck, Red Dog, Triple, Same Color and the rest of the .ck-pays rows) now wear an ivory face with a brass edge on the light page, in the same family as the paytable's prize card. Sizes, spacing and the grid rules are unchanged, and a table's dark art keeps its own look. Checked: node tools/playtest/pay-pills.cjs at 320, 390 and 1280 px (ink at WCAG AA on the ivory face).
+- Not checked: a real phone or GPU, and Safari.
+
 ## Art lane: the walnut-and-brass tray on Domino Chain and Gap Fill (2026-12-31)
 
 - Domino Chain's row and Gap Fill's line now sit in the same walnut-and-brass tray as the other puzzle boards, instead of a flat black panel. Padding and border widths are unchanged, so nothing moves. Checked: the boardtray measurements (`tools/playtest/boardtray.cjs`, `tools/check-boardtray.mjs`), and a smoke run on both routes.
