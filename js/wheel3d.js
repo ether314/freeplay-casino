@@ -4,7 +4,6 @@
 // the meshes are built here and no model file is downloaded. The lobby tile is a render of the same model.
 import { loadThree, createStageRenderer, fitToContainer, easeOutCubic, mod, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
-import { sfx } from './audio.js';
 
 const STEP = (Math.PI * 2) / 37;
 const SEG = 96; // around the wheel, as in the Blender model
@@ -357,7 +356,6 @@ export async function createWheel3D(container, { order, reds }) {
         const b0 = ballAngle;
         const b1 = b0 - (Math.PI * 2 * 7 + mod(b0 - P, Math.PI * 2));
         tween = { start: performance.now(), dur, a0, a1, b0, b1, resolve };
-        sfx('wheel', dur);
       });
     },
     dispose() {

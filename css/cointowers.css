@@ -5,6 +5,7 @@
 .cot-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; align-items: end; height: 118px; padding: 6px 6px 8px; border-bottom: 4px solid rgba(255, 255, 255, 0.5); }
 .cot-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; min-height: 100%; padding: 2px 0; border-radius: 8px; }
 .cot-col.fresh { outline: 2px solid #f2c75c; background: rgba(242, 199, 92, 0.18); }
+.cot-board.idle .cot-coin { opacity: 0.5; }
 .cot-coin { display: block; width: 78%; max-width: 40px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff2b8, #e3b45e 60%, #a8741f); border: 1.5px solid #1b1230; }
 .cot-trail { text-align: center; font-size: 14px; font-weight: 800; color: var(--text); margin-top: 8px; min-height: 20px; }
 .cot-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 4px; }

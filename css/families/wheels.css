@@ -1,8 +1,13 @@
 /* The wheel family's own pictures (tools/assets/family_wheels.py, assets/families/wheels/): the table backdrop of every wheel game, a brass
-   stand under the Lucky Wheel's stage, and a gold spoke burst behind a big win while a wheel game is open. Loaded after css/families.css,
-   so its backdrop token wins for the wheels family only. Nothing here moves a box, sets an animation or a transition, or changes a size:
-   the stand is a background layer on the stage panel, and the burst replaces the ray picture of the big-win banner (css/app.css, .bw-rays),
-   which keeps its own turning. The Lucky Wheel's face, rim and pointer stay as css/wheelstage.css and assets/wheel/ have them. */
+   stand under the Lucky Wheel's stage, one rim or one pointer for the other wheel games, and a gold spoke burst behind a big win while a
+   wheel game is open. Loaded after css/families.css, so its backdrop token wins for the wheels family only. Nothing here sets an animation
+   or a transition or moves a box of the layout: the stand and the pictures over a wheel are layers, the only sizes set are those of the
+   two pieces that lie out of flow (Orbit Match's rim and Ring Echo's pointer), and the burst replaces the ray picture of the big-win
+   banner (css/app.css, .bw-rays), which keeps its own turning. The Lucky Wheel's face, rim and pointer stay as css/wheelstage.css and
+   assets/wheel/ have them.
+   One stage picture per wheel (decision 2026-12-25; tools/playtest/families-check.cjs holds the list): the stand on the Lucky Wheel, the
+   rim on Orbit Match, Compass Pick and Respin Wheel (that one in its SVG, js/games/respinwheel.js), the pointer on Ring Echo and Twin
+   Wheels. Dial Window has no fixed pointer (the stop is a lit sector) and its dial has its own rim; Roulette's ball marks its stop. */
 
 [data-family='wheels'] { --fam-backdrop: url('../../assets/families/wheels/backdrop.webp'); }
 
@@ -17,6 +22,47 @@ main.view[data-family='wheels'] .wheel-game .wheel-screen {
   background-size: min(46%, 300px) auto, 100% 100%, 100% 100%, cover;
   background-position: 50% 100%, 0 0, 0 0, 50% 50%;
   background-repeat: no-repeat;
+}
+
+/* the rim round Orbit Match and Compass Pick: behind the symbols and direction buttons (a ::before), clear inside 87.5% of its radius.
+   Compass Pick has the box already (css/dialskin.css); its drawn gold ring under the picture shows if the picture does not load. */
+main.view[data-family='wheels'] .ob-stage::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: url('../../assets/families/wheels/rim.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+}
+main.view[data-family='wheels'] .cp2-compass::before {
+  background:
+    url('../../assets/families/wheels/rim.webp') center / 100% 100% no-repeat,
+    radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 88%, #b9842a 89% 99%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* the pointer over Ring Echo and Twin Wheels: the tip is the middle of the picture's bottom edge, on the wheel's middle line. Under the
+   picture lies a plain gold wedge, inside its outline, so a marker stays when the picture does not load. Ring Echo's text arrow is hidden. */
+main.view[data-family='wheels'] .rg-pointer {
+  top: 1px;
+  width: 30px;
+  height: 45px;
+  font-size: 0;
+  color: transparent;
+  text-shadow: none;
+  background:
+    url('../../assets/families/wheels/pointer.webp') 50% 0 / contain no-repeat,
+    conic-gradient(from -20deg at 50% 100%, #d99a2b 40deg, rgba(0, 0, 0, 0) 0) 50% 68% / 100% 75% no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.6));
+}
+main.view[data-family='wheels'] .twn-wheel::after {
+  background:
+    url('../../assets/families/wheels/pointer.webp') 50% 0 / contain no-repeat,
+    conic-gradient(from -20deg at 50% 100%, #d99a2b 40deg, rgba(0, 0, 0, 0) 0) 50% 68% / 100% 75% no-repeat;
+}
+/* the short landscape ring is 196 px, its band thinner */
+@media (orientation: landscape) and (max-height: 430px) {
+  main.view[data-family='wheels'] .rg-pointer { top: -1px; width: 26px; height: 39px; }
 }
 
 /* the win moment: while a wheel game is open, the big-win banner's rays are the family's rendered gold burst (the banner is appended to

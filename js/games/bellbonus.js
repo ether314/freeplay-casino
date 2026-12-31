@@ -13,6 +13,9 @@ const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 12;
 const TICK_MS = 60;
 const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 30% 24%,#fffdf6 0%,#f6ecd2 42%,#cfa868 100%);box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -8px 14px rgba(90,55,12,.38),0 14px 24px rgba(0,0,0,.55),0 0 0 3px #7a5a22;';
+// Before the first spin the reels show a fixed sample row (seven, bar, bell): a mixed row that pays nothing. The reels box says it is not spun yet; the alt stays the
+// symbol name, because js/sym-skin.js picks each world's art by it.
+const IDLE_STOPS = [0, 1, 3];
 const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name === 'bell' ? 'bell-gold' : name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))' }) : h('span', { class: 'muted', text: '—' }));
 
 export function mount(root, ctx) {
@@ -33,7 +36,8 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   let dead = false;
   const offSpace = onSpace(() => spin());
 
-  const reelCells = [0, 1, 2].map(() => h('div', { class: 'bb-reel', style: REEL }, symImg(null)));
+  const reelCells = [0, 1, 2].map((_, i) => h('div', { class: 'bb-reel', style: REEL }, symImg(STRIP[IDLE_STOPS[i]])));
+  const reels = h('div', { class: 'bb-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0', role: 'group', 'aria-label': 'Sample reels, not spun yet' }, reelCells);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then spin. Three bells give a free spin.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
@@ -86,6 +90,8 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     busy = true;
+    reels.removeAttribute('role');
+    reels.removeAttribute('aria-label'); // the reels now show a real spin
     const stake = bet;
     paint();
     message.className = 'dice-message';
@@ -136,7 +142,7 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
       'section',
       { class: 'game bellbonus' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
-      h('div', { class: 'bb-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, reelCells),
+      reels,
       message,
       h('div', { class: 'ck-pays' }, payRows),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), spinBtn)),

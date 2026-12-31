@@ -111,7 +111,7 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dropping disks…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     ['moves', 'start'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Moves: 0';
     const state = [0, 0, 0, 0].map(() => randInt(3));
@@ -190,7 +190,9 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
 
   const hintText = () => `Four disks on three pegs, solved the shortest way onto the goal peg. ${risk === 'wild' ? 'Wild: 1 to 7 moves pay nothing, an already built tower pays ' + fmtX(tables()[0]) + '.' : 'Calm: an already built tower pays ' + fmtX(tables()[0]) + ', 12 to 15 moves ' + fmtX(tables()[4]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
-  draw([-1, -1, -1, -1]);
+  // before the first deal: four sample disks stacked on peg A, dimmed (idle) and labelled not placed yet; the deal's draw replaces them
+  draw([0, 0, 0, 0]);
+  board.classList.add('idle');
   paint();
   root.append(
     h('section', { class: 'game towermoves' },

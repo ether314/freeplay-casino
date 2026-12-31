@@ -184,12 +184,26 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
 
   async function animateSpin(n) {
     const idx = ORDER.indexOf(n);
+    const dur = reducedMotion() ? (wheel3d ? 300 : 250) : SPIN_MS;
+    // two short effects: the launch, and the ball's drop as the wheel comes to rest (not if the player has left the screen)
+    if (!reducedMotion()) sfx('wheel');
+    let droppedAt = 0;
+    const drop = () => {
+      if (droppedAt || !alive) return;
+      droppedAt = performance.now();
+      sfx('wheeldrop');
+    };
+    setTimeout(drop, Math.max(0, dur - 350));
+    // the result's sound would cut the drop, so it waits for it, on a device too slow to have run the timer in time as well
+    const landed = async () => {
+      drop();
+      // a plain timer, not sleep(): reduced motion shortens that to 60 ms, and the result would cut the drop off
+      await new Promise((r) => setTimeout(() => { if (alive) r(); }, Math.max(0, droppedAt + 350 - performance.now())));
+    };
     if (wheel3d) {
       await wheel3d.spinTo(idx, SPIN_MS);
-      return;
+      return landed();
     }
-    const dur = reducedMotion() ? 250 : SPIN_MS;
-    sfx('wheel', dur);
     // reset the ball to the outer track without animating
     ball.style.transition = 'none';
     ball.style.top = '0.8%';
@@ -205,6 +219,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     orbit.style.transform = `rotate(${orbitAngle}deg)`;
     ball.style.top = '8.3%';
     await sleepHere(dur + 120, () => alive);
+    await landed();
   }
 
   async function spin() {

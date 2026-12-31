@@ -21,6 +21,10 @@ const xs = extra.indexOf('const SFX_EXTRA = {');
 const xe = extra.indexOf('\n};', xs);
 for (const m of extra.slice(xs, xe).matchAll(/^  ([a-zA-Z0-9_]+)\(/gm)) table.add(m[1]);
 for (const m of extra.matchAll(/^  (vegas|neon|royal|saloon|cosmos|deepsea|emerald|blossom|forge): \{$/gm)) for (const k of ['spin', 'stop', 'win', 'lose']) table.add(`w_${m[1]}_${k}`);
+// the effect packs (js/sfx/): each effect is written name(t, ...) { inside its pack's sfx object
+for (const f of fs.readdirSync(path.join(JS, 'sfx'))) {
+  for (const m of fs.readFileSync(path.join(JS, 'sfx', f), 'utf8').matchAll(/^\s+([a-zA-Z][a-zA-Z0-9_]*)\s*\(t\b[^)]*\)\s*\{/gm)) table.add(m[1]);
+}
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

@@ -27,11 +27,6 @@
 //               on when it is played: the lost fade described above made the first pass louder from its 8th second.
 //   --all       checks every other effect in the engine's table instead (the other games' sounds), each played once with no argument,
 //               against the same rules: audible, no clipping, a clean ending, no DC offset, no tick. A report for the feel lane.
-//   --echo      measures the engine's echo on the game's sounds instead (about two minutes). The echo's own output is recorded beside
-//               the speakers'. It fails if an effect's echo is less than 15 dB under the effect (an echo is a tail, not a second
-//               hit), or if a bomb's echo is less than 20 dB under the tick of its number landing 0.66 s later. It then reports,
-//               as a measurement, what the echo does at the game's two changes of loop: the calls the engine makes to the echo
-//               in that step are noted and made again while one bell's echo is ringing, and the echo's pitch is tracked.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -40,7 +35,6 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : def; };
 const WAV = arg('wav', null), ONLY = arg('only', null), CONTROL = process.argv.includes('--control'), MUSIC = process.argv.includes('--music');
-const ECHO_MODE = process.argv.includes('--echo');
 const ALL = process.argv.includes('--all');
 const U = null; // an effect with no argument
 // each effect with the values of its argument, and, where its pitch must rise with the argument, what the argument is and which
@@ -91,14 +85,12 @@ const TAP = () => {
   // every recording starts from the same point of the sequence, so two steps of one effect differ only by their argument: the pops'
   // six bubbles start at random moments, and without this two takes of one step read up to 10 Hz apart, as much as a step is worth
   window.__reseed = () => { seed = 12345; };
-  window.__rec = { on: false, left: [], right: [], rate: 0, ready: false, echoOn: false, echo: [] };
+  window.__rec = { on: false, left: [], right: [], rate: 0, ready: false };
   const connect = AudioNode.prototype.connect;
   AudioNode.prototype.connect = function (dest, ...rest) {
     const out = connect.call(this, dest, ...rest);
     try {
-      // for --echo: the engine's echo is the one delay line whose output passes a gain on its way out, and the master level is the
-      // gain that feeds the compressor
-      if (this instanceof DelayNode && dest instanceof GainNode && !window.__echo) window.__echo = { delay: this, out: dest };
+      // the master level is the gain that feeds the compressor
       if (this instanceof GainNode && dest instanceof DynamicsCompressorNode && !window.__master) window.__master = this;
       if (dest instanceof AudioDestinationNode && !dest.context.__tap) {
         const ctx = dest.context, src = this;
@@ -111,15 +103,6 @@ const TAP = () => {
           connect.call(src, tap); // the same signal the speakers get
           connect.call(tap, mute); // a recorder only runs while it leads to the speakers; through a silent gain
           connect.call(mute, ctx.destination);
-          if (window.__echo) {
-            // a second recorder on the echo's own output, filled only while --echo asks for it
-            const tap2 = new AudioWorkletNode(ctx, 'gdf-tap', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: 'explicit' }), mute2 = ctx.createGain();
-            mute2.gain.value = 0;
-            tap2.port.onmessage = (e) => { const R = window.__rec; if (R.echoOn) R.echo.push(e.data[0]); };
-            connect.call(window.__echo.out, tap2);
-            connect.call(tap2, mute2);
-            connect.call(mute2, ctx.destination);
-          }
           window.__rec.rate = ctx.sampleRate;
           window.__rec.ctx = ctx; // for its clock: the check plays some effects at set moments after the audio started
           window.__rec.ready = true;
@@ -130,10 +113,9 @@ const TAP = () => {
   };
 };
 
-// Runs in the page: waits until nothing has sounded for 700 ms (ten seconds at most). The engine's echo repeats a sound every
-// 0.34 to 0.54 s, each time a third as loud, so a shorter silence can sit between two echoes: the next recording then held the
-// last sound's echo (a pop read 0.215 after a bell and 0.198 alone, forty takes alike).
+// Runs in the page: waits until nothing has sounded for 700 ms (ten seconds at most), so no recording holds the last one's tail.
 const QUIET = async () => {
+  (await import('/js/audio.js')).stopSfx(); // one effect at a time: the last one must not have a lower priority effect dropped
   const R = window.__rec, wait = (ms) => new Promise((r) => setTimeout(r, ms));
   for (let tries = 0; tries < 14; tries++) {
     R.left = []; R.on = true;
@@ -144,69 +126,6 @@ const QUIET = async () => {
     if (R.left.length && peak < 0.001) return true;
   }
   return false;
-};
-
-// Runs in the page (--echo): turns the music on, changes the loop as the game does, and notes every call the engine makes in that
-// step to the echo's time and to its output level: the method, its arguments and the audio clock when it was made.
-const CHANGE = async ({ from, to }) => {
-  const A = await import('/js/audio.js'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const E = window.__echo, ctx = window.__rec.ctx, calls = [];
-  const METHODS = ['setValueAtTime', 'linearRampToValueAtTime', 'exponentialRampToValueAtTime', 'setTargetAtTime', 'cancelScheduledValues', 'cancelAndHoldAtTime'];
-  A.setTrack(from);
-  await A.setMusic(true);
-  await wait(1500);
-  const before = E.delay.delayTime.value;
-  for (const [key, param] of [['time', E.delay.delayTime], ['level', E.out.gain]]) for (const m of METHODS) param[m] = function (...args) { calls.push({ key, m, args, now: ctx.currentTime }); return AudioParam.prototype[m].apply(this, args); };
-  A.setTrack(to);
-  await wait(1500);
-  for (const param of [E.delay.delayTime, E.out.gain]) for (const m of METHODS) delete param[m];
-  const after = E.delay.delayTime.value;
-  await A.setMusic(false);
-  return { calls, before: +before.toFixed(4), after: +after.toFixed(4), level: E.out.gain.value };
-};
-
-// Runs in the page (--echo): plays one effect with the echo's time set as a loop sets it, and records the speakers and the echo's own
-// output (scaled by the master level, so the two compare). With `replay`, the calls the engine made to the echo at a change of loop
-// are made again `at` seconds after the effect starts. `window` is a span of seconds after the sound's start to read the echo's peak in.
-const ECHO = async ({ name, value, time, level, secs, replay, at, window: span, keep }) => {
-  const A = await import('/js/audio.js'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const R = window.__rec, E = window.__echo, ctx = R.ctx, TIME_ARG = { cancelScheduledValues: 0, cancelAndHoldAtTime: 0 };
-  const rest = () => { for (const [param, v] of [[E.delay.delayTime, time], [E.out.gain, level]]) { param.cancelScheduledValues(ctx.currentTime); param.setValueAtTime(v, ctx.currentTime); } };
-  rest();
-  // silence on both recorders first: an echo outlasts its sound
-  for (let i = 0; i < 20; i++) {
-    R.left = []; R.right = []; R.echo = []; R.on = true; R.echoOn = true;
-    await wait(700);
-    R.on = false; R.echoOn = false;
-    let p = 0;
-    for (const c of R.left.concat(R.echo)) for (let k = 0; k < c.length; k += 2) p = Math.max(p, Math.abs(c[k]));
-    if (p < 0.0005) break;
-  }
-  R.left = []; R.right = []; R.echo = []; R.on = true; R.echoOn = true;
-  await wait(120);
-  window.__reseed();
-  if (value === null) A.sfx(name); else A.sfx(name, value);
-  if (replay) {
-    await wait(at * 1000);
-    const now = ctx.currentTime;
-    for (const c of replay) { const args = c.args.slice(), i = TIME_ARG[c.m] ?? 1; args[i] = args[i] - c.now + now; (c.key === 'time' ? E.delay.delayTime : E.out.gain)[c.m](...args); }
-    await wait((secs - at) * 1000);
-  } else await wait(secs * 1000);
-  R.on = false; R.echoOn = false;
-  const flat = (a) => { const o = new Float32Array(a.length * 128); a.forEach((c, i) => o.set(c, i * 128)); return o; };
-  const main = flat(R.left), echo = flat(R.echo), rate = R.rate, scale = window.__master ? window.__master.gain.value : 1;
-  rest();
-  let s0 = -1, mp = 0, mat = 0;
-  for (let i = 0; i < main.length; i++) { const v = Math.abs(main[i]); if (s0 < 0 && v > 0.002) s0 = i; if (v > mp) { mp = v; mat = i; } }
-  if (s0 < 0) return { name, value, silent: true };
-  let ep = 0, eat = 0, e0 = -1, wp = 0;
-  for (let i = 0; i < echo.length; i++) {
-    const v = Math.abs(echo[i]) * scale;
-    if (e0 < 0 && v > 0.0005) e0 = i;
-    if (v > ep) { ep = v; eat = i; }
-    if (span && i >= s0 + span[0] * rate && i < s0 + span[1] * rate && v > wp) wp = v;
-  }
-  return { name, value, rate, scale: +scale.toFixed(3), peak: +mp.toFixed(4), peakAt: +((mat - s0) / rate).toFixed(3), echoPeak: +ep.toFixed(5), echoAt: +((eat - s0) / rate).toFixed(3), echoFirst: e0 < 0 ? null : +((e0 - s0) / rate).toFixed(3), inWindow: +wp.toFixed(5), echo: keep ? Array.from(echo.subarray(s0)).map((v) => v * scale) : null };
 };
 
 // Runs in the page: plays a music loop from its start and returns the peak, the ticks and the level of each 100 ms of two passes.
@@ -393,77 +312,6 @@ server.listen(0, '127.0.0.1', async () => {
       if (errors.length) fails.push('page errors: ' + errors.join(' | '));
       if (fails.length) { console.log('FAIL'); fails.forEach((f) => console.log('  ' + f)); process.exitCode = 1; }
       else console.log('gumdropfalls music: ok (two loops: no clipping, no ticks, the second pass the same as the first)');
-      return;
-    }
-    if (ECHO_MODE) {
-      if (!(await page.evaluate(() => !!window.__echo))) throw new Error('the engine\'s echo was not found (a delay line whose output passes a gain)');
-      // what the engine does to the echo at the game's two changes of loop, and the echo's time in each loop
-      const toFree = await page.evaluate(CHANGE, { from: 'candy', to: 'candyfree' });
-      const toBase = await page.evaluate(CHANGE, { from: 'candyfree', to: 'candy' });
-      const BASE = toBase.after, FREE = toFree.after, LEVEL = toBase.level;
-      const said = (c) => c.calls.map((x) => `${x.key}.${x.m}(${x.args.map((v, i) => (i === ({ cancelScheduledValues: 0, cancelAndHoldAtTime: 0 }[x.m] ?? 1) ? 'now' + (v - x.now > 0.0005 ? '+' + (v - x.now).toFixed(3) : '') : +(+v).toFixed(4))).join(', ')})`).join('; ') || 'nothing';
-      console.log(`the echo's time: ${BASE} s under "candy" (the base game), ${FREE} s under "candyfree" (the free spins); its output level ${LEVEL}`);
-      // 1. each effect's echo against the effect, in the loop it is heard under
-      const IN_FREE = new Set(['gfbomb', 'gffly', 'gfmult', 'gfretrigger', 'gftotal']);
-      console.log('effect          peak    echo     under    first echo at');
-      const dB = (a, b) => 20 * Math.log10(a / b);
-      for (const [name, values] of SOUNDS) {
-        const value = values[0];
-        const m = await page.evaluate(ECHO, { name, value, time: IN_FREE.has(name) ? FREE : BASE, level: LEVEL, secs: name === 'gftrigger' || name === 'gftotal' ? 3.6 : 2.4 });
-        const label = value === null ? name : `${name}(${value})`;
-        if (m.silent) { fails.push(`${label}: nothing was recorded`); continue; }
-        const under = m.echoPeak > 0.0005 ? dB(m.peak, m.echoPeak) : Infinity;
-        console.log(`${label.padEnd(15)} ${m.peak.toFixed(3).padStart(5)}   ${m.echoPeak > 0.0005 ? m.echoPeak.toFixed(4) : '  none'}   ${Number.isFinite(under) ? (under.toFixed(1) + ' dB').padStart(7) : '      -'}   ${m.echoPeak > 0.0005 ? m.echoFirst + ' s' : '-'}`);
-        if (under < 15) fails.push(`${label}: its echo is ${under.toFixed(1)} dB under it (peak ${m.echoPeak} against ${m.peak}); 15 dB or more is wanted`);
-      }
-      // 2. a bomb's echo when its number lands: the tick comes 0.66 s after the bang (0.24 s growing, 0.42 s in flight), in the free spins
-      const bomb = await page.evaluate(ECHO, { name: 'gfbomb', value: 3, time: FREE, level: LEVEL, secs: 2.4, window: [0.58, 0.78] });
-      const tick = await page.evaluate(ECHO, { name: 'gfmult', value: 0, time: FREE, level: LEVEL, secs: 2.4 });
-      const clear = bomb.inWindow > 0 ? dB(tick.peak, bomb.inWindow) : Infinity;
-      console.log(`a bomb's echo when its number lands (0.58 to 0.78 s after the bang): ${bomb.inWindow} against the tick's ${tick.peak}, ${Number.isFinite(clear) ? clear.toFixed(1) + ' dB under' : 'silent'}`);
-      if (clear < 20) fails.push(`a bomb's echo is ${clear.toFixed(1)} dB under the tick of its number landing; 20 dB or more is wanted`);
-      // 3. the echo at a change of loop. One bell (the first star, 1046.5 Hz) is played, and 0.45 s on, with its first echo ringing,
-      // the engine's own calls are made again. The echo's strongest note between 500 and 2400 Hz is read every 20 ms over 46 ms.
-      const N = 2048, re = new Float64Array(N), im = new Float64Array(N);
-      const fft = () => {
-        for (let i = 1, j = 0; i < N; i++) { let bit = N >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
-        for (let size = 2; size <= N; size <<= 1) {
-          const ang = (-2 * Math.PI) / size, wr = Math.cos(ang), wi = Math.sin(ang);
-          for (let st = 0; st < N; st += size) { let cr = 1, ci = 0; for (let k = 0; k < size / 2; k++) { const a = st + k, b = a + size / 2, tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr; re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti; const ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr; } }
-        }
-      };
-      const noteAt = (x, from, rate) => {
-        let sq = 0;
-        for (let i = 0; i < N; i++) { const v = x[from + i] || 0; sq += v * v; re[i] = v * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (N - 1))); im[i] = 0; }
-        fft();
-        let top = 0, at = 0;
-        const mag = (i) => Math.hypot(re[i], im[i]);
-        for (let i = Math.ceil((500 * N) / rate); i <= Math.floor((2400 * N) / rate); i++) if (mag(i) > top) { top = mag(i); at = i; }
-        const a = mag(at - 1), b = mag(at), c = mag(at + 1), d = a - 2 * b + c;
-        return { hz: ((at + (d ? (0.5 * (a - c)) / d : 0)) * rate) / N, rms: Math.sqrt(sq / N) };
-      };
-      const AT = 0.45;
-      const bends = [];
-      for (const [label, from, change] of [['base game to free spins', BASE, toFree], ['free spins to base game', FREE, toBase]]) {
-        const still = await page.evaluate(ECHO, { name: 'gfstar', value: 0, time: from, level: LEVEL, secs: 1.6, keep: true });
-        const moved = await page.evaluate(ECHO, { name: 'gfstar', value: 0, time: from, level: LEVEL, secs: 1.6, keep: true, replay: change.calls, at: AT });
-        let worst = 0, worstHz = 0, ms = 0, heard = 0;
-        const track = [];
-        for (let k = 0; k * 0.02 <= 0.4; k++) {
-          const i = Math.round((AT + k * 0.02) * still.rate), a = noteAt(still.echo, i, still.rate), b = noteAt(moved.echo, i, still.rate);
-          if (a.rms < 0.0005 || b.rms < 0.0005) continue;
-          const semis = 12 * Math.log2(b.hz / a.hz);
-          track.push(Math.round(b.hz));
-          heard = Math.max(heard, b.rms);
-          if (Math.abs(semis) > Math.abs(worst)) { worst = semis; worstHz = b.hz; }
-          if (Math.abs(semis) > 0.5) ms = k * 20 + 46;
-        }
-        bends.push({ label, worst, ms });
-        console.log(`a change of loop, ${label}: the engine calls ${said(change)}. A bell's echo (${noteAt(still.echo, Math.round(AT * still.rate), still.rate).hz.toFixed(0)} Hz, level ${heard.toFixed(4)} against the bell's ${still.peak}) ${Math.abs(worst) > 0.5 ? `bends by up to ${Math.abs(worst).toFixed(1)} semitones (${worstHz.toFixed(0)} Hz) and is last more than half a semitone out ${ms} ms after the change (a bent echo is itself echoed one echo later), every 20 ms: ${track.join(', ')} Hz` : 'keeps its pitch (within half a semitone)'}`);
-      }
-      if (errors.length) fails.push('page errors: ' + errors.join(' | '));
-      if (fails.length) { console.log('FAIL'); fails.forEach((f) => console.log('  ' + f)); process.exitCode = 1; }
-      else console.log(`gumdropfalls echo: ok (every effect's echo 15 dB or more under it; a bomb's echo 20 dB or more under its number's tick). Measured, not failed: at a change of loop a ringing echo ${bends.some((b) => Math.abs(b.worst) > 0.5) ? `bends by up to ${Math.max(...bends.map((b) => Math.abs(b.worst))).toFixed(1)} semitones` : 'keeps its pitch'}`);
       return;
     }
     console.log('effect          seconds   peak    rms     end     note   sweep  bright');

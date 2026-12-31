@@ -6,7 +6,8 @@
 .dt-vs { font-family: var(--display); font-size: 28px; color: var(--muted); }
 .dt-card { position: relative; width: 116px; height: 166px; border-radius: 14px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45); font-family: var(--display); }
 .dt-card.red { color: #c1202f; }
-.dt-card.ghost { background: rgba(255, 255, 255, 0.04); border: 2px dashed var(--line); box-shadow: none; }
+/* before the first deal the empty slots show the card family's face-down back (assets/families/cards/back.webp); a deal replaces the slot's children, so the back goes with them */
+.dt-card.ghost { background: url('../assets/families/cards/back.webp') center / cover no-repeat; border: 0; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45); }
 .dt-card.flip-in { animation: dtFlip 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .dt-r { font-size: 40px; line-height: 1; }
 .dt-s { font-size: 34px; align-self: flex-end; line-height: 1; }
