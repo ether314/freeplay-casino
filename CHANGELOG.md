@@ -1,3 +1,8 @@
+## Sound: bright arcade pop on the arcade games, Crash and Plinko (2026-12-31)
+
+- Ten new original synth and chiptune songs, made in code. The 18 free-play arcade games, Crash, Plinko and the Crash and Plinko Boosts each play one; a Boost plays its base game's song, and arcade games next to each other on the shelf play different ones.
+- Checked: `tools/playtest/arcade-songs.cjs` (which route plays what, each song audible, never two at once). Not checked: how they sound on a real speaker or phone.
+
 ## Sound: one song and one effect at a time (2026-12-31)
 
 - Only one song ever plays, in one tab and across tabs, and the lounge tune that played under every screen is now a song of its own.

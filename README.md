@@ -624,6 +624,7 @@ All original, synthesized live in the browser with the Web Audio API (`js/audio.
 - **One song at a time**, and one short effect at a time: a new song starts only when the last is silent, two open tabs never
   both play (the one you last used has the song), an effect is over within two seconds, and the song dips under it. New songs
   and effects go in the packs under `js/songs/` and `js/sfx/`.
+- **Bright arcade pop:** ten chiptune and synth songs for the free-play arcade games, Crash and Plinko (`js/songs/arcade.js`).
 - **A loop for each game family:** *Lobby Groove* (jazzy funk) on the lobby, and its own loop for the dice rolls, the coin
   games, the card games, roulette, baccarat, the vault bonus, the sins and more. The track changes with the screen, and a
   big win briefly steps the music back so its fanfare reads over it.
