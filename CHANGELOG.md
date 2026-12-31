@@ -6,6 +6,15 @@
 - Checked: `tools/playtest/noise-length.cjs` (12 renders of a 1.5 s noise, each still sounding at 1.3 s), `tools/playtest/sfx-length.cjs`, and `tools/playtest/tracks.cjs --all`.
 - Not checked: a real device or a listening test.
 
+## Sound: bright arcade pop on the arcade games, Crash and Plinko (2026-12-31)
+
+- Ten new original synth and chiptune songs, made in code. The 18 free-play arcade games, Crash, Plinko and the Crash and Plinko Boosts each play one; a Boost plays its base game's song, and arcade games next to each other on the shelf play different ones.
+- Checked: `tools/playtest/arcade-songs.cjs` (which route plays what, each song audible, never two at once). Not checked: how they sound on a real speaker or phone.
+
+## Sound: quiet toasts silence the level-up flourish (2026-12-31)
+
+- With quiet toasts on, a new level plays no level-up flourish either. The level card and its chime were already silent under quiet toasts; the flourish, which plays 2.6 s after the level, was not. Checked by `tools/playtest/levelup-check.cjs` (the quiet case asserts no flourish). Not checked: a real phone.
+
 ## Sound: the Sound setting holds across tabs, and the first tap starts it on a phone (2026-12-31)
 
 - A Sound setting changed in one open tab now reaches the others at once, without a reload: music and effects on or off, and the volume. The tab that holds the song stops it when another tab turns music off, and the panel and the top-bar button follow.
@@ -21,7 +30,7 @@
 ## UI lane: the numbers boards get a lilac lacquer frame (2026-12-31)
 
 - The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
-- Not checked: a real phone or GPU; on the five rim boards, whose slim tray stands outside the box, the line sits about 7 to 10 px inside the box edge, by arithmetic from the picture (a 1 px board border), not measured in the browser.
+- On the numbers rim boards whose slim tray stands outside the box (Weighing Scale, Zigzag), the lilac line now sits on the box edge, just inside the tray, instead of 7 to 10 px in. Balance Beam is the third: its box clips its pieces, so its line stays where it was. Frog Pond and Rolling Die are not numbers boards, so no frame shows on them. The corner rosettes do not move. By arithmetic from the picture (a 1 px board border), checked by `tools/playtest/numbers-corners.cjs` as the computed inset, not measured against the drawn tray.
 
 ## Art lane: the odds pills are gold-edged prize plaques (2026-12-31)
 
