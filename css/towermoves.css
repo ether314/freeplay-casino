@@ -6,6 +6,7 @@
 .tm-disk rect { stroke: #1b1230; stroke-width: 2; }
 .tm-disk text { fill: #1b1230; font-family: var(--display); font-size: 15px; font-weight: 800; }
 .tm-disk.hot rect { stroke: #fff; stroke-width: 3; }
+.tm-board.idle .tm-disk { opacity: 0.5; }
 .tm-peglabel { fill: var(--muted); font-size: 12px; font-weight: 800; }
 .tm-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
 .tm-board.done[data-moves='0'] .tm-disk rect { stroke: #fff; }
