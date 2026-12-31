@@ -6,3 +6,7 @@ html body .game .frg-strip .frg-pad.landed { background-position: 50% 0; color: 
 html body .game .frg-strip .frg-pad.bank { background-position: 100% 0; color: #2a1800; text-shadow: 0 1px 0 rgba(255, 240, 208, 0.9); }
 html body .game .frg-strip .frg-pad.chosen { box-shadow: none; filter: drop-shadow(0 0 2px #7fd0c4) drop-shadow(0 0 3px #7fd0c4); }
 html body .game .frg-frog { font-size: 0; background: url('../assets/pieces/frog.webp') center / contain no-repeat; scale: 1.25; transform-origin: 50% 100%; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45)); }
+/* The board is a pond (art lane, 2026-12-31; assets/pieces/pond.webp, tools/assets/frog-pond-water.py): still teal water with ripples, reeds on both
+   banks and lily flowers, darkened at the foot so the bet labels and the note read. The walnut tray stays the border (css/boardtrayskin.css). */
+html body .game .frg-board { background: url('../assets/pieces/pond.webp') center / cover no-repeat #0c3436; border-color: rgba(127, 208, 196, 0.35); }
+html body .game .frg-note { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); }

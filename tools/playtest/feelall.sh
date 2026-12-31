@@ -78,6 +78,7 @@ run spinsound  node tools/playtest/spinsound.cjs
 run stopcount  node tools/playtest/stopcount.cjs
 run hovertick  node tools/playtest/hovertick.cjs
 run onesong    node tools/playtest/one-song-check.cjs
+run arcadesongs node tools/playtest/arcade-songs.cjs
 run sfxlength  node tools/playtest/sfx-length.cjs
 run roulettesfx node tools/playtest/roulette-sfx.cjs
 run stackdrop  node tools/playtest/stackdrop.cjs

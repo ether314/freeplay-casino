@@ -2,6 +2,24 @@
 
 - A Roulette or Roulette Boost spin that returns more than nothing but no more than the total bet (a net loss, or a bet returned in full) plays the quiet click, not the win sound, and its line reads "Returned X of your Y bet", as the Wheel and Keno do. A win above the bet keeps the win sound. Checked by `tools/playtest/roulette-quiet-win.cjs` (a forced draw on both routes, five cases: win, quiet, net loss, push, lose).
 
+## UI lane: Roulette bet dock fits the 341 to 380 px phones at 1x (2026-12-31)
+
+- Roulette and Boost at 341 to 380 px wide and 701 to 820 px tall no longer zoom the game to 85%. The bet dock is two rows of three (TOTAL BET with Undo; Clear, Repeat last and Spin), the wheel is 144 px and the first number row sits above the dock at 1x (341 by 701: row 462 to 510 against a dock top of 515; 380 by 701: 438 to 486 against 529). Phones 390 px wide and wider are unchanged.
+- Checked by `tools/playtest/roulette-phone-fold.cjs`, which now covers the band (341 by 701, 341 by 820, 360 by 780, 375 by 812, 380 by 701, 380 by 820) and fails on any zoom there. Not checked: a real phone.
+
+## Feel lane: noise bursts play to their own length (2026-12-31)
+
+- A noise burst longer than the 1 s noise buffer no longer stops where the buffer ends, at a length that changed on each play. The buffer now loops, so the 1.5 s crowd bed in cheer, the 1.4 s crash cymbal in the songs, and the long risers of the cosmos and suspense songs and of some effects sound to their full length. Each effect still stops at its two-second limit.
+- The spin effect is capped at 1 s, so a longer spin cannot run past the two-second limit. No current caller passes a length.
+- Songs: the crash and risers now ring longer, so each song's level moves a little. `tools/playtest/tracks.cjs --all` passed on every track: the mean levels run 0.219 to 0.297, inside the guard's 0.2 to 0.35.
+- Checked: `tools/playtest/noise-length.cjs` (12 renders of a 1.5 s noise, each still sounding at 1.3 s), `tools/playtest/sfx-length.cjs`, and `tools/playtest/tracks.cjs --all`.
+- Not checked: a real device or a listening test.
+
+## Sound: bright arcade pop on the arcade games, Crash and Plinko (2026-12-31)
+
+- Ten new original synth and chiptune songs, made in code. The 18 free-play arcade games, Crash, Plinko and the Crash and Plinko Boosts each play one; a Boost plays its base game's song, and arcade games next to each other on the shelf play different ones.
+- Checked: `tools/playtest/arcade-songs.cjs` (which route plays what, each song audible, never two at once). Not checked: how they sound on a real speaker or phone.
+
 ## Sound: quiet toasts silence the level-up flourish (2026-12-31)
 
 - With quiet toasts on, a new level plays no level-up flourish either. The level card and its chime were already silent under quiet toasts; the flourish, which plays 2.6 s after the level, was not. Checked by `tools/playtest/levelup-check.cjs` (the quiet case asserts no flourish). Not checked: a real phone.
@@ -21,7 +39,7 @@
 ## UI lane: the numbers boards get a lilac lacquer frame (2026-12-31)
 
 - The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
-- Not checked: a real phone or GPU; on the five rim boards, whose slim tray stands outside the box, the line sits about 7 to 10 px inside the box edge, by arithmetic from the picture (a 1 px board border), not measured in the browser.
+- On the numbers rim boards whose slim tray stands outside the box (Weighing Scale, Zigzag), the lilac line now sits on the box edge, just inside the tray, instead of 7 to 10 px in. Balance Beam is the third: its box clips its pieces, so its line stays where it was. Frog Pond and Rolling Die are not numbers boards, so no frame shows on them. The corner rosettes do not move. By arithmetic from the picture (a 1 px board border), checked by `tools/playtest/numbers-corners.cjs` as the computed inset, not measured against the drawn tray.
 
 ## Art lane: the odds pills are gold-edged prize plaques (2026-12-31)
 
