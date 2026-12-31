@@ -83,7 +83,7 @@ server.listen(0, async () => {
       else fail(`${id}: the picture is not above the title (${JSON.stringify([a.imgRect && a.imgRect.bottom, a.h3Rect && a.h3Rect.top])})`);
       if (a.h3Class && a.h3Class.split(' ').includes('mg-title') && a.gold) ok(`${id}: the title "${a.h3Text}" has the gold finish`);
       else fail(`${id}: the title lacks the gold finish (class "${a.h3Class}", gold ${a.gold})`);
-      if (a.imgDisplay !== 'none') ok(`${id}: the picture shows on a phone in portrait`);
+      if (a.imgDisplay && a.imgDisplay !== 'none') ok(`${id}: the picture shows on a phone in portrait`);
       else fail(`${id}: the picture is hidden on a phone in portrait`);
       if (a.scrollW <= a.clientW) ok(`${id}: no sideways scroll at 390 px`);
       else fail(`${id}: sideways scroll at 390 px (${a.scrollW} > ${a.clientW})`);
