@@ -1,10 +1,11 @@
 // The wheel family's rim and pointer (css/families/wheels.css, js/games/respinwheel.js, tools/assets/family_wheels.py). One family
 // picture per wheel, checked on the real pages under the hosted headers:
-//   - the rim is drawn round Orbit Match and Compass Pick and inside Respin Wheel's SVG, and it covers no symbol or direction button;
+//   - the rim is drawn round Orbit Match and Compass Pick and inside Respin Wheel's SVG, and it covers no symbol, no direction button
+//     and no control beside the stage;
 //   - the pointer is drawn over Ring Echo and Twin Wheels, its tip on the middle line of the wheel; on Ring Echo the tip lies on the
 //     segments (below the rim's band, above the label), and after a spin the paid segment's label is straight under it;
 //   - the drawn fallback under each pointer is wholly hidden by the picture, and shows when the picture does not load; Respin Wheel
-//     falls back to the Money Wheel's rim;
+//     falls back to the Money Wheel's rim, Compass Pick to its drawn gold ring (compared pixel by pixel with the marker hidden);
 //   - the Lucky Wheel keeps its own pointer, and the lobby asks for neither picture.
 // Usage: node tools/playtest/family-wheels-rim-check.cjs      (needs Playwright with Chromium; exit 0 when every check passes)
 const http = require('http');
@@ -64,11 +65,19 @@ function measure(id) {
     const c = mid(box(stage));
     return Math.max(...[...stage.querySelectorAll(pieces)].map((p) => { const r = box(p); const m = mid(r); return Math.hypot(m.x - c.x, m.y - c.y) + r.width / 2; }));
   };
-  if (id === 'orbitmatch' || id === 'compasspick') {
-    const stage = document.querySelector(id === 'orbitmatch' ? '.ob-stage' : '.cp2-compass');
+  if (id.startsWith('orbitmatch') || id === 'compasspick') {
+    const orbit = id !== 'compasspick';
+    const stage = document.querySelector(orbit ? '.ob-stage' : '.cp2-compass');
     const rim = pseudo(stage, '::before');
     const r = box(stage);
-    return { image: rim.image, rimMiddle: rim.left + rim.width / 2 - mid(r).x, inner: 0.875 * rim.width / 2, reach: reach(stage, id === 'orbitmatch' ? '.ob-slot' : '.cp2-dir'), stageRadius: r.width / 2, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    // how deep the round rim lies over each control that is not part of the stage
+    const c = mid(r);
+    const covered = [...document.querySelectorAll('button, a[href], input, select')].filter((el) => !stage.contains(el) && el.getClientRects().length).map((el) => {
+      const b = box(el);
+      const deep = rim.width / 2 - Math.hypot(c.x - Math.max(b.left, Math.min(c.x, b.right)), c.y - Math.max(b.top, Math.min(c.y, b.bottom)));
+      return { name: el.textContent.trim().slice(0, 20), deep };
+    }).filter((v) => v.deep > 0.5);
+    return { covered, image: rim.image, rimMiddle: rim.left + rim.width / 2 - mid(r).x, inner: 0.875 * rim.width / 2, reach: reach(stage, orbit ? '.ob-slot' : '.cp2-dir'), stageRadius: r.width / 2, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
   }
   if (id === 'respinwheel') {
     const rim = document.querySelector('.rsw-svg image.rsw-rim');
@@ -92,8 +101,8 @@ function measure(id) {
   return { image: getComputedStyle(wheels[0]).backgroundImage };
 }
 
-const STAGE = { orbitmatch: '.ob-stage', compasspick: '.cp2-compass', respinwheel: '.rsw-svg.has-art', ringecho: '.rg-pointer', twinwheels: '.twn-wheel', wheel: '.wheel-pointer' };
-const WANT = { orbitmatch: RIM, compasspick: RIM, respinwheel: RIM, ringecho: POINTER, twinwheels: POINTER };
+const STAGE = { orbitmatch: '.ob-stage', orbitmatchboost: '.ob-stage', compasspick: '.cp2-compass', respinwheel: '.rsw-svg.has-art', ringecho: '.rg-pointer', twinwheels: '.twn-wheel', wheel: '.wheel-pointer' };
+const WANT = { orbitmatch: RIM, orbitmatchboost: RIM, compasspick: RIM, respinwheel: RIM, ringecho: POINTER, twinwheels: POINTER };
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
@@ -113,6 +122,20 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector(STAGE[id], { state: 'attached', timeout: 15000 });
     await page.waitForLoadState('networkidle');
   };
+  // The marker's own pixels: two shots taken the same way, over one whole-pixel clip, with the marker shown and then hidden.
+  const drawnShows = async (page, id, marker) => {
+    const [selector, pseudo] = marker.split('::');
+    const host = page.locator(selector).first();
+    await host.scrollIntoViewIfNeeded();
+    const r = await host.boundingBox();
+    const clip = { x: Math.floor(r.x), y: Math.floor(r.y), width: Math.ceil(r.width), height: Math.ceil(r.height) };
+    const shown = await page.screenshot({ clip });
+    const style = await page.addStyleTag({ content: `main.view ${selector}${pseudo ? '::' + pseudo : ''} { visibility: hidden !important; }` });
+    const hidden = await page.screenshot({ clip });
+    await style.evaluate((el) => el.remove());
+    const d = await page.evaluate(differ, [shown.toString('base64'), hidden.toString('base64')]);
+    if (!(d.count > 100)) fail(`${id}: nothing is drawn for the marker when its picture is missing (${d.count} pixels)`);
+  };
   try {
     for (const [width, height] of SIZES) {
       const page = await openPage({ width, height });
@@ -130,10 +153,11 @@ server.listen(0, '127.0.0.1', async () => {
             if (!m.image.includes('/assets/wheel/pointer.webp')) fail(`${id} at ${at}: the Lucky Wheel lost its own pointer`);
             continue;
           }
-          if (id === 'orbitmatch' || id === 'compasspick') {
+          if (id.startsWith('orbitmatch') || id === 'compasspick') {
+            for (const v of m.covered) fail(`${id} at ${at}: the rim covers "${v.name}" by ${v.deep.toFixed(1)}px`);
             if (Math.abs(m.rimMiddle) > 0.6) fail(`${id} at ${at}: the rim is ${m.rimMiddle.toFixed(1)}px off the middle`);
             // the pieces are painted over the rim; Orbit Match's outer symbols may rest on its thin inner lip (at most 5 px)
-            if (m.reach - m.inner > (id === 'orbitmatch' ? 5 : 0.5)) fail(`${id} at ${at}: the pieces reach ${(m.reach - m.inner).toFixed(1)}px onto the rim`);
+            if (m.reach - m.inner > (id === 'compasspick' ? 0.5 : 5)) fail(`${id} at ${at}: the pieces reach ${(m.reach - m.inner).toFixed(1)}px onto the rim`);
             if (m.inner > m.stageRadius + 0.5) fail(`${id} at ${at}: a gap between the stage and the rim`);
             if (m.wide > 0) fail(`${id} at ${at}: the page is ${m.wide}px too wide`);
           }
@@ -189,14 +213,14 @@ server.listen(0, '127.0.0.1', async () => {
       const m = await page.evaluate(measure, id);
       if (!(m.images || [m.image]).every((v) => v.includes('conic-gradient'))) fail(`${id}: no drawn pointer behind the picture`);
     }
-    await open(page, 'ringecho');
-    const el = page.locator('.rg-pointer');
-    const drawn = await el.screenshot();
-    await page.addStyleTag({ content: '.rg-pointer { visibility: hidden !important; }' });
-    const box = await page.evaluate(() => { const r = document.querySelector('.rg-pointer').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
-    if (drawn.equals(await page.screenshot({ clip: box }))) fail('ringecho: nothing is drawn for the pointer when its picture is missing');
+    for (const [id, marker] of [['ringecho', '.rg-pointer'], ['twinwheels', '.twn-wheel::after']]) {
+      await open(page, id);
+      await drawnShows(page, id, marker);
+    }
     await page.close();
     page = await openPage({ width: 390, height: 844 }, RIM);
+    await open(page, 'compasspick');
+    await drawnShows(page, 'compasspick', '.cp2-compass::before');
     await open(page, 'respinwheel');
     await page.waitForFunction(() => document.querySelector('.rsw-rim').getAttribute('href') === 'assets/wheel/rim.webp', null, { timeout: 5000 }).catch(() => fail('respinwheel: no fallback rim when the family rim is missing'));
     await page.close();
