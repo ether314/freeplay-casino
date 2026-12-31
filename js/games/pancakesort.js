@@ -185,7 +185,6 @@ export function mountPancakes(root, ctx, { pays: calmPays, wild: wildPays, title
 
   const hintText = () => `Six pancakes sorted by flipping the top of the stack. ${risk === 'wild' ? 'Wild: 3 or 4 flips pay nothing, 7 flips pay ' + fmtX(tables()[7]) + '.' : 'Calm: already sorted pays ' + fmtX(tables()[0]) + ', 7 flips ' + fmtX(tables()[7]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
-  draw([]);
   paint();
   // before the first deal: a sample stack of six pancakes, dimmed and not dealt
   draw([4, 1, 6, 2, 5, 3]);

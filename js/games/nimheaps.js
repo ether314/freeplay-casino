@@ -189,7 +189,6 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
 
   const hintText = () => `Three heaps of Nim; the game plays the smallest winning move. ${risk === 'wild' ? 'Wild: a lost position or a move of 1 to 3 sticks pays nothing, 7 sticks pays ' + fmtX(tables()[7]) + '.' : 'Calm: a lost position pays ' + fmtX(tables()[0]) + ', a move of 7 sticks ' + fmtX(tables()[7]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
-  draw([0, 0, 0]);
   paint();
   // before the first deal: three sample heaps, dimmed (not drawn yet)
   draw([3, 5, 2]);
