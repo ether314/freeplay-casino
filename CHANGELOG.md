@@ -1,3 +1,7 @@
+## Sound: a Roulette return no more than the bet is quiet (2026-12-31)
+
+- A Roulette or Roulette Boost spin that returns more than nothing but no more than the total bet (a net loss, or a bet returned in full) plays the quiet click, not the win sound, and its line reads "Returned X of your Y bet", as the Wheel and Keno do. A win above the bet keeps the win sound. Checked by `tools/playtest/roulette-quiet-win.cjs` (a forced draw on both routes, five cases: win, quiet, net loss, push, lose).
+
 ## UI lane: Roulette bet dock fits the 341 to 380 px phones at 1x (2026-12-31)
 
 - Roulette and Boost at 341 to 380 px wide and 701 to 820 px tall no longer zoom the game to 85%. The bet dock is two rows of three (TOTAL BET with Undo; Clear, Repeat last and Spin), the wheel is 144 px and the first number row sits above the dock at 1x (341 by 701: row 462 to 510 against a dock top of 515; 380 by 701: 438 to 486 against 529). Phones 390 px wide and wider are unchanged.
