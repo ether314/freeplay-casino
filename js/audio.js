@@ -801,7 +801,7 @@ const TRACKS = {
     },
   },
 
-  // a graceful table tune for Dragon Tiger, Fan Tan and their Boosts (Baccarat plays js/songs/orchestra.js's piece): E major, 90 bpm, a soft piano and a vibes lead
+  // a graceful table tune for Dragon Tiger and its Boost (Baccarat plays js/songs/orchestra.js's piece): E major, 90 bpm, a soft piano and a vibes lead
   banker: {
     title: 'Banker Waltz',
     bpm: 90,
