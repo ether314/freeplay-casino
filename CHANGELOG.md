@@ -1,3 +1,8 @@
+## UI lane: Roulette wheel and first number row clear the bet dock on tall phones (2026-12-31)
+
+- On phones 420 px wide and under that are 701 to 900 px tall, the Roulette wheel is 200 px (Roulette Boost was already 200 px), so at 390 by 844 the whole first number row sits above the sticky bet dock: the row is 588 to 636 against a dock top of 638, and it was under the dock at 746 before this change (UI-L530-1, `css/app.css`). `tools/playtest/roulette-phone-fold.cjs` enforces that row at 390 by 844 and fails when any part of it reaches the dock. The same rule applies to 340-px-wide phones in that band, and other phones in the band (375 by 812, for example) are not measured. Phones 601 to 700 px tall are unchanged.
+- Not fixed yet: at 360 by 780 the dock is 260 px tall and still covers the whole first number row (593 to 641 against a dock top of 520). Tracked as a new item.
+
 ## Games lane: roll and flip games play one effect per roll, not a tick (2026-12-31)
 
 - Roll and Flip, Repeat Roll, Six Again, Sum to Ten and Two From the Bag play the dice-cup sound once for each throw (each die in Repeat Roll, Six Again and Sum to Ten, the draw in Two From the Bag), instead of a tick on each step of the count. Let It Ride drops the tick before each card reveal and keeps its flip. The dice-cup sound is silent under reduced motion and Turbo, as the single-die Dice game is (`tools/playtest/game-event-sounds.cjs`); the flips still play as before. `tools/check-roll-flip-tick.baseline.json` is now empty.
