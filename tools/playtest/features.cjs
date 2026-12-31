@@ -403,7 +403,7 @@ const scenarios = {
     t.check('unplayed game says Not played', bests.some((r) => /Gem Pairs.*Not played/.test(r)));
     const rows = () => page.locator('.pg-history tbody tr td:nth-child(2)').allTextContents();
     t.check('history shows all three moves', (await rows()).length === 3);
-    for (const [label, want] of [['Wins', 'Won'], ['Bets', 'Bet'], ['Daily tokens', 'Daily tokens']]) {
+    for (const [label, want] of [['Wins', 'Won'], ['Bets', 'Bet'], ['Tokens added', 'Tokens added']]) {
       await page.locator('.pg-filter', { hasText: label }).click();
       await page.waitForTimeout(100);
       const got = (await rows()).map((x) => x.trim());
@@ -474,6 +474,25 @@ const scenarios = {
     t.check('today: 1500 wagered, nothing won, net -1500', today && cents(today[1]) === 1500 && cents(today[2]) === 0 && cents(today[3]) === -1500, JSON.stringify(today));
     t.check('yesterday: 500 wagered, 990 won, net +490, 500 added', yesterday && cents(yesterday[1]) === 500 && cents(yesterday[2]) === 990 && cents(yesterday[3]) === 490 && cents(yesterday[4]) === 500, JSON.stringify(yesterday));
     t.check('newest day first', rows[0] && rows[0][0] !== rows[1][0]);
+  },
+
+  async daypartial(t) {
+    // A full ledger: 230 moves, 30 of them dropped by the 200-move cap, spread over about six days ending now. The oldest
+    // day that is still kept is missing its earlier moves, so its row says so and a note sits under the table.
+    const now = Date.now();
+    const full = Array.from({ length: 230 }, (_, i) => ({ t: now - (230 - i) * 40 * 60000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 10000 }));
+    let page = await t.page({ seed: { history: full } });
+    await open(page, t.base, '#/progress');
+    let labels = await page.locator('.pg-days tbody tr td:first-child').allTextContents();
+    t.check('full ledger: the oldest kept day is marked partial', labels.length > 1 && /\(partial\)/.test(labels[labels.length - 1]) && labels.slice(0, -1).every((l) => !/\(partial\)/.test(l)), JSON.stringify(labels));
+    t.check('full ledger: a note says the oldest day is partly kept', /only the last 200 moves/.test((await page.locator('.pg-days-partial').textContent().catch(() => '')) || ''));
+    // A short ledger drops nothing, so no day is marked.
+    const short = Array.from({ length: 60 }, (_, i) => ({ t: now - (60 - i) * 40 * 60000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 10000 }));
+    page = await t.page({ seed: { history: short } });
+    await open(page, t.base, '#/progress');
+    labels = await page.locator('.pg-days tbody tr td:first-child').allTextContents();
+    t.check('short ledger: no day is marked partial', labels.length > 0 && labels.every((l) => !/\(partial\)/.test(l)), JSON.stringify(labels));
+    t.check('short ledger: no partial note', (await page.locator('.pg-days-partial').count()) === 0);
   },
 
   async storehardening(t) {
