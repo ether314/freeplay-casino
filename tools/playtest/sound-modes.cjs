@@ -6,6 +6,7 @@
 // It plays real rounds through the store (placeBet, payout, finishRound) and reads the loop the engine plays:
 //   - WORLDS: each of the nine small slots starts its own world's loop, boosts included; the twenty new loops are well formed (eight bars of sixteen
 //     steps, notes in range, a chord for each bar).
+//   - A mode plays one of its three songs: the loop named below or one of its two orchestra pieces.
 //   - STREAKS: five losses change nothing, the sixth plays "Late Night" (lowkey); one win ends it; three wins in a row play "On Fire" (hotstreak) and a
 //     loss ends it.
 //   - STAKES: a stake of 25 plays "High Stakes" (highroller) and a small stake ends it.
@@ -39,6 +40,13 @@ const WORLDS = [
 const PUZZLES = ['tangle', 'tangleboost', 'waterjugs', 'slidepuzzle', 'mirrormaze', 'hailstone', 'packrip', 'rollingdieboost', 'zigzag', 'oddone'];
 const PUZZLE_TITLES = ['Thinking Cap', 'Clockwork', 'Quiet Tiles', 'Brain Gym'];
 const MODES = { jackpot: 'Jackpot Parade', bigwin: 'Big Win Party', hotstreak: 'On Fire', lowkey: 'Late Night', highroller: 'High Stakes', suspense: 'The Wire', bonusrush: 'Free Spins Frenzy' };
+// each mode also has two orchestra pieces (js/songs/orchestra.js): an entry plays any one of the three (mode-songs.cjs checks the choice)
+const SONGS = {
+  jackpot: ['Golden Fanfare', 'Coronation Gold'], bigwin: ['Champagne March', 'Bravo Encore'], hotstreak: ['Galloping Strings', 'Cavalry Charge'],
+  lowkey: ['Quiet Nocturne', 'Lantern Serenade'], highroller: ['Midnight Wager', 'Nerves of Brass'], suspense: ['Held Breath', 'The Last Card'],
+  bonusrush: ['Carnival Galop', 'Confetti Scherzo'],
+};
+const plays = (mode, track) => track === MODES[mode] || SONGS[mode].includes(track);
 
 let prevTangle = null;
 server.listen(0, '127.0.0.1', async () => {
@@ -154,25 +162,25 @@ server.listen(0, '127.0.0.1', async () => {
     for (let i = 0; i < 5; i++) n = await round(100, 0);
     if (n.mode) fail(`after five losses the mode is ${n.mode}`);
     n = await round(100, 0);
-    if (n.mode !== 'lowkey' || n.track !== MODES.lowkey) fail(`six losses: mode ${n.mode}, track ${n.track}`);
+    if (n.mode !== 'lowkey' || !plays('lowkey', n.track)) fail(`six losses: mode ${n.mode}, track ${n.track}`);
     n = await round(100, 200);
     if (n.mode) fail(`a win after the losses leaves mode ${n.mode}`);
     n = await round(100, 200);
     if (n.mode) fail(`two wins play mode ${n.mode}`);
     n = await round(100, 200);
-    if (n.mode !== 'hotstreak' || n.track !== MODES.hotstreak) fail(`three wins: mode ${n.mode}, track ${n.track}`);
+    if (n.mode !== 'hotstreak' || !plays('hotstreak', n.track)) fail(`three wins: mode ${n.mode}, track ${n.track}`);
     n = await round(100, 0);
     if (n.mode) fail(`a loss after the streak leaves mode ${n.mode}`);
     ok('streaks: six losses, three wins and what ends them');
     n = await round(3000, 0);
-    if (n.mode !== 'highroller' || n.track !== MODES.highroller) fail(`a stake of 30: mode ${n.mode}, track ${n.track}`);
+    if (n.mode !== 'highroller' || !plays('highroller', n.track)) fail(`a stake of 30: mode ${n.mode}, track ${n.track}`);
     n = await round(100, 0);
     if (n.mode) fail(`a small stake after high stakes leaves mode ${n.mode}`);
     ok('stakes: a large stake plays High Stakes until a small one');
 
     // ---- wins ----
     n = await round(100, 1000);
-    if (n.mode !== 'bigwin' || n.track !== MODES.bigwin) fail(`ten times: mode ${n.mode}, track ${n.track}`);
+    if (n.mode !== 'bigwin' || !plays('bigwin', n.track)) fail(`ten times: mode ${n.mode}, track ${n.track}`);
     await page.waitForTimeout(9400);
     n = await now();
     if (n.mode) fail(`nine seconds after a big win the mode is still ${n.mode}`);
@@ -189,7 +197,7 @@ server.listen(0, '127.0.0.1', async () => {
     n = await round(100, 10000);
     await page.waitForTimeout(1500);
     const log100 = await page.evaluate(() => window.__sfxLog.map((e) => `${e.name}`));
-    if (n.mode !== 'jackpot' || n.track !== MODES.jackpot) fail(`a hundred times: mode ${n.mode}, track ${n.track}`);
+    if (n.mode !== 'jackpot' || !plays('jackpot', n.track)) fail(`a hundred times: mode ${n.mode}, track ${n.track}`);
     if (!log100.includes('jackpot')) fail(`a hundred times: no jackpot stinger (${log100.join(',')})`);
     ok('wins: big win, mega win and jackpot play their loop and stinger, and the big win ends');
 
@@ -198,12 +206,12 @@ server.listen(0, '127.0.0.1', async () => {
     await page.evaluate(async () => { const A = await import('/js/audio.js'); A.sfx('bonus'); });
     await page.waitForTimeout(300);
     n = await now();
-    if (n.mode !== 'bonusrush' || n.track !== MODES.bonusrush) fail(`the bonus sound: mode ${n.mode}, track ${n.track}`);
+    if (n.mode !== 'bonusrush' || !plays('bonusrush', n.track)) fail(`the bonus sound: mode ${n.mode}, track ${n.track}`);
     await go('craps');
     await page.evaluate(async () => { const A = await import('/js/audio.js'); A.sfx('tension', 3000); });
     await page.waitForTimeout(300);
     n = await now();
-    if (n.mode !== 'suspense' || n.track !== MODES.suspense) fail(`the tension sound: mode ${n.mode}, track ${n.track}`);
+    if (n.mode !== 'suspense' || !plays('suspense', n.track)) fail(`the tension sound: mode ${n.mode}, track ${n.track}`);
     ok('sounds asked for: bonus and tension change the loop');
 
     // ---- screens ----
@@ -225,7 +233,7 @@ server.listen(0, '127.0.0.1', async () => {
       await go(route, 900);
       n = await round(100, 10000);
       if (n.mode !== 'jackpot') fail(`${route}: a 100x win gave mode ${n.mode}, expected jackpot`);
-      if (n.track !== 'Jackpot Parade') fail(`${route}: a 100x win plays "${n.track}", expected Jackpot Parade`);
+      if (!plays('jackpot', n.track)) fail(`${route}: a 100x win plays "${n.track}", expected a jackpot song`);
     }
     ok('screens: a new screen ends a mode, Gumdrop Falls and Vault Rush are left alone, the Gem Rush machines and Girls get the modes');
 

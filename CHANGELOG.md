@@ -3,6 +3,21 @@
 - Ten new original synth and chiptune songs, made in code. The 18 free-play arcade games, Crash, Plinko and the Crash and Plinko Boosts each play one; a Boost plays its base game's song, and arcade games next to each other on the shelf play different ones.
 - Checked: `tools/playtest/arcade-songs.cjs` (which route plays what, each song audible, never two at once). Not checked: how they sound on a real speaker or phone.
 
+## Feel lane: a Plinko win moment is judged by its own ball (2026-12-31)
+
+- With several Plinko balls in the air, each landing now gets its own win moment: the family tier, the big-win banner and the five-times coin cue use that ball's stake and return, not the session's totals (which held the stakes still falling). A ball at five times its stake gets the coin cue even while another ball is in the air.
+- Checked by `tools/playtest/plinko-multiball.cjs` (three balls, the second lands at five times its stake while the third falls). Not checked: a real screen, sound on a device.
+
+## UI lane: the numbers boards get a lilac lacquer frame (2026-12-31)
+
+- The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
+- Not checked: a real phone or GPU; on the five rim boards, whose slim tray stands outside the box, the line sits about 7 to 10 px inside the box edge, by arithmetic from the picture (a 1 px board border), not measured in the browser.
+
+## Art lane: the odds pills are gold-edged prize plaques (2026-12-31)
+
+- The odds pills under the card, dice and reel stages (the .ck-pays rows) now wear an ivory face with a brass edge on the light page, in the same family as the paytable's prize card. Sizes, spacing and the grid rules are unchanged, and a table's dark art keeps its own look. Checked: node tools/playtest/pay-pills.cjs at 320, 390 and 1280 px on seven routes (#/fivecard, #/reddog, #/triple, #/samecolor, #/chuckaluck, #/diceduel and #/tworeel): sheet linked, brass-edged face, ink at WCAG AA on the ivory face, no pill clipped. The other .ck-pays rows are styled the same way but not checked.
+- Not checked: a real phone or GPU, and Safari.
+
 ## Sound: one song and one effect at a time (2026-12-31)
 
 - Only one song ever plays, in one tab and across tabs, and the lounge tune that played under every screen is now a song of its own.

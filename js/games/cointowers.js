@@ -37,7 +37,7 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
   const cols = Array.from({ length: PILES }, (_, i) => h('div', { class: 'cot-col', 'data-i': String(i), 'aria-hidden': 'true' }));
   const trail = h('div', { class: 'cot-trail', 'aria-hidden': 'true', text: 'Towers: –' });
   const counter = h('div', { class: 'cot-count', 'aria-hidden': 'true', text: 'Rounds: –' });
-  const board = h('div', { class: 'cot-board', role: 'img', 'aria-label': 'Six empty piles' }, h('div', { class: 'cot-cols' }, cols), trail, counter);
+  const board = h('div', { class: 'cot-board', role: 'img', 'aria-label': 'Six piles, not dropped yet' }, h('div', { class: 'cot-cols' }, cols), trail, counter);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then drop six coins. The rounds it takes to reach 3-2-1 pay.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
@@ -91,7 +91,8 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dropping coins…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
+    board.setAttribute('aria-label', 'Dropping six coins');
     ['drop', 'rounds', 'trace'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Rounds: –';
     trail.textContent = 'Towers: –';
@@ -171,7 +172,9 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
 
   const hintText = () => `Six coins dropped on six piles, then Bulgarian solitaire to 3-2-1; the number of rounds pays. ${risk === 'wild' ? 'Wild: 6 rounds pays nothing, 3-2-1 after 4 rounds pays ' + fmtX(tables()[4]) + '.' : 'Calm: 6 rounds pays ' + fmtX(tables()[6]) + ', 4 rounds pays ' + fmtX(tables()[4]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
-  draw([]);
+  // before the first play: one sample coin on each of the six piles, dimmed (idle) and labelled not dropped yet; the deal's draw replaces them
+  draw([1, 1, 1, 1, 1, 1]);
+  board.classList.add('idle');
   paint();
   root.append(
     h('section', { class: 'game cointowers' },
