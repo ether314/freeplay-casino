@@ -115,10 +115,13 @@
 }
 .mg-overlay h3 {
   margin: 0;
-  font-family: var(--display);
   font-size: 1.6rem;
   color: #ffe28a;
-  filter: drop-shadow(0 2px 0 rgba(20, 8, 40, 0.6)); /* the gold finish keeps its edge on the dark card */
+}
+/* a covered game's title (class mg-title, set by frame.js only for the games with a cover): the display face, and the edge that keeps the gold on the dark card */
+.mg-overlay h3.mg-title {
+  font-family: var(--display);
+  filter: drop-shadow(0 2px 0 rgba(20, 8, 40, 0.6));
 }
 /* the gold finish: the title is painted with the theme's gold token; a browser without background-clip keeps the plain gold colour */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -140,8 +143,9 @@
   border: 2px solid #d9b25a;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
-/* a phone held sideways has no room for a picture above the words: the title and the buttons come first */
-@media (orientation: landscape) and (max-height: 430px) {
+/* a phone held sideways, or a short portrait stage (a phone with its browser bars, 320 by 568), has no room for a picture above the
+   words without pushing Start below the fold: the title and the buttons come first */
+@media (orientation: landscape) and (max-height: 430px), (orientation: portrait) and (max-height: 700px) {
   .mg .mg-overlay .mg-cover { display: none; }
 }
 .mg-overlay p {

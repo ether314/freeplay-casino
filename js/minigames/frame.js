@@ -305,7 +305,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.replaceChildren(
       // the game's own rendered cover above its title (decorative: the heading names the game)
       ...(COVERED.has(id) ? [h('img', { class: 'mg-cover', src: `assets/tables/cover-${id}.webp`, alt: '', width: '510', height: '312', decoding: 'async' })] : []),
-      h('h3', { class: 'mg-title', text: heading }),
+      h('h3', { class: COVERED.has(id) ? 'mg-title' : null, text: heading }), // null: a game without a cover keeps its old title
       h('p', { text }),
       ...(beat ? [h('p', { class: 'mg-beat small', text: beat })] : []),
       ...(extra ? [extra] : []), // a game's own picture of the round, under its words
