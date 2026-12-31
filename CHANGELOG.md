@@ -1,3 +1,8 @@
+## Art lane: the walnut-and-brass tray on Domino Chain and Gap Fill (2026-12-31)
+
+- Domino Chain's row and Gap Fill's line now sit in the same walnut-and-brass tray as the other puzzle boards, instead of a flat black panel. Padding and border widths are unchanged, so nothing moves. Checked: the boardtray measurements (`tools/playtest/boardtray.cjs`, `tools/check-boardtray.mjs`), and a smoke run on both routes.
+- Not checked: a real screen or GPU, and Safari.
+
 ## Games lane: a break closes the nine free-play arcade games (2026-12-31)
 
 - Bingo, Coin Pusher, Gem Breaker, Gem Stack, Gem Swap, Lucky Numbers, Marble Race, Pachinko and Penalty Shootout now show the break dialog at a play press instead of playing, and Bingo's auto caller stops at its next tick. A round already moving (a launched ball, a running race or draw) finishes. An empty purse does not stop them (`ONLY=breakarcade node tools/playtest/features.cjs`).
