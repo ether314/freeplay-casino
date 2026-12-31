@@ -102,11 +102,12 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     for (let i = 0; i < 4; i++) {
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
-          sfx('tick');
           await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }

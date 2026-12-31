@@ -1,6 +1,6 @@
 // Runs the games lane's checks in one go and reports each result. Usage:
 //   node tools/check-lane.mjs            all checks, including the simulator check (about five minutes)
-//   node tools/check-lane.mjs --quick    the static checks only (blurbs, sound names, free-play balance, music tracks, lobby ids, deal sleeps after leave)
+//   node tools/check-lane.mjs --quick    the static checks only (blurbs, sound names, free-play balance, music tracks, lobby ids, deal sleeps after leave, roll and flip ticks)
 //   node tools/check-lane.mjs --browser  the headless browser checks too (needs Playwright with Chromium; several minutes)
 //   node tools/check-lane.mjs --browser --only=Triple   only the checks whose label contains the text (a run that fits a tool call)
 // Exits 1 when any check fails.
@@ -19,6 +19,8 @@ const checks = [
   ['every lobby id is listed once', 'check-unique.mjs'],
   ['a deal stops its sleeps when the player leaves', 'check-deal-leave.mjs'],
   ['the deal-leave check catches planted games', 'check-deal-leave-selftest.mjs'],
+  ['a roll or flip plays its own effect, not a tick per step', 'check-roll-flip-tick.mjs'],
+  ['the roll-flip tick check catches planted games', 'check-roll-flip-tick-selftest.mjs'],
 ];
 if (!quick) checks.push(['every README figure matches its simulator', 'simulate-all.mjs']);
 const playtest = (file) => join('playtest', file);

@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { resultGlow, chipBurst } from '../fx.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
+import { familyPicture } from '../families.js';
 
 const W = 360;
 const H = 540;
@@ -55,6 +56,15 @@ function rrect(g, x, y, w, hh, r) {
   g.closePath();
 }
 
+// the arcade family's token set in the middle of the block on its route, at the block's height so the slab keeps its size; elsewhere, and until
+// the token has loaded, the block is the game's own picture alone
+function drawFamilyToken(g) {
+  const token = familyPicture('token');
+  if (!token) return;
+  g.shadowColor = 'transparent';
+  g.drawImage(token, -BLOCK_H / 2, -BLOCK_H / 2, BLOCK_H, BLOCK_H);
+}
+
 function drawBlock(g, x, y, angle, c, alpha = 1) {
   g.save();
   g.globalAlpha = alpha;
@@ -65,6 +75,7 @@ function drawBlock(g, x, y, angle, c, alpha = 1) {
   g.shadowOffsetY = 5;
   if (SLABS.complete && SLABS.naturalWidth) {
     g.drawImage(SLABS, 0, COLORS.indexOf(c) * 90, 408, 90, -BLOCK_W / 2, -BLOCK_H / 2, BLOCK_W, BLOCK_H);
+    drawFamilyToken(g);
     g.restore();
     return;
   }
@@ -86,6 +97,7 @@ function drawBlock(g, x, y, angle, c, alpha = 1) {
   g.lineTo(BLOCK_W / 2 - 34, BLOCK_H / 2 - 3);
   g.closePath();
   g.fill();
+  drawFamilyToken(g);
   g.restore();
 }
 

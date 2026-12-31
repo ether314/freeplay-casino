@@ -1,14 +1,35 @@
 /* The card family's own dressing (art lane, 2026-12-24; the family registry is js/families.js and its colours css/families.css).
-   Pictures: tools/assets/family_cards.py, shipped as assets/families/cards/{back,suits}.webp. Every rule is scoped to
-   main.view[data-family='cards'], so the other families and the lobby keep what they had. The card back, a gold trim on the flat felt and a
-   win sheen change; no size, padding or margin moves, and no game's own picture is replaced. The win sheen is the only motion, and reduced
-   motion switches it off. */
+   Pictures: tools/assets/family_cards.py, shipped as assets/families/cards/{felt,back,chip,suits}.webp. Every rule is scoped to
+   main.view[data-family='cards'], so the other families and the lobby keep what they had. The flat felt's cloth, a chip on the wide
+   screens, the card back, a gold trim and a win sheen change; no size, padding or margin moves. The win sheen is the only motion, and
+   reduced motion switches it off. The cloth is the one named exception to "a family never replaces a game's art" (decision 2026-12-25,
+   recorded in css/families.css; the check is tools/playtest/families-check.cjs, OWN_CLOTH). */
 
-/* The trim: a gold hairline just inside the flat felt's rail. A box-shadow, so no game's picture is replaced (families-check.cjs keeps every
-   game's own art). The trim is added to the felt's own shadow list (css/feltskin.css, `html body .felt:not(.is3d)`, which outranks app.css's
-   `.felt` shadow), so the depth shadow and the inset vignette stay; this rule has higher specificity, so it must repeat them. The table cloth
-   itself stays the game's: a family cloth over a flat felt would replace that art, which the family rules
-   forbid, so it waits for a decision on those rules. The 3D Blackjack table is a picture and keeps its own. */
+/* The table: a flat felt (.felt:not(.is3d): baccarat, blackjack's flat felt, dragon tiger, hi-lo, three card poker) lies on the family's quilt.
+   Only the card routes' flat felt takes it, and only this picture replaces the felt's art. The felt's ::before and ::after slots are not used,
+   so the labels and the shoe keep them. The dark green stays about the same, so the cream text keeps its contrast (tools/ui/audit.cjs contrast).
+   It sits above feltskin's rules by specificity. The 3D Blackjack table is a picture and keeps its own. */
+html body [data-family='cards'] .felt:not(.is3d) {
+  background-color: var(--fam-bg);
+  background-image: radial-gradient(ellipse at 50% 34%, rgb(255 240 200 / 0.07), rgb(0 0 0 / 0.34) 92%), url('../../assets/families/cards/felt.webp');
+  background-size: auto, 192px 192px;
+  background-repeat: no-repeat, repeat;
+  background-blend-mode: normal;
+}
+
+/* A chip in the bottom corner of a wide table (from 600 px, so a phone's cards never meet it). Paint only: it takes no room and catches no taps. */
+@media (min-width: 600px) {
+  html body [data-family='cards'] .felt:not(.is3d) {
+    background-image: radial-gradient(ellipse at 50% 34%, rgb(255 240 200 / 0.07), rgb(0 0 0 / 0.34) 92%), url('../../assets/families/cards/chip.webp'), url('../../assets/families/cards/felt.webp');
+    background-size: auto, 40px 40px, 192px 192px;
+    background-position: 50% 50%, right 12px bottom 10px, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
+  }
+}
+
+/* The trim: a gold hairline just inside the flat felt's rail. A box-shadow, so it replaces no picture. The trim is added to the felt's own shadow
+   list (css/feltskin.css, `html body .felt:not(.is3d)`, which outranks app.css's `.felt` shadow), so the depth shadow and the inset vignette
+   stay; this rule has higher specificity, so it must repeat them. */
 html body [data-family='cards'] .felt:not(.is3d) {
   box-shadow:
     inset 0 0 0 2px rgb(var(--fam-rgb) / 0.22),

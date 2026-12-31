@@ -39,8 +39,8 @@ if (sheet !== null) {
     const head = fs.readFileSync(file).subarray(0, 12).toString('latin1');
     if (!(head.startsWith('RIFF') && head.slice(8) === 'WEBP')) fail(`${u} is not WebP`);
   }
-  if (urls.filter((u) => u.includes('/families/wheels/')).length === 2) ok('the backdrop and burst are named and exist as WebP');
-  else fail('the sheet must name the two wheel-family pictures');
+  if (urls.filter((u) => u.includes('/families/wheels/')).length === 3) ok('the backdrop, stand and burst are named and exist as WebP');
+  else fail('the sheet must name the three wheel-family pictures');
 
   // 3. every selector is scoped to the wheels family
   const selectors = [...css.matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim()).filter(Boolean);
@@ -54,14 +54,14 @@ if (sheet !== null) {
   else ok('no animation, transition or size change in the sheet');
 }
 
-// 5. the generator names its two outputs
+// 5. the generator names its three outputs
 const gen = 'tools/assets/family_wheels.py';
 if (!fs.existsSync(path.join(ROOT, gen))) fail(`${gen} is missing`);
 else {
   const g = read(gen);
-  const names = ['backdrop', 'burst'].filter((n) => g.includes(`'${n}'`) || g.includes(`"${n}"`));
-  if (names.length === 2 && g.includes('assets/families/wheels')) ok('the generator writes the two pictures to assets/families/wheels');
-  else fail('the generator does not write both pictures');
+  const names = ['backdrop', 'stand', 'burst'].filter((n) => g.includes(`'${n}'`) || g.includes(`"${n}"`));
+  if (names.length === 3 && g.includes('assets/families/wheels')) ok('the generator writes the three pictures to assets/families/wheels');
+  else fail('the generator does not write all three pictures');
 }
 
 if (failed) { console.error(`${failed} check(s) failed`); process.exit(1); }
