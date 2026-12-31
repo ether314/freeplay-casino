@@ -5,6 +5,7 @@ import { h, isModalOpen, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
+import { familyPicture } from '../families.js';
 
 const W = 360;
 const H = 540;
@@ -310,10 +311,14 @@ export function mount(root) {
     g.save();
     g.shadowColor = 'rgba(255, 226, 138, 0.9)';
     g.shadowBlur = 14;
-    g.fillStyle = '#fffbe0';
-    g.beginPath();
-    g.arc(ball.position.x, ball.position.y, BALL_R, 0, Math.PI * 2);
-    g.fill();
+    const token = familyPicture('token'); // the arcade family's token on its route, the glowing disc elsewhere
+    if (token) g.drawImage(token, ball.position.x - BALL_R, ball.position.y - BALL_R, BALL_R * 2, BALL_R * 2);
+    else {
+      g.fillStyle = '#fffbe0';
+      g.beginPath();
+      g.arc(ball.position.x, ball.position.y, BALL_R, 0, Math.PI * 2);
+      g.fill();
+    }
     g.restore();
 
     // a guide line before launch

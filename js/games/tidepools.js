@@ -141,7 +141,7 @@ export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const pay = tables()[bandIdx];
     const line = water === 0 ? 'A dry row' : `${water} unit${water === 1 ? '' : 's'} of water`;
     if (ret < stake) {
-      sfx(ret === 0 ? 'lose' : 'click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = ret === 0 ? `${line}. Pays nothing.` : `${line}. Pays ${fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

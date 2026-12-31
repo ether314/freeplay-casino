@@ -1,6 +1,6 @@
 // Pick a Color: choose red or black, then draw two cards from a fresh deck. Both cards your color pays 2.92:1; anything else loses.
 // Return 96.08%, exact over both colors and every pair of cards (tools/simulate-pickcolor.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountPickColor(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let chosen = -1; // color index 0 black, 1 red; -1 = none yet
   const offSpace = onSpace(() => deal());
 
@@ -109,7 +110,7 @@ export function mountPickColor(root, ctx, { pay, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < 2; i++) {
-      if (!reducedMotion()) await sleep(DRAW_MS / 2);
+      if (!reducedMotion()) await sleepHere(DRAW_MS / 2, () => !dead);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
     }
@@ -151,6 +152,7 @@ export function mountPickColor(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

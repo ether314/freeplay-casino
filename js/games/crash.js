@@ -4,7 +4,7 @@
 // 96% / x for every x of 1.00× or more. Cashing out at x therefore returns 96% of the stake on average, whatever
 // target you pick. A crash point under 1.00× (about 4% of rounds) is a bust.
 // The climb is just the display: the outcome is fixed the moment the round starts, and it is never affected by timing.
-import { h, s, fmt, toast, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, fmtSigned, toast, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -206,8 +206,14 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     multEl.removeAttribute('aria-busy'); // UI-V8-1
     if (paid > 0) store.payout(paid);
     store.finishRound({ auto: why === 'auto' });
-    resultGlow(root, paid, stake);
     record(crash);
+    if (!alive) {
+      // Left mid-round (unmount cashes out with 'leave'): the payout and the round stand, but the next screen gets no sound,
+      // glow, coin shower or banner, only one toast with the amount.
+      if (cashMult) toast(`Cashed out at ${fmtX(cashMult)} as you left: ${fmtSigned(paid - stake)}.`);
+      return;
+    }
+    resultGlow(root, paid, stake);
 
     if (cashMult) {
       multEl.classList.add('won');
@@ -233,7 +239,6 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
       profitEl.textContent = '−' + fmt(stake);
     }
     paintButtons();
-    if (!alive) return;
     setBet(Math.min(bet, Math.floor(store.getState().balance / 100) * 100));
     // A reality check held during the climb opens now. It hands the focus back to where it was, so that is Bet, not the hidden Cash out.
     if (store.realityDue() && (document.activeElement === cashBtn || document.activeElement === document.body)) startBtn.focus({ preventScroll: true });

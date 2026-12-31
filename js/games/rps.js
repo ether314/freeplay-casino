@@ -1,6 +1,6 @@
 // Rock, Paper, Scissors against the house: you pick a hand, the house picks one at random. A win pays 0.88 to 1 on your
 // stake, a tie returns the stake, a loss loses it. Return 96.00%, exact over the nine pairs of hands (tools/simulate-rps.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -28,6 +28,7 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let mine = -1; // -1 = no hand chosen yet
   const offSpace = onSpace(() => play());
 
@@ -98,7 +99,7 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
         theirsEl.textContent = SYMBOLS[shaken];
         theirsEl.dataset.hand = shaken;
         sfx('tick');
-        await sleep(SHAKE_MS / 6);
+        await sleepHere(SHAKE_MS / 6, () => !dead);
       }
     }
     theirsEl.textContent = SYMBOLS[theirs];
@@ -143,6 +144,7 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

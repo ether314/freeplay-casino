@@ -1,6 +1,6 @@
 // Mixed Coins: two coins are flipped. One heads and one tails pays 0.92:1; matching faces lose. Return 96%, exact over all four
 // outcomes (tools/simulate-mixedcoins.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -28,6 +28,7 @@ export function mountMixedCoins(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => flip());
 
   const coinEls = [0, 1].map(() => h('div', { class: 'coin3d', style: 'width:96px;height:96px' }, h('div', { class: 'coin-face front', style: 'font-size:40px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:40px', text: 'T' })));
@@ -77,7 +78,7 @@ export function mountMixedCoins(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(FLIP_MS);
+    if (!reducedMotion()) await sleepHere(FLIP_MS, () => !dead);
     owed.pay();
     const label = results.map((r) => (r ? 'H' : 'T')).join(' ');
     if (!won) {
@@ -114,6 +115,7 @@ export function mountMixedCoins(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

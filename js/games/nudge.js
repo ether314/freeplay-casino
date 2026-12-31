@@ -2,7 +2,7 @@
 // reel's stop is nudged onto it and pays three of a kind; a pair of sevens or bells pays a small amount on its own; a
 // pair of bars or cherries with no nudge returns the stake. Strips and rule are in nudge-math.js;
 // tools/simulate-nudge.mjs enumerates all 8,000 reel stops: 96.0000%.
-import { h, sleep, toast, reducedMotion, onSpace, fmt } from '../ui.js';
+import { h, sleepHere, toast, reducedMotion, onSpace, fmt } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountNudge(root, ctx, { pay, pair, title, subtitle, pays, note }
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => spin());
 
   const reelCells = [0, 1, 2].map(() => h('div', { class: 'tr-reel', style: REEL }, symImg(null)));
@@ -79,18 +80,18 @@ export function mountNudge(root, ctx, { pay, pair, title, subtitle, pays, note }
       for (let t = 0; t < SPIN_TICKS; t++) {
         reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
         sfx('tick');
-        await sleep(TICK_MS);
+        await sleepHere(TICK_MS, () => !dead);
       }
     }
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(res.row[i])));
     sfx('spin');
-    await sleep(reducedMotion() ? 0 : 250);
+    await sleepHere(reducedMotion() ? 0 : 250, () => !dead);
     if (res.kind === 'nudge') {
       // The odd reel moves one stop onto the match, shown as its own step.
-      await sleep(reducedMotion() ? 0 : 260);
+      await sleepHere(reducedMotion() ? 0 : 260, () => !dead);
       reelCells[res.reel].replaceChildren(symImg(res.sym));
       sfx('tick');
-      await sleep(reducedMotion() ? 0 : 200);
+      await sleepHere(reducedMotion() ? 0 : 200, () => !dead);
     }
 
     owed.pay();
@@ -142,6 +143,7 @@ export function mountNudge(root, ctx, { pay, pair, title, subtitle, pays, note }
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

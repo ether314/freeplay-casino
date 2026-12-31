@@ -46,6 +46,19 @@ server.listen(0, async () => {
   };
   const rect = (r) => (r ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null);
 
+  // ---- a game slide draws its picture when it is first shown, not at load (js/lobby.js, drawPicture) ----
+  {
+    const page = await open(1280);
+    const drawnAtLoad = await page.evaluate(() => [...document.querySelectorAll('.fb-slide:not(.fb-hello) .fb-frame')].map((f) => f.children.length));
+    if (drawnAtLoad.length !== 4 || drawnAtLoad.some((n) => n !== 0)) fail(`lazy banner: pictures drawn at load ${JSON.stringify(drawnAtLoad)}, expected four empty frames`);
+    else ok('lazy banner: no game picture is drawn at load');
+    await page.evaluate(() => document.querySelector('.fb-next').click());
+    await page.waitForTimeout(700);
+    const drawnOnShow = await page.evaluate(() => document.querySelector('.fb-slide.on .fb-frame')?.querySelector('img') ? 1 : 0);
+    if (drawnOnShow !== 1) fail('lazy banner: the picture of a slide is not drawn when it is shown'); else ok('lazy banner: the picture is drawn when its slide is shown');
+    await page.close();
+  }
+
   // ---- geometry of every slide, at five widths ----
   for (const w of [320, 340, 360, 390, 768, 1280, 1920]) {
     const page = await open(w);

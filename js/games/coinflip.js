@@ -1,6 +1,6 @@
 // Coin Flip: call heads or tails. A right call pays 2.04× the stake, a 102% return (player-favored).
 // Stakes are whole multiples of ₿1.00, so the payout stays a whole number of cents.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -22,6 +22,7 @@ export function mount(root, ctx) {
   let call = 'heads';
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let spun = 0; // total degrees the coin has turned
   const offSpace = onSpace(() => flip());
 
@@ -89,7 +90,7 @@ export function mount(root, ctx) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(FLIP_MS);
+    if (!reducedMotion()) await sleepHere(FLIP_MS, () => !dead);
 
     owed.pay();
     resultGlow(root, ret, stake);
@@ -134,6 +135,7 @@ export function mount(root, ctx) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },
