@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 // viewport, then the size Baccarat's backs take there: the dealt card's, except where the empty row is held lower for the fold (320 px, short tablet)
 const SIZES = [
-  [390, 844, 60, 84], [320, 640, 54, 76], [844, 390, 60, 84], [568, 320, 60, 84], [640, 900, 75, 108], [1280, 900, 92, 132],
+  [390, 844, 60, 84], [320, 640, 54, 76], [844, 390, 60, 84], [568, 320, 60, 84], [533, 768, 60, 84], [600, 700, 75, 108], [640, 900, 75, 108], [800, 600, 92, 132], [1280, 900, 92, 132],
 ];
 // press Deal and read the hands in the same task: the first card is down, the other hand has none yet
 const dealNow = () => {
@@ -84,8 +84,8 @@ server.listen(0, '127.0.0.1', async () => {
         const page = await open(route, width, height, errors);
         const tag = `${route} at ${width} by ${height}`;
         const read = () => [...document.querySelectorAll('section.game .bac-hand')].map((hand) => {
-          const cs = getComputedStyle(hand.querySelector('.bac-cards'), '::before');
-          return { hand: hand.getBoundingClientRect().height, w: parseFloat(cs.width), h: parseFloat(cs.height) };
+          const sizes = ['::before', '::after'].map((p) => { const cs = getComputedStyle(hand.querySelector('.bac-cards'), p); return parseFloat(cs.width) + ' by ' + parseFloat(cs.height); });
+          return { hand: hand.getBoundingClientRect().height, sizes };
         });
         const idle = await page.evaluate(read);
         await page.addStyleTag({ content: '.bac-cards::before, .bac-cards::after { display: none !important; }' });
@@ -95,7 +95,7 @@ server.listen(0, '127.0.0.1', async () => {
         const seen = failures.length;
         if (idle.length !== 2) failures.push(`${tag}: ${idle.length} hand(s), want 2`);
         idle.forEach((x, i) => {
-          if (x.w !== bw || x.h !== bh) failures.push(`${tag}: hand ${i + 1} backs are ${x.w} by ${x.h}, want ${bw} by ${bh}`);
+          if (x.sizes.some((z) => z !== `${bw} by ${bh}`)) failures.push(`${tag}: hand ${i + 1} backs are ${x.sizes.join(' and ')}, want ${bw} by ${bh}`);
           if (Math.abs(x.hand - bare[i].hand) > 0.5) failures.push(`${tag}: the backs change hand ${i + 1}'s height (${x.hand} with, ${bare[i].hand} without)`);
         });
         if (failures.length === seen) console.log(`ok: ${tag}: backs ${bw} by ${bh}, hands no taller with them`);

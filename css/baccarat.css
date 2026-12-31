@@ -64,8 +64,9 @@
 @media (max-width: 340px) { .game.baccarat .bac-cards { min-height: 76px; } .game.baccarat .bac-zone { min-height: 52px; padding: 5px 4px; } .game.baccarat .bac-zone-odds { font-size: 12px; } .game.baccarat .bac-felt { gap: 8px; padding: 8px 10px; } .game.baccarat .bac-hand { gap: 4px; } .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 54px; height: 76px; } }
 /* a short tablet held upright: css/app.css holds the empty row at 108 px there, so the backs are 75 by 108 */
 @media (min-width: 561px) and (max-width: 700px) and (max-height: 940px) and (orientation: portrait) { .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 75px; height: 108px; } }
-/* a phone held sideways: the backs take the size css/app.css gives .bac-card there (both tables carry the class baccarat) */
-@media (orientation: landscape) and (max-height: 430px) { .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 60px; height: 84px; } }
+/* a phone held sideways: the backs take the size css/app.css gives .bac-card there (both tables carry the class baccarat). The cards' column is one card
+   wide, so the second back lies across the first, out of the flow, as a small fan: the hand is no taller than without them. */
+@media (orientation: landscape) and (max-height: 430px) { .game.baccarat .bac-cards:empty { position: relative; } .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 60px; height: 84px; } .game.baccarat .bac-cards:empty::before { transform: translateX(-7px) rotate(-6deg); } .game.baccarat .bac-cards:empty::after { position: absolute; left: calc(50% - 30px); top: calc(50% - 42px); transform: translateX(7px) rotate(6deg); } }
 
 /* A short, narrow window (533 by 768 and the like): the two hands sit side by side so the action button stays on screen. */
 @media (min-width: 481px) and (max-width: 900px) and (min-height: 431px) and (max-height: 800px) { body .game:is(.baccarat, .baccaratboost) .bac-hand { flex: 1 1 0; min-width: 0; } }
