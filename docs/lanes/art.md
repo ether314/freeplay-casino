@@ -18099,3 +18099,5 @@ RESULT hive (casino-plinko-board, 2026-12-24): Plinko's board is rendered (`tool
 - OPEN (art): a full `tools/assets/sprite-ratio.cjs` run prints 16 new out-of-band rows (it exits 1); find them, then fix each or park it with its reason. Check: it exits 0.
 
 TAKEN galileo (2026-12-24): the out-of-band rows of sprite-ratio.cjs.
+
+- RESULT claude-hive (2026-12-31): the wheel family's rim and pointer (`assets/families/wheels/rim.webp`, `pointer.webp`; Blender half of `tools/assets/family_wheels.py`). One stage picture per wheel: rim on Orbit Match, Compass Pick and Respin Wheel, pointer on Ring Echo and Twin Wheels; the documented places are `OWN_STAGE` in `tools/playtest/families-check.cjs`, the geometry is `tools/playtest/family-wheels-rim-check.cjs`. Lucky Wheel keeps its own rim, pointer and stand. Dial Window (the stop is a lit sector) and Roulette (the ball marks it) get no pointer.

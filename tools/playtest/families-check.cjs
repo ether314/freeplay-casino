@@ -6,7 +6,8 @@
 //   - the named exceptions: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth, its own
 //     pieces on a game's part (OWN_PIECES below: the arcade family's Bucket Pick pegs and ball), its own cloth over a game's flat
 //     felt (OWN_CLOTH below: the card family's felt.webp on .felt:not(.is3d), checked by tools/playtest/family-cards-check.cjs),
-//     and one stage picture under a game's own stage panel (OWN_STAGE below); every other family's cloth is assets/family/bg-<family>.webp;
+//     and one stage picture per wheel on the named parts of a wheel game (OWN_STAGE below: the stand, rim or pointer); every other
+//     family's cloth is assets/family/bg-<family>.webp;
 //   - the family lettering adds no sideways overflow or spilled text (measured with the family on and off);
 //   - the lobby, header, footer and a dialog keep the theme tokens, and the same holds at 390 and 1280 px.
 // Usage: node tools/playtest/families-check.cjs      (needs Playwright with Chromium)
@@ -30,12 +31,23 @@ const OWN_CLOTH = { cards: [{ part: '.felt:not(.is3d)', picture: 'families/cards
 // The other named exception: a family's own pieces on a game's part (the arcade family's Bucket Pick pegs and ball, assets/family/arcade-pellet.webp and
 // arcade-token.webp). Only these classes, and only a picture from that family's assets/family/<family>- files; tools/playtest/family-arcade-pieces-check.cjs checks them.
 const OWN_PIECES = { arcade: ['bkt-peg', 'bkt-ball'] };
-// The named exception for a stage picture: the wheels family's brass stand, a picture layered under the Lucky Wheel's stage panel (css/families/wheels.css).
-// Allowed only on that panel (`part`), only while the family is on, and only as one more url() in the list: the pictures the game drew
-// must be the same once the stand is taken out of the list. Only the url() pictures are compared here; the panel's gradients,
-// background-size and background-position are not, and css/families/wheels.css keeps them by review. Any other part that gains a picture
-// is still a change of the game's art.
-const OWN_STAGE = { wheels: { part: '.wheel-game .wheel-screen', picture: 'families/wheels/stand.webp' } };
+// The named exception for a stage picture (decision 2026-12-25: one documented picture per wheel; css/families/wheels.css). Each entry is one
+// route (and its Boost), the one element or ::before/::after that takes the picture, and the picture: the Lucky Wheel's brass stand under its stage panel,
+// the family rim on Orbit Match, Compass Pick and Respin Wheel, the family pointer on Ring Echo and Twin Wheels. Allowed only there and only
+// while the family is on. On an element (the stand, Ring Echo's pointer) it is one more url() in the list: the pictures the game drew must be
+// the same once it is taken out. Only the url() pictures are compared; gradients, background-size and background-position are not, and
+// css/families/wheels.css keeps them by review. Any other part or pseudo-element that shows one of these pictures, a second picture on a
+// route, or a listed route without its picture is a failure. A part that gains any other picture is still a change of the game's art.
+const OWN_STAGE = { wheels: [
+  { route: 'wheel', part: '.wheel-game .wheel-screen', picture: 'families/wheels/stand.webp' },
+  { route: 'orbitmatch', part: '.ob-stage', pseudo: '::before', picture: 'families/wheels/rim.webp' },
+  { route: 'compasspick', part: '.cp2-compass', pseudo: '::before', picture: 'families/wheels/rim.webp' },
+  { route: 'respinwheel', part: '.rsw-svg image.rsw-rim', svg: true, picture: 'families/wheels/rim.webp' },
+  { route: 'ringecho', part: '.rg-pointer', picture: 'families/wheels/pointer.webp' },
+  { route: 'twinwheels', part: '.twn-wheel', pseudo: '::after', picture: 'families/wheels/pointer.webp' },
+] };
+// the stage pictures that may hang over their part: only Orbit Match's rim does so by its own box (Compass Pick's had it already, from css/dialskin.css)
+const OVERHANG = ['.ob-stage::before'];
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
@@ -103,25 +115,43 @@ async function look({ id, theme, tokens, ownBackdrop, ownPieces, ownCloth, ownSt
       // the named flat-felt cloth (OWN_CLOTH): it replaces that felt's own art on purpose, so only its own selector and picture are let through
       if ((ownCloth[family] || []).some((c) => el.matches(c.part) && on[i].includes(`/assets/${c.picture}`))) { cloth++; return; }
       const ours = on[i].includes('/assets/family/') || (own !== undefined && on[i].includes(`/assets/${own}`));
-      const stage = ownStage[family];
-      const stood = stage !== undefined && el.matches(stage.part) && on[i].includes(`/assets/${stage.picture}`);
+      const stage = (ownStage[family] || []).find((s) => !s.pseudo && !s.svg && el.matches(s.part) && on[i].includes(`/assets/${s.picture}`));
       if (ours) cloth++;
-      const drawn = stood ? art(on[i]).split(',').filter((u) => !u.includes(`/assets/${stage.picture}`)).join() : art(on[i]);
+      const drawn = stage ? art(on[i]).split(',').filter((u) => !u.includes(`/assets/${stage.picture}`)).join() : art(on[i]);
       if (ours ? off[i] !== 'none' || !on[i].includes(own !== undefined ? own : `bg-${family}.webp`) : drawn !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
     });
   }
+  // the stage pictures, wherever they show (elements, ::before, ::after and SVG images): only the documented places, one picture per route
+  const listed = Object.values(ownStage).flat();
+  const stagePictures = [...new Set(listed.map((s) => s.picture))];
+  const shown = [];
+  const game = id.replace(/boost$/, ''); // a Boost route draws with its game's parts
+  for (const el of view.querySelectorAll('*')) {
+    for (const pseudo of [undefined, '::before', '::after']) {
+      const image = getComputedStyle(el, pseudo).backgroundImage + (!pseudo && el.tagName === 'image' ? ` /${el.getAttribute('href')}` : '');
+      for (const picture of stagePictures.filter((p) => image.includes(`/${p}`))) {
+        const entry = listed.find((s) => s.route === game && s.pseudo === pseudo && s.picture === picture && el.matches(s.part));
+        if (entry) shown.push(entry); else out.push(`${picture} is on ${name(el)}${pseudo || ''}, which is not a documented stage-picture place`);
+      }
+    }
+  }
+  if (new Set(shown.map((s) => s.picture)).size > 1) out.push('more than one stage picture on one wheel');
+  for (const s of listed.filter((s) => s.route === game)) if (!shown.includes(s)) out.push(`the documented stage picture ${s.picture} is not on ${s.part}${s.pseudo || ''}`);
   return { out: out.slice(0, 3), isles: isles.length, cloth };
 }
 
-// In the page: the sideways overflow of the page and the game parts whose content spills out of them.
-async function spill() {
+// In the page: the sideways overflow of the page and the game parts whose content spills out of them. A documented stage picture on a ::before or
+// ::after may hang over its part on purpose (Orbit Match's rim): it counts in the page's width, and is taken away while the parts are measured.
+async function spill(overhang) {
   await document.fonts.ready;
   const els = [...document.querySelectorAll('main.view [data-isle], main.view [data-isle] *')];
-  return {
-    page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    spilled: els.flatMap((el, i) => (!(el instanceof SVGElement) && el.clientWidth > 0 && getComputedStyle(el).overflowX === 'visible' && el.scrollWidth > el.clientWidth + 2
-      ? [`${i}:${el.tagName.toLowerCase()}.${[...el.classList].join('.')} ${el.scrollWidth}/${el.clientWidth}`] : [])),
-  };
+  const page = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  const hide = document.head.appendChild(document.createElement('style'));
+  hide.textContent = overhang.map((s) => `main.view[data-family] ${s} { display: none !important; }`).join('\n');
+  const spilled = els.flatMap((el, i) => (!(el instanceof SVGElement) && el.clientWidth > 0 && getComputedStyle(el).overflowX === 'visible' && el.scrollWidth > el.clientWidth + 2
+    ? [`${i}:${el.tagName.toLowerCase()}.${[...el.classList].join('.')} ${el.scrollWidth}/${el.clientWidth}`] : []));
+  hide.remove();
+  return { page, spilled };
 }
 
 async function open(page, id) {
@@ -178,11 +208,11 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.isles && (samples.get(family) || []).length < 3) samples.set(family, [...(samples.get(family) || []), id]);
         // on, off, on again: a picture or a 3D table still arriving must not be read as the lettering's doing
         const setFamily = (f) => page.evaluate((f) => { const v = document.querySelector('main.view'); if (f) v.dataset.family = f; else delete v.dataset.family; }, f);
-        const on = await page.evaluate(spill);
+        const on = await page.evaluate(spill, OVERHANG);
         await setFamily('');
-        const off = await page.evaluate(spill);
+        const off = await page.evaluate(spill, OVERHANG);
         await setFamily(family);
-        const again = await page.evaluate(spill);
+        const again = await page.evaluate(spill, OVERHANG);
         const wider = Math.min(on.page, again.page) - off.page;
         if (wider > 1) fail(`${id} at 320px: the family makes the page ${wider}px wider`);
         const bare = (x) => x.replace(/ .*/, '');
