@@ -17,7 +17,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const HEADERS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
 const RIM = '/assets/families/wheels/rim.webp';
 const POINTER = '/assets/families/wheels/pointer.webp';
-const SIZES = [[320, 700], [390, 844], [844, 390], [1280, 800]];
+const SIZES = [[320, 700], [390, 844], [667, 375], [844, 390], [1280, 800]];
 
 const problems = [];
 const fail = (m) => { if (problems.length < 40) problems.push(m); };
@@ -144,6 +144,9 @@ server.listen(0, '127.0.0.1', async () => {
       for (const id of Object.keys(STAGE)) {
         try {
           await open(page, id);
+          // Orbit Match's short landscape grid: engines share the stage's spare height among its rows differently, so measure the
+          // tightest case, the stage at the bottom of its rows with only the row gap and the risk row's own margin under it
+          if (id.startsWith('orbitmatch') && width > height && height <= 430) await page.addStyleTag({ content: '.orbitmatch .ob-stage { align-self: end !important; }' });
           const m = await page.evaluate(measure, id);
           const want = WANT[id];
           const images = m.images || [m.image];
