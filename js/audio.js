@@ -2231,6 +2231,15 @@ export const sfxWait = (name) => {
  * the second it is last heard at, and its peak.
  */
 export async function renderSfx(name, arg) {
+  return renderOffline((t) => SFX[name](t, arg));
+}
+
+/** Test hook: a bare noise burst of `dur` seconds through the same path as every effect, rendered like renderSfx. */
+export async function renderNoise(dur, opts) {
+  return renderOffline((t) => noise(t, dur, fxBus, opts));
+}
+
+async function renderOffline(play) {
   if (!ensure()) return null;
   const live = ctx;
   const rate = live.sampleRate;
@@ -2242,7 +2251,7 @@ export async function renderSfx(name, arg) {
     out.gain.value = state.vol * 0.9 * FX_LEVEL;
     out.connect(off.destination);
     fxBus = makeChannel(out, FX_LEVEL, fxIr).input;
-    SFX[name](0.01, arg);
+    play(0.01);
   } finally {
     ctx = live;
     fxBus = bus;
