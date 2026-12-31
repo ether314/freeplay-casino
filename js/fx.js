@@ -754,8 +754,8 @@ new MutationObserver((records) => {
 
 // ---- level-up reveal: the coin of the rank reached, light rays and a confetti shower, for a few seconds under the header.
 // It takes no taps except its close button (Escape also closes it), and it waits out a big win banner rather than stack on it.
-// Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
-// chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab.
+// Calm (reduced motion or reduced effects) keeps the card and drops the motion. The card plays no sound of its own: the
+// level-up flourish is the single cue for a level. The caller sends nothing for quiet toasts or for a level set by another tab.
 // On a game or mini-game screen (.game-head or .mg-head) it shows the compact chip instead: a small coin, level and title,
 // and a short shower, under the sticky top bar. A game screen has no chime, so a game's own result effect is never doubled
 // (there is no priority queue for sound). It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
@@ -792,10 +792,7 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   }
   document.body.append(card);
   if (!calm) confetti(compact ? 18 : 48); // a short shower on the compact chip
-  if (!compact) { // the chime is for the full card; a game screen keeps its own sounds alone
-    if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
-    lastUnlockChimeAt = performance.now();
-  }
+  // no chime here: the level-up flourish (js/sound-modes.js) is the one level cue, 2.6 s after the level, on any screen it sounds
   timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
   return true;
 }
