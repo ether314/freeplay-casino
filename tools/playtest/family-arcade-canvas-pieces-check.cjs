@@ -76,21 +76,33 @@ const RECORD = () => {
 const STILL = { plinko: [PELLET], coinpusher: [TOKEN], pachinko: [PELLET], gembreaker: [TOKEN], gemstack: [TOKEN] };
 const MOTION = { plinko: [TOKEN], pachinko: [TOKEN] };
 
+// Waits until every picture in list has been drawn since the last reset; a picture that does not draw in time throws, so the route
+// fails with a named picture instead of reading a canvas that has not drawn yet
+async function awaitDrawn(p, list, what) {
+  const ok = await p.waitForFunction((l) => l.every((w) => (window.__drawn || []).some((s) => s.endsWith(w))), list, { timeout: 10000 })
+    .then(() => true, () => false);
+  if (!ok) throw new Error(`${what}: the family picture(s) ${list.join(', ')} did not draw within 10 s`);
+  // two animation frames after the wait, so a stray draw in the same frame is recorded too
+  await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+}
+
 // A game draws its own picture until the family's has loaded (the fallback the item asks for), so the first visit only loads the
-// pictures: the route is left for the lobby and mounted again, and only the draws of that second mount are read
-async function readDrawn(p, base, route, wants, play) {
+// pictures: the route is left for the lobby and mounted again, and only the draws of that second mount are read. playWants, when
+// given, are the pictures that must be drawn in motion after a round is dropped
+async function readDrawn(p, base, route, wants, playWants) {
   await p.goto(`${base}reset-wallet`, { waitUntil: 'load' }).catch(() => {});
   await p.goto(`${base}#/${route}`, { waitUntil: 'load' });
-  await p.waitForFunction((list) => list.every((w) => (window.__drawn || []).some((s) => s.endsWith(w))), wants, { timeout: 5000 }).catch(() => {});
+  // warm-up: a timeout here is not a failure, the second mount below fails if the pictures still have not drawn
+  await p.waitForFunction((list) => list.every((w) => (window.__drawn || []).some((s) => s.endsWith(w))), wants, { timeout: 10000 }).catch(() => {});
   await p.evaluate(() => { location.hash = '#/'; });
   await p.waitForTimeout(300);
   await p.evaluate((id) => { window.__drawn = []; window.__cropped = []; location.hash = `#/${id}`; }, route);
-  await p.waitForTimeout(1500);
-  if (play) {
+  await awaitDrawn(p, wants, `${route} at ${p.viewportSize().width}px`);
+  if (playWants) {
     await p.mouse.move(160, 300).catch(() => {});
     await p.mouse.click(160, 300).catch(() => {});
     await p.locator('button.btn-primary.big:not([disabled])').first().click({ timeout: 1500 }).catch(() => {});
-    await p.waitForTimeout(1200);
+    await awaitDrawn(p, playWants, `${route} at ${p.viewportSize().width}px in motion`);
   }
   const { drawn, cropped } = await p.evaluate(() => ({ drawn: window.__drawn, cropped: window.__cropped }));
   for (const src of new Set(cropped)) fail(`${route} at ${p.viewportSize().width}px: ${src} is drawn cropped, not as a whole picture`);
@@ -110,12 +122,12 @@ server.listen(0, '127.0.0.1', async () => {
       await moving.setViewportSize({ width, height: 844 });
       for (const route of ROUTES) {
         try {
-          const drawnStill = await readDrawn(still, base, route, STILL[route], false);
+          const drawnStill = await readDrawn(still, base, route, STILL[route], null);
           if (!drawnStill.length) fail(`${route} at ${width}px: the canvas drew no loaded picture`);
           for (const want of STILL[route]) if (!drawnStill.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family picture ${want} is not drawn`);
           for (const bad of REPLACED) if (drawnStill.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn on the arcade route`);
           if (MOTION[route]) {
-            const drawnMoving = await readDrawn(moving, base, route, STILL[route], true);
+            const drawnMoving = await readDrawn(moving, base, route, STILL[route], MOTION[route]);
             for (const want of MOTION[route]) if (!drawnMoving.some((s) => s.endsWith(want))) fail(`${route} at ${width}px: the family ball ${want} is not drawn in motion`);
             for (const bad of REPLACED) if (drawnMoving.some((s) => s.endsWith(bad))) fail(`${route} at ${width}px: ${bad} is still drawn in motion on the arcade route`);
           }
