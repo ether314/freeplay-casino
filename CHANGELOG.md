@@ -1,3 +1,9 @@
+## Sound: one song and one effect at a time (2026-12-31)
+
+- Only one song ever plays, in one tab and across tabs, and the lounge tune that played under every screen is now a song of its own.
+- One effect at a time, two seconds at most, with the song dipped under it. The long fanfares are shorter.
+- A roulette spin is a launch sound and a ball drop; a crash flight ticks only at 2x, 5x, 10x and up; hovering makes no sound.
+
 ## Features lane: a Back gesture no longer skips the reality check (2026-12-31)
 
 - A Back gesture or another route change still closes the reality check, but no longer counts as an answer: the check opens again within about a second on the next screen (during a live Crash round, when that round ends), until one of its three buttons is chosen. The next interval now counts from that choice, not from when the dialog opened (`tools/playtest/reality-rounds.cjs dice`).

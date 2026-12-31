@@ -14,7 +14,7 @@
 // Screens that direct their own music (Gumdrop Falls' tumble and free-spin loops, the Vault Rush machines' Hold and Win loop) are left alone. The Gem Rush machines and Girls keep
 // a tune for the whole visit, so the modes apply there (the first version of this file skipped them by mistake).
 import { getSession, getState, levelFor, subscribe } from './store.js';
-import { duckMusicFor, getMode, onSfx, setMode, sfx } from './audio.js';
+import { getMode, onSfx, setMode, sfx, sfxWait } from './audio.js';
 
 const OWN = /^(gumdropfalls|vaultrush)(boost)?$/; // the two that change their own loop (Gumdrop's tumble and free-spin loops, the vault's Hold and Win loop in js/fx.js)
 const PRIORITY = { jackpot: 6, bigwin: 5, bonusrush: 5, suspense: 4, highroller: 3, hotstreak: 2, lowkey: 1 };
@@ -50,18 +50,23 @@ function hold(name, ms) {
   if (!timed || PRIORITY[name] >= PRIORITY[timed.name] || timed.until < until) timed = { name, until };
   apply();
 }
-// how long a stinger lasts, so the music steps back under all of it (js/fx.js already steps it back for the first two seconds of a win)
-const STINGER_MS = { jackpot: [0, 3000, 3800], megawin: [2200] };
+const STALE_MS = 4000; // a stinger still waiting this long after its moment plays or is dropped as the engine decides
 const pendingStingers = new Set(); // the handles of stingers and level-up flourishes still waiting to play: a screen left cancels them
-function later(name, tier, ms) {
-  const id = setTimeout(() => {
-    pendingStingers.delete(id);
-    if (OWN.test(routeId())) return;
-    sfx(name, tier);
-    const len = STINGER_MS[name]?.[tier];
-    if (len) duckMusicFor(len);
-  }, ms);
-  pendingStingers.add(id);
+// A stinger waits out an effect of a higher priority (the round's own win sound) instead of being dropped under it.
+// `everywhere` also plays it on the screens whose music this file leaves alone.
+function later(name, tier, ms, everywhere = false) {
+  const due = performance.now() + ms;
+  const queue = (delay) => {
+    const id = setTimeout(() => {
+      pendingStingers.delete(id);
+      if (!everywhere && OWN.test(routeId())) return;
+      const wait = sfxWait(name);
+      if (wait && performance.now() - due < STALE_MS) queue(wait * 1000 + 50);
+      else sfx(name, tier);
+    }, delay);
+    pendingStingers.add(id);
+  };
+  queue(ms);
 }
 function cancelStingers() {
   for (const id of pendingStingers) clearTimeout(id);
@@ -126,15 +131,11 @@ export function startSoundModes() {
   subscribe((_, remote) => {
     const now = levelFor(getState().xp);
     // a level reached in another tab sounds there; one reached by leaving a round stays silent (the card or toast is unaffected)
-    if (now > level && !remote && !leaving) {
-      // not later(): the flourish also plays on the screens whose music this file leaves alone
-      const id = setTimeout(() => { pendingStingers.delete(id); sfx('levelup'); }, 2600);
-      pendingStingers.add(id);
-    }
+    if (now > level && !remote && !leaving) later('levelup', undefined, 2600, true);
     level = now;
   });
   onSfx((name, arg) => {
-    // the big-win banner (js/fx.js) rolls its amount up: a run of rising ticks while it counts
+    // the big-win banner (js/fx.js) rolls its amount up: a run of rising ticks inside the fanfare while it counts (js/audio.js PART_OF)
     // not later(): the count-up also plays on the screens whose music this file leaves alone; a screen left in its 450 ms wait drops it
     if (name === 'big') {
       const id = setTimeout(() => { pendingStingers.delete(id); sfx('countup', 14); }, 450);

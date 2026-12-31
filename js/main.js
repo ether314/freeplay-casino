@@ -1245,7 +1245,7 @@ function soundControl() {
     toggle.title = on ? 'Sound is on. Click or press M to turn it off.' : 'Sound is off. Click or press M to turn it on.';
     wrap.classList.toggle('on', on);
     wrap.classList.toggle('off', !on);
-    now.textContent = st.music ? (st.track ? 'Now playing: ' + st.track : 'Starting\u2026') : 'Music is off';
+    now.textContent = st.music ? (st.track ? 'Now playing: ' + st.track : st.elsewhere ? 'Playing in another tab' : 'Starting\u2026') : 'Music is off';
   };
   audio.onChange(sync);
   sync(audio.getState());

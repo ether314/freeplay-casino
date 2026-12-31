@@ -1,7 +1,7 @@
 // Visual effects: ambient background, sparkle bursts, coin fountain, big-win overlay.
 // Everything is canvas/DOM + CSS, no libraries. All motion respects prefers-reduced-motion.
 import { h, fmt, countUp, reducedMotion } from './ui.js';
-import { sfx, setTrack, onSfx, duckMusicFor } from './audio.js';
+import { sfx, setTrack, onSfx } from './audio.js';
 import { subscribe, getSession } from './store.js';
 import { familyOf } from './families.js';
 import { celebrate } from './fx-families.js';
@@ -329,7 +329,6 @@ subscribe(() => {
 export function winBanner(title, amount, tone = null, sub = null) {
   lastBigAt = performance.now();
   sfx('big');
-  duckMusicFor(2000); // the music steps back so the fanfare reads over it
   const amt = h('div', { class: 'bw-amount', text: fmt(0) });
   let timer = 0;
   const close = () => {
@@ -801,25 +800,9 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   return true;
 }
 
-// ---- navigation sounds on the lobby and the progress page: a soft tick on hover over a tile, a click on a tile or a page
-// control. Only these elements, so the game screens keep their own sounds and nothing is doubled. Mouse hover only:
-// on touch, the tap already plays the click. ----
+// ---- navigation sounds on the lobby and the progress page: a click on a tile or a page control. Only these elements, so the game
+// screens keep their own sounds and nothing is doubled. Hovering and focusing play nothing: an effect answers a press or a game event.
 const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a';
-let hoverTile = null;
-document.addEventListener('pointerover', (e) => {
-  if (e.pointerType !== 'mouse') return;
-  const tile = e.target.closest?.('.tile, .pg-ach');
-  if (!tile || tile === hoverTile) return;
-  hoverTile = tile;
-  sfx('tick');
-}, true);
-document.addEventListener('pointerout', (e) => {
-  if (e.target === hoverTile) hoverTile = null;
-}, true);
-// the lobby search box: a soft tick when it gets focus, so the box answers the click like the tiles do
-document.addEventListener('focusin', (e) => {
-  if (e.target?.classList?.contains('game-search')) sfx('tick');
-}, true);
 document.addEventListener('click', (e) => {
   // collecting the daily tokens is a small win: coins fall, the same as a big round
   if (e.target.closest?.('.claim .btn-primary')) {
