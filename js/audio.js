@@ -1722,9 +1722,17 @@ function tick() {
 const songLog = (ev, name) => {
   if (typeof window !== 'undefined' && Array.isArray(window.__songLog)) window.__songLog.push({ ev, name, t: Date.now() });
 };
+let elsewhere = false; // another tab has taken the song
 const tab = oneTab({
-  silence: (done) => stopSong(done),
+  silence: (done) => {
+    elsewhere = true;
+    stopSong(() => {
+      done();
+      notify();
+    });
+  },
   granted: () => {
+    elsewhere = false;
     syncSong();
     notify();
   },
@@ -2232,7 +2240,7 @@ export async function renderSfx(name, arg) {
 // ---------------------------------------------------------------------------------------------
 // while one song fades out for the next, the track is already the next one's name
 const trackTitle = () => (song && state.music ? TRACKS[wanted]?.title || null : null);
-export const getState = () => ({ ...state, track: trackTitle(), running: !!ctx && ctx.state === 'running' });
+export const getState = () => ({ ...state, track: trackTitle(), elsewhere, running: !!ctx && ctx.state === 'running' });
 export const onChange = (fn) => {
   listeners.add(fn);
   return () => listeners.delete(fn);
