@@ -1,7 +1,7 @@
 // The casino orchestra pack (js/songs/orchestra.js) and the choice of a song for each play mode (js/sound-modes.js). It plays real rounds
 // through the store and reads the song the engine plays:
-//   - GRAND SCREENS: Roulette and Baccarat, their Boosts included, start their own orchestra piece; Hot and Cold,
-//     Dragon Tiger keep the table loops.
+//   - GRAND SCREENS: Roulette and Baccarat, their Boosts included, start their own orchestra piece; Hot and Cold and
+//     Dragon Tiger keeps its table loop.
 //   - VARIETY: each of the seven modes is entered twenty times, each time on a new screen. Every entry plays one of the mode's three songs,
 //     never the one it played the time before, and all three are heard.
 //   - SILENCE: with the songs left to sound, each one is silent before the next starts, and never two lead into the music bus.
