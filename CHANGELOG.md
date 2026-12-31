@@ -1,3 +1,8 @@
+## Sound: a Next song button in the Sound panel (2026-12-31)
+
+- The Sound panel has a Next song button. Each press plays another song of the screen's own style (the roulette table moves through the orchestra songs, the arcade games through the arcade pop, and a screen with a built-in loop through the sunny lounge songs). The old song fades out and is silent before the new one starts, and a new screen starts over with its own song. Off with music off, while another tab holds the song, and while a mode such as a big win or jackpot plays: the mode's song keeps the floor, and the song picked plays again when the mode ends.
+- Checked: `tools/playtest/next-song.cjs` (four presses each change the song, silent first; a new screen plays its own song again; the button is disabled with music off and during a big win, and the picked song returns when the big win ends). Not checked: how the change sounds on a real speaker or phone.
+
 ## Sound: a Roulette return no more than the bet is quiet (2026-12-31)
 
 - A Roulette or Roulette Boost spin that returns more than nothing but no more than the total bet (a net loss, or a bet returned in full) plays the quiet click, not the win sound, and its line reads "Returned X of your Y bet", as the Wheel and Keno do. A win above the bet keeps the win sound. Checked by `tools/playtest/roulette-quiet-win.cjs` (a forced draw on both routes, five cases: win, quiet, net loss, push, lose).
