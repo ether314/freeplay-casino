@@ -11,6 +11,10 @@
 
 - Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
 
+## Idle boards: the fifteen games show their own pieces before the first deal (2026-12-31)
+
+- Stack Sort, Pancake Sort, Tree Height, Gear Train, Nim Heaps, Magic Square, Slide Puzzle, Latin Check, Cheapest Route and Symmetry Grid show a dimmed sample of their own pieces on the empty board before the first deal. Zigzag, Color Runs, Chain Reaction, Subset Sum and Mirror Run show a face-down back in their empty slots. Boost versions too. The samples carry no result, count or win tint; the deal, the pays and the return are unchanged.
+
 ## UI lane: Two Dice Total stat label reads one line at 320 px (2026-12-25)
 
 - The PAYS ON A WIN stat label reads PAYS ON ₿1 WIN below 360 px, so it sits on one line at 320 px and keeps the ₿1 stake its figure is for (`tools/ui/stat-label-lines.cjs`, KNOWN_WRAPS now empty). Wider phones keep the full wording, with the stake note.

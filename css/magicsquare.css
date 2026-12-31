@@ -23,3 +23,4 @@
   .magicsquare .ms-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .magicsquare .bj-panel { gap: 6px; }
 }
+.ms-board.idle svg { opacity: 0.5; }

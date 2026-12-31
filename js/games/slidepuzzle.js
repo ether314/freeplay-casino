@@ -100,7 +100,7 @@ export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, p
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     ['moves', 'start'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Moves: 0';
     const states = allStates();
@@ -177,8 +177,10 @@ export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, p
 
   const hintText = () => `A two by three sliding puzzle, solved the shortest way. ${risk === 'wild' ? 'Wild: 8 to 15 moves pay nothing, 20 or 21 moves pay ' + fmtX(tables()[5]) + '.' : 'Calm: 0 to 3 moves pay ' + fmtX(tables()[0]) + ', 20 or 21 moves ' + fmtX(tables()[5]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
-  draw([0, 0, 0, 0, 0, 0]);
+  // before the first deal: a sample sliding board with its blank, dimmed and not dealt
+  draw([4, 2, 5, 1, 3, 0]);
   paint();
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game slidepuzzle' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),

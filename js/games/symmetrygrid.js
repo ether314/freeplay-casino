@@ -87,7 +87,7 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     noteEl.textContent = '';
     gridEl.style.transition = 'none';
     gridEl.style.transform = '';
@@ -169,6 +169,9 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
   const hintText = () => `A 3 by 3 pattern of light and dark cells. Turn it and flip it. ${risk === 'wild' ? 'Wild: no symmetry pays nothing, one mirror line pays ' + fmtX(tables()[1]) + ', all eight pays ' + fmtX(tables()[5]) + '.' : 'Calm: no symmetry pays ' + fmtX(tables()[0]) + ', one mirror line pays ' + fmtX(tables()[1]) + ', all eight pays ' + fmtX(tables()[5]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
+  // before the first deal: a sample pattern of nine cells, dimmed (not dealt)
+  [1, 0, 1, 0, 0, 0, 1, 1, 0].forEach((v, i) => { cells[i].className = 'sg2-cell ' + (v ? 'dark' : 'light'); cells[i].dataset.v = String(v); });
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game symmetrygrid' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),

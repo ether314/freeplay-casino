@@ -79,7 +79,7 @@ export function mountRoute(root, ctx, { pays: calmPays, wild: wildPays, title, p
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing the tolls…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     totalEl.textContent = '';
     bandsRow.querySelectorAll('.cr-band').forEach((b) => b.classList.remove('on'));
     cells.forEach((c) => { c.className = 'cr-cell empty'; c.querySelector('b').textContent = ''; delete c.dataset.v; });
@@ -149,6 +149,9 @@ export function mountRoute(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const hintText = () => `A grid of tolls, 1 to 3. The cheapest right-or-down route from corner to corner decides the pay. ${risk === 'wild' ? 'Wild: costs 8 to 10 pay nothing, 5 pays ' + fmtX(tables()[0]) + ', 13 or more pays ' + fmtX(tables()[8]) + '.' : 'Calm: a cost of 5 pays ' + fmtX(tables()[0]) + ', 8 to 10 pay least.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
+  // before the first deal: nine sample tolls, dimmed and with no route drawn (not dealt)
+  [2, 1, 3, 1, 3, 2, 3, 2, 1].forEach((v, i) => { cells[i].className = 'cr-cell t' + v; cells[i].querySelector('b').textContent = String(v); });
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game cheapestroute' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
