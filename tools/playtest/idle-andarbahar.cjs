@@ -44,11 +44,12 @@ server.listen(0, '127.0.0.1', async () => {
         const bare = await page.evaluate(() => document.querySelector('section.game .anb-stage').getBoundingClientRect().height);
         checked++;
         const tag = `${route} at ${w}`;
+        const seen = failures.length;
         if (idle.rows !== 2 || idle.emptyRows !== 2) failures.push(`${tag}: ${idle.rows} row(s), ${idle.emptyRows} empty (want 2 and 2)`);
         if (!idle.shoe) failures.push(`${tag}: the card shoe is not drawn at the right of the stage before the first deal`);
         if (idle.backs !== 2) failures.push(`${tag}: ${idle.backs} row(s) with two dimmed backs (want 2)`);
         if (Math.abs(idle.stageH - bare) > 0.5) failures.push(`${tag}: the decoration changes the stage height (${idle.stageH} with, ${bare} without)`);
-        else console.log(`ok: ${tag}: shoe and backs drawn, stage ${idle.stageH.toFixed(1)} px either way`);
+        if (failures.length === seen) console.log(`ok: ${tag}: shoe and backs drawn, stage ${idle.stageH.toFixed(1)} px either way`);
         if (w === 390) {
           await page.locator('section.game .anb-bet').first().click();
           await page.locator('section.game button', { hasText: /^Deal$/ }).first().click();

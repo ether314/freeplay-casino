@@ -49,6 +49,7 @@ server.listen(0, '127.0.0.1', async () => {
           };
         }, { board: g.board, pieces: g.pieces });
         checked++;
+        const seen = failures.length;
         if (!state) failures.push(`${route}: board not found (${g.board})`);
         else {
           if (!state.idle) failures.push(`${route}: board lacks the idle class`);
@@ -56,8 +57,8 @@ server.listen(0, '127.0.0.1', async () => {
           if (!g.want(state)) failures.push(`${route}: idle sample is wrong (${JSON.stringify({ pieces: state.pieces, onPegA: state.onPegA, counter: state.counter, perCol: state.perCol })})`);
           if (!(state.opacity < 0.9)) failures.push(`${route}: sample pieces are not dimmed (opacity ${state.opacity})`);
           if (state.done || /\b(win|lose)\b/.test(state.msgClass)) failures.push(`${route}: reads as dealt before the first deal`);
-          else console.log(`ok: ${route} shows its idle sample (${state.pieces} pieces, dimmed)`);
         }
+        if (failures.length === seen) console.log(`ok: ${route} shows its idle sample before the first deal`);
         // the first deal removes the idle state at once and replaces the sample
         await page.locator('section.game button', { hasText: /^Deal$/ }).first().click();
         await page.waitForTimeout(150);

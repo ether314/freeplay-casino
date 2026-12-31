@@ -34,6 +34,7 @@ server.listen(0, '127.0.0.1', async () => {
         await page.goto(base + '#/' + route, { waitUntil: 'load' });
         await page.waitForSelector('section.game', { timeout: 15000 });
         await page.waitForTimeout(400);
+        const seen = failures.length;
         const before = await page.evaluate((cls) => {
           const cells = [...document.querySelectorAll('section.game .' + cls)];
           const imgs = cells.map((c) => c.querySelector('img'));
@@ -53,9 +54,9 @@ server.listen(0, '127.0.0.1', async () => {
         if (before.cells !== sample.length) failures.push(`${route}: ${before.cells} reels, want ${sample.length}`);
         else if (JSON.stringify(before.alts) !== JSON.stringify(want)) failures.push(`${route}: idle reels read ${JSON.stringify(before.alts)}, want ${JSON.stringify(want)}`);
         else if (before.loaded.some((ok) => !ok)) failures.push(`${route}: a sample symbol did not load (${before.loaded.join(',')})`);
-        else console.log(`ok: ${route} shows ${sample.join(' ')} before the first spin`);
         if (before.dashes) failures.push(`${route}: ${before.dashes} reel(s) still show a dash`);
         if (before.markers || /\b(win|lose)\b/.test(before.msgClass)) failures.push(`${route}: reads as spun before the first spin (${before.msgClass}, ${before.markers} result marker(s))`);
+        if (failures.length === seen) console.log(`ok: ${route} shows ${sample.join(' ')} before the first spin`);
         // the first spin replaces the sample: no "not spun yet" label may remain once the reels have stopped
         await page.locator('section.game button', { hasText: /^Spin$/ }).first().click();
         await page.waitForTimeout(2500);

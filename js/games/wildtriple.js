@@ -13,7 +13,9 @@ const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 14;
 const TICK_MS = 70;
 const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 30% 24%,#fffdf6 0%,#f6ecd2 42%,#cfa868 100%);box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -8px 14px rgba(90,55,12,.38),0 14px 24px rgba(0,0,0,.55),0 0 0 3px #7a5a22;';
-const symImg = (name) => (name ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))' }) : h('span', { class: 'muted', text: '—' }));
+// Before the first spin the reels show a fixed sample row (seven, bar, bell): a mixed row that pays nothing, labelled as not spun yet.
+const IDLE_STOPS = [1, 2, 4];
+const symImg = (name, idle = false) => (name ? h('img', { src: `assets/symbols/${name}.svg`, alt: idle ? 'Not spun yet: ' + name : name, draggable: 'false', style: 'width:72%;height:72%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))' }) : h('span', { class: 'muted', text: '—' }));
 
 export function mount(root, ctx) {
   return mountWildTriple(root, ctx, {
@@ -33,7 +35,7 @@ export function mountWildTriple(root, ctx, { pays, title, subtitle, hint }) {
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
-  const reelCells = [0, 1, 2].map(() => h('div', { class: 'ww-reel', style: REEL }, symImg(null)));
+  const reelCells = [0, 1, 2].map((_, i) => h('div', { class: 'ww-reel', style: REEL }, symImg(STRIP[IDLE_STOPS[i]], true)));
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then spin. The crown is wild.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
