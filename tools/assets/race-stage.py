@@ -5,8 +5,12 @@
 # shipped at 1x and 2x:
 #   assets/horses/race-stage-556.webp   (556 by 72)
 #   assets/horses/race-stage-1112.webp  (1112 by 144)
-# The band is hidden at 560 px and below (css/horses.css), so phones never show it.
+# Phones (560 px and below) show a 36 px strip, a picture of its own (not a crop of the desktop one): assets/horses/race-stage-phone-720.webp
+# (720 by 72, 2x). It is drawn by `--phone` with Pillow, from the same palette: a gold roof line, three stepped stands and a crowd of
+# large heads that reads at 36 CSS px. It sits above the lanes and pushes them down 26 px; the phone picker and bet panel spacing in
+# css/horses.css give those 26 px back, so the Race button still ends at 787 px.
 #
+#   python3 tools/assets/race-stage.py --phone assets/horses           (the phone strip, Pillow only)
 #   flock /tmp/hive-blender.lock blender -b -t 2 --python tools/assets/race-stage.py -- [--out assets/horses] [--samples 32]
 #
 # Blender 4.0 (apt) renders the PNG on the CPU with emission only (no light sources, so the result is the same on every run). The same file,
@@ -43,10 +47,83 @@ def finish(png, outdir):
     subprocess.check_call(['/usr/bin/python3', '-I', '-c', code, png, outdir])
 
 
-if __name__ == '__main__' and '--webp' in sys.argv:
-    # system python3 mode: race-stage.py --webp PNG OUTDIR
-    i = sys.argv.index('--webp')
-    finish(sys.argv[i + 1], sys.argv[i + 2])
+def phone_picture(outdir):
+    """The phone strip, drawn with Pillow at 720 by 72 device pixels (360 by 36 CSS px), supersampled 4x and reduced for smooth edges.
+
+    Its own picture, not a crop: a gold roof line across the top, three stepped stands (each row narrower and higher than the one in
+    front), and a crowd of large bright heads on every row, over a green turf strip with a white rail. Flat colours only, so it reads at
+    36 CSS px. Seeded, so the same run writes the same bytes.
+    """
+    from PIL import Image, ImageDraw
+    import random as rnd
+
+    S = 4                                   # supersampling factor
+    W, H = 720, 72
+    rng = rnd.Random(7)
+    im = Image.new('RGB', (W * S, H * S))
+    d = ImageDraw.Draw(im)
+
+    def p(x, y):                            # device pixels to the supersampled canvas
+        return (x * S, y * S)
+
+    def box(x0, y0, x1, y1, col):
+        d.rectangle([x0 * S, y0 * S, x1 * S - 1, y1 * S - 1], fill=col)
+
+    def disc(cx, cy, r, col):
+        d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S - 1, (cy + r) * S - 1], fill=col)
+
+    # the dusk sky: deep violet at the top, a warm horizon low down (one flat band per 2 px)
+    for y in range(0, 50, 2):
+        t = y / 50.0
+        col = (int(44 + (250 - 44) * t), int(20 + (150 - 20) * t), int(84 + (108 - 84) * t))
+        box(0, y, W, y + 2, col)
+    disc(560, 24, 11, (255, 236, 170))      # a low sun, right of centre, above the roof
+
+    # the grandstand: three stepped stands, each narrower and higher than the one in front
+    navy = (34, 16, 74)
+    stand_back = (62, 32, 118)              # top row, the furthest back
+    stand_mid = (48, 24, 100)
+    box(184, 17, 536, 34, stand_back)       # top row, z 17 to 34
+    box(96, 34, 624, 50, stand_mid)         # middle row
+    box(0, 50, W, 62, navy)                 # front row, full width
+
+    # the roof line: a gold canopy with a darker underside, the clearest shape in the strip
+    gold = (255, 200, 72)
+    d.polygon([p(0, 14), p(120, 11), p(360, 3), p(600, 11), p(720, 14), p(720, 20), p(0, 20)], fill=gold)
+    d.polygon([p(0, 20), p(720, 20), p(720, 22), p(0, 22)], fill=(150, 78, 28))
+
+    # the mown turf and the white rail
+    box(0, 62, W, H, (40, 140, 70))
+    box(0, 62, W, 63, (240, 240, 235))
+
+    # the crowd: large heads, bright against the navy rows, in rows that sit on each stand
+    palette = [(255, 230, 120), (120, 240, 255), (255, 120, 140), (255, 255, 255), (255, 170, 90), (150, 255, 170)]
+    rows = [
+        (22, range(190, 532, 17), 6.2),     # top row, on the back stand
+        (38, range(102, 622, 16), 6.2),     # middle row
+        (55, range(4, 720, 15), 6.0),       # front row, the closest heads
+    ]
+    for cy, xs, r in rows:
+        for x in xs:
+            cx = x + rng.uniform(-1.0, 1.0)
+            y = cy + rng.uniform(-1.0, 1.0)
+            disc(cx, y, r, palette[rng.randrange(len(palette))])
+
+    out = im.resize((W, H), Image.LANCZOS)
+    os.makedirs(outdir, exist_ok=True)
+    path = os.path.join(outdir, 'race-stage-phone-720.webp')
+    out.save(path, 'WEBP', quality=86, method=6)
+    print('race-stage-phone-720.webp', os.path.getsize(path))
+
+
+if __name__ == '__main__' and ('--webp' in sys.argv or '--phone' in sys.argv):
+    if '--webp' in sys.argv:
+        # system python3 mode: race-stage.py --webp PNG OUTDIR
+        i = sys.argv.index('--webp')
+        finish(sys.argv[i + 1], sys.argv[i + 2])
+    else:
+        # system python3 mode: race-stage.py --phone OUTDIR
+        phone_picture(sys.argv[sys.argv.index('--phone') + 1])
     sys.exit(0)
 
 import bpy  # noqa: E402  (Blender only; the --webp mode above never reaches this line)

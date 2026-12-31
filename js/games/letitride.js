@@ -115,7 +115,6 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
     owe(false, false); // leaving now withdraws both bets; the third rides, as it always does
     for (let i = 0; i < 3; i++) {
       if (!reducedMotion()) {
-        sfx('tick');
         await sleepHere(ROLL_MS / 2, () => !dead);
         if (dead) return;
       }

@@ -84,7 +84,7 @@ export function mountStack(root, ctx, { pays: calmPays, wild: wildPays, title, p
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     delete board.dataset.passes;
     delete board.dataset.rows;
     const order = shuffle([1, 2, 3, 4, 5, 6]);
@@ -153,6 +153,11 @@ export function mountStack(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const hintText = () => `Six tiles sent through a stack until sorted. ${risk === 'wild' ? 'Wild: one or two passes pay nothing, five passes pay ' + fmtX(tables()[5]) + '.' : 'Calm: already sorted pays ' + fmtX(tables()[0]) + ', five passes ' + fmtX(tables()[5]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
+  // before the first deal: a sample row of six tiles, dimmed and labelled as a sample, not as dealt
+  const sampleRow = makeRow(0, [3, 6, 1, 5, 2, 4], TILES);
+  sampleRow.querySelector('small').textContent = 'Sample';
+  rowsEl.replaceChildren(sampleRow);
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game stacksort' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),

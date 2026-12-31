@@ -108,10 +108,11 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect for the throw, not a tick per frame of the count; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let t = 0; t < 2; t++) {
         die.textContent = String(randInt(DIE_FACES) + 1);
-        sfx('tick');
         await sleepHere(ROLL_MS / 3, () => !dead);
       }
     }
