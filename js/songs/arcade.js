@@ -118,7 +118,7 @@ export default ({ tone, mtof, parseMelody, INST }) => {
       ],
     }),
     turbo: song({
-      title: 'Turbo Token', gain: 0.9, bpm: 150, chords: 'Em C G D Em C D B',
+      title: 'Turbo Token', gain: 0.83, bpm: 150, chords: 'Em C G D Em C D B',
       drums: { kick: 'x...x...x...x...', snare: '....X.......X...', hat: 'g.g.g.g.g.g.g.g.', ohat: '..o...o...o...o.' },
       bass: 'drive', bassInst: 'arcbass', leadInst: 'arcpulse', extra: blips((s) => s % 2 === 1, 0.6),
       melody: [
@@ -164,7 +164,7 @@ export default ({ tone, mtof, parseMelody, INST }) => {
       ],
     }),
     joystick: song({
-      title: 'Joystick Jive', gain: 1, bpm: 138, swing: 0.2, chords: 'G G C D Em C A D',
+      title: 'Joystick Jive', gain: 0.9, bpm: 138, swing: 0.2, chords: 'G G C D Em C A D',
       drums: { kick: 'x.......x.......', snare: '....x.......x..g', hat: 'x.x.x.x.x.x.x.x.' },
       bass: 'walk', bassInst: 'arcbass', leadInst: 'arcpulse',
       comp: { inst: 'pizz', pat: '....x.......x...', vel: 0.5 },
@@ -196,7 +196,7 @@ export default ({ tone, mtof, parseMelody, INST }) => {
       ],
     }),
     extralife: song({
-      title: 'Extra Life', gain: 0.9, bpm: 140, chords: 'E B C#m A E G#m A B',
+      title: 'Extra Life', gain: 1.05, bpm: 140, chords: 'E B C#m A E G#m A B',
       drums: { kick: 'x.....x...x.....', snare: '....x..x.g..x...', hat: 'x.x.x.x.x.x.x.x.' },
       bass: 'octaves', bassInst: 'arcbass', leadInst: 'arcpulse', extra: blips((s) => s % 4 === 3, 0.9),
       melody: [
