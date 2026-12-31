@@ -1,3 +1,7 @@
+## Features lane: a Back gesture no longer skips the reality check (2026-12-31)
+
+- A Back gesture or another route change still closes the reality check, but no longer counts as an answer: the check opens again within about a second on the next screen (during a live Crash round, when that round ends), until one of its three buttons is chosen. The next interval now counts from that choice, not from when the dialog opened (`tools/playtest/reality-rounds.cjs dice`).
+
 ## Games lane: roll and flip games play one effect per roll, not a tick (2026-12-31)
 
 - Roll and Flip, Repeat Roll, Six Again, Sum to Ten and Two From the Bag play the dice-cup sound once for each throw (each die in Repeat Roll, Six Again and Sum to Ten, the draw in Two From the Bag), instead of a tick on each step of the count. Let It Ride drops the tick before each card reveal and keeps its flip. The dice-cup sound is silent under reduced motion and Turbo, as the single-die Dice game is (`tools/playtest/game-event-sounds.cjs`); the flips still play as before. `tools/check-roll-flip-tick.baseline.json` is now empty.
