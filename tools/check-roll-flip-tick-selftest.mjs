@@ -9,7 +9,7 @@
 //   block        a tick loop inside a block comment: the checker must exit 0
 //   closed       a loop that closed above a single tick cue, in a game with a dice effect: the checker must exit 0
 //   braceless    a counted for loop whose body is a tick with no braces: the checker must report it and exit 1
-//   listed       rollflip.js is in the baseline with one tick: two ticks must exit 1, one tick must exit 0
+//   listed       rollflip.js is in the fixture's own baseline with one tick: two ticks must exit 1, one tick must exit 0
 //   no-effect    a counted loop that plays sfx('tick') in a game with no dice, coin or flip effect: the checker must exit 0
 // The fixtures live in the OS temp directory and are removed afterwards; the repo is not touched.
 // Usage: node tools/check-roll-flip-tick-selftest.mjs   (exit 1 when any case fails)
@@ -98,6 +98,7 @@ const cases = [
     name: 'a listed game that gains a second offending tick',
     file: 'rollflip.js',
     body: `${head}    for (let t = 0; t < 2; t++) {\n      sfx('tick');\n    }\n    for (let u = 0; u < 2; u++) {\n      sfx('tick');\n    }\n    sfx('dice');\n  },\n};\n`,
+    baseline: { 'roll-or-flip-tick': { 'js/games/rollflip.js': 1 } },
     expect: 'js/games/rollflip.js:',
     exit: 1,
   },
@@ -105,6 +106,7 @@ const cases = [
     name: 'a listed game at its baseline allowance',
     file: 'rollflip.js',
     body: `${head}    for (let t = 0; t < 2; t++) {\n      sfx('tick');\n    }\n    sfx('dice');\n  },\n};\n`,
+    baseline: { 'roll-or-flip-tick': { 'js/games/rollflip.js': 1 } },
     expect: null,
     exit: 0,
   },
@@ -117,10 +119,14 @@ try {
     const root = path.join(tmp, c.name.replace(/\W+/g, '-'));
     fs.mkdirSync(path.join(root, 'js', 'games'), { recursive: true });
     fs.writeFileSync(path.join(root, 'js', 'games', c.file), c.body);
+    // each fixture carries its own checker copy and baseline, so a case does not depend on the repo's baseline file
+    fs.mkdirSync(path.join(root, 'tools'), { recursive: true });
+    fs.copyFileSync(checker, path.join(root, 'tools', 'check-roll-flip-tick.mjs'));
+    fs.writeFileSync(path.join(root, 'tools', 'check-roll-flip-tick.baseline.json'), JSON.stringify(c.baseline ?? {}));
     let out = '';
     let code = 0;
     try {
-      out = execFileSync(process.execPath, [checker, root], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      out = execFileSync(process.execPath, [path.join(root, 'tools', 'check-roll-flip-tick.mjs'), root], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     } catch (err) {
       out = `${err.stdout || ''}`;
       code = err.status ?? 1;

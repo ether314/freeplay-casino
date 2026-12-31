@@ -103,7 +103,7 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     paint();
     message.className = 'dice-message';
     message.textContent = 'Drawing heaps…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     ['heaps', 'move', 'after'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Nim-sum: –';
     const heaps = Array.from({ length: HEAPS }, () => 1 + randInt(MAX_STICKS));
@@ -189,8 +189,10 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
 
   const hintText = () => `Three heaps of Nim; the game plays the smallest winning move. ${risk === 'wild' ? 'Wild: a lost position or a move of 1 to 3 sticks pays nothing, 7 sticks pays ' + fmtX(tables()[7]) + '.' : 'Calm: a lost position pays ' + fmtX(tables()[0]) + ', a move of 7 sticks ' + fmtX(tables()[7]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
-  draw([0, 0, 0]);
   paint();
+  // before the first deal: three sample heaps, dimmed (not drawn yet)
+  draw([3, 5, 2]);
+  board.classList.add('idle');
   root.append(
     h('section', { class: 'game nimheaps' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
