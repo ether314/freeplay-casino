@@ -1,3 +1,7 @@
+## Features lane: a Back gesture no longer skips the reality check (2026-12-31)
+
+- A Back gesture or another route change still closes the reality check, but no longer counts as an answer: the check opens again within about a second on the next screen (during a live Crash round, when that round ends), until one of its three buttons is chosen. The next interval now counts from that choice, not from when the dialog opened (`tools/playtest/reality-rounds.cjs dice`).
+
 ## Art lane: the walnut-and-brass tray on Domino Chain and Gap Fill (2026-12-31)
 
 - Domino Chain's row and Gap Fill's line now sit in the same walnut-and-brass tray as the other puzzle boards, instead of a flat black panel. Padding and border widths are unchanged, so nothing moves. Checked: the boardtray measurements (`tools/playtest/boardtray.cjs`, `tools/check-boardtray.mjs`), and a smoke run on both routes.
