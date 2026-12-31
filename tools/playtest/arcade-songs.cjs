@@ -67,6 +67,12 @@ run(async ({ browser, base, check }) => {
   check(ids.length > 400 && others.length === 0, `no other lobby route does (${others.slice(0, 8).join(' ') || 'none'} of ${ids.length})`);
   const split = ROUTES.filter((id) => id.endsWith('boost') && titles[id] !== titles[id.slice(0, -5)]);
   check(split.length === 0, `a Boost plays its base game's song (not: ${split.join(' ') || 'none'})`);
+  // the comments on the engine's own two loops in js/audio.js (and REVIEW.md) name the routes that still play them
+  for (const [title, kept] of [['Coin Rush', ['bucketpick', 'dartaim']], ['Rocket Climb', ['balloonpump']]]) {
+    const want = kept.flatMap((id) => [id, id + 'boost']).sort().join(' ');
+    const got = ids.filter((id) => titles[id] === title).sort().join(' ');
+    check(got === want, `${title} still plays on ${want} (on: ${got || 'none'})`);
+  }
   const single = ROUTES.filter((id) => !id.endsWith('boost'));
   const repeats = single.filter((id, i) => i && titles[id] === titles[single[i - 1]]);
   check(repeats.length === 0, `games next to each other differ (same as the one before: ${repeats.join(' ') || 'none'})`);

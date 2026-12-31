@@ -613,7 +613,8 @@ const TRACKS = {
     },
   },
 
-  // a climbing loop for Crash: B major, a quick bass and a bright brass lead, a rising pulse under the climb
+  // a climbing loop, written for Crash: B major, a quick bass and a bright brass lead, a rising pulse under the climb.
+  // Balloon Pump and its Boost play it (Crash and Crash Boost play the song js/songs/arcade.js gives them)
   crash: {
     title: 'Rocket Climb',
     bpm: 118,
@@ -1271,7 +1272,8 @@ const TRACKS = {
       'C#6 . E6 . G6 . E6 . C#6 . A5 - - . . .',
     ]),
   },
-  // bright arcade pulse, C major: for the free-play games (Gem Stack, Coin Pusher)
+  // bright arcade pulse, C major: for Bucket Pick, Dart Aim and their Boosts (Gem Stack, Coin Pusher and the other free-play
+  // games that were given this loop play their songs from js/songs/arcade.js)
   arcade: {
     title: 'Coin Rush',
     bpm: 138,
@@ -1617,11 +1619,11 @@ const TRACKS = {
 // ballad, dice and coin games the dice-hall tune, and anything else keeps the track it was given. Cards are tested
 // first, and "ace" must not match inside "faces" (the die-face games).
 const FAMILIES = [
-  // single games and boosts, matched exactly (item 177): the free-play games share the arcade loop, a boost plays its base game's loop
+  // single games and boosts, matched exactly (item 177): a boost plays its base game's loop
   [/^rps(boost)?$/, 'rps'], // Rock Paper Scissors and its boost: the Hand Game loop (item 178)
   [/^(walk|edgewalk)(boost)?$/, 'walk'], // Random Walk and Edge Walk, with their boosts: the Ladder Walk loop (items 179, 180)
   [/^twobag(boost)?$/, 'bag'], // Two From the Bag and its boost: the Bag Draw loop (item 180)
-  [/^(bingo|lottery|lockpick|memory)$/, 'arcade'],
+  [/^(bingo|lottery|lockpick|memory)$/, 'arcade'], // overridden: a pack's screen song (js/songs/arcade.js) is read first
   [/^minesboost$/, 'minefield'],
   [/^rouletteboost$/, 'redblack'], // overridden: a pack's screen song (js/songs/orchestra.js) is read first
   [/^pickthree(boost)?$/, 'keno'], // pick numbers, count the matches: the keno loop
