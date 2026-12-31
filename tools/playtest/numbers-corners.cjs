@@ -65,7 +65,7 @@ function measure([sel]) {
     const after = getComputedStyle(el, '::after');
     const pic = (after.backgroundImage.match(/corner-numbers/g) || []).length;
     const own = getComputedStyle(el);
-    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, frame: after.borderImageSource.includes(FRAME.replace('.webp', '')), frameWidth: after.borderTopWidth, origin: after.backgroundOrigin, problems: [] };
+    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, frame: after.borderImageSource.includes('frame-numbers'), frameWidth: after.borderTopWidth, origin: after.backgroundOrigin, problems: [] };
     // the four corners: a point just inside each corner must reach the same element with the rosette on or off
     const r = el.getBoundingClientRect();
     const corners = [[r.left + 9, r.top + 9], [r.right - 9, r.top + 9], [r.left + 9, r.bottom - 9], [r.right - 9, r.bottom - 9]];
