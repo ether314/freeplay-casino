@@ -87,7 +87,7 @@ function written(kit) {
   return {
     // ----- bossa -----
     harbor: {
-      title: 'Harbor Breeze', gain: 1, bpm: 124, swing: 0, bars: 8,
+      title: 'Harbor Breeze', gain: 0.9, bpm: 124, swing: 0, bars: 8,
       chords: [
         c(41, 4, 57, 60, 64, 65), c(41, 4, 57, 60, 64, 65), c(43, 4, 59, 62, 65, 67), c(43, 4, 59, 62, 65, 67),
         c(43, 3, 58, 62, 65, 67), c(36, 4, 58, 60, 64, 67), [c(45, 3, 57, 60, 64, 67), c(38, 4, 57, 60, 62, 66)], [c(43, 3, 58, 62, 65, 67), c(36, 4, 58, 60, 64, 67)],
@@ -124,7 +124,7 @@ function written(kit) {
       ]),
     },
     lemongrove: {
-      title: 'Lemon Grove', gain: 1, bpm: 132, swing: 0, bars: 8,
+      title: 'Lemon Grove', gain: 1.15, bpm: 132, swing: 0, bars: 8,
       chords: [
         c(43, 4, 59, 62, 66, 67), c(40, 3, 59, 62, 64, 67), c(45, 3, 57, 60, 64, 67), c(38, 4, 57, 60, 62, 66),
         c(47, 3, 57, 59, 62, 66), c(40, 4, 56, 59, 62, 64), c(45, 3, 57, 60, 64, 67), c(38, 4, 57, 60, 62, 66),
@@ -142,7 +142,7 @@ function written(kit) {
       ]),
     },
     cabana: {
-      title: 'Cabana Nights', gain: 1, bpm: 118, swing: 0, bars: 8,
+      title: 'Cabana Nights', gain: 0.9, bpm: 118, swing: 0, bars: 8,
       chords: [
         c(45, 3, 57, 60, 64, 67), c(38, 3, 57, 60, 62, 65), c(43, 4, 59, 62, 65, 67), c(36, 4, 59, 60, 64, 67),
         c(41, 4, 57, 60, 64, 65), c(35, 3, 57, 59, 62, 65), c(40, 4, 56, 59, 62, 64), c(45, 3, 57, 60, 64, 67),
@@ -163,7 +163,7 @@ function written(kit) {
 
     // ----- swing -----
     goldenhour: {
-      title: 'Golden Hour Stroll', gain: 1, bpm: 236, swing: 0.32, bars: 8,
+      title: 'Golden Hour Stroll', gain: 0.5, bpm: 236, swing: 0.32, bars: 8,
       chords: [
         [c(48, 4, 59, 64, 67, 69), c(45, 4, 55, 61, 64, 67)], [c(38, 3, 57, 60, 62, 65), c(43, 4, 59, 62, 65, 69)],
         [c(40, 3, 59, 62, 64, 67), c(45, 4, 55, 61, 64, 67)], [c(38, 3, 57, 60, 62, 65), c(43, 4, 59, 62, 65, 69)],
@@ -184,7 +184,7 @@ function written(kit) {
       ]),
     },
     promenade: {
-      title: 'Promenade Swing', gain: 1, bpm: 264, swing: 0.28, bars: 8,
+      title: 'Promenade Swing', gain: 0.6, bpm: 264, swing: 0.28, bars: 8,
       chords: [
         [c(43, 4, 59, 62, 64, 67), c(40, 4, 56, 59, 62, 64)], [c(45, 3, 57, 60, 64, 67), c(38, 4, 57, 60, 62, 66)],
         [c(43, 4, 59, 62, 64, 67), c(43, 4, 59, 62, 65, 67)], [c(36, 4, 55, 60, 64, 67), c(36, 3, 55, 60, 63, 67)],
@@ -205,7 +205,7 @@ function written(kit) {
       ]),
     },
     strawhat: {
-      title: 'Straw Hat Shuffle', gain: 1, bpm: 224, swing: 0.36, bars: 8,
+      title: 'Straw Hat Shuffle', gain: 0.65, bpm: 224, swing: 0.36, bars: 8,
       chords: [
         c(39, 4, 55, 58, 60, 63), c(44, 4, 56, 60, 63, 67), [c(39, 4, 55, 58, 62, 63), c(36, 4, 55, 58, 60, 64)], [c(41, 3, 56, 60, 63, 65), c(46, 4, 56, 58, 62, 65)],
         [c(39, 4, 55, 58, 62, 63), c(43, 4, 55, 59, 62, 65)], [c(36, 3, 55, 58, 60, 63), c(41, 4, 57, 60, 63, 65)], [c(41, 3, 56, 60, 63, 65), c(46, 4, 56, 58, 62, 65)], [c(39, 4, 55, 58, 60, 63), c(46, 4, 56, 58, 62, 65)],
@@ -265,7 +265,7 @@ function written(kit) {
       ]),
     },
     sundeck: {
-      title: 'Sundeck Groove', gain: 1, bpm: 98, swing: 0.14, bars: 8,
+      title: 'Sundeck Groove', gain: 0.75, bpm: 98, swing: 0.14, bars: 8,
       chords: [
         c(36, 3, 55, 58, 62, 63), c(41, 4, 57, 60, 63, 67), c(36, 3, 55, 58, 62, 63), c(41, 4, 57, 60, 63, 67),
         c(44, 4, 55, 60, 63, 67), c(43, 4, 53, 59, 62, 67), c(36, 3, 55, 58, 62, 63), c(43, 4, 53, 59, 62, 67),
