@@ -1,6 +1,6 @@
 // Ace or King: one card from a fresh deck. An ace or a king pays 5.24:1; anything else loses. Return 96%, exact over all 52 cards
 // (tools/simulate-aceorking.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -30,6 +30,7 @@ export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => draw());
 
   const slot = h('div', { class: 'hl-slot', style: 'width:110px;height:160px' }, h('div', { class: 'hl-card ghost', style: 'width:110px;height:160px' }));
@@ -74,12 +75,12 @@ export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(FLIP_MS / 2);
+    if (!reducedMotion()) await sleepHere(FLIP_MS / 2, () => !dead);
     const rank = RANK[card % 13];
     const suit = SYMS[Math.floor(card / 13)];
     const red = Math.floor(card / 13) === 1 || Math.floor(card / 13) === 2;
     slot.replaceChildren(h('div', { class: 'hl-card flip-in' + (red ? ' red' : ''), style: 'width:110px;height:160px' }, h('span', { class: 'hl-r', text: rank }), h('span', { class: 'hl-s', text: suit })));
-    if (!reducedMotion()) await sleep(FLIP_MS / 2);
+    if (!reducedMotion()) await sleepHere(FLIP_MS / 2, () => !dead);
     owed.pay();
     if (!won) {
       sfx('lose');
@@ -116,6 +117,7 @@ export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

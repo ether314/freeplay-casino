@@ -275,11 +275,28 @@ body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-messag
 .featured-blurb { color: var(--ink2); }
 @media (max-width: 860px) { .claim-mascot { width: 76px; top: -10px; } }
 
+/* A shortcut's cover thumbnail (Jump back in, Today's feature): the lobby picture, drawn at its own 306 by 188 px and zoomed into a fixed box. It stays still. */
+.art-thumb { flex: none; width: 52px; height: 32px; border-radius: 9px; overflow: hidden; background: #1d1126; pointer-events: none; }
+.art-thumb .art { height: 188px; zoom: 0.17; }
+.art-thumb *, .art-thumb *::before, .art-thumb *::after { animation-play-state: paused !important; }
+/* the thumbnail stands beside the label and the name; the blurb keeps the card's whole width, so the card grows no taller than it must */
+.featured { grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; }
+.featured > .art-thumb { grid-column: 1; grid-row: span 2; align-self: center; width: 68px; height: 42px; }
+.featured > .art-thumb .art { zoom: 0.2225; }
+.featured > .label, .featured > .featured-name { grid-column: 2; }
+.featured > .featured-blurb { grid-column: 1 / -1; }
+
 /* 6c. jump back in, the progress card, the section head, the filters and the search */
 .jump > .label { font-family: var(--ui); font-weight: 900; letter-spacing: 0.12em; color: var(--ink2); }
 .jump-chip { border: 1.5px solid var(--card-line); background: #fff; color: var(--ink); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.1); }
 .jump-chip .jump-cat { color: var(--ink2); }
 @media (hover: hover) { .jump-chip:hover { background: var(--kit-tint); border-color: var(--kit-line); } }
+.jump-chip { align-items: center; padding: 5px 14px 5px 8px; }
+/* two chips to a row on a phone: the picture sits above the name and the category, so neither loses width to it ("PLAYER-FAVORED" would break) */
+@media (max-width: 480px) {
+  .jump-list > .jump-chip { flex-direction: column; flex-wrap: nowrap; justify-content: center; row-gap: 3px; padding: 7px 5px 6px; border-radius: 18px; text-align: center; }
+  .jump-list > .jump-chip > .jump-cat { flex-basis: auto; }
+}
 .view .pg-card { background: #fff; border: 1.5px solid var(--card-line); box-shadow: var(--card-shadow); border-radius: 22px; }
 .section-head { margin-top: 8px; }
 .section-title, .shelf-title { font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
@@ -294,17 +311,18 @@ body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-messag
 
 /* 6d. shelves: rows that scroll sideways */
 .shelves { display: grid; gap: 26px; margin: 4px 0 34px; }
-.shelf { min-width: 0; --shelf-c: #6a35ff; }
-.shelf-new { --shelf-c: #e6327f; }
-.shelf-picks { --shelf-c: #ffb400; }
-.shelf-slots { --shelf-c: #6a35ff; }
-.shelf-table { --shelf-c: #12b886; }
-.shelf-dice { --shelf-c: #1aa7ec; }
-.shelf-bonus { --shelf-c: #ff7a3d; }
-.shelf-arcade { --shelf-c: #a94dff; }
+.shelf { min-width: 0; }
 .shelf-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .shelf-title { margin: 0 auto 0 0; display: flex; align-items: center; gap: 10px; font-size: 1.5rem; line-height: 1.15; }
-.shelf-title::before { content: ''; flex: none; width: 10px; height: 26px; border-radius: 6px; background: var(--shelf-c); transform: rotate(8deg); }
+/* each shelf's own emblem (tools/assets/shelf-emblems.py), decorative */
+.shelf-title::before { content: ''; flex: none; width: 32px; height: 32px; margin-right: -2px; background: center / contain no-repeat; }
+.shelf-new .shelf-title::before { background-image: url('../assets/ui/shelf-new.webp'); }
+.shelf-picks .shelf-title::before { background-image: url('../assets/ui/shelf-picks.webp'); }
+.shelf-slots .shelf-title::before { background-image: url('../assets/ui/shelf-slots.webp'); }
+.shelf-table .shelf-title::before { background-image: url('../assets/ui/shelf-table.webp'); }
+.shelf-dice .shelf-title::before { background-image: url('../assets/ui/shelf-dice.webp'); }
+.shelf-bonus .shelf-title::before { background-image: url('../assets/ui/shelf-bonus.webp'); }
+.shelf-arcade .shelf-title::before { background-image: url('../assets/ui/shelf-arcade.webp'); }
 .shelf-all { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: var(--kit-tint); color: var(--accent-ink); font: 800 14px/1 var(--ui); cursor: pointer; }
 @media (hover: hover) { .shelf-all:hover { background: #e6dcff; } }
 .shelf-step { width: 44px; height: 44px; display: none; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; cursor: pointer; }
@@ -321,7 +339,7 @@ body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-messag
 .shelf-art { overflow: hidden; background: #1d1126; }
 .shelf-art .art, .shelf-art .art-slot { zoom: 0.552; }
 .shelf-name { padding: 8px 10px 10px; font: 800 0.875rem/1.25 var(--ui); text-wrap: balance; }
-@media (max-width: 480px) { .shelf-row { grid-auto-columns: 140px; gap: 10px; } .shelf-art .art, .shelf-art .art-slot { zoom: 0.448; } .shelf-title { font-size: 1.3125rem; } .shelves { gap: 20px; } }
+@media (max-width: 480px) { .shelf-row { grid-auto-columns: 140px; gap: 10px; } .shelf-art .art, .shelf-art .art-slot { zoom: 0.448; } .shelf-title { font-size: 1.3125rem; } .shelf-title::before { width: 28px; height: 28px; } .shelves { gap: 20px; } }
 
 /* 6e. the full list: denser tiles, five or six to a row on a desktop and two on a phone */
 .tiles { grid-template-columns: repeat(auto-fill, minmax(min(176px, calc(50% - 8px)), 1fr)); gap: 16px; }

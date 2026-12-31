@@ -1,6 +1,6 @@
 // Keno: pick exactly 10 of the 80 numbers, then 20 numbers are drawn. Pay depends on how many of your picks come up.
 // The odds are hypergeometric (see tools/keno-odds.mjs). The pay table gives a 96% return, with the 10-match jackpot solved to hit it.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -45,6 +45,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   let picks = new Set();
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => play());
 
   const board = h('div', { class: 'kn-board', role: 'group', 'aria-label': 'Numbers 1 to 80' });
@@ -63,7 +64,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: CURRENCY + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
-  const payRow = h('div', { class: 'kn-pays' }, [[10, payMultiple(10, pay, jackpot)], [9, pay[9]], [8, pay[8]], [7, pay[7]], [6, pay[6]], [5, pay[5]], [4, pay[4]]].map(([m, p]) => h('span', { class: 'kn-pay', text: `${m} hit${m === 1 ? '' : 's'} · ${p >= 1000 ? p.toLocaleString('en-US') : p}×` })));
+  const payRow = h('div', { class: 'kn-pays' }, [[10, payMultiple(10, pay, jackpot)], [9, pay[9]], [8, pay[8]], [7, pay[7]], [6, pay[6]], [5, pay[5]], [4, pay[4]]].map(([m, p]) => h('span', { class: 'kn-pay', 'data-m': String(m), text: `${m} hit${m === 1 ? '' : 's'} · ${p >= 1000 ? p.toLocaleString('en-US') : p}×` })));
   const drawn = h('div', { class: 'kn-drawn' });
 
   function toggle(n) {
@@ -121,6 +122,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
     paint();
     drawn.replaceChildren();
     cells.forEach((c) => c && c.classList.remove('hit', 'miss', 'drawn'));
+    payRow.querySelectorAll('.kn-pay.paid').forEach((p) => p.classList.remove('paid'));
     message.className = 'dice-message';
     message.textContent = 'Drawing…';
 
@@ -141,10 +143,12 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
       cells[n].classList.add('drawn', isHit ? 'hit' : 'miss');
       drawn.append(h('span', { class: 'kn-ball' + (isHit ? ' hit' : ''), text: String(n) }, isHit ? h('span', { class: 'sr-only', text: ' (your pick)' }) : null)); // UI-V111-1 (cross-lane change for the games lane): a hit is named in the text, not only by its colour
       sfx('tick');
-      if (!reducedMotion()) await sleep(DRAW_MS);
+      if (!reducedMotion()) await sleepHere(DRAW_MS, () => !dead);
     }
 
+    if (dead) return;
     owed.pay();
+    payRow.querySelectorAll('.kn-pay').forEach((p) => p.classList.toggle('paid', ret > 0 && Number(p.dataset.m) === matches)); // the row that paid is lit
     resultGlow(root, ret, stake);
     if (matches === SPOTS) {
       sfx('big');
@@ -188,6 +192,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

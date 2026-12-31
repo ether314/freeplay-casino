@@ -1,6 +1,6 @@
 // Ladder: start a climb, then climb a rung (4 in 5 to hold) or cash out. Cash out after any rung to keep its multiplier;
 // a failed rung loses the stake. Multipliers and the exact return are in ladder-math.js and tools/simulate-ladder.mjs.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -96,7 +96,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
     const run = climbing;
     const held = randInt(1000) < HOLD_PER_1000; // the chance to hold a rung is p
     owe(held ? returnFor(run.stake, run.rungs + 1, target, p) : 0); // drawn: leaving mid-rung pays it
-    if (!reducedMotion()) await sleep(RUNG_MS / 2);
+    if (!reducedMotion()) await sleepHere(RUNG_MS / 2, () => !dead);
     if (dead || climbing !== run) return; // left, and paid, while the rung was tried
     if (!held) return lose();
     climbing.rungs++;

@@ -1,7 +1,7 @@
 // Andar Bahar: bet on Andar or Bahar, or on how many cards it takes; the joker is turned, then cards are dealt to each side in turn until one matches
 // the joker's rank. The whole deck is shuffled at Deal, so the round is settled then and only shown card by card. Rules and pays are in
 // andarbahar-math.js; tools/simulate-andarbahar.mjs checks every bet's return.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -122,7 +122,7 @@ export function mountAndarBahar(root, ctx, { pays, title, subtitle, note }) {
     countEl.textContent = 'Joker…';
     jokerSlot.replaceChildren(face(round.joker));
     sfx('card');
-    await sleep(350);
+    await sleepHere(350, () => !dead);
     if (dead) return;
     const quick = reducedMotion();
     for (let i = 0; i < round.count; i++) {
@@ -133,7 +133,7 @@ export function mountAndarBahar(root, ctx, { pays, title, subtitle, note }) {
       countEl.textContent = `${i + 1} card${i ? 's' : ''}`;
       if (!quick) {
         sfx('tick');
-        await sleep(i < 8 ? 150 : 75);
+        await sleepHere(i < 8 ? 150 : 75, () => !dead);
         if (dead) return;
       }
     }

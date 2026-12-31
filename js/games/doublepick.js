@@ -1,6 +1,6 @@
 // Double Pick: choose one face, then roll two dice. Both dice showing your face pays 33.56:1; anything else loses.
 // Return 96.00%, exact over all 216 cases of face and roll (tools/simulate-doublepick.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountDoublePick(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let face = 0; // 0 = no face chosen yet
   const offSpace = onSpace(() => roll());
 
@@ -87,14 +88,16 @@ export function mountDoublePick(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
-        sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
+    if (dead) return;
     owed.pay();
     const label = `${faces[0]} · ${faces[1]}`;
     if (!won) {
@@ -132,6 +135,7 @@ export function mountDoublePick(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

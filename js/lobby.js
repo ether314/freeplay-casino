@@ -289,20 +289,28 @@ export const artRoulette = () => h('div', { 'aria-hidden': 'true', class: 'art a
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
 const RECENT_KEY = 'freeplay.recent';
 const RECENT_MAX = 4;
+// When storage refuses the write, the list is kept here for the visit. A read merges it with the saved list: this page's list first (its newest
+// game leads), then the saved games it does not have, so a game another tab saved still shows. The tabs share no order, so the merge is not a timeline.
+let recentUnsaved = null;
 export function recentIds() {
+  let saved = [];
   try {
     const ids = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-    return Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
+    saved = Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [];
   } catch {
-    return [];
+    saved = [];
   }
+  if (!recentUnsaved) return saved;
+  return [...new Set([...recentUnsaved, ...saved])].slice(0, RECENT_MAX);
 }
 export function rememberGame(id) {
+  const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
   try {
-    const ids = [id, ...recentIds().filter((x) => x !== id)].slice(0, RECENT_MAX);
     localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+    recentUnsaved = null;
   } catch {
-    /* storage blocked: the row just does not appear */
+    /* storage blocked: the list is kept in this page's memory, so the row still shows it for the visit */
+    recentUnsaved = ids;
   }
 }
 
@@ -460,7 +468,8 @@ export function mount(root, ctx) {
     return h('span', { class: 'tile-best', text: `Best ${best.toLocaleString('en-US')}${unit}${guesses ? ` · ${guesses}` : ''}` });
   };
   // A tile's art (its pictures are a few dozen elements) is built when the tile nears the screen, not all 263 at once (section 120).
-  // The placeholder is the art's height (.art-slot in css/app.css), so the tiles lay out as before.
+  // The placeholder is the art's height (.art-slot in css/app.css), so the tiles lay out as before. It is built 400 px before a tile
+  // reaches the screen (it was 600 px): the lobby's first load at 3x is a little over its 1180 KB budget with the old margin (tools/assets/weight.cjs).
   const artWaiting = new Map();
   const artIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     for (const en of entries) {
@@ -470,7 +479,7 @@ export function mount(root, ctx) {
       artWaiting.delete(en.target);
       if (make) en.target.replaceWith(make());
     }
-  }, { rootMargin: '600px 0px' }) : null;
+  }, { rootMargin: '400px 0px' }) : null;
   const tile = (g) => {
     const artSlot = h('div', { class: 'art-slot' });
     if (artIO) { artWaiting.set(artSlot, g.art); artIO.observe(artSlot); }
@@ -567,10 +576,13 @@ export function mount(root, ctx) {
     );
   }
 
+  // A shortcut's picture: the game's cover in a small fixed box (css/theme.css, .art-thumb). Decorative: the link is named by its text.
+  const artThumb = (g) => h('div', { class: 'art-thumb', 'aria-hidden': 'true' }, g.art());
+
   // A featured game for the day: the same pick all day, a different one tomorrow. It is only a shortcut to a game.
   const featured = () => {
     const f = games[Math.floor(Date.now() / 86400000) % games.length];
-    return h('a', { class: 'featured', href: '#/' + f.id, 'aria-label': 'Featured: ' + f.name + '. Today’s feature' /* UI-W409-1: distinct from the tile for this game in a links list */ },h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
+    return h('a', { class: 'featured', href: '#/' + f.id, 'aria-label': 'Featured: ' + f.name + '. Today’s feature' /* UI-W409-1: distinct from the tile for this game in a links list */ }, artThumb(f), h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
   };
 
   const mascot = (cls) => h('img', { class: cls, src: 'assets/ui/mascot.webp', srcset: 'assets/ui/mascot-330.webp 330w, assets/ui/mascot.webp 550w', sizes: cls === 'claim-mascot' ? '102px' : '(max-width: 640px) 155px, 258px', alt: '', draggable: 'false' });
@@ -635,6 +647,10 @@ export function mount(root, ctx) {
   // With reduced motion asked for it never moves by itself.
   const toGames = () => document.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const featuredGames = ['gumdropfalls', 'blackjack', 'roulette', 'plinko'].map((id) => games.find((g) => g.id === id)).filter(Boolean);
+  // A game slide draws its picture the first time it is shown (showSlide), not with the page; only the greeting shows at first.
+  // Each turn of the banner draws the next one. The shelves below load most of the same art, so this measured only about 14 KB
+  // at 3x (the Plinko cover), not the 240 KB a reading of the four slide covers might suggest.
+  const drawPicture = [];
   const slides = [
     h(
       'div',
@@ -642,19 +658,23 @@ export function mount(root, ctx) {
       h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: 'FREE TO PLAY · JUST FOR FUN' }), h('h1', { class: 'fb-title', text: 'Welcome to Freeplay!' }), h('p', { class: 'fb-blurb', text: `${games.length} games, free tokens every day, and nothing to buy.` }), h('button', { class: 'fb-cta', type: 'button', text: 'Browse the games', onclick: toGames })),
       h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('span', { class: 'fb-coin fb-coin1' }), h('span', { class: 'fb-coin fb-coin2' }), h('span', { class: 'fb-star fb-star1' }), h('span', { class: 'fb-star fb-star2' }), mascot('fb-mascot'), h('img', { class: 'fb-stacks', src: 'assets/bullion/stacks.webp', alt: '', draggable: 'false' })),
     ),
-    ...featuredGames.map((g, i) =>
-      h(
+    ...featuredGames.map((g, i) => {
+      const frame = h('div', { class: 'fb-frame' });
+      drawPicture[i + 1] = () => frame.append(...[g.art()].flat(Infinity));
+      return h(
         'a',
         { class: `fb-slide fb-game fb-c${i + 1}`, href: '#/' + g.id, 'aria-label': `Featured game: ${g.name}. ${g.blurb}` },
         h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: badgeOf(g) === 'NEW' ? 'NEW GAME' : 'FEATURED' }), h('span', { class: 'fb-title', text: g.name }), h('span', { class: 'fb-blurb', text: g.blurb }), h('span', { class: 'fb-cta', text: 'Play now' })),
-        h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('div', { class: 'fb-frame' }, g.art())),
-      ),
-    ),
+        h('div', { class: 'fb-art', 'aria-hidden': 'true' }, frame),
+      );
+    }),
   ];
   const dots = slides.map(() => h('span', { class: 'fb-dot' }));
   let slideAt = 0;
   const showSlide = (n) => {
     slideAt = (n + slides.length) % slides.length;
+    drawPicture[slideAt]?.();
+    drawPicture[slideAt] = null;
     slides.forEach((el, i) => { el.classList.toggle('on', i === slideAt); el.inert = i !== slideAt; });
     dots.forEach((d, i) => d.classList.toggle('on', i === slideAt));
   };
@@ -740,7 +760,7 @@ export function mount(root, ctx) {
         'div',
         { class: 'jump' },
         h('span', { class: 'label', text: 'JUMP BACK IN' }),
-        h('div', { class: 'jump-list', role: 'group', 'aria-label': 'Recently played' /* UI-W404-2: the list is named */ }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favored' })))),
+        h('div', { class: 'jump-list', role: 'group', 'aria-label': 'Recently played' /* UI-W404-2: the list is named */ }, recent.map((g) => h('a', { class: 'jump-chip', href: '#/' + g.id }, artThumb(g), h('span', { class: 'jump-name', text: g.name }), h('span', { class: 'jump-cat', text: g.cat === 'slots' ? 'Slots' : g.cat === 'table' ? 'Table' : g.cat === 'arcade' ? 'Free play' : 'Player-favored' })))),
       )
     : null;
 

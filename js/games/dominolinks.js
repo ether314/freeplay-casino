@@ -1,7 +1,7 @@
 // Domino Links: five dominoes are dealt in a row, each end one of three colors (every color also has its own shape). Where the right end of a domino matches the left end of the next, a link
 // joins them. The game counts the links and the longest chain of links; the pair pays. A chain of four links is a 1-in-81 result. Return 96.0000%, exact over all 59,049 deals
 // (tools/simulate-dominolinks.mjs). Shared with the player-favored Boost (js/games/dominolinks-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -101,7 +101,7 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < DOMINOES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 300, () => !dead);
       if (dead) return;
       const d = dominoes[i];
       d.className = 'dml-domino';
@@ -109,11 +109,11 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
       setEnd(d.querySelector('.r'), o.deal[i][1]);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     let shown = 0;
     for (let i = 0; i < joins.length; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 260);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 260, () => !dead);
       if (dead) return;
       const hit = o.links[i];
       joins[i].className = 'dml-join ' + (hit ? 'link' : 'gap');
@@ -123,7 +123,7 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
       counter.textContent = `Links: ${shown}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 240);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 240, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

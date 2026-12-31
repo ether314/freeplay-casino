@@ -6,7 +6,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 let chromium;
-try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
+({ chromium } = require('playwright'));
 
 const ROOT = process.cwd();
 const RUNS = Number(process.env.RUNS || 5);

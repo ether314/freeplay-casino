@@ -2,7 +2,7 @@
 // player a position they cannot win from), taking the fewest sticks it can. The number of sticks that move takes, 1 to 7, pays, and a lost position (no winning move) pays a
 // little. Return 96.0000%, exact over all 343 positions (tools/simulate-nimheaps.mjs). Shared with the player-favored Boost (js/games/nimheaps-boost.js). The player picks Calm
 // or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -114,7 +114,7 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     draw(shown);
     for (let r = 0; r < HEAPS; r++) {
       for (let i = 0; i < heaps[r]; i++) {
-        await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 75);
+        await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 75, () => !dead);
         if (dead) return;
         shown[r]++;
         draw(shown);
@@ -125,13 +125,13 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const s = nimSum(heaps);
     counter.textContent = `Nim-sum: ${s}`;
     const move = bestMove(heaps);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 200 : 520);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 200 : 520, () => !dead);
     if (dead) return;
     let after = heaps.slice();
     if (move) {
       message.textContent = `Winning move: take ${move.take} from heap ${HEAP_NAME[move.heap]}.`;
       draw(heaps, move);
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 220 : 650);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 220 : 650, () => !dead);
       if (dead) return;
       after[move.heap] -= move.take;
       draw(after);
@@ -142,7 +142,7 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       draw(heaps, null, true);
       sfx('lose');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const take = move ? move.take : 0;
     owed.pay();

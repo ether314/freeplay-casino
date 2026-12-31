@@ -1,7 +1,7 @@
 // Two From the Bag: a bag holds two red and four blue balls, and two are drawn without replacement. Pick no red, one red or both
 // red. The draw is decided when the roll starts and shown one ball at a time. The chances are 6/15, 8/15 and 1/15
 // (tools/simulate-twobag.mjs), and each pick pays the closest two-decimal multiple to 96%.
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null;
   const offSpace = onSpace(() => roll());
@@ -104,7 +105,7 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
     if (!reducedMotion()) {
       for (let t = 0; t < 2; t++) {
         sfx('tick');
-        await sleep(ROLL_MS / 3);
+        await sleepHere(ROLL_MS / 3, () => !dead);
       }
     }
     for (let i = 0; i < drawn.length; i++) {
@@ -112,7 +113,7 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
       balls[i].setAttribute('style', red ? RED : BLUE);
       balls[i].textContent = red ? 'R' : 'B';
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
     }
 
     const reds = redCount(drawn);
@@ -151,6 +152,7 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

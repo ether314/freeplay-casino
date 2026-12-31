@@ -31,9 +31,10 @@ if (!ids) {
 const routes = ids.split(',').filter(Boolean);
 
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width, height: Number(opt('--height', '844')) }, deviceScaleFactor: 1 });
 
   async function recheck(route, index) {

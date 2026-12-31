@@ -1,6 +1,6 @@
 // High Total: roll three dice. A total of 15 or more pays 9.37:1; anything less loses. Return 96.02%, exact over all 216 rolls
 // (tools/simulate-hightotal.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountHighTotal(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => roll());
 
   const diceEls = [0, 1, 2].map(() => h('div', { class: 'ck-die', text: FACES[0] }));
@@ -74,14 +75,16 @@ export function mountHighTotal(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
-        sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
+    if (dead) return;
     owed.pay();
     const label = `${faces.join(' · ')} = ${total}`;
     if (!won) {
@@ -120,6 +123,7 @@ export function mountHighTotal(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -1,7 +1,7 @@
 // Elevator Stops: six riders get into an elevator and each presses one of eight floors at random, one rider at a time. The elevator then rides up and stops once at every floor that was pressed. The
 // number of different stops pays; everyone going to the same floor is a 1-in-32,768 jackpot. Return 96.0000%, exact over all 262,144 button lists (tools/simulate-elevatorstops.mjs). Shared with
 // the player-favored Boost (js/games/elevatorstops-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -105,7 +105,7 @@ export function mountLift(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const ret = returnFor(stake, list, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < RIDERS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 380);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 380, () => !dead);
       if (dead) return;
       riders.forEach((r) => r.classList.remove('now'));
       riders[i].classList.add('now', 'set');
@@ -115,12 +115,12 @@ export function mountLift(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       sfx('click');
     }
     riders.forEach((r) => r.classList.remove('now'));
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 320, () => !dead);
     if (dead) return;
     const stops = stopsOf(list);
     const reached = [];
     for (const f of stops) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 280);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 280, () => !dead);
       if (dead) return;
       reached.push(f);
       showFloors(list, reached);
@@ -128,7 +128,7 @@ export function mountLift(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       counter.textContent = `Different floors: ${reached.length}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 240);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 240, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

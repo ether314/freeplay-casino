@@ -1,6 +1,6 @@
 // Longest Run: flip four coins; the longest run of heads pays 1.2× for two, 3× for three, 3.36× for four. Return 96.00%,
 // exact over all 16 flips (tools/simulate-longestrun.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -33,6 +33,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => flip());
 
   const coins = Array.from({ length: FLIPS }, () => h('div', { class: 'lr-coin', style: BLANK, text: '?' }));
@@ -79,16 +80,15 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < FLIPS; i++) {
+      if (!store.turboOn() && (!reducedMotion() || i === 0)) sfx('flip'); // one flip as each coin's reveal starts; with reduced motion, one for the round
       if (!reducedMotion()) {
         for (let t = 0; t < 4; t++) {
           coins[i].textContent = randInt(2) ? 'H' : 'T';
-          sfx('tick');
-          await sleep(FLIP_MS / 8);
+          await sleepHere(FLIP_MS / 8, () => !dead);
         }
       }
       coins[i].setAttribute('style', heads[i] ? HEADS : TAILS);
       coins[i].textContent = heads[i] ? 'H' : 'T';
-      sfx('flip');
     }
     // Light up the longest run so the result is easy to read.
     let best = 0;
@@ -103,6 +103,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       } else cur = 0;
     });
     coins.forEach((c, i) => c.classList.toggle('lr-best', run > 0 && i >= at && i < at + best));
+    if (dead) return;
     owed.pay();
     const label = heads.map((x) => (x ? 'H' : 'T')).join(' ');
     if (ret === 0) {
@@ -145,6 +146,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

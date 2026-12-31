@@ -1,7 +1,7 @@
 // Scratch Six: a card with six covered cells, each hiding a star, a moon or a sun. Press Deal, then scratch the cells one by one (tap each, or press Space for the next); four or more of the same symbol pay.
 // Return 96.0000% for Calm and for Wild, exact over all 729 cards (tools/simulate-scratchsix.mjs). Shared with the player-favored Boost (js/games/scratchsix-boost.js). The player picks Calm or Wild: two pay tables,
 // same return. Leaving before any cell is scratched returns the stake; after the first, the card pays as drawn, so a losing card cannot be dropped. Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -109,7 +109,7 @@ export function mountCard(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     round.settling = true;
     paint();
     const { stake, id, cells, table } = round;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 60 : 300, () => !dead);
     if (dead) return;
     const hand = handOf(cells);
     const lit = scoringAt(cells);

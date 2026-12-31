@@ -1,6 +1,6 @@
 // Vault Key: a two-step reveal. Pick one of four cards; a lock loses, the key opens the vault, where three doors return
 // 1.92×, 3.84× or 5.76× the stake. Return 96.00%, exact over all 288 cases (tools/simulate-vaultkey.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -133,7 +133,7 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
     cards[i].setAttribute('style', found ? CARD_KEY : CARD_LOCK);
     cards[i].dataset.face = found ? 'key' : 'lock'; // css/vaultskin.css draws the card and the vault by this
     sfx('flip');
-    if (!reducedMotion()) await sleep(250);
+    if (!reducedMotion()) await sleepHere(250, () => !dead);
     if (dead) return;
     if (!found) {
       // Show where the key was, then settle the loss.
@@ -162,7 +162,7 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
       doors[k].setAttribute('style', DOOR_SHOWN + (k === j ? 'box-shadow:inset 0 0 0 3px #e0b020;' : 'opacity:.6;'));
       doors[k].dataset.face = k === j ? 'open' : 'shown';
     });
-    if (!reducedMotion()) await sleep(250);
+    if (!reducedMotion()) await sleepHere(250, () => !dead);
     if (dead) return;
     settle(multiple, `Door ${j + 1} returns ${layout[j]}×.`);
   }
@@ -173,8 +173,12 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
       'section',
       { class: 'game vaultkey' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
-      h('div', { class: 'vk-cards', style: 'display:flex;gap:10px;justify-content:center;margin:16px 0 8px' }, cards),
-      h('div', { class: 'vk-doors', style: 'display:flex;gap:10px;justify-content:center;margin:8px 0 16px' }, doors),
+      h(
+        'div',
+        { class: 'vk-stage' },
+        h('div', { class: 'vk-cards', style: 'display:flex;gap:10px;justify-content:center;margin:0' }, cards),
+        h('div', { class: 'vk-doors', style: 'display:flex;gap:10px;justify-content:center;margin:0' }, doors),
+      ),
       message,
       h('div', { class: 'ck-pays' }, prizes.map((p) => h('span', { class: 'ck-pay', text: `Door · ${p}×` })), h('span', { class: 'ck-pay', text: 'Lock · lose' })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),

@@ -14,12 +14,13 @@ const height = Number(opt('--height', '844')); // UI-W382-2: the viewport height
 const hover = args.includes('--hover'); // hover each element before sampling (desktop hover state, UI-W318)
 const hoverWait = Number(opt('--hover-wait', '0')); // UI-W368-1: ms to wait after the hover before sampling (lets a 0.9 s shine sweep finish)
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const lum = (rgb) => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const hi = Math.max(lum(a), lum(b)), lo = Math.min(lum(a), lum(b)); return (hi + 0.05) / (lo + 0.05); };
 
 (async () => {
   if (!sel) { console.log('need --sel'); process.exit(2); }
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox'] });
   const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   // --unclaimed: seed the store as unclaimed today (the lobby shows its Collect card), before any page loads (UI-W368)
   if (args.includes('--unclaimed')) await p.addInitScript(() => { try { localStorage.setItem('freeplay.v1', JSON.stringify({ claimedDay: '2000-01-01', balance: 0 })); } catch (e) {} });

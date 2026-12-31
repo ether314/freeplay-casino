@@ -2,7 +2,7 @@
 // depends on the height of the finished tree, the number of nodes on its longest path (3 to 7): a perfectly balanced tree (height 3) and a bare chain
 // (height 7) are rare and pay most. Return 96.0000%, exact over all 5,040 orders (tools/simulate-treeheight.mjs). Shared with the player-favored Boost
 // (js/games/treeheight-boost.js). The player picks Calm or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -113,14 +113,14 @@ export function mountTree(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const ret = returnFor(stake, order, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < KEYS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 240);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 240, () => !dead);
       if (dead) return;
       chips7[i].className = 'th-key';
       chips7[i].textContent = String(order[i]);
       draw(order.slice(0, i + 1), order[i]);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const ht = height(order);
     owed.pay();

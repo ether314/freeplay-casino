@@ -4,6 +4,7 @@ import { h, fmt, countUp, reducedMotion } from './ui.js';
 import { sfx, setTrack, onSfx, duckMusicFor } from './audio.js';
 import { subscribe, getSession } from './store.js';
 import { familyOf } from './families.js';
+import { celebrate } from './fx-families.js';
 
 // ---- ambient floating gold dust behind everything ----
 let ambientOn = false;
@@ -181,6 +182,51 @@ export function coinShower(count = 110, tint = null) {
 
 // ---- confetti: coloured paper that falls from the top, for a mega win (distinct from the coins) ----
 const CONFETTI_COLOURS = ['#ffe27a', '#b08cff', '#7be8ff', '#ff8ad0', '#9dffb0', '#ffffff'];
+const FOIL_SEGMENTS = 4; // a confetti piece is drawn as this many curled segments
+// A #rrggbb colour mixed toward white (amt > 0) or toward black (amt < 0), as a CSS rgb() string.
+function foilTone(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const target = amt >= 0 ? 255 : 0;
+  const k = Math.abs(amt);
+  const ch = (shift) => Math.round(((n >> shift) & 255) * (1 - k) + target * k);
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
+// One piece of curled foil: a thin strip bent into an arc that turns over as it falls. Its light face and dark face
+// swap when it turns, a face narrows to an edge when seen side-on, and each segment is shaded by its curl, so it
+// reads as shiny metal rather than flat paper. The strip is drawn as filled quads, so no rectangle is used.
+function foilPiece(g, b) {
+  const turn = Math.cos(b.flip);
+  const half = Math.max(0.15, Math.abs(turn)) * b.h / 2;
+  const face = turn >= 0 ? b.light : b.dark;
+  const seg = b.w / FOIL_SEGMENTS;
+  const step = b.curl / FOIL_SEGMENTS;
+  g.save();
+  g.translate(b.x, b.y);
+  g.rotate(b.rot);
+  g.fillStyle = face;
+  let x = -b.w / 2;
+  let y = 0;
+  let a = 0;
+  for (let i = 0; i < FOIL_SEGMENTS; i++) {
+    const mid = a + step / 2;
+    const nx = x + seg * Math.cos(mid);
+    const ny = y + seg * Math.sin(mid);
+    const px = -Math.sin(mid) * half;
+    const py = Math.cos(mid) * half;
+    g.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.cos(mid));
+    g.beginPath();
+    g.moveTo(x + px, y + py);
+    g.lineTo(nx + px, ny + py);
+    g.lineTo(nx - px, ny - py);
+    g.lineTo(x - px, y - py);
+    g.closePath();
+    g.fill();
+    x = nx;
+    y = ny;
+    a += step;
+  }
+  g.restore();
+}
 export function confetti(count = 120) {
   if (reducedMotion()) return;
   const canvas = h('canvas', { class: 'fx-canvas', 'aria-hidden': 'true' });
@@ -188,17 +234,25 @@ export function confetti(count = 120) {
   canvas.height = innerHeight;
   document.body.append(canvas);
   const g = canvas.getContext('2d');
-  const bits = Array.from({ length: count }, () => ({
-    x: Math.random() * canvas.width,
-    y: -20 - Math.random() * canvas.height * 0.4,
-    vx: (Math.random() - 0.5) * 3,
-    vy: 1.5 + Math.random() * 3,
-    w: 6 + Math.random() * 6,
-    h: 3 + Math.random() * 4,
-    rot: Math.random() * 6.28,
-    vr: (Math.random() - 0.5) * 0.3,
-    colour: CONFETTI_COLOURS[Math.floor(Math.random() * CONFETTI_COLOURS.length)],
-  }));
+  const bits = Array.from({ length: count }, () => {
+    const colour = CONFETTI_COLOURS[Math.floor(Math.random() * CONFETTI_COLOURS.length)];
+    return {
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.4,
+      vx: (Math.random() - 0.5) * 3,
+      vy: 1.5 + Math.random() * 3,
+      w: 6 + Math.random() * 6,
+      h: 3 + Math.random() * 4,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - 0.5) * 0.3,
+      colour,
+      light: foilTone(colour, 0.35),
+      dark: foilTone(colour, -0.4),
+      curl: (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 1.6),
+      flip: Math.random() * 6.28,
+      vflip: (0.08 + Math.random() * 0.14) * (Math.random() < 0.5 ? -1 : 1),
+    };
+  });
   const t0 = performance.now();
   (function frame(now) {
     g.clearRect(0, 0, canvas.width, canvas.height);
@@ -207,12 +261,8 @@ export function confetti(count = 120) {
       b.y += b.vy;
       b.vy += 0.02;
       b.rot += b.vr;
-      g.save();
-      g.translate(b.x, b.y);
-      g.rotate(b.rot);
-      g.fillStyle = b.colour;
-      g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-      g.restore();
+      b.flip += b.vflip;
+      foilPiece(g, b);
     }
     if (now - t0 < 3200 && bits.some((b) => b.y < canvas.height + 20)) requestAnimationFrame(frame);
     else canvas.remove();
@@ -287,8 +337,11 @@ export function winBanner(title, amount, tone = null, sub = null) {
     el.classList.add('out');
     setTimeout(() => el.remove(), 500);
   };
-  const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
+  // On an arcade route the win picture is the star medal and the rays take the family's colour (assets/family/, css/families.css)
+  const arcade = familyOf(location.hash.replace(/^#\//, '')) === 'arcade';
+  const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: arcade ? 'assets/family/arcade-prize.webp' : 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
+  if (arcade) el.classList.add('bw-arcade');
   if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
   if (!tone && stakeFamily === 'numbers') el.dataset.family = 'numbers'; // css/families.css paints its rays in the numbers colour
   if (!reducedMotion()) {
@@ -319,12 +372,17 @@ function glow(el, ret, stake) {
 // ---- a result sound lights the game view: the arcade games, which do not pay through the store, show a result this way ----
 // Each win, big win, coin rattle or cash-out pulses the view as a win, and each loss or bust as a loss, unless a glow is already
 // showing (a game that glows through resultGlow or the store keeps its own). It runs with the sound off too.
+// A game may play its sound before or after its own resultGlow (Pack Rip plays cash-out first, Penalty Shootout after), so the
+// check waits one microtask for that call to land, and skips the view pulse when resultGlow ran within the last 300 ms: one win pulse.
 const RESULT_PULSE = { win: 8, big: 8, coins: 8, cashout: 8, lose: 0, bust: 0 }; // the ret of each, against a stake of 1
 onSfx((name) => {
   if (!(name in RESULT_PULSE)) return;
-  const main = document.getElementById('main');
-  if (!main || main.classList.contains('fx-win') || main.classList.contains('fx-lose')) return;
-  glow(main, RESULT_PULSE[name], 1);
+  queueMicrotask(() => {
+    const main = document.getElementById('main');
+    if (!main || main.classList.contains('fx-win') || main.classList.contains('fx-lose')) return;
+    if (performance.now() - lastGlowAt < 300) return; // the game glowed its own stage for this result
+    glow(main, RESULT_PULSE[name], 1);
+  });
 });
 
 // ---- sparkles from the centre of a stage on a real win (the existing sparkle burst, on a layer over the page) ----
@@ -393,14 +451,22 @@ subscribe(() => {
     // a big win (ten times the stake or more) gets the coin shower and banner, unless the game showed its own
     // plinko: a landing that pays five times the stake or more gets the coin sound on top of the cash-out
     if (stake > 0 && ret >= stake * 5 && ret < stake * 10 && location.hash === '#/plinko') sfx('coins', 20);
-    // a win of three times the stake or more, under ten times, throws a small burst of coins (item 172)
-    if (stake > 0 && ret >= stake * 3 && ret < stake * 10) chipBurst(document.getElementById('main'));
-    if (stake > 0 && ret >= stake * 10 && performance.now() - lastBigAt > 300) {
+    // the win moment is the route's family's own (js/fx-families.js): small from three times the stake, big from ten, mega from thirty.
+    // A game that showed its own big win just now keeps it, so the family moment is not stacked on top of it.
+    const family = familyOf(location.hash.replace(/^#\//, ''));
+    const tier = stake > 0 && ret >= stake * 3 ? (ret >= stake * 30 ? 'mega' : ret >= stake * 10 ? 'big' : 'small') : null;
+    const bigShown = performance.now() - lastBigAt <= 300;
+    if (family && tier && (tier === 'small' || !bigShown)) celebrate(document.getElementById('main'), family, tier, reducedMotion());
+    // a route with no family keeps the shared chip burst (item 172) and the coin shower below
+    else if (tier === 'small') chipBurst(document.getElementById('main'));
+    if (stake > 0 && ret >= stake * 10 && !bigShown) {
       // thirty times the stake or more is a mega win, the same as the slot machines show
       const mega = ret >= stake * 30;
-      coinShower(mega ? 150 : 80);
-      if (mega) confetti(140);
-      else streamers(70);
+      if (!family) {
+        coinShower(mega ? 150 : 80);
+        if (mega) confetti(140);
+        else streamers(70);
+      }
       winBanner(mega ? 'MEGA WIN' : 'BIG WIN', ret - stake);
     }
   }, 0);
@@ -691,14 +757,17 @@ new MutationObserver((records) => {
 // It takes no taps except its close button (Escape also closes it), and it waits out a big win banner rather than stack on it.
 // Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
 // chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab.
-// It returns false when it shows nothing (a big win banner, or a game screen open: its controls stay clear), so the
-// caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
+// On a game or mini-game screen (.game-head or .mg-head) it shows the compact chip instead: a small coin, level and title,
+// and a short shower, under the sticky top bar. A game screen has no chime, so a game's own result effect is never doubled
+// (there is no priority queue for sound). It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
 export function levelReveal(level, title, newTitle, calm = false, nextXp = null) {
   if (document.querySelector('.bw') || (lastBigAt > 0 && performance.now() - lastBigAt < 2500)) return false; // lastBigAt starts at 0: no banner yet
-  if (document.querySelector('.game-head')) return false; // a game screen: the card would cover its bet controls, so the toast carries it
+  // a game or mini-game screen gets the compact chip: a small coin under the top bar (it takes no taps but its close button)
+  const compact = !!document.querySelector('.game-head, .mg-head');
   document.querySelector('.lvl-reveal')?.remove();
   const close = h('button', { class: 'lvl-close', type: 'button', 'aria-label': 'Close', text: '×' });
-  const card = h('div', { class: calm ? 'lvl-reveal calm' : 'lvl-reveal' },
+  const cls = ['lvl-reveal', calm && 'calm', compact && 'compact'].filter(Boolean).join(' ');
+  const card = h('div', { class: cls },
     h('div', { class: 'lvl-rays', 'aria-hidden': 'true' }),
     h('img', { class: 'lvl-coin', src: `assets/chest/${rankCoinFor(level)}.webp`, alt: '' }),
     h('div', { class: 'lvl-text' },
@@ -717,10 +786,17 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   };
   close.addEventListener('click', dismiss);
   document.addEventListener('keydown', onKey, true);
+  if (compact) {
+    // start under the sticky top bar, not the toast offset (the toast's --toast-top lives on another element)
+    const bar = document.querySelector('.topbar');
+    if (bar) card.style.top = Math.ceil(bar.getBoundingClientRect().bottom) + 8 + 'px';
+  }
   document.body.append(card);
-  if (!calm) confetti(48);
-  if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
-  lastUnlockChimeAt = performance.now();
+  if (!calm) confetti(compact ? 18 : 48); // a short shower on the compact chip
+  if (!compact) { // the chime is for the full card; a game screen keeps its own sounds alone
+    if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
+    lastUnlockChimeAt = performance.now();
+  }
   timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
   return true;
 }

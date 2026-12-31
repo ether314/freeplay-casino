@@ -1,7 +1,7 @@
 // Bracket Pick: four players meet in a knockout bracket. Press Deal, tap the player you think will be champion, and watch match 1 (Ruby against Sky, a die), match 2 (Moss against Sun, a coin) and the final (a coin). A player who is
 // champion in w of the 24 equally likely outcomes pays 23.04 / w (2.88x Ruby, 5.76x Sky, 3.84x Moss and Sun), so every choice returns 96.0000%, exact over the 24 outcomes (tools/simulate-bracketpick.mjs). Shared with the
 // player-favored Boost (js/games/bracketpick-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -91,7 +91,7 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
     board.dataset.pick = String(k);
     const ret = returnFor(stake, n, k, pays);
     owe(ret);
-    const pause = () => sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 420);
+    const pause = () => sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 420, () => !dead);
     await pause();
     if (dead) return;
     s1.textContent = NAMES[r.m1]; s1.dataset.player = String(r.m1); s1.classList.add('on'); players[r.m1 === 0 ? 1 : 0].classList.add('out');

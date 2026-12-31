@@ -11,6 +11,16 @@
 .lvl-close { pointer-events: auto; position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(90, 59, 12, 0.12); color: #5a3b0c; font: 700 18px/1 system-ui, sans-serif; cursor: pointer; }
 .lvl-close:focus-visible { outline: 3px solid #6d3fd0; outline-offset: 2px; }
 .lvl-reveal.calm .lvl-rays { display: none; }
+/* Compact chip (game and mini-game screens): a small coin, level and title under the header, one line of title, no taps. */
+.lvl-reveal.compact { gap: 8px; max-width: calc(100% - 24px); padding: 4px 30px 4px 6px; border-radius: 16px; }
+.lvl-reveal.compact .lvl-rays { inset: -40%; }
+.lvl-reveal.compact .lvl-coin { width: 40px; height: 40px; }
+.lvl-reveal.compact .lvl-text { min-width: 0; }
+.lvl-reveal.compact .lvl-kicker { font-size: 10px; }
+.lvl-reveal.compact .lvl-level { font-size: 18px; }
+.lvl-reveal.compact .lvl-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lvl-reveal.compact .lvl-next { font-size: 11px; }
+.lvl-reveal.compact .lvl-close { top: 2px; right: 3px; width: 24px; height: 24px; font-size: 16px; }
 @keyframes lvl-in { from { opacity: 0; transform: translate(-50%, -14px) scale(0.9); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
 @keyframes lvl-pop { from { transform: scale(0.4) rotate(-20deg); } to { transform: scale(1) rotate(0); } }
 @keyframes lvl-spin { to { transform: rotate(360deg); } }

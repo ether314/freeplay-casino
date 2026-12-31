@@ -1,7 +1,7 @@
 // Edge Walk: a counter starts at 0 and moves on each fair flip, until it reaches +2 or -4. Pick the edge it reaches first. The walk
 // is decided when it starts and shown one flip at a time. The chances are 2/3 and 1/3 (tools/simulate-edgewalk.mjs), and both picks
 // pay exactly 96% on the base.
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   let pick = null;
   const offSpace = onSpace(() => walkNow());
 
@@ -116,10 +117,11 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
       if (!reducedMotion()) sfx('tick');
       mark(pos);
       flipText.textContent = `${step > 0 ? 'Heads' : 'Tails'}: now at ${label(pos)}`;
-      await sleep(reducedMotion() ? 60 : STEP_MS);
+      await sleepHere(reducedMotion() ? 60 : STEP_MS, () => !dead);
     }
 
     const won = ret > 0;
+    if (dead) return;
     owed.pay();
     const edge = end === UP_EDGE ? `+${UP_EDGE}` : `${DOWN_EDGE}`;
     const label0 = `Reached ${edge} after ${steps.length} flips`;
@@ -156,6 +158,7 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

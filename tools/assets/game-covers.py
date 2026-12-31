@@ -102,6 +102,7 @@ def opt(name, default):
 OUT = opt("--out", "/tmp/game-covers")
 SAMPLES = int(opt("--samples", "64"))
 FACES = opt("--faces", "")
+WHEEL_FACE = opt("--wheel-face", os.path.join(ROOT, "assets", "wheel", "face.webp"))  # the Lucky Wheel's lacquer face (tools/assets/wheel-face.py)
 FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 RW, RH = 1020, 624
 
@@ -1653,6 +1654,31 @@ def s_mines():
     sphere(0.075, mat("#fff6d0", 0.3, emit=5.0), (x + 0.38, y - 0.12, 1.55))
 
 
+def face_disc(image, R, z, turn):
+    """The Lucky Wheel's lacquer face (assets/wheel/face.webp, from tools/assets/wheel-face.py) laid flat over the slices at height z. The picture's
+    slices reach 0.84 of its box, so the box is R / 0.84 across its half: the painted slices then end on the slices' rim at radius R. The picture
+    starts its slices at the top; `turn` degrees clockwise move them to where s_wheel's slices start (the same odds, the same pointer)."""
+    H = R / 0.84
+    n = 128
+    outline = [(R * math.cos(2 * math.pi * k / n), R * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("uv")
+    face = bm.faces.new([bm.verts.new((x, y, 0)) for x, y in outline])
+    a = math.radians(-turn)  # sample the picture turned back by `turn`, so each slice lands where the prisms put it
+    for loop in face.loops:
+        x, y = loop.vert.co.x, loop.vert.co.y
+        sx, sy = x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a)
+        loop[uv].uv = (sx / (2 * H) + 0.5, sy / (2 * H) + 0.5)
+    m = mat("#ffffff", 0.22, coat=0.2, spec=0.4)
+    nt = m.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(image)
+    nt.links.new(tex.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    o = obj_from_bm(bm, "lacquer-face", m, smooth=False)
+    o.location = (0, 0, z)
+    return o
+
+
 def s_wheel():
     """Lucky Wheel as the object it is: the five slices at the game's real odds (js/games/wheel.js SEGMENTS, turned so the pointer rests on 2.2x), a brass rim with lamps and pins, on a walnut stand."""
     studio(9, 9.9, (0, 0, 3.12))
@@ -1679,6 +1705,8 @@ def s_wheel():
             r, size = (1.45, 0.62) if chance >= 40 else (1.66, 0.4) if chance == 10 else (1.72, 0.27)
             text(label, size, mat("#fff6da", 0.35, emit=0.25), at(r, mid, 0.265), (0, 0, turn), depth=0.012).parent = holder
         start += span
+    # the lacquer face over the flat slices, as the game draws it (js/wheelart.js): the labels and dividers stay on top of it
+    face_disc(WHEEL_FACE, R, 0.245, 36.0).parent = holder  # the first slice starts at -324 degrees, that is 36
     ring(R + 0.12, 0.19, b, (0, 0, 0.16)).parent = holder
     ring(R - 0.04, 0.035, g, (0, 0, 0.27)).parent = holder
     on, dim = mat("#fff2c0", 0.3, emit=3.2), mat("#ffc454", 0.3, emit=0.9)

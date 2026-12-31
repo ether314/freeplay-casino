@@ -418,10 +418,15 @@ export function setRealityMinutes(m) {
   emit();
 }
 
+/** Starts a break, or leaves the running one if it ends later: a new choice never shortens a break. Returns false then. */
 export function startBreak(minutes) {
-  state.breakUntil = minutes === 'day' ? nextMidnight() : Date.now() + minutes * 60000;
+  sync(); // another tab may have saved a longer one
+  const until = minutes === 'day' ? nextMidnight() : Date.now() + minutes * 60000;
+  const longerRuns = state.breakUntil > until;
+  if (!longerRuns) state.breakUntil = until;
   save();
   emit();
+  return !longerRuns;
 }
 
 /** js/main.js calls this once a second while the page is visible. */
@@ -660,6 +665,15 @@ export function exportProgress() {
   };
 }
 
+/** The wagered and won totals are one record: they come whole from the side that wagered more (the one with more rounds on
+ *  a tie), so the net between them is a net one browser really had. Taking the larger of each field separately invents one. */
+function pickMoney(here, theirs, roundsKey = 'rounds') {
+  const [h, t] = [here || {}, theirs || {}];
+  const theirsMore = (t.wagered || 0) > (h.wagered || 0) || ((t.wagered || 0) === (h.wagered || 0) && (t[roundsKey] || 0) > (h[roundsKey] || 0));
+  const side = theirsMore ? t : h;
+  return { wagered: side.wagered || 0, won: side.won || 0 };
+}
+
 /** Merges a progress file into this browser. Nothing is ever lowered: XP, bests, counts and tallies take the larger
  *  value, achievements keep the earlier unlock, and the history is taken only if this browser has none. */
 export function importProgress(raw) {
@@ -687,7 +701,7 @@ export function importProgress(raw) {
   state.arcade.plays = Math.max(state.arcade.plays, clean.arcade.plays);
   for (const [id, g] of Object.entries(clean.games)) {
     const here = (state.games[id] ||= { rounds: 0, wagered: 0, won: 0, biggest: 0 });
-    for (const k of Object.keys(g)) here[k] = Math.max(here[k] || 0, g[k]);
+    Object.assign(here, pickMoney(here, g), { rounds: Math.max(here.rounds || 0, g.rounds), biggest: Math.max(here.biggest || 0, g.biggest) });
   }
   if (state.history.length === 0) state.history = clean.history;
   // rounds played today count towards today's challenge; a file from another day says nothing about today
@@ -697,11 +711,15 @@ export function importProgress(raw) {
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
   state.pickDay = [state.pickDay, clean.pickDay].filter(Boolean).sort().pop() || null;
+  // the pair is picked before the loop below raises rounds, so a tie on wagered is decided by this browser's own rounds
+  const money = pickMoney(state.stats, clean.stats || {}, 'rounds');
   for (const k of Object.keys(state.stats)) {
+    if (k === 'wagered' || k === 'won') continue; // one pair with the rounds, taken above
     const [here, theirs] = [state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0];
     // every total keeps the larger; the quickest tap keeps the smaller of the two that exist
     state.stats[k] = k === 'quickest' && here && theirs ? Math.min(here, theirs) : Math.max(here, theirs);
   }
+  Object.assign(state.stats, money);
   // the later week's summary wins; for the same week, the larger counts
   const [mine, theirs] = [state.lastWeek, clean.lastWeek];
   if (theirs && (!mine || theirs.start > mine.start)) state.lastWeek = theirs;

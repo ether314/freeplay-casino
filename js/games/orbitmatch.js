@@ -2,7 +2,7 @@
 // positions there is the score, which pays by a table: 2 matches 0.2x up to 6 matches 104.15x. Return 96.0004%, exact over all 16,777,216 pairs
 // of rings (tools/simulate-orbitmatch.mjs). Shared with the player-favored Boost (js/games/orbitmatch-boost.js). With reduced motion the inner ring
 // does not turn: it appears already aligned.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -14,6 +14,9 @@ import { SYMBOLS, SLOTS, PAYS, WILD_PAYS, best, returnFor } from './orbitmatch-m
 const CHIPS = [100, 500, 1000, 5000];
 const GLYPH = ['★', '♛', '◆', '●'];
 const WORD = ['star', 'crown', 'gem', 'coin'];
+// the rings before the first deal: a fixed sample that shows all four rendered symbols, dimmed until dealt
+const IDLE_OUTER = [0, 1, 2, 3, 0, 1];
+const IDLE_INNER = [3, 2, 1, 0, 3, 2];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 export function mount(root, ctx) {
@@ -38,7 +41,7 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const outerSlots = Array.from({ length: SLOTS }, (_, i) => slot('outer', i));
   const innerSlots = Array.from({ length: SLOTS }, (_, i) => slot('inner', i));
   const innerRing = h('div', { class: 'ob-inner' }, innerSlots);
-  const stage = h('div', { class: 'ob-stage', role: 'img', 'aria-label': 'Two rings of six symbols, not dealt yet' }, h('div', { class: 'ob-outer' }, outerSlots), innerRing, h('div', { class: 'ob-hub', 'aria-hidden': 'true' }));
+  const stage = h('div', { class: 'ob-stage idle', role: 'img', 'aria-label': 'Two rings of six symbols, not dealt yet' }, h('div', { class: 'ob-outer' }, outerSlots), innerRing, h('div', { class: 'ob-hub', 'aria-hidden': 'true' }));
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal. The inner ring turns to its best match.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
@@ -83,7 +86,7 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    stage.classList.remove('done');
+    stage.classList.remove('done', 'idle');
     const outer = Array.from({ length: SLOTS }, () => randInt(SYMBOLS));
     const inner = Array.from({ length: SLOTS }, () => randInt(SYMBOLS));
     const top = best(outer, inner);
@@ -98,12 +101,12 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
     innerSlots.forEach((s) => (s.className = 'ob-slot inner'));
     fill(outerSlots, outer);
     sfx('card');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 200 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 200 : 450, () => !dead);
     if (dead) return;
     fill(innerSlots, inner);
     sfx('card');
     stage.setAttribute('aria-label', `Outer ring ${outer.map((s) => WORD[s]).join(', ')}. Inner ring ${inner.map((s) => WORD[s]).join(', ')}.`);
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 300 : 700);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 300 : 700, () => !dead);
     if (dead) return;
     // the inner ring turns so inner slot (i + rotation) sits under outer slot i: that is a turn of -rotation sixths, plus whole turns for show
     const extra = reducedMotion() ? 0 : 1;
@@ -114,7 +117,7 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
     innerRing.style.setProperty('--tt', dur + 's');
     innerRing.style.setProperty('--turn', `${-(top.rotation * 60) - turns * 360}deg`);
     if (!reducedMotion()) sfx('spin');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 1050 : 2050);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 1050 : 2050, () => !dead);
     if (dead) return;
     owed.pay();
     top.matches.forEach((i) => {
@@ -165,6 +168,8 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const hintText = () => `Two rings, four symbols. The inner ring turns to its best match with the outer ring. ${risk === 'wild' ? 'Wild: 2 matches or fewer pay nothing, six matches pay ' + fmtX(tables()[6]) + '.' : 'Calm: 2 matches pay ' + fmtX(tables()[2]) + ', six matches ' + fmtX(tables()[6]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
+  fill(outerSlots, IDLE_OUTER);
+  fill(innerSlots, IDLE_INNER);
   root.append(
     h('section', { class: 'game orbitmatch' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),

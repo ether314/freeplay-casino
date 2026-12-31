@@ -1,7 +1,7 @@
 // Yacht: five dice and three rolls. After the first and second roll, tap the dice to hold them and roll the rest; the final dice pay their best hand.
 // The stake is taken at the first roll. Each roll's dice are drawn before they tumble, and a player who leaves mid-turn is paid for the dice as they
 // lie, so the stake is never lost. Rules, pays and the solver are in yacht-math.js; tools/simulate-yacht.mjs checks the return.
-import { h, fmt, sleep, toast, reducedMotion, onSpace, isModalOpen } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace, isModalOpen } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -138,7 +138,7 @@ export function mountYacht(root, ctx, { pays, title, subtitle, note }) {
     if (!reducedMotion()) {
       faces.forEach((b, i) => { if (rolling[i]) { b.classList.add('rolling'); paintDie(i, die()); } });
       sfx('tick');
-      await sleep(isTurbo() ? 200 : 450);
+      await sleepHere(isTurbo() ? 200 : 450, () => !dead);
       if (dead) return;
       faces.forEach((b) => b.classList.remove('rolling'));
     }

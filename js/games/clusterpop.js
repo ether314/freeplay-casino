@@ -1,7 +1,7 @@
 // Cluster Pop: a 3 by 3 grid of gems in four colors. Groups of two or more same-color gems that touch along a side are clusters, and
 // each cluster pays by its size (2 pays 0.1x up to the whole grid at 4,302.06x); all clusters add up. Return 96.0000%, exact over all
 // 262,144 grids (tools/simulate-clusterpop.mjs). The shapes differ as well as the colors, so color is never the only cue.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -93,7 +93,7 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
       cells[i].dataset.c = String(grid[i]);
       cells[i].textContent = GLYPH[grid[i]];
       sfx('card');
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 110);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 110, () => !dead);
       if (dead) return;
     }
     const found = clusters(grid);
@@ -107,9 +107,14 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
       sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = 'No two gems touch. Not this time.';
-    } else if (isQuietWin(ret, stake) || ret < stake) {
+    } else if (ret < stake) {
+      // a return under the stake is a loss: the lose effect, never the button click
+      sfx('lose');
+      message.className = 'dice-message lose';
+      message.textContent = `${found.length === 1 ? 'A cluster' : found.length + ' clusters'} of ${found.map((c) => c.size).join(' and ')}. Pays ×${total.toFixed(2)}. ${quietLine(ret, stake)}.`;
+    } else if (isQuietWin(ret, stake)) {
       sfx('click');
-      message.className = 'dice-message' + (ret < stake ? ' lose' : '');
+      message.className = 'dice-message';
       message.textContent = `${found.length === 1 ? 'A cluster' : found.length + ' clusters'} of ${found.map((c) => c.size).join(' and ')}. Pays ×${total.toFixed(2)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(best >= 6 ? 'tier' : 'cashout', 2);

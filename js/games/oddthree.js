@@ -1,6 +1,6 @@
 // Odd Three: three cards dealt face up. Values (ace 1, king 13) that add to an odd number pay 0.93:1; an even total loses.
 // Return 96.10%, exact over all 22,100 hands (tools/simulate-oddthree.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -35,6 +35,7 @@ export function mountOddThree(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost(), ghost()];
@@ -87,7 +88,7 @@ export function mountOddThree(root, ctx, { pay, title, subtitle, note }) {
       slots[i] = cardEl(hand[i]);
       show();
       sfx('card');
-      if (!reducedMotion() && i < 2) await sleep(DEAL_MS);
+      if (!reducedMotion() && i < 2) await sleepHere(DEAL_MS, () => !dead);
     }
     owed.pay();
     const total = hand.reduce((s, c) => s + valueOf(c), 0);
@@ -128,6 +129,7 @@ export function mountOddThree(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

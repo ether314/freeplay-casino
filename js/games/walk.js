@@ -1,6 +1,6 @@
 // Random Walk: three fair steps of +1 or -1. Pick where the walk ends. Ending at -1 or +1 pays 1.56 to 1; ending at -3 or +3
 // pays 6.68 to 1. Each pick returns 96.00%, exact (tools/simulate-walk.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -103,7 +103,7 @@ export function mountWalk(root, ctx, { pay, title, subtitle, note }) {
     // the round is decided: leaving while it plays pays it (js/games/owed.js)
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < STEPS; i++) {
-      if (!reducedMotion()) await sleep(STEP_MS / 2);
+      if (!reducedMotion()) await sleepHere(STEP_MS / 2, () => !dead);
       if (dead) return;
       tiles[i].setAttribute('style', steps[i] ? UP : DOWN);
       tiles[i].textContent = steps[i] ? '+1' : '-1';

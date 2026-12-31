@@ -1,6 +1,6 @@
 // Thirteen: two cards dealt face up. Ace counts as 1, king as 13; if the two add up to 13 the bet pays 12.26:1; otherwise it
 // loses. Return 96.00%, exact over all 2,652 ordered pairs (tools/simulate-thirteen.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -32,6 +32,7 @@ export function mountThirteen(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
@@ -84,11 +85,11 @@ export function mountThirteen(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     slots[1] = cardEl(c2);
     show();
     sfx('card');
-    await sleep(reducedMotion() ? 0 : 320);
+    await sleepHere(reducedMotion() ? 0 : 320, () => !dead);
     owed.pay();
     const total = valueOf(c1) + valueOf(c2);
     if (!won) {
@@ -126,6 +127,7 @@ export function mountThirteen(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

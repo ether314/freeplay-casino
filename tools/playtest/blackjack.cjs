@@ -1,7 +1,7 @@
 // Plays Blackjack for 10 hands: sets a bet, deals, then stands (or hits once if the hand is still open). Reports results and errors.
 // Usage: node tools/playtest/blackjack.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {

@@ -3,6 +3,10 @@
 //   - every route, played at a 320 px phone: the screen names its family, the game's own dark parts get the family's
 //     tokens, the parts with no background of their own get its backdrop (no game's art is replaced), and the shared
 //     light parts keep the tokens of css/theme.css;
+//   - the named exceptions: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth, its own
+//     pieces on a game's part (OWN_PIECES below: the arcade family's Bucket Pick pegs and ball), and its own cloth over a game's flat
+//     felt (OWN_CLOTH below: the card family's felt.webp on .felt:not(.is3d), checked by tools/playtest/family-cards-check.cjs);
+//     every other family's cloth is assets/family/bg-<family>.webp;
 //   - the family lettering adds no sideways overflow or spilled text (measured with the family on and off);
 //   - the lobby, header, footer and a dialog keep the theme tokens, and the same holds at 390 and 1280 px.
 // Usage: node tools/playtest/families-check.cjs      (needs Playwright with Chromium)
@@ -16,10 +20,24 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
 const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
+// The exceptions to the cloth rule: the wheels family's own backdrop (css/families/wheels.css) and the dice family's own tray
+// (css/families/dice.css), pictures under assets/families/. A family listed here must still have its cloth under the path given;
+// any other family's cloth is assets/family/bg-<family>.webp.
+const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp', dice: 'families/dice/tray.webp' };
+// The named exception for a flat felt (decision 2026-12-25, recorded in css/families.css): the card family's cloth lies over a card route's
+// .felt:not(.is3d) and replaces that felt's own art, and only there. Only that selector and only that picture under assets/families/.
+const OWN_CLOTH = { cards: [{ part: '.felt:not(.is3d)', picture: 'families/cards/felt.webp' }] };
+// The other named exception: a family's own pieces on a game's part (the arcade family's Bucket Pick pegs and ball, assets/family/arcade-pellet.webp and
+// arcade-token.webp). Only these classes, and only a picture from that family's assets/family/<family>- files; tools/playtest/family-arcade-pieces-check.cjs checks them.
+const OWN_PIECES = { arcade: ['bkt-peg', 'bkt-ball'] };
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
 const fail = (m) => { if (problems.length < 60) problems.push(m); };
+// The dice family's own pictures must exist, and its sheet must name only files that exist (a missing picture would be a silent fallback).
+for (const f of ['tray', 'material', 'rail', 'pips']) if (!fs.existsSync(path.join(ROOT, `assets/families/dice/${f}.webp`))) fail(`missing assets/families/dice/${f}.webp`);
+for (const u of read('css/families/dice.css').matchAll(/url\('([^']+)'\)/g)) if (!fs.existsSync(path.resolve(ROOT, 'css/families', u[1]))) fail(`css/families/dice.css names ${u[1]}, which is not there`);
+if (!/css\/families\/dice\.css/.test(read('index.html'))) fail('index.html does not load css/families/dice.css');
 
 // The tokens the light parts must keep, read from the text of css/theme.css, so a rule that leaked onto :root is caught too.
 const rootBlock = read('css/theme.css').match(/\n:root \{([\s\S]*?)\n\}/);
@@ -38,7 +56,7 @@ const server = http.createServer((req, res) => {
 });
 
 // In the page: what one open route looks like. `theme` is the light tokens, `id` the route.
-async function look({ id, theme, tokens }) {
+async function look({ id, theme, tokens, ownBackdrop, ownPieces, ownCloth }) {
   const { familyOf } = await import('./js/families.js');
   const out = [];
   const view = document.querySelector('main.view');
@@ -73,9 +91,14 @@ async function look({ id, theme, tokens }) {
     view.dataset.family = family;
     const art = (v) => (v.match(/url\([^)]*\)/g) || []).join();
     parts.forEach((el, i) => {
-      const ours = on[i].includes('/assets/family/');
+      const own = ownBackdrop[family];
+      const piece = (ownPieces[family] || []).some((c) => el.classList.contains(c)) && on[i].includes(`/assets/family/${family}-`);
+      if (piece) return;
+      // the named flat-felt cloth (OWN_CLOTH): it replaces that felt's own art on purpose, so only its own selector and picture are let through
+      if ((ownCloth[family] || []).some((c) => el.matches(c.part) && on[i].includes(`/assets/${c.picture}`))) { cloth++; return; }
+      const ours = on[i].includes('/assets/family/') || (own !== undefined && on[i].includes(`/assets/${own}`));
       if (ours) cloth++;
-      if (ours ? off[i] !== 'none' || !on[i].includes(`bg-${family}.webp`) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
+      if (ours ? off[i] !== 'none' || !on[i].includes(own !== undefined ? own : `bg-${family}.webp`) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
     });
   }
   return { out: out.slice(0, 3), isles: isles.length, cloth };
@@ -126,7 +149,7 @@ server.listen(0, '127.0.0.1', async () => {
     }
 
     const check = async (id, at) => {
-      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS });
+      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP, ownPieces: OWN_PIECES, ownCloth: OWN_CLOTH });
       for (const m of r.out) fail(`${id || 'lobby'} at ${at}px: ${m}`);
       return r;
     };

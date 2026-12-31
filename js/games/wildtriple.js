@@ -1,6 +1,6 @@
 // Crown Wild Triple: three reels on one payline. The crown is wild and stands in for any symbol. Three of a kind pays by
 // symbol; three crowns pay the top prize. Return 95.90%, exact over all 8,000 stops (tools/simulate-wildtriple.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountWildTriple(root, ctx, { pays, title, subtitle, hint }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
@@ -85,12 +86,12 @@ export function mountWildTriple(root, ctx, { pays, title, subtitle, hint }) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
         sfx('tick');
-        await sleep(TICK_MS);
+        await sleepHere(TICK_MS, () => !dead);
       }
     }
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
-    await sleep(reducedMotion() ? 0 : 250);
+    await sleepHere(reducedMotion() ? 0 : 250, () => !dead);
     owed.pay();
     const profit = profitFor(row, pays);
     if (ret === 0) {
@@ -130,6 +131,7 @@ export function mountWildTriple(root, ctx, { pays, title, subtitle, hint }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

@@ -1,7 +1,7 @@
 // Seating Chart: five couples (ten guests) are seated at random in a row of ten seats, one guest at a time. The game counts the couples sitting side by side and lights each such pair gold.
 // The count pays; all five couples together is a 1-in-945 result. Return 96.0000%, exact over all 3,628,800 seatings (tools/simulate-seatingchart.mjs). Shared with the player-favored Boost
 // (js/games/seatingchart-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -97,17 +97,17 @@ export function mountSeats(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, order, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < GUESTS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 25 : 130);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 25 : 130, () => !dead);
       if (dead) return;
       seat(i, order[i]);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     const at = togetherAt(order);
     let shown = 0;
     for (const i of at) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 320);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 320, () => !dead);
       if (dead) return;
       tiles[i].classList.add('pair');
       tiles[i + 1].classList.add('pair');
@@ -115,7 +115,7 @@ export function mountSeats(root, ctx, { pays: calmPays, wild: wildPays, title, p
       counter.textContent = `Couples together: ${shown}`;
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

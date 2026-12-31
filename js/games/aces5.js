@@ -1,6 +1,6 @@
 // Five Card Aces: five cards dealt face up. Two aces pay 18:1, three pay 100:1, four pay 1,500:1; anything else loses. Return
 // 96.17%, exact over all 2,598,960 hands (tools/simulate-aces5.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -34,6 +34,7 @@ export function mountFiveCardAces(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => deal());
 
   let slots = [0, 1, 2, 3, 4].map(emptySlot);
@@ -86,7 +87,7 @@ export function mountFiveCardAces(root, ctx, { pay, title, subtitle, note }) {
       slots[i] = h('div', { class: 'hl-slot', style: 'width:64px;height:92px' }, cardEl(hand[i]));
       show();
       sfx('card');
-      if (!reducedMotion()) await sleep(DEAL_MS);
+      if (!reducedMotion()) await sleepHere(DEAL_MS, () => !dead);
     }
     owed.pay();
     if (ret === 0) {
@@ -126,6 +127,7 @@ export function mountFiveCardAces(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

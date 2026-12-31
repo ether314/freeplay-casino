@@ -1,7 +1,105 @@
+## Art lane: the arcade family's pieces on the canvas games (2026-12-25)
+
+- Plinko, Coin Pusher, Pachinko and Gem Breaker draw the arcade family's own token and pellet pictures for their pieces, on arcade routes only. Sizes, positions, odds and timing are unchanged, and the game's own picture stays until the family's has loaded (`tools/playtest/family-arcade-canvas-pieces-check.cjs`).
+
+## UI lane: Two Dice Total stat label reads one line at 320 px (2026-12-25)
+
+- The PAYS ON A WIN stat label reads PAYS ON ₿1 WIN below 360 px, so it sits on one line at 320 px and keeps the ₿1 stake its figure is for (`tools/ui/stat-label-lines.cjs`, KNOWN_WRAPS now empty). Wider phones keep the full wording, with the stake note.
+
+## Games lane: Dice Race plays one dice effect per race (2026-12-25)
+
+- Dice Race and Dice Race Boost play the dice-cup sound once when a race starts, instead of a tick on each die roll step. It is silent under reduced motion and Turbo (`tools/playtest/game-event-sounds.cjs`).
+
+## Feel lane: coin reveals play a flip, not a tick (2026-12-25)
+
+- Each coin reveal in Coin Pattern, First Tail, Longest Run and Pick a Coin plays one short flip sound as it starts, instead of a tick on every frame. With reduced motion the round plays one flip as it starts, since the coins arrive at once; Turbo plays none (`tools/playtest/game-event-sounds.cjs`).
+
+## Games lane: Dice Roll plays one dice effect per throw (2026-12-25)
+
+- The single-die Dice Roll plays the dice-cup sound once when a throw starts, instead of a tick on each frame of the count. It is silent under reduced motion and Turbo, as the other dice games are (`tools/playtest/game-event-sounds.cjs`).
+
+## UI lane: Dice Roll PROFIT label reads one line at 320 to 359 px (2026-12-25)
+
+- The PROFIT ON WIN stat label reads PROFIT below 360 px, the same rule as PAYOUT, so both labels sit on one line at 320 px and 341 px. Wider phones keep the full wording (`tools/playtest/dice-stage.cjs`).
+
+## UI lane: Your numbers closes properly on a break (2026-12-25)
+
+- Taking a break from Your numbers closes the dialog through its own Close button, so its listeners are removed and focus returns to the Your numbers button, for keyboard and screen-reader users too (`tools/playtest/numbers-break.cjs`).
+
+## Feel lane: the big-win count-up stays with its screen (2026-12-25)
+
+- Leaving a screen within half a second of a big-win banner no longer plays the count-up ticks on the next screen. A player who stays hears them as before (`tools/playtest/levelup-leave.cjs`).
+
+## Art lane: the card family's table cloth and a chip from 600 px (2026-12-25)
+
+- The card games' flat felts (baccarat, dragon tiger, hi-lo, three card poker and the other card tables) take the card family's rendered cloth, and a gold chip sits in the bottom corner of a table from 600 px wide. Blackjack's 3D table keeps its own art. The cloth is a named exception in `css/families.css` (owner's decision, 2026-12-25).
+- Checked by `node tools/playtest/family-cards-check.cjs` (each picture must load from the stylesheet's path), `node tools/playtest/families-check.cjs`, the smoke test on the card routes and `node tools/ui/audit.cjs contrast` on all 46 card-family routes.
+
+## Art lane: rendered win-moment pieces for each family (2026-12-25)
+
+- The win moment of each game family (cards, dice, wheel lights, reel bars, sparks and tiles) is a sprite rendered in Blender (`tools/assets/family-celebrations.py`, run under `flock`), in its family's colour (the die is white with black pips). A piece whose sprite has not loaded is still drawn in CSS, as before. The sizes, the timing and the reduced-motion fallback are unchanged.
+- Checked by `node tools/playtest/family-fx.cjs` and, in a browser, `node tools/playtest/family-fx-art.cjs`, which fails when a sprite does not fill its box or a blocked sprite leaves a piece undrawn.
+
+## Art lane: rendered pieces and larger diagram boards (2026-12-25)
+
+- Ladder Climb's walker marker is a rendered gold medallion (`assets/pieces/medal-lead.webp`) instead of a flat circle; the circle stays underneath as the fallback.
+- Link Up and Round Robin cords are brass: a dim brass cord for an unlit link and a gold gradient (`lu-gold`, `rr-cord`, from `js/games/board-art.js`) for the lit ones.
+- On large desktop screens (at least 900 px wide and 700 px tall) the Ladder Climb, Link Up and Round Robin boards grow from 372 px to 500 px. Phones and landscape phones keep their size.
+- Checked by `node tools/playtest/diagram-pieces.cjs`: the marker loads as an image, the cord gradient exists inside its board, and the board sizes and the Deal button hold at 1280x800, 900x700, 899x800, 1280x690 and 390x844.
+
+## Games lane: a lost Tightrope round plays the lose sound (2026-12-25)
+
+- In Tightrope and Tightrope Boost, a round that pays less than the stake plays the lose sound, not the button click. A win or a push is unchanged (`node tools/check-click.mjs`).
+
+## Games lane: Cluster Pop plays the lose sound on a lost round (2026-12-25)
+
+- A round in Cluster Pop that returns less than the stake now plays the lose sound instead of the button click. A round that returns exactly the stake (a push) still plays the click.
+- Checked by `node tools/check-click.mjs`, which no longer lists Cluster Pop as an open case.
+
+## Games lane: the fallen walker stays inside the stage (2026-12-25)
+
+- In Tightrope and Tightrope Boost, the plain marker shown until the stage pictures load (or if one is missing) is no longer cut off by the stage edge when it falls off either end: its coin and pole stay whole at 320 and 390 px (`node tools/playtest/tightrope-fall.cjs`).
+
+## Games lane: a rendered Tightrope stage (2026-12-25)
+
+- Tightrope and Tightrope Boost draw their stage as a rendered circus night: a striped tent with bulbs, two gold posts, a sawdust ring, and a coin-mascot walker that stands on the rope and tips off when it falls. The CSS stage stays until the pictures load. The rope, the steps and the marker positions are unchanged.
+- Not checked: a real phone's GPU and the look at 3x pixel density.
+
+## Games lane: the Tightrope board sits inside its tray (2026-12-25)
+
+- In Tightrope and Tightrope Boost, the tent, the rope, the step cells and the step counter now sit inside the board's walnut tray instead of on top of it.
+
+## Art lane: the level-up sound stays on its own screen (2026-12-25)
+
+- Leaving a game mid-round, when paying that round raises your level, no longer plays the level-up sound on the next screen. The same goes for leaving while the sound is still waiting to play. The level-up card or notice shows as before. A player who stays hears the level-up sound as before (`tools/playtest/levelup-leave.cjs`).
+
+## Art lane: a re-rendered big-win ribbon (2026-12-25)
+
+- The big-win ribbon behind MEGA WIN is redrawn as folded silk with bevelled gold trim and folded tails (`tools/assets/win-ribbon.py`), at 640, 1280 and 2240 px. Its density bands are regenerated (`tools/assets/bigwin-ribbon-bands.py`). The old flat art fails the ribbon's `--check` guard (face spread 0.23, the new art 5.9).
+- The gold rule stays clear of the MEGA WIN amount at 320, 390 and 1280 px (`ROUTE=slots node tools/playtest/bigwin-rule.cjs`). That check also passed on the base before this change, so the amount layout is unchanged.
+- Not checked: a real phone or a real GPU, and the ribbon's 2x sharpness (`tools/assets/check-sharpness.cjs` was not run on it).
+
+## UI lane: a gold trim on every Boost screen (2026-12-25)
+
+- Every Boost game screen has a gold rule under its heading and a gold edge on its bet panel. Base screens are unchanged, and no box moves.
+
+## UI lane: taps pass through a plain big-win banner (2026-12-25)
+
+- A plain big-win banner no longer covers the game beneath it, so a press reaches the next button during a 10x round. The banner still closes itself after 3.8 s. The gem-tier banner, which says TAP TO CONTINUE, still takes the tap. A star-card banner (a win with a star subtitle, including a star-only win on other machines) also still takes the tap, but it prints no prompt. A tap meant to dismiss a plain banner can now land on a game button.
+- Not checked: a real phone's touch behavior under the banner.
+
 ## Art lane: a rendered Plinko board (2026-12-24)
 
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
+
+## Art lane: a one-row phone header (2026-12-25)
+
+- At 560 px and under, Your numbers is a 44 px bar-chart button in the top row instead of a row of its own; screen readers still hear "Your numbers". Under 430 px the balance pill is smaller; under 390 px the side padding is smaller too and a long balance drops the coin, and under 336 px a very long one uses smaller digits. The header stays on one row up to a balance of 10,000,000.00 from 320 px; the sound panel opens below the header at any height.
+
+## UI lane: Mines' mine-count buttons stay above the bet bar on phones (2026-12-25)
+
+- At 390 by 844, 390 by 740 and 360 by 800 (the sizes checked), the 3, 5 and 10 mines buttons of Mines and Mines Boost are no longer hidden under the bet bar when the page opens. On phones up to 900 px tall the bet bar is shorter and the line under the title is not shown.
 
 ## Games lane: the reality check waits for a Crash round (2026-12-24)
 

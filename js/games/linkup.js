@@ -2,7 +2,7 @@
 // group (3 to 8) pays, and a scattered picture, with the biggest group only 3 or 4 points, is rare and pays most. Return 96.0000%, exact over all 1,184,040
 // sets of links (tools/simulate-linkup.mjs). Shared with the player-favored Boost (js/games/linkup-boost.js). The player picks Calm or Wild: two pay tables
 // with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -11,6 +11,7 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { owedRound } from './owed.js';
 import { POINTS, LINKS, SETS, PAIRS, COUNTS, SIZES, PAYS, WILD_PAYS, groupsOf, returnFor } from './linkup-math.js';
 import { needStyle } from '../style-on-demand.js';
+import { goldDefs } from './board-art.js';
 
 await needStyle('css/linkup.css'); // this game's sheet loads with the game, not with every page
 
@@ -61,7 +62,7 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   /** Draw the points and the links drawn so far (indexes into PAIRS); with `groups`, shade each group and light the biggest. */
   function draw(links, groups) {
-    svg.replaceChildren();
+    svg.replaceChildren(goldDefs('lu-gold', [[0, '#b8862e'], [0.5, '#ffe08a'], [1, '#c99a3d']]));
     const shade = new Map();
     if (groups) groups.forEach((g, gi) => g.forEach((p) => shade.set(p, gi)));
     for (const i of links) {
@@ -120,14 +121,14 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const shown = [];
     for (let i = 0; i < LINKS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 230, () => !dead);
       if (dead) return;
       shown.push(links[i]);
       counter.textContent = `Links: ${shown.length} of ${LINKS}`;
       draw(shown);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const groups = groupsOf(links);
     const size = groups[0].length;

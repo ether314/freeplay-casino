@@ -1,6 +1,6 @@
 // Two Faces: choose two faces of a die, roll one die. Either of your faces pays 1.88:1; anything else loses. Return 96%, exact over all
 // pick pairs and rolls (tools/simulate-twofaces.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -29,6 +29,7 @@ export function mountTwoFaces(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let picks = [1, 2];
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
@@ -91,11 +92,12 @@ export function mountTwoFaces(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
+    // one dice-cup effect per roll, not a tick per frame; skipped under reduced motion and Turbo
+    if (!reducedMotion() && !store.turboOn()) sfx('dice');
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         dieEl.textContent = FACES[randInt(6)];
-        sfx('tick');
-        await sleep(ROLL_MS / 8);
+        await sleepHere(ROLL_MS / 8, () => !dead);
       }
     }
     dieEl.textContent = FACES[face - 1];
@@ -135,6 +137,7 @@ export function mountTwoFaces(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

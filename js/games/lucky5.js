@@ -1,7 +1,7 @@
 // Lucky Five: five reels, three paylines. Each line takes the full bet and pays from the left: three or more of one
 // symbol in a row. Reel stops are drawn when you spin. Strips and paytable are in lucky5-math.js; tools/simulate-lucky5.mjs
 // enumerates all 3,200,000 stops: 96.1906%.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -23,6 +23,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
   let bet = 100;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => spin());
 
   // grid[row][reel] holds each cell element; rows are the three paylines.
@@ -79,7 +80,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         paintSymbols(Array.from({ length: ROWS }, () => Array.from({ length: REELS }, () => STRIP[randInt(STOPS)])));
         sfx('tick');
-        await sleep(TICK_MS);
+        await sleepHere(TICK_MS, () => !dead);
       }
     }
     paintSymbols(syms);
@@ -94,6 +95,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
         line.forEach((_, i) => (grid[r][i].style.cssText = CELL + WIN_CELL));
       }
     });
+    if (dead) return;
     owed.pay();
     const profit = ret - wager; // net for the spin
     if (winLines === 0) {
@@ -148,6 +150,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

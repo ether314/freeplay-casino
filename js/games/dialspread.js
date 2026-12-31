@@ -1,7 +1,7 @@
 // Dial Spread: three dials each show a digit 0 to 9. The spread (highest minus lowest) decides the pay: tight dials and wide dials both pay, the common
 // middle spreads pay least. Three equal dials pay 20.7x, spreads of 1 or 9 pay 3x, 2 or 8 pay 1.2x, 3 or 7 pay 0.5x, 4 or 6 pay 0.2x, 5 pays 0.1x. Return 96.0000%,
 // exact over all 1,000 outcomes (tools/simulate-dialspread.mjs). Shared with the player-favored Boost (js/games/dialspread-boost.js).
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -93,7 +93,7 @@ export function mountDials(root, ctx, { pays: calmPays, wild: wildPays, title, p
         for (let k = 0; k < 4; k++) {
           dials[i].className = 'ds-dial rolling';
           dials[i].querySelector('b').textContent = String(randInt(10));
-          await sleep(store.turboOn() ? 40 : 80);
+          await sleepHere(store.turboOn() ? 40 : 80, () => !dead);
           if (dead) return;
         }
       }
@@ -101,7 +101,7 @@ export function mountDials(root, ctx, { pays: calmPays, wild: wildPays, title, p
       dials[i].dataset.v = String(digits[i]);
       dials[i].querySelector('b').textContent = String(digits[i]);
       sfx('card');
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 180);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 180, () => !dead);
       if (dead) return;
     }
     const lo = Math.min(...digits), hi = Math.max(...digits);

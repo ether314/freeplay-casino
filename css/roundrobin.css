@@ -3,7 +3,8 @@
 .roundrobin .game-head { width: 100%; }
 .rr-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
 .rr-svg { display: block; width: 100%; height: auto; }
-.rr-match { stroke: rgba(255, 255, 255, 0.4); stroke-width: 2; stroke-linecap: round; }
+/* Match cords are brass with a gold gradient along each one (rr-cord, js/games/board-art.js). */
+.rr-match { stroke: url(#rr-cord); stroke-width: 3.5; stroke-linecap: round; }
 .rr-arrow { fill: #fff; }
 .rr-player circle { stroke: #1b1230; stroke-width: 2.5; }
 .rr-player text { fill: #1b1230; font-family: var(--display); font-size: 18px; font-weight: 800; }

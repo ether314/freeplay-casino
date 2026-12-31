@@ -1,6 +1,6 @@
 // Dragon Tiger: one card goes to the Dragon and one to the Tiger. Bet on the higher card. A tie returns half the stake.
 // Odds and return are checked in tools/simulate-dragon.mjs: 96.1538% on either side.
-import { h, s, fmt, sleep, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleepHere, toast, reducedMotion, onSpace, CURRENCY } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -36,6 +36,7 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
   let side = 'dragon';
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false;
   const offSpace = onSpace(() => play());
 
   const dragonSlot = h('div', { class: 'dt-slot' }, h('div', { class: 'dt-label', text: 'DRAGON' }), h('div', { class: 'dt-card ghost' }));
@@ -99,10 +100,10 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
     });
     dragonSlot.replaceChildren(h('div', { class: 'dt-label', text: 'DRAGON' }), cardEl(d, ds, 'flip-in'));
     sfx('card');
-    if (!reducedMotion()) await sleep(REVEAL_MS);
+    if (!reducedMotion()) await sleepHere(REVEAL_MS, () => !dead);
     tigerSlot.replaceChildren(h('div', { class: 'dt-label', text: 'TIGER' }), cardEl(t, ts, 'flip-in'));
     sfx('card');
-    if (!reducedMotion()) await sleep(REVEAL_MS / 2);
+    if (!reducedMotion()) await sleepHere(REVEAL_MS / 2, () => !dead);
 
     let text;
     let kind;
@@ -119,6 +120,7 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
         text = `${winner === 'dragon' ? 'Dragon' : 'Tiger'} wins. Not this time.`;
       }
     }
+    if (dead) return;
     owed.pay();
     resultGlow(root, ret, stake);
     if (kind === 'lose') sfx('lose');
@@ -151,6 +153,7 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

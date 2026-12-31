@@ -1,6 +1,6 @@
 // Three of a Color: three cards, all one color wins 3.08 to 1 (the stake back too). Return 96.0000%, exact over all 132,600
 // deals (tools/simulate-threecolor.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -32,6 +32,7 @@ export function mountThreeColor(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
@@ -97,7 +98,7 @@ export function mountThreeColor(root, ctx, { pay, title, subtitle, note }) {
       store.finishRound();
     });
     for (let i = 0; i < 3; i++) {
-      if (!reducedMotion()) await sleep(DRAW_MS / 3);
+      if (!reducedMotion()) await sleepHere(DRAW_MS / 3, () => !dead);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
     }
@@ -138,6 +139,7 @@ export function mountThreeColor(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

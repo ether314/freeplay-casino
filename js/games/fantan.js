@@ -1,7 +1,7 @@
 // Fan-Tan: pick a kind of bet and a number, then the croupier lifts the bowl off a heap of beads and rakes them away four at a time. The 1 to 4 beads
 // left at the end decide the bet. The heap's size is drawn at Deal, so the round is settled then and only shown bead by bead. Rules and pays are in
 // fantan-math.js; tools/simulate-fantan.mjs checks every bet's return.
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -162,10 +162,10 @@ export function mountFanTan(root, ctx, { pays, title, subtitle, note }) {
       bowl.classList.remove('lift');
       bowl.classList.add('on');
       sfx('card');
-      await sleep(520 * slow);
+      await sleepHere(520 * slow, () => !dead);
       if (dead) return;
       bowl.classList.add('lift');
-      await sleep(360 * slow);
+      await sleepHere(360 * slow, () => !dead);
       if (dead) return;
       bowl.classList.remove('on', 'lift');
       let taken = 0;
@@ -175,10 +175,10 @@ export function mountFanTan(root, ctx, { pays, title, subtitle, note }) {
         taken += 1;
         countEl.textContent = `${taken} four${taken > 1 ? 's' : ''} raked`;
         sfx('tick');
-        await sleep(170 * slow);
+        await sleepHere(170 * slow, () => !dead);
         if (dead) return;
       }
-      await sleep(200 * slow);
+      await sleepHere(200 * slow, () => !dead);
       if (dead) return;
       beadsEl.querySelectorAll('.raked').forEach((b) => b.remove());
     }

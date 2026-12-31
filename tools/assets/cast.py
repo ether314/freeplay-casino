@@ -146,6 +146,17 @@ def ball(loc, scale, m, parent=None):
     return attach(ob, m, parent)
 
 
+def sculpt_ball(loc, scale, m, parent=None):
+    # a smooth sculpted form for the head, jaw, cheeks and hair: a finer sphere with one level of subdivision
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=40, ring_count=20, location=loc)
+    ob = bpy.context.active_object
+    ob.scale = scale
+    mod = ob.modifiers.new("smooth", "SUBSURF")
+    mod.levels = 1
+    mod.render_levels = 2
+    return attach(ob, m, parent)
+
+
 def cylinder(loc, radius, depth, m, parent=None):
     bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=depth, vertices=20, location=loc)
     return attach(bpy.context.active_object, m, parent)
@@ -165,10 +176,42 @@ def tube(points, radius, m, parent=None):
     return attach(ob, m, parent)
 
 
-def limb(shoulder, arm_angle, side, length, radius, m, hand_m):
+def ellipsoid(loc, axis, size, m, parent=None):
+    # a subdivided ellipsoid: size is the (x, y, z) radii in a frame whose z runs along the unit vector `axis`
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=32, ring_count=16, location=tuple(loc))
+    ob = bpy.context.active_object
+    ob.scale = size
+    ob.rotation_euler = Vector((0, 0, 1)).rotation_difference(axis).to_euler()
+    mod = ob.modifiers.new("smooth", "SUBSURF")
+    mod.levels = 1
+    mod.render_levels = 2
+    return attach(ob, m, parent)
+
+
+def mitten(tip, d, side, m):
+    # a mitten at the wrist: an elongated, flattened ellipsoid along the arm, with a thumb on the outer side
+    q = Vector((0, 0, 1)).rotation_difference(d)
+    center = tip + d * 0.07
+    ellipsoid(center, d, (0.08, 0.05, 0.12), m)
+    thumb = center + q @ Vector((side * 0.065, -0.012, -0.04))
+    ellipsoid(thumb, d, (0.032, 0.032, 0.055), m)
+
+
+def limb(shoulder, arm_angle, side, length, radius, m, hand_m, mitt=False):
     # an arm is one tube from the shoulder, swung outward (side = 1 or -1) by arm_angle from straight down
     d = Vector((side * math.sin(arm_angle), 0.0, -math.cos(arm_angle))).normalized()
     start = Vector(shoulder)
+    if mitt:
+        # a rounded upper sleeve from the shoulder that steps down to a constant-radius forearm tube, and a mitten
+        ellipsoid(start + d * 0.25, d, (0.11, 0.11, 0.26), m)
+        seg = length - 0.36
+        center = start + d * (0.36 + seg / 2)
+        bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=seg, vertices=20, location=tuple(center))
+        ob = bpy.context.active_object
+        ob.rotation_euler = Vector((0, 0, 1)).rotation_difference(d).to_euler()
+        attach(ob, m, None)
+        mitten(start + d * length, d, side, hand_m)
+        return
     center = start + d * (length / 2)
     bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=length, vertices=20, location=tuple(center))
     ob = bpy.context.active_object
@@ -248,32 +291,41 @@ def person(s, pose):
     white = mat("#ffffff", 0.3)
     iris = mat(s["eye"], 0.3)
     brows = mat(shade(s["hair"], 0.6), 0.55)
-    # torso and uniform
-    cube((0, 0, 0.66), (0.8 * W, 0.34, 0.62), shirt, bevel=0.13)
+    # torso and uniform: subdivided forms with a shoulder yoke, so the body is rounded and not a box
+    up = Vector((0, 0, 1))
+    ellipsoid((0, 0, 0.66), up, (0.4 * W, 0.18, 0.34), shirt)
     if s["wear"] == "vest":
-        cube((0, -0.2, 0.64), (0.84 * W, 0.1, 0.6), outfit, bevel=0.03)
+        ellipsoid((0, 0, 0.9), up, (0.43 * W, 0.16, 0.13), shirt)
+        cube((0, -0.14, 0.64), (0.78 * W, 0.16, 0.6), outfit, bevel=0.06)
         sleeve = shirt
     else:
-        cube((0, -0.005, 0.66), (0.86 * W, 0.36, 0.64), outfit, bevel=0.08)
+        ellipsoid((0, 0, 0.9), up, (0.43 * W, 0.18, 0.13), outfit)
+        ellipsoid((0, -0.005, 0.66), up, (0.43 * W, 0.19, 0.34), outfit)
         cube((0, -0.2, 0.8), (0.14, 0.03, 0.3), shirt)
         for sx in (-1, 1):
-            lapel = cube((0.1 * sx, -0.21, 0.82), (0.08, 0.04, 0.36), dark_outfit)
+            lapel = cube((0.1 * sx, -0.2, 0.82), (0.08, 0.04, 0.36), dark_outfit)
             lapel.rotation_euler.y = 0.2 * sx
         sleeve = outfit
+    # a white shirt collar standing above the vest or jacket, so the neck does not run into the uniform
+    for sx in (-1, 1):
+        collar = cube((0.1 * sx, -0.15, 1.05), (0.12, 0.04, 0.2), shirt)
+        collar.rotation_euler.z = sx * 0.35
     if s["tie"] == "bow":
-        ball((-0.07, -0.25, 0.95), (0.07, 0.035, 0.05), trim)
-        ball((0.07, -0.25, 0.95), (0.07, 0.035, 0.05), trim)
-        ball((0, -0.27, 0.95), (0.035, 0.035, 0.035), trim)
+        # the bow sits on the collar, just clear of the vest's front edge, so it reads in the picture
+        ball((-0.07, -0.25, 1.0), (0.07, 0.035, 0.05), trim)
+        ball((0.07, -0.25, 1.0), (0.07, 0.035, 0.05), trim)
+        ball((0, -0.28, 1.0), (0.038, 0.038, 0.038), trim)
     elif s["tie"] == "tie":
-        cube((0, -0.28, 0.8), (0.08, 0.03, 0.42), trim)
-    # neck and arms
+        cube((0, -0.25, 0.8), (0.08, 0.03, 0.42), trim)
+    # neck and arms: a rounded sleeve over each shoulder, a forearm that steps down from it, and a mitten hand
     cylinder((0, 0, 1.11), 0.12, 0.32, skin)
     for side in (-1, 1):
-        ball((side * (0.4 * W + 0.04), 0, 0.9), (0.115, 0.115, 0.115), sleeve)
-        limb((side * (0.4 * W + 0.05), 0, 0.9), p["arm"], side, 0.95, 0.095, sleeve, skin)
+        limb((side * (0.4 * W + 0.05), 0, 0.9), p["arm"], side, 0.95, 0.09, sleeve, skin, mitt=True)
     # head, hair and face, turned by the pose's head tilt about a pivot at the neck
     piv = pivot(1.2)
-    head = ball((0, 0, 1.55), (0.32, 0.37, 0.44), skin, piv)
+    # the skull and a jaw that narrows to the chin, both sculpted, so the head reads as a head and not a ball
+    sculpt_ball((0, 0, 1.56), (0.31, 0.36, 0.42), skin, piv)
+    sculpt_ball((0, 0.03, 1.4), (0.25, 0.29, 0.26), skin, piv)
     for sx in (-1, 1):
         ball((0.32 * sx, 0, 1.52), (0.06, 0.07, 0.09), skin, piv)
         ball((0.13 * sx, -0.335, 1.6), (0.065, 0.035, 0.05), white, piv)
@@ -288,10 +340,15 @@ def person(s, pose):
         # on the deepest tones a dark line is lost, so the closed mouth is drawn in a lip color
         smile(0, -0.335, 1.37, 0.12, p["smile"], mat("#c9786c", 0.45) if s["tone"] >= 8 else ink, piv)
     style = s["style"]
-    cap_m = skin if style == "shaved" else hair
-    ball((0, 0.05, 1.75), (0.345, 0.39, 0.29), cap_m, piv)
+    if style != "shaved":
+        # a full head of hair: a dome that stands clear of the skull over the top and back, a fringe that
+        # comes down to the hairline above the brows, and volume above each ear, so silver or grey hair reads as hair
+        sculpt_ball((0, 0.05, 1.8), (0.35, 0.4, 0.3), hair, piv)
+        sculpt_ball((0, -0.22, 1.8), (0.3, 0.14, 0.09), hair, piv)
+        for sx in (-1, 1):
+            sculpt_ball((0.31 * sx, 0.02, 1.6), (0.08, 0.18, 0.22), hair, piv)
     if style == "bun":
-        ball((0, 0.24, 2.0), (0.14, 0.14, 0.14), hair, piv)
+        ball((0, 0.3, 1.95), (0.15, 0.15, 0.15), hair, piv)
     elif style == "bob":
         cube((0, 0.1, 1.45), (0.66, 0.26, 0.5), hair, piv)
         for sx in (-1, 1):
@@ -301,13 +358,14 @@ def person(s, pose):
     elif style == "curly":
         for k in range(9):
             a = k * 2 * math.pi / 9
-            ball((0.27 * math.cos(a), 0.02 + 0.27 * math.sin(a), 1.83), (0.14, 0.14, 0.14), hair, piv)
+            ball((0.3 * math.cos(a), 0.05 + 0.3 * math.sin(a), 1.9), (0.15, 0.15, 0.15), hair, piv)
     piv.rotation_euler.x = p["head"]
     return piv
 
 
 def mascot(s, pose):
     p = POSES[pose]
+    F = 1.0  # the face scale; the chip stack sets its own larger one below
     body = mat(s["outfit"], 0.4)
     ink = mat("#1a1a1a", 0.4)
     white = mat("#ffffff", 0.3)
@@ -329,9 +387,10 @@ def mascot(s, pose):
     else:  # chips: a stack of five, the face on an ivory disc with a gold rim across the upper ones
         for i, c in enumerate(("#c8102e", "#1f7a4a", "#d4a537", "#1a1a1a", "#c8102e")):
             cylinder((0, 0, 0.35 + 0.2 * i), 0.5, 0.2, mat(c, 0.3))
-        for radius, y, hexcol in ((0.35, -0.49, s["accent"]), (0.32, -0.5, "#fbf6ea")):
-            cylinder((0, y, 0.9), radius, 0.06, mat(hexcol, 0.4)).rotation_euler.x = math.pi / 2
-        face_y, cz, ew = -0.53, 0.93, 0.18
+        # the face disc is wider and the features scale with it (F), so the face fills the top of the stack
+        for radius, y, hexcol in ((0.46, -0.49, s["accent"]), (0.42, -0.5, "#fbf6ea")):
+            cylinder((0, y, 0.92), radius, 0.06, mat(hexcol, 0.4)).rotation_euler.x = math.pi / 2
+        face_y, cz, ew, F = -0.53, 0.92, 0.18, 1.45
         arm_m, arm_base, shoulder_z = white, 0.8, 0.8
         half_w = 0.5
     for side in (-1, 1):
@@ -339,15 +398,16 @@ def mascot(s, pose):
     piv = pivot(1.1)
     for sx in (-1, 1):
         # an ink rim so the white of the eye shows on a white body, then the pupil and its glint, each in front of the last
-        ball((ew * sx, face_y - 0.008, cz + 0.06), (0.084, 0.03, 0.099), ink, piv)
-        ball((ew * sx, face_y - 0.02, cz + 0.06), (0.07, 0.035, 0.085), white, piv)
-        ball((ew * sx, face_y - 0.05, cz + 0.05), (0.042, 0.02, 0.054), ink, piv)
-        ball((ew * sx + 0.014, face_y - 0.072, cz + 0.072), (0.015, 0.01, 0.015), white, piv)
-        ball((ew * sx * 1.5, face_y - 0.02, cz - 0.1), (0.05, 0.03, 0.035), mat("#f08a7a", 0.6), piv)
+        ex = ew * F * sx
+        ball((ex, face_y - 0.008, cz + 0.06 * F), (0.084 * F, 0.03, 0.099 * F), ink, piv)
+        ball((ex, face_y - 0.02, cz + 0.06 * F), (0.07 * F, 0.035, 0.085 * F), white, piv)
+        ball((ex, face_y - 0.05, cz + 0.05 * F), (0.042 * F, 0.02, 0.054 * F), ink, piv)
+        ball((ex + 0.014 * F, face_y - 0.072, cz + 0.072 * F), (0.015 * F, 0.01, 0.015 * F), white, piv)
+        ball((ex * 1.5, face_y - 0.02, cz - 0.1 * F), (0.05 * F, 0.03, 0.035 * F), mat("#f08a7a", 0.6), piv)
     if p["open"]:
-        grin(0, face_y - 0.02, cz - 0.09, 0.15, 0.04, 0.11, ink, white, piv)
+        grin(0, face_y - 0.02, cz - 0.09 * F, 0.15 * F, 0.04 * F, 0.11 * F, ink, white, piv)
     else:
-        smile(0, face_y - 0.02, cz - 0.11, 0.16, p["smile"] * 1.6, ink, piv)
+        smile(0, face_y - 0.02, cz - 0.11 * F, 0.16 * F, p["smile"] * 1.6, ink, piv)
     return piv  # a mascot's face does not tilt: the body stays upright
 
 

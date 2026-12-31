@@ -1,6 +1,6 @@
 // Star Pair: ten face-down tiles hide three stars. Pick two. Both stars return 6× the stake, one star returns 1.2×, none loses.
 // Return 96.00%, exact over every layout and pair of picks (tools/simulate-starpair.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -111,7 +111,7 @@ export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
     const count = starsIn([...stars], picks);
     const ret = returnFor(bet, count, table);
     owe(ret);
-    if (!reducedMotion()) await sleep(250);
+    if (!reducedMotion()) await sleepHere(250, () => !dead);
     if (dead) return;
     stars = null;
     const stake = bet;

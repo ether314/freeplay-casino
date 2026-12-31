@@ -2,7 +2,7 @@
 // k pancakes and turns them over. The fewest flips (0 to 7) pay: an already sorted stack and the two hardest stacks are rarest and pay most. Return 96.0000%, exact
 // over all 720 orders (tools/simulate-pancakesort.mjs). Shared with the player-favored Boost (js/games/pancakesort-boost.js). The player picks Calm or Wild: two pay
 // tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -115,7 +115,7 @@ export function mountPancakes(root, ctx, { pays: calmPays, wild: wildPays, title
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw([]);
     for (let i = PANCAKES - 1; i >= 0; i--) { // the bottom pancake first, so the stack builds upwards
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 210);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 210, () => !dead);
       if (dead) return;
       draw(order.slice(i));
       sfx('card');
@@ -123,23 +123,23 @@ export function mountPancakes(root, ctx, { pays: calmPays, wild: wildPays, title
     const need = flipsFor(order);
     board.dataset.start = order.join('');
     message.textContent = need === 0 ? 'Already sorted!' : `Sorting in ${need} flip${need === 1 ? '' : 's'}…`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 200 : 520);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 200 : 520, () => !dead);
     if (dead) return;
     let cur = order.slice();
     let made = 0;
     for (const k of solve(order)) {
       draw(cur, k);
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 110 : 300);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 110 : 300, () => !dead);
       if (dead) return;
       cur = flip(cur, k);
       made++;
       counter.textContent = `Flips: ${made}`;
       draw(cur);
       sfx('click');
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 180);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 180, () => !dead);
       if (dead) return;
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 240);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 240, () => !dead);
     if (dead) return;
     draw(cur);
     owed.pay();

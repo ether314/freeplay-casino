@@ -1,7 +1,7 @@
 // Six Again: the die is rolled. A six adds to the total and rolls again; any other face adds and ends the roll. Pick whether the
 // total reaches 10, or stays under 10. The outcome is decided when the roll starts and shown one die at a time. The chance of
 // reaching 10 is 1/12 (tools/simulate-sixagain.mjs), and the picks pay 96% (the closest pay for 'under').
-import { h, sleep, fmt, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -32,6 +32,7 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null;
   const offSpace = onSpace(() => roll());
@@ -106,7 +107,7 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
         for (let t = 0; t < 2; t++) {
           el.textContent = String(randInt(6) + 1);
           sfx('tick');
-          await sleep(ROLL_MS / 3);
+          await sleepHere(ROLL_MS / 3, () => !dead);
         }
       }
       el.setAttribute('style', face === 6 ? SIX : DIE);
@@ -114,7 +115,7 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
       running += face;
       totalEl.textContent = `Total ${running}`;
       sfx('flip');
-      await sleep(ROLL_MS / 2);
+      await sleepHere(ROLL_MS / 2, () => !dead);
     }
 
     const total = totalOf(rolls);
@@ -155,6 +156,7 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

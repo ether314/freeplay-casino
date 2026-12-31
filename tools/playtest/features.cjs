@@ -4885,6 +4885,28 @@ const scenarios = {
     }
   },
 
+  async breakkeeps(t) {
+    // Your numbers stays open on a break: a shorter choice there leaves the longer break running, and the toast says so.
+    const choose = async (page) => {
+      await page.locator('.numbers-btn').click();
+      await page.locator('.modal button[aria-label="Take a break for 30 minutes"]').click();
+      return (await page.locator('.toast').last().textContent()) || '';
+    };
+    const until = Date.now() + 5 * 3600000;
+    const page = await t.page({ seed: { breakUntil: until } });
+    await open(page, t.base, '#/');
+    await page.locator('.modal.lock button', { hasText: 'Back to lobby' }).click();
+    const kept = await choose(page);
+    const after = (await state(page)).breakUntil;
+    t.check('a shorter choice keeps the longer break and says so', kept === 'Your longer break still stands' && after === until, JSON.stringify({ kept, after, until }));
+
+    const free = await t.page();
+    await open(free, t.base, '#/');
+    const started = await choose(free);
+    const end = (await state(free)).breakUntil;
+    t.check('with no break running, the same choice starts one', started === 'Break started' && end > Date.now() + 29 * 60000, JSON.stringify({ started, end }));
+  },
+
   async breakends(t) {
     // A break that runs out while the page is open lets the mini-games start again, with no reload.
     const now = new Date('2026-03-04T12:00:00');

@@ -1,0 +1,11 @@
+/* Yacht's unlit pay row as lacquer-and-brass plaques (casino lane, 2026-12-25). js/card-skin.js loads this sheet when Yacht's pay row appears.
+   The lit state (.yht-pay.hit) keeps its lamp from css/lampskin.css: this sheet only styles the boxes that have not paid. */
+html body .game .yht-pay:not(.hit) {
+  background: linear-gradient(180deg, #3a2470 0%, #241650 58%, #1a0f3a 100%);
+  border: 2px solid #c8962e;
+  border-radius: 12px;
+  color: #fff3cf;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 150, 0.45), inset 0 0 0 2px #1a0f3a, inset 0 0 0 3px rgba(255, 214, 120, 0.55), 0 2px 4px rgba(20, 8, 40, 0.35);
+}
+html body .game .yht-pay:not(.hit) b { color: #ffd76a; }

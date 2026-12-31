@@ -2,7 +2,7 @@
 // (the whole row one color) pays 180.64x, two runs 10x, three 3x, four 0.8x, five 0.3x, six 0.1x, seven nothing. Return 96.0000%, exact over all
 // 2,187 rows (tools/simulate-colorruns.mjs). Shared with the player-favored Boost (js/games/colorruns-boost.js). The shapes differ as well as the
 // colors, so color is never the only cue.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -93,7 +93,7 @@ export function mountRuns(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       gems[i].dataset.c = String(row[i]);
       gems[i].textContent = GLYPH[row[i]];
       sfx('card');
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 120);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 120, () => !dead);
       if (dead) return;
     }
     const n = runs(row);

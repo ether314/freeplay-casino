@@ -1,7 +1,7 @@
 // Track Pick: three runners race down a ten-step track. Press Deal, tap the runner you think will win, and watch each runner spin its own wheel for its distance (Turtle 0 to 4 steps, Fox 0 to 7, Falcon 0 to 9). The farthest wins;
 // level at the front is a photo finish and nobody wins. A runner who wins w of the 400 equally likely outcomes pays 384 / w (12.80x Turtle, 3.20x Fox, 1.92x Falcon), so every choice returns 96.0000%, exact over the 400
 // outcomes (tools/simulate-trackpick.mjs). Shared with the player-favored Boost (js/games/trackpick-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -91,13 +91,13 @@ export function mountTrack(root, ctx, { pays, title, pct }) {
     const ret = returnFor(stake, n, k, pays);
     owe(ret);
     for (let i = 0; i < RUNNERS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 450, () => !dead);
       if (dead) return;
       place(i, r.d[i]);
       dist[i].textContent = String(r.d[i]);
       sfx('click');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 350);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 350, () => !dead);
     if (dead) return;
     const win = r.winner === k;
     r.d.forEach((x, i) => { if (x === r.top) marks[i].classList.add('lead'); });

@@ -19,11 +19,13 @@ export const SINS = [
 
 // The reels' pictures are solid pieces rendered in Blender (tools/assets/sins-symbols.py), each in these widths; the browser takes the one its cell needs.
 const ART = 'assets/sins/3d';
-const ART_WIDTHS = [64, 96, 128, 192, 256, 384];
+const ART_WIDTHS = [64, 96, 128, 144, 192, 256, 384];
 export const sinSrcset = (name) => ART_WIDTHS.map((w) => `${ART}/${name}-${w}.webp ${w}w`).join(', ');
 // a reel cell's drawn width by window: about a sixth of a narrow one, 120 to 150 px on a wide one, and about 58 px on a phone held sideways
 const CELL_SIZES = '(orientation: landscape) and (max-height: 500px) 58px, (max-width: 720px) 16vw, (max-width: 1679px) 122px, 150px';
 const PAYTABLE_SIZES = '(max-width: 480px) 36px, 48px';
+// a win cell pulses to about 1.12 times its box (css/app.css winpop), so it asks for the next copy up: the 128 copy read 38.2 to 39.0 dB at 137 px, the 144 copy 42 to 48 dB
+const WIN_CELL_SIZES = '(orientation: landscape) and (max-height: 500px) 66px, (max-width: 720px) 18vw, (max-width: 1679px) 138px, 168px';
 const sinPicture = (name, alt, sym, small = false) =>
   h('img', { srcset: sinSrcset(name), sizes: small ? PAYTABLE_SIZES : CELL_SIZES, src: `${ART}/${name}-192.webp`, alt, draggable: 'false', 'data-sym': sym });
 
@@ -53,6 +55,7 @@ export function sinMount(sin) {
       picture: sinPicture,
       winPictures: SIN_WIN_PICTURES,
       winSrcset: sinWinSrcset,
+      winSizes: WIN_CELL_SIZES,
       returnPct: SIN_RETURN_PCT, // the same 99% the lobby tile states (main.js)
       sinIndex: SINS.indexOf(sin), // the seal's chime is this sin's own note (games lane, one option; item 83)
       theme: sin.theme,

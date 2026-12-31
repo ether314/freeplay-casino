@@ -1,6 +1,6 @@
 // Suit Hunt: pick a suit, draw one card. Your suit pays 2.84:1; any other card loses. Return 96% (exact over all 52 cards
 // for each suit, tools/simulate-suithunt.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -30,6 +30,7 @@ export function mountSuitHunt(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let pick = 0;
   let busy = false;
+  let dead = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => draw());
 
@@ -87,12 +88,12 @@ export function mountSuitHunt(root, ctx, { pay, title, subtitle, note }) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleep(FLIP_MS / 2);
+    if (!reducedMotion()) await sleepHere(FLIP_MS / 2, () => !dead);
     const rank = RANK[card % 13];
     const suit = SYMS[Math.floor(card / 13)];
     const red = Math.floor(card / 13) === 1 || Math.floor(card / 13) === 2;
     slot.replaceChildren(h('div', { class: 'hl-card flip-in' + (red ? ' red' : ''), style: 'width:110px;height:160px' }, h('span', { class: 'hl-r', text: rank }), h('span', { class: 'hl-s', text: suit })));
-    if (!reducedMotion()) await sleep(FLIP_MS / 2);
+    if (!reducedMotion()) await sleepHere(FLIP_MS / 2, () => !dead);
     owed.pay();
     if (!won) {
       sfx('lose');
@@ -130,6 +131,7 @@ export function mountSuitHunt(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

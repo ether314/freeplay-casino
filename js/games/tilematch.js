@@ -1,7 +1,7 @@
 // Tile Match: eight tiles (four colors, each as a circle and a square); four are drawn, one at a time, and the draw is paid by its color pairs and shape split. Return 96.0000%, exact over all 70 draws
 // (tools/simulate-tilematch.mjs). Shared with the player-favored Boost
 // (js/games/tilematch-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -97,18 +97,18 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < DICE; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 300, () => !dead);
       if (dead) return;
       show(i, dice[i]);
       if (!reducedMotion() && !store.turboOn()) sfx('tick');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 320, () => !dead);
     if (dead) return;
     const hand = handOf(dice);
     const lit = scoringAt(dice);
     for (const i of lit) tiles[i].classList.add('scoring');
     handEl.textContent = `Draw: ${HANDS[hand]}`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 260, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

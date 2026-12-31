@@ -1,7 +1,7 @@
 // Video Poker (Jacks or Better): five cards are dealt face up, you hold the ones you want, the rest are drawn again from the same deck, and the
 // final hand pays by the table. The whole deck is shuffled at Deal, so the replacement cards are fixed before you choose. Rules and pays are in
 // videopoker-math.js; tools/simulate-videopoker.mjs solves every deal for its best hold.
-import { h, fmt, sleep, toast, onSpace, isModalOpen } from '../ui.js';
+import { h, fmt, sleepHere, toast, onSpace, isModalOpen } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -119,7 +119,7 @@ export function mountVideoPoker(root, ctx, { pays, title, subtitle, note }) {
     for (let i = 0; i < 5; i++) {
       show(i, r.hand[i]);
       sfx('card');
-      await sleep(FLIP_MS);
+      await sleepHere(FLIP_MS, () => !dead);
       if (dead) return;
     }
     phase = 'hold';
@@ -141,12 +141,12 @@ export function mountVideoPoker(root, ctx, { pays, title, subtitle, note }) {
     for (let i = 0; i < 5; i++) if (!held[i]) show(i, null);
     for (let i = 0; i < 5; i++) {
       if (held[i]) continue;
-      await sleep(FLIP_MS);
+      await sleepHere(FLIP_MS, () => !dead);
       if (dead) return;
       show(i, s.final[i]);
       sfx('card');
     }
-    await sleep(FLIP_MS);
+    await sleepHere(FLIP_MS, () => !dead);
     if (dead) return;
     owed.pay();
     finish(r.stake, s);

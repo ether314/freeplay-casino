@@ -10,6 +10,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { chromiumOptions } = require('../chromium.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 if (!process.argv[2]) { console.log('usage: node tools/playtest/bigwin-shot.cjs <out-dir> [width] [height] [density] [route]   (see the header)'); process.exit(1); }
@@ -23,7 +24,7 @@ const server = http.createServer((req, res) => {
 });
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  const browser = await chromium.launch({ ...chromiumOptions(), args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   try {
     fs.mkdirSync(OUT, { recursive: true });
     const context = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR });

@@ -1,7 +1,7 @@
 // Rolling Die: a die starts with the 1 on top and is rolled six times, each roll one square north, south, west or east at random. After each roll the number on top is noted. The six numbers are
 // added; the total is spread around 21 and how far it is from 21 pays, with a far-off total the rare result. Return 96.0000%, exact over all 4,096 roll lists
 // (tools/simulate-rollingdie.mjs). Shared with the player-favored Boost (js/games/rollingdie-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -98,7 +98,7 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     let running = 0;
     for (let i = 0; i < ROLLS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 420);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 420, () => !dead);
       if (dead) return;
       const c = cards[i];
       c.className = 'rdl-card';
@@ -110,7 +110,7 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       sumEl.textContent = `Total: ${running}`;
       if (!reducedMotion() && !store.turboOn()) sfx('stop');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

@@ -1,6 +1,6 @@
 // Three Doors: a prize is behind one of three doors. Pick a door, the host opens an empty one, then stay or switch. Staying wins 1 time in 3 and pays 2.88x; switching wins 2 times in 3 and pays 1.44x:
 // both return 96.0000%, exact over all 18 cases (tools/simulate-threedoors.mjs). Shared with the player-favored Boost (js/games/threedoors-boost.js). Play money only.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -86,7 +86,7 @@ export function mountDoors(root, ctx, { pays, title, pct }) {
     paint();
     reveal(i, 'your pick', 'picked');
     sfx('click');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 450);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 450, () => !dead);
     if (dead) return;
     round.opened = openedFor(round.n, i);
     reveal(round.opened, 'empty', 'opened');
@@ -109,7 +109,7 @@ export function mountDoors(root, ctx, { pays, title, pct }) {
     owe(ret); // chosen: leaving now pays what the door holds
     board.dataset.choice = String(choice);
     reveal(r.finalDoor, choice === 1 ? 'you switched' : 'you stayed', 'final');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 500);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 500, () => !dead);
     if (dead) return;
     const prize = prizeOf(n);
     doors.forEach((d, i) => { if (i === prize) { d.classList.add('prize'); d.querySelector('small').textContent = 'prize'; } });

@@ -1,7 +1,7 @@
 // Ring Echo: a ring of 12 segments, each with a value. The pointer lands on one and the spin pays that segment's value plus half of each
 // neighbor's. Return 96.0000%, exact over the 12 stops (tools/simulate-ringecho.mjs). Shared with the player-favored Boost
 // (js/games/ringecho-boost.js), which only raises the big segment. With reduced motion the ring does not turn: the result just lights up.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -105,7 +105,7 @@ export function mountRing(root, ctx, { values: calmValues, wild: wildValues, tit
     ring.style.transition = reducedMotion() ? 'none' : `transform ${store.turboOn() ? 1.4 : 2.6}s cubic-bezier(0.15, 0.7, 0.2, 1)`;
     ring.style.transform = `rotate(${target}deg)`;
     if (!reducedMotion()) sfx('spin');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 1450 : 2650);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 1450 : 2650, () => !dead);
     if (dead) return;
     at = stop;
     const mult = multipleAt(stop, values);

@@ -1,7 +1,7 @@
 // Parking Lot: six cars arrive one after another at a one-way street with six spots. Each car wants a random spot, drives forward from it to the first free spot and parks, or drives off
 // if every spot from its wish to the end is taken. The number of cars turned away pays; a street where every car parks is the commonest result and the busiest streets are rare. Return 96.0000%,
 // exact over all 46,656 lists of wishes (tools/simulate-parkinglot.mjs). Shared with the player-favored Boost (js/games/parkinglot-boost.js). The player picks Calm or Wild: two pay tables.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -36,6 +36,7 @@ export function mountPark(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   const slots = Array.from({ length: SPOTS }, (_, i) => h('div', { class: 'pkl-slot', 'data-spot': String(i + 1), 'aria-hidden': 'true' }, h('small', { text: String(i + 1) }), h('b', { text: '' })));
   const cars = Array.from({ length: CARS }, (_, i) => h('div', { class: 'pkl-car', 'data-i': String(i), 'aria-hidden': 'true', text: `Car ${i + 1}` }));
+cars.forEach((c, i) => c.style.setProperty('--car', CAR_COLORS[i])); // each car's ticket emblem takes its colour (css/lotskin.css)
   const status = h('div', { class: 'pkl-status', 'aria-hidden': 'true', text: 'Cars: –' });
   const counter = h('div', { class: 'pkl-count', 'aria-hidden': 'true', text: 'Turned away: –' });
   const board = h('div', { class: 'pkl-board', role: 'img', 'aria-label': 'A street with six empty spots and six cars on their way' },
@@ -99,7 +100,7 @@ export function mountPark(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const ret = returnFor(stake, wishes, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < CARS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 560);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 560, () => !dead);
       if (dead) return;
       cars.forEach((c) => c.classList.remove('now'));
       const c = cars[i];
@@ -125,7 +126,7 @@ export function mountPark(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     }
     cars.forEach((c) => c.classList.remove('now'));
     status.textContent = `${CARS - turned} parked`;
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 280, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

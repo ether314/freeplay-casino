@@ -1,7 +1,7 @@
 // Subset Sum: six numbers 1 to 9 are drawn at random and the target is 10. Every subset of the tiles whose numbers add to exactly 10 is a hit and gets a chip. The number of hits
 // (0 to 15) pays by band; many hits are rare and pay most. Return 96.0000%, exact over all 531,441 draws (tools/simulate-subsetsum.mjs). Shared with the player-favored Boost
 // (js/games/subsetsum-boost.js). The player picks Calm or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -91,7 +91,7 @@ export function mountSubset(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const ret = returnFor(stake, nums, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < NUMBERS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 190);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 70 : 190, () => !dead);
       if (dead) return;
       tiles[i].className = 'sb-tile';
       tiles[i].style.background = TONES[nums[i] - 1];
@@ -99,11 +99,11 @@ export function mountSubset(root, ctx, { pays: calmPays, wild: wildPays, title, 
       tiles[i].textContent = String(nums[i]);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const found = hits(nums);
     for (let k = 0; k < found.length; k++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 95);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 40 : 95, () => !dead);
       if (dead) return;
       hitsEl.append(h('span', { class: 'sb-hit', 'data-places': found[k].join('-'), text: found[k].map((i) => nums[i]).join('+') }));
       counter.textContent = `Target ${TARGET}: ${k + 1} hit${k === 0 ? '' : 's'}`;

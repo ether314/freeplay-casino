@@ -23,3 +23,12 @@
   }
   @media (prefers-reduced-motion: no-preference) { html body .dice-track-wrap::after { transition: left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); } }
 }
+/* Domino Links (games lane): a dealt domino takes the ivory render (assets/pieces/domino.webp), whose own center line is the divider between its two ends.
+   The ends keep their colors as a translucent wash, so the render shows through; each color still has its letter and its shape (css/dominolinks.css, css/shapegemskin.css).
+   Loaded by js/card-skin.js for .dml-row. */
+@media (forced-colors: none) {
+  html body .dml-domino:not(.empty) { background: url(../assets/pieces/domino.webp) center / 100% 100% no-repeat; }
+  html body .dml-domino:not(.empty) .dml-end.c0 { background-color: rgba(255, 179, 192, 0.62); }
+  html body .dml-domino:not(.empty) .dml-end.c1 { background-color: rgba(143, 217, 230, 0.62); }
+  html body .dml-domino:not(.empty) .dml-end.c2 { background-color: rgba(184, 230, 160, 0.62); }
+}

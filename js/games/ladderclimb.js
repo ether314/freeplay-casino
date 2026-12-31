@@ -1,7 +1,7 @@
 // Ladder Climb: five rails, six levels of rungs (never two side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right
 // is rarest. Return 96.0000%, exact over all 262,144 ladders (tools/simulate-ladderclimb.mjs). Shared with the player-favored Boost (js/games/ladderclimb-boost.js). The player picks Calm or
 // Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -10,6 +10,7 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { owedRound } from './owed.js';
 import { RAILS, LEVELS, LADDERS, SETS, COUNTS, PAYS, WILD_PAYS, pathOf, returnFor } from './ladderclimb-math.js';
 import { needStyle } from '../style-on-demand.js';
+import { PIECES } from './board-art.js';
 
 await needStyle('css/ladderclimb.css'); // this game's sheet loads with the game, not with every page
 
@@ -70,7 +71,8 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     if (walk.length) {
       svg.append(svgEl('polyline', { class: 'ldc-walk', points: walk.map(([x, y]) => `${x},${y}`).join(' ') }));
       const [x, y] = walk[walk.length - 1];
-      svg.append(svgEl('circle', { class: 'ldc-marker', cx: x, cy: y, r: 9, fill: '#f2c75c' }));
+      svg.append(svgEl('circle', { class: 'ldc-marker-base', cx: x, cy: y, r: 9, fill: '#f2c75c' }));
+      svg.append(svgEl('image', { class: 'ldc-marker', href: PIECES + 'medal-lead.webp', x: x - 10, y: y - 10, width: 20, height: 20 }));
     }
   }
 
@@ -119,18 +121,18 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(ladder, 0, [], -1);
     for (let l = 1; l <= LEVELS; l++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 85);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 30 : 85, () => !dead);
       if (dead) return;
       draw(ladder, l, [], -1);
     }
     sfx('card');
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const path = pathOf(ladder);
     const walk = [[RX(0), TOP]];
     draw(ladder, LEVELS, walk, -1);
     for (let l = 0; l < LEVELS; l++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 140);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 140, () => !dead);
       if (dead) return;
       walk.push([RX(path[l]), LY(l)]);
       if (path[l + 1] !== path[l]) { walk.push([RX(path[l + 1]), LY(l)]); sfx('click'); }
@@ -138,7 +140,7 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     }
     walk.push([RX(path[LEVELS]), BOTTOM]);
     const end = path[LEVELS];
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 200, () => !dead);
     if (dead) return;
     owed.pay();
     draw(ladder, LEVELS, walk, end);

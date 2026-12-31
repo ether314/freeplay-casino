@@ -499,6 +499,7 @@ export function mount(root, ctx) {
             const picture = winPictures[cell?.dataset.sym];
             if (picture && ctx.winSrcset) {
               cell.srcset = ctx.winSrcset(cell.dataset.sym);
+              if (ctx.winSizes) cell.sizes = ctx.winSizes; // a sin's win cell asks for the copy its pulse needs (sins.js)
               cell.src = picture;
             } else if (picture) {
               cell.removeAttribute('srcset');

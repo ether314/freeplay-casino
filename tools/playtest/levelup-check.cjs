@@ -17,12 +17,12 @@ server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const report = { cases: {}, errors: [] };
-  const open = async (reduce) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+  const open = async (reduce, route = '#/lobby', width = 390) => {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
     const page = await context.newPage();
     page.on('pageerror', (e) => report.errors.push(e.message));
     await page.addInitScript(() => { window.__sfxLog = []; });
-    await page.goto(base + '#/lobby', { waitUntil: 'load' });
+    await page.goto(base + route, { waitUntil: 'load' });
     await page.waitForTimeout(900);
     return { context, page };
   };
@@ -39,6 +39,7 @@ server.listen(0, '127.0.0.1', async () => {
       coin: document.querySelector('.lvl-coin')?.getAttribute('src') || null,
       confetti: document.querySelectorAll('.fx-canvas').length,
       calm: !!document.querySelector('.lvl-reveal.calm'),
+      compact: !!document.querySelector('.lvl-reveal.compact'),
     };
   }, [id, xp]);
   try {
@@ -59,6 +60,20 @@ server.listen(0, '127.0.0.1', async () => {
     report.cases.afterClose = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
     await context.close();
 
+    // game and mini-game screens: the compact chip under the top bar, no chime (a game keeps its own sounds), no full card
+    for (const [name, route, width] of [['game320', '#/dice', 320], ['game390', '#/blackjack', 390], ['mini390', '#/whack', 390]]) {
+      ({ context, page } = await open(false, route, width));
+      report.cases[name] = await grant(page, `levelup-check-${name}`, 25);
+      report.cases[name].boxes = await page.evaluate(() => {
+        const r = document.querySelector('.lvl-reveal');
+        if (!r) return null;
+        const b = r.getBoundingClientRect();
+        const t = document.querySelector('.topbar')?.getBoundingClientRect();
+        return { left: Math.round(b.left), right: Math.round(b.right), top: Math.round(b.top), bottom: Math.round(b.bottom), vw: innerWidth, barBottom: t ? Math.round(t.bottom) : null };
+      });
+      await context.close();
+    }
+
     const c = report.cases;
     report.ok = report.errors.length === 0
       && c.levelTwo.reveals === 1 && c.levelTwo.chimes === 1 && /rank-1\.webp/.test(c.levelTwo.coin || '') && !c.levelTwo.title
@@ -66,7 +81,11 @@ server.listen(0, '127.0.0.1', async () => {
       && c.afterTimeout === 0
       && c.quiet.reveals === 0 && c.quiet.chimes === 0
       && c.reduced.reveals === 1 && c.reduced.calm && c.reduced.confetti === 0
-      && c.afterClose === 0;
+      && c.afterClose === 0
+      && ['game320', 'game390', 'mini390'].every((k) => c[k].reveals === 1 && c[k].compact && c[k].chimes === 0 && !c[k].title
+        && c[k].boxes && c[k].boxes.left >= 0 && c[k].boxes.right <= c[k].boxes.vw
+        && (c[k].boxes.barBottom === null || c[k].boxes.top >= c[k].boxes.barBottom))
+      && c.levelTwo.compact === false && c.newTitle.compact === false;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
   } catch (e) {

@@ -2,7 +2,7 @@
 // into cycles: chains that loop back. More cycles pays more: 1 cycle 0.2x, 2 cycles 0.4x, 3 cycles 1x, 4 cycles 3x, 5 cycles (every tile in its own slot)
 // 25.4x. Return 96.0000%, exact over all 120 arrangements (tools/simulate-cyclecount.mjs). Shared with the player-favored Boost
 // (js/games/cyclecount-boost.js). Each cycle is drawn as a colored chain under the slots.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
@@ -89,7 +89,7 @@ export function mountCycles(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const ret = returnFor(stake, tiles, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < SLOTS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 80 : 200, () => !dead);
       if (dead) return;
       const t = slotEls[i].querySelector('b');
       t.className = 'cc-tile';
@@ -97,7 +97,7 @@ export function mountCycles(root, ctx, { pays: calmPays, wild: wildPays, title, 
       t.textContent = String(tiles[i]);
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 260, () => !dead);
     if (dead) return;
     const lists = cycleLists(tiles);
     const n = lists.length;

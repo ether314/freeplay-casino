@@ -1,7 +1,7 @@
 // Tug of War: Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's (toward Red when positive). After four rounds how far the
 // flag is from the middle pays; a flag dragged 14 or more steps away is the rare result. Return 96.0000%, exact over all 1,679,616 sets of rolls (tools/simulate-tugofwar.mjs). Shared with the
 // player-favored Boost (js/games/tugofwar-boost.js). The player picks Calm or Wild: two pay tables, same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -100,7 +100,7 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < ROUNDS; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 520);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 50 : 520, () => !dead);
       if (dead) return;
       const c = cards[i];
       const [red, blue] = rounds[i];
@@ -115,7 +115,7 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       sumEl.textContent = `Flag: ${g.flag[i + 1] > 0 ? '+' : ''}${g.flag[i + 1]}`;
       if (!reducedMotion() && !store.turboOn()) sfx('tick');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 300, () => !dead);
     if (dead) return;
     owed.pay();
     board.classList.add('done');

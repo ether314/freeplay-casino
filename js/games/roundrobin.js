@@ -1,7 +1,7 @@
 // Round Robin: five players meet every other player once, ten matches, each won by either player with equal chance. The table is judged by the best score and how many
 // players share it: a lone champion, a lone leader, ties, or everyone level on 2-2. Return 96.0000%, exact over all 1,024 sets of results (tools/simulate-roundrobin.mjs).
 // Shared with the player-favored Boost (js/games/roundrobin-boost.js). The player picks Calm or Wild: two pay tables with the same return.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -10,6 +10,7 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { owedRound } from './owed.js';
 import { PLAYERS, MATCHES, OUTCOMES, NAMES, PAIRS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, winnersOf, winsOf, leadersOf, bandOf, returnFor } from './roundrobin-math.js';
 import { needStyle } from '../style-on-demand.js';
+import { goldDefs } from './board-art.js';
 
 await needStyle('css/roundrobin.css'); // this game's sheet loads with the game, not with every page
 
@@ -62,7 +63,7 @@ export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, p
 
   /** Draw the five players and the matches played so far (`winners[i]` is the winner of match i); `leaders` are the players at the top of the table. */
   function draw(winners, leaders = []) {
-    svg.replaceChildren();
+    svg.replaceChildren(goldDefs('rr-cord', [[0, '#8a6424'], [0.5, '#f4d27a'], [1, '#8a6424']]));
     const wins = new Array(PLAYERS).fill(0);
     winners.forEach((w, i) => {
       const [a, b] = PAIRS[i];
@@ -125,13 +126,13 @@ export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, p
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw([]);
     for (let i = 0; i < MATCHES; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 230);
+      await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 90 : 230, () => !dead);
       if (dead) return;
       counter.textContent = `Matches: ${i + 1} of ${MATCHES}`;
       draw(winners.slice(0, i + 1));
       sfx('card');
     }
-    await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 280);
+    await sleepHere(reducedMotion() ? 0 : store.turboOn() ? 100 : 280, () => !dead);
     if (dead) return;
     const wins = winsOf(bits);
     const leaders = leadersOf(wins);
