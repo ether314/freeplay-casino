@@ -72,7 +72,10 @@ function measure(id) {
   }
   if (id === 'respinwheel') {
     const rim = document.querySelector('.rsw-svg image.rsw-rim');
-    return { image: rim.getAttribute('href'), shown: getComputedStyle(rim).display !== 'none' };
+    // the face is 176 of the SVG's 200 units wide, and the hub cap in the middle stays
+    const cap = document.querySelector('.rsw-svg image.rsw-cap');
+    return { image: rim.getAttribute('href'), shown: getComputedStyle(rim).display !== 'none', gap: 0.875 * Number(rim.getAttribute('width')) / 2 - 88,
+      cap: !!cap && getComputedStyle(cap).display !== 'none' && getComputedStyle(cap).clipPath.startsWith('circle(') };
   }
   if (id === 'ringecho') {
     const p = document.querySelector('.rg-pointer');
@@ -134,7 +137,11 @@ server.listen(0, '127.0.0.1', async () => {
             if (m.inner > m.stageRadius + 0.5) fail(`${id} at ${at}: a gap between the stage and the rim`);
             if (m.wide > 0) fail(`${id} at ${at}: the page is ${m.wide}px too wide`);
           }
-          if (id === 'respinwheel' && !m.shown) fail(`${id} at ${at}: the rim is hidden`);
+          if (id === 'respinwheel') {
+            if (!m.shown) fail(`${id} at ${at}: the rim is hidden`);
+            if (Math.abs(m.gap) > 0.5) fail(`${id} at ${at}: the rim's inner edge misses the face's edge by ${m.gap.toFixed(1)} units`);
+            if (!m.cap) fail(`${id} at ${at}: the wheel has no hub cap`);
+          }
           if (id === 'twinwheels' && m.off.some((v) => Math.abs(v) > 0.6)) fail(`${id} at ${at}: a pointer is off the middle: ${m.off.join(', ')}`);
           if (id === 'ringecho') {
             if (m.glyph !== 'rgba(0, 0, 0, 0)') fail(`${id} at ${at}: the text arrow still shows under the pointer`);
