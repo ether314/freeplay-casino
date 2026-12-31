@@ -6,7 +6,7 @@
 ## UI lane: the numbers boards get a lilac lacquer frame (2026-12-31)
 
 - The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
-- On the four rim boards whose slim tray stands outside the box (Frog Pond, Rolling Die, Weighing Scale, Zigzag), the lilac line now sits on the box edge, just inside the tray, instead of 7 to 10 px in. Balance Beam is the fifth rim board: its box clips its pieces, so its line stays where it was. The corner rosettes do not move. By arithmetic from the picture (a 1 px board border), checked by `tools/playtest/numbers-corners.cjs` as the computed inset, not measured against the drawn tray.
+- On the numbers rim boards whose slim tray stands outside the box (Weighing Scale, Zigzag), the lilac line now sits on the box edge, just inside the tray, instead of 7 to 10 px in. Balance Beam is the third: its box clips its pieces, so its line stays where it was. Frog Pond and Rolling Die are not numbers boards, so no frame shows on them. The corner rosettes do not move. By arithmetic from the picture (a 1 px board border), checked by `tools/playtest/numbers-corners.cjs` as the computed inset, not measured against the drawn tray.
 
 ## Art lane: the odds pills are gold-edged prize plaques (2026-12-31)
 

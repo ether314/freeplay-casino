@@ -7,13 +7,13 @@
 //     (elementFromPoint is taken with the ::after hidden and shown, and the hit must not change);
 //   - the lilac frame (--fam-frame: assets/family/frame-numbers.webp, drawn as the ::after's border image, 18 px wide, inside the walnut-and-brass
 //     tray; its band's placement is arithmetic from the picture, not measured here) is on every such board, and its corners stay the rosettes' (background-origin border-box);
-//   - the lilac frame sits on the box edge of the four rim boards whose box does not clip (frogpond, rollingdie, weighingscale, zigzag: their
-//     ::after is set 8 px out, inset -8px, so the line meets the slim tray); the other tray boards keep it at inset 0 (balancebeam clips its box);
+//   - the lilac frame sits on the box edge of the two numbers rim boards whose box does not clip (weighingscale, zigzag: their ::after is set
+//     8 px out, inset -8px, so the line meets the slim tray); the other tray boards keep it at inset 0 (balancebeam clips its box);
 //   - nothing moves: the board and everything in it keep their boxes with css/families.css off and on (the sheet also carries the tokens and
 //     backdrops, which change no box);
 //   - with the family taken off the screen (main.view[data-family] removed), no board shows the rosette.
 // The rosette rules' board list must be the tray's board list (css/boardtrayskin.css), the slim-tray rim boards included; the outset rule
-// (third numbers rule in css/families.css) lists exactly the four rim boards that do not clip their box.
+// (third numbers rule in css/families.css) lists exactly the two numbers rim boards that do not clip their box.
 // The check fails if no numbers route shows a board: a route that shows none proves nothing.
 // Usage: node tools/playtest/numbers-corners.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
@@ -44,11 +44,11 @@ else if (fs.statSync(framePath).size >= 2048) fail(`assets/family/${FRAME} is ${
 if (!/--fam-frame: url\('\.\.\/assets\/family\/frame-numbers\.webp'\)/.test(read('css/families.css'))) fail('css/families.css: --fam-frame does not point at assets/family/frame-numbers.webp');
 
 const LISTS = [...read('css/families.css').matchAll(/^\[data-family='numbers'\] :is\(([^)]*)\)/gm)].map((m) => m[1].split(',').map((s) => s.trim()).sort().join(' '));
-// the four rim boards whose box does not clip, and the frame's outset (inset -8px) that puts their line on the box edge (css/families.css)
-const OUTSET = ['frg-board', 'rdl-board', 'wsc-board', 'zz-board'];
+// the two numbers rim boards whose box does not clip, and the frame's outset (inset -8px) that puts their line on the box edge (css/families.css)
+const OUTSET = ['wsc-board', 'zz-board'];
 const OUTSET_INSET = '-8px -8px -8px -8px';
 const TRAY_LIST = [...TRAY].sort().join(' ');
-if (LISTS.length !== 3 || LISTS[0] !== TRAY_LIST || LISTS[1] !== TRAY_LIST || LISTS[2] !== [...OUTSET].sort().join(' ')) fail(`css/families.css: the numbers rules (${LISTS.length}, want 3: two rosette rules on the tray's boards, one outset rule on ${OUTSET.join(' ')}) do not match css/boardtrayskin.css`);
+if (LISTS.length !== 3 || LISTS[0] !== TRAY_LIST || LISTS[1] !== TRAY_LIST || LISTS[2] !== OUTSET.map((c) => '.' + c).sort().join(' ')) fail(`css/families.css: the numbers rules (${LISTS.length}, want 3: two rosette rules on the tray's boards, one outset rule on ${OUTSET.join(' ')}) do not match css/boardtrayskin.css`);
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
