@@ -775,8 +775,8 @@ new MutationObserver((records) => {
 
 // ---- level-up reveal: the coin of the rank reached, light rays and a confetti shower, for a few seconds under the header.
 // It takes no taps except its close button (Escape also closes it), and it waits out a big win banner rather than stack on it.
-// Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
-// chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab.
+// Calm (reduced motion or reduced effects) keeps the card and drops the motion. The card plays no sound of its own: the
+// level-up flourish is the single cue for a level. The caller sends nothing for quiet toasts or for a level set by another tab.
 // On a game or mini-game screen (.game-head or .mg-head) it shows the compact chip instead: a small coin, level and title,
 // and a short shower, under the sticky top bar. A game screen has no chime, so a game's own result effect is never doubled
 // (there is no priority queue for sound). It returns false when it shows nothing (a big win banner), so the caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
@@ -813,17 +813,15 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   }
   document.body.append(card);
   if (!calm) confetti(compact ? 18 : 48); // a short shower on the compact chip
-  if (!compact) { // the chime is for the full card; a game screen keeps its own sounds alone
-    if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
-    lastUnlockChimeAt = performance.now();
-  }
+  // no chime here: the level-up flourish (js/sound-modes.js) is the one level cue. It sounds 2.6 s after the level, so the card is silent
+  // at first; a route change within those 2.6 s cancels it, and so does a level reached while leaving a round (accepted, see CHANGELOG)
   timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
   return true;
 }
 
 // ---- navigation sounds on the lobby and the progress page: a click on a tile or a page control. Only these elements, so the game
 // screens keep their own sounds and nothing is doubled. Hovering and focusing play nothing: an effect answers a press or a game event.
-const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a';
+const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a, .fb-prev, .fb-next, .fb-pause, .shelf-step, .shelf-all, .no-match-clear';
 document.addEventListener('click', (e) => {
   // collecting the daily tokens is a small win: coins fall, the same as a big round
   if (e.target.closest?.('.claim .btn-primary')) {

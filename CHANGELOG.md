@@ -3,6 +3,30 @@
 - Roulette and Boost at 341 to 380 px wide and 701 to 820 px tall no longer zoom the game to 85%. The bet dock is two rows of three (TOTAL BET with Undo; Clear, Repeat last and Spin), the wheel is 144 px and the first number row sits above the dock at 1x (341 by 701: row 462 to 510 against a dock top of 515; 380 by 701: 438 to 486 against 529). Phones 390 px wide and wider are unchanged.
 - Checked by `tools/playtest/roulette-phone-fold.cjs`, which now covers the band (341 by 701, 341 by 820, 360 by 780, 375 by 812, 380 by 701, 380 by 820) and fails on any zoom there. Not checked: a real phone.
 
+## Feel lane: noise bursts play to their own length (2026-12-31)
+
+- A noise burst longer than the 1 s noise buffer no longer stops where the buffer ends, at a length that changed on each play. The buffer now loops, so the 1.5 s crowd bed in cheer, the 1.4 s crash cymbal in the songs, and the long risers of the cosmos and suspense songs and of some effects sound to their full length. Each effect still stops at its two-second limit.
+- The spin effect is capped at 1 s, so a longer spin cannot run past the two-second limit. No current caller passes a length.
+- Songs: the crash and risers now ring longer, so each song's level moves a little. `tools/playtest/tracks.cjs --all` passed on every track: the mean levels run 0.219 to 0.297, inside the guard's 0.2 to 0.35.
+- Checked: `tools/playtest/noise-length.cjs` (12 renders of a 1.5 s noise, each still sounding at 1.3 s), `tools/playtest/sfx-length.cjs`, and `tools/playtest/tracks.cjs --all`.
+- Not checked: a real device or a listening test.
+
+## Sound: bright arcade pop on the arcade games, Crash and Plinko (2026-12-31)
+
+- Ten new original synth and chiptune songs, made in code. The 18 free-play arcade games, Crash, Plinko and the Crash and Plinko Boosts each play one; a Boost plays its base game's song, and arcade games next to each other on the shelf play different ones.
+- Checked: `tools/playtest/arcade-songs.cjs` (which route plays what, each song audible, never two at once). Not checked: how they sound on a real speaker or phone.
+
+## Sound: quiet toasts silence the level-up flourish (2026-12-31)
+
+- With quiet toasts on, a new level plays no level-up flourish either. The level card and its chime were already silent under quiet toasts; the flourish, which plays 2.6 s after the level, was not. Checked by `tools/playtest/levelup-check.cjs` (the quiet case asserts no flourish). Not checked: a real phone.
+
+## Sound: the Sound setting holds across tabs, and the first tap starts it on a phone (2026-12-31)
+
+- A Sound setting changed in one open tab now reaches the others at once, without a reload: music and effects on or off, and the volume. The tab that holds the song stops it when another tab turns music off, and the panel and the top-bar button follow.
+- On a phone the first tap starts the sound even when the browser refuses the first start: the unlock keeps listening through the rest of that tap and tries again on each tap until the audio runs, then it stops listening.
+- A dialog that is open before the first press keeps the music ducked when the audio is made, instead of playing at full level until the next dialog.
+- Checked by `tools/playtest/touch-unlock.cjs` (a refused first start on a touch screen), `tools/playtest/sound-sync.cjs` (two tabs of one browser) and the new case in `tools/playtest/duckdialog.cjs`. Not checked: a real phone, or iOS Safari's gesture rules.
+
 ## Feel lane: a Plinko win moment is judged by its own ball (2026-12-31)
 
 - With several Plinko balls in the air, each landing now gets its own win moment: the family tier, the big-win banner and the five-times coin cue use that ball's stake and return, not the session's totals (which held the stakes still falling). A ball at five times its stake gets the coin cue even while another ball is in the air.
@@ -11,12 +35,23 @@
 ## UI lane: the numbers boards get a lilac lacquer frame (2026-12-31)
 
 - The numbers boards that wear the walnut-and-brass tray show a thin lilac lacquer line on each straight edge, just inside the tray, with the corner rosettes unchanged. The line is a rendered picture (`assets/family/frame-numbers.webp`, under 2 KB, from `tools/assets/family_puzzles.py`) set through `--fam-frame`. It sits under every piece and label, takes no clicks and moves no box.
-- Not checked: a real phone or GPU; on the five rim boards, whose slim tray stands outside the box, the line sits about 7 to 10 px inside the box edge, by arithmetic from the picture (a 1 px board border), not measured in the browser.
+- On the numbers rim boards whose slim tray stands outside the box (Weighing Scale, Zigzag), the lilac line now sits on the box edge, just inside the tray, instead of 7 to 10 px in. Balance Beam is the third: its box clips its pieces, so its line stays where it was. Frog Pond and Rolling Die are not numbers boards, so no frame shows on them. The corner rosettes do not move. By arithmetic from the picture (a 1 px board border), checked by `tools/playtest/numbers-corners.cjs` as the computed inset, not measured against the drawn tray.
 
 ## Art lane: the odds pills are gold-edged prize plaques (2026-12-31)
 
 - The odds pills under the card, dice and reel stages (the .ck-pays rows) now wear an ivory face with a brass edge on the light page, in the same family as the paytable's prize card. Sizes, spacing and the grid rules are unchanged, and a table's dark art keeps its own look. Checked: node tools/playtest/pay-pills.cjs at 320, 390 and 1280 px on seven routes (#/fivecard, #/reddog, #/triple, #/samecolor, #/chuckaluck, #/diceduel and #/tworeel): sheet linked, brass-edged face, ink at WCAG AA on the ivory face, no pill clipped. The other .ck-pays rows are styled the same way but not checked.
 - Not checked: a real phone or GPU, and Safari.
+
+## Sound: lobby and progress press cues, one level-up cue (2026-12-31)
+
+- The lobby's Add button on the daily claim card plays one coin when it adds tokens, as the purse's top-up already did.
+- Each press of the lobby banner's previous, next and pause controls, a shelf's back, forward and See all, and the search clear
+  button plays one click; hovering plays none. Arcade cards already clicked.
+- A level-up has one cue, the level-up flourish, and the level-up card no longer rings its own chime. Trade-off: the flourish
+  sounds 2.6 s after the level, so the card is silent at first. A route change within those 2.6 s cancels it, and a level reached
+  by leaving a round (its payout lands on exit) gets no level cue. Accepted for now; the flourish is in js/sound-modes.js, which
+  this change does not edit.
+- Known gap, not fixed: the level-up flourish still plays under quiet toasts (js/sound-modes.js does not check that setting).
 
 ## Sound: one song and one effect at a time (2026-12-31)
 

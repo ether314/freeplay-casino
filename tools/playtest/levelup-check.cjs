@@ -1,5 +1,7 @@
-// Checks the level-up reveal: a new level shows one coin card and one chime; a new title says so; quiet toasts show nothing and
-// play nothing; reduced motion keeps the card without the confetti; the close button and the timeout both remove it.
+// Checks the level-up reveal: a new level shows one coin card and no chime of its own; the level-up flourish (js/sound-modes.js)
+// is the one level cue, 2.6 s after the level; a new title says so; quiet toasts show no card, play no chime and no flourish;
+// a route change within the 2.6 s cancels the flourish (accepted);
+// reduced motion keeps the card without the confetti; the close button and the timeout both remove it.
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/levelup-check.cjs   (about 20 seconds)
 const http = require('http');
 const fs = require('fs');
@@ -31,10 +33,11 @@ server.listen(0, '127.0.0.1', async () => {
     const S = await import('/js/store.js');
     window.__sfxLog = [];
     S.unlockAchievement(id, xp);
-    await new Promise((r) => setTimeout(r, 900));
+    await new Promise((r) => setTimeout(r, 3100)); // the level-up flourish (js/sound-modes.js) waits 2.6 s after the level
     return {
       reveals: document.querySelectorAll('.lvl-reveal').length,
       chimes: window.__sfxLog.filter((c) => c.name === 'chime').length,
+      levelups: window.__sfxLog.filter((c) => c.name === 'levelup').length,
       title: document.querySelector('.lvl-title')?.textContent || null,
       coin: document.querySelector('.lvl-coin')?.getAttribute('src') || null,
       confetti: document.querySelectorAll('.fx-canvas').length,
@@ -50,6 +53,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => !document.querySelector('.lvl-reveal'), null, { timeout: 8000 });
     report.cases.afterTimeout = await page.evaluate(() => document.querySelectorAll('.lvl-reveal').length);
     await page.evaluate(async () => { (await import('/js/store.js')).setSetting('quietToasts', true); });
+    // quiet toasts: no card, no chime and no level-up flourish (js/sound-modes.js skips it under quietToasts)
     report.cases.quiet = await grant(page, 'levelup-check-c', 150);
     await context.close();
 
@@ -74,12 +78,35 @@ server.listen(0, '127.0.0.1', async () => {
       await context.close();
     }
 
+    // the progress page: one card, one level-up effect and no chime of the card's own
+    ({ context, page } = await open(false, '#/progress'));
+    report.cases.progress = await grant(page, 'levelup-check-progress', 25);
+    await context.close();
+
+    // a route change within the 2.6 s cancels the flourish (js/sound-modes.js cancelStingers): the accepted trade-off, asserted so it
+    // stays a known behavior and not a silent one. The card's own chime is gone, so this level gets no level cue at all.
+    ({ context, page } = await open(false, '#/progress'));
+    report.cases.leaveWindow = await page.evaluate(async () => {
+      const S = await import('/js/store.js');
+      window.__sfxLog = [];
+      S.unlockAchievement('levelup-check-leave', 25);
+      location.hash = '#/dice';
+      await new Promise((r) => setTimeout(r, 3100));
+      return {
+        levelups: window.__sfxLog.filter((c) => c.name === 'levelup').length,
+        chimes: window.__sfxLog.filter((c) => c.name === 'chime').length,
+      };
+    });
+    await context.close();
+
     const c = report.cases;
     report.ok = report.errors.length === 0
-      && c.levelTwo.reveals === 1 && c.levelTwo.chimes === 1 && /rank-1\.webp/.test(c.levelTwo.coin || '') && !c.levelTwo.title
-      && c.newTitle.reveals === 1 && c.newTitle.title === 'Regular' && c.newTitle.chimes === 1
+      && c.levelTwo.reveals === 1 && c.levelTwo.chimes === 0 && c.levelTwo.levelups === 1 && /rank-1\.webp/.test(c.levelTwo.coin || '') && !c.levelTwo.title
+      && c.newTitle.reveals === 1 && c.newTitle.title === 'Regular' && c.newTitle.chimes === 0 && c.newTitle.levelups === 1
+      && c.progress.reveals === 1 && c.progress.chimes === 0 && c.progress.levelups === 1
       && c.afterTimeout === 0
-      && c.quiet.reveals === 0 && c.quiet.chimes === 0
+      && c.quiet.reveals === 0 && c.quiet.chimes === 0 && c.quiet.levelups === 0
+      && c.leaveWindow.levelups === 0 && c.leaveWindow.chimes === 0
       && c.reduced.reveals === 1 && c.reduced.calm && c.reduced.confetti === 0
       && c.afterClose === 0
       && ['game320', 'game390', 'mini390'].every((k) => c[k].reveals === 1 && c[k].compact && c[k].chimes === 0 && !c[k].title
