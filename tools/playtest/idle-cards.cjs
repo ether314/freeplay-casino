@@ -68,7 +68,7 @@ server.listen(0, '127.0.0.1', async () => {
             const now = await page.evaluate(dealNow);
             if (!now.some((h) => h.cards === 0)) failures.push(`${route}, deal ${round}: no hand was still waiting when read`);
             if (now.some((h) => h.shown)) failures.push(`${route}, deal ${round}: backs show while dealing (${JSON.stringify(now)})`);
-            await page.waitForFunction(() => /\b(win|lose)\b|returned/.test(document.querySelector('.dice-message').className + document.querySelector('.dice-message').textContent), null, { timeout: 15000 });
+            await page.waitForFunction(() => [...document.querySelectorAll('section.game button')].some((b) => b.textContent === 'Deal' && !b.disabled), null, { timeout: 15000 });
             const after = await page.evaluate(() => [...document.querySelectorAll('section.game .bac-cards')].map((h) => ({ cards: h.querySelectorAll('.bac-card').length, shown: ['::before', '::after'].filter((p) => getComputedStyle(h, p).content !== 'none').length })));
             if (after.some((h) => h.cards === 0)) failures.push(`${route}, deal ${round}: a hand has no dealt card after the deal`);
             if (after.some((h) => h.shown)) failures.push(`${route}, deal ${round}: the backs survive the deal`);

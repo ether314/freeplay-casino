@@ -10,8 +10,11 @@
 .bac-cards { display: flex; gap: 10px; min-height: 166px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .bac-card { position: relative; width: 92px; height: 132px; border-radius: 12px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45); font-family: var(--display); }
 .bac-card.red { color: #c1202f; }
-/* before the first deal an empty hand shows two dimmed face-down backs (the card family's back). The round's cards fill the row, so :empty drops them. Sizes follow .bac-card at each breakpoint below. */
+/* before the first deal an empty hand shows two dimmed face-down backs (the card family's back). Any card on the table drops them: a deal clears both hands and
+   lays its first card in the same task, and every round ends with cards down, so they never return. Sizes follow .bac-card at each breakpoint below (and in
+   css/app.css for a phone held sideways); at 340 px and under they are 54 by 76, the height the empty row has there. */
 .bac-cards:empty::before, .bac-cards:empty::after { content: ''; width: 92px; height: 132px; border-radius: 12px; background: url('../assets/families/cards/back.webp') center / cover no-repeat; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35); opacity: 0.5; }
+.bac-row:has(.bac-card) .bac-cards:empty::before, .bac-row:has(.bac-card) .bac-cards:empty::after { content: none; }
 .bac-card.flip-in { animation: bacFlip 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .bac-r { font-size: 30px; line-height: 1; }
 .bac-s { font-size: 26px; align-self: flex-end; line-height: 1; }
@@ -58,7 +61,11 @@
    felt and bet button tighter: measured, see the lane notes. */
 @media (max-width: 560px) and (max-height: 900px) { .game.baccarat .bac-card, .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 60px; height: 84px; } .game.baccarat .bac-cards { min-height: 88px; gap: 6px; } .game.baccarat .chip { width: 48px; height: 48px; font-size: 13px; } .game.baccarat .bac-hand { padding: 8px; gap: 6px; } .game.baccarat.bac-felt, .game.baccarat .bac-felt { padding: 12px 12px 10px; gap: 10px; } .game.baccarat .bet-line > .btn-primary { padding: 12px 12px; } .game.baccarat .bet-line { gap: 6px; } .game.baccarat .dice-bet-tools { gap: 4px; } .game.baccarat .dice-bet-tools .btn { padding: 8px 8px; } .game.baccarat .bac-head { gap: 4px; } .game.baccarat .bj-panel { gap: 10px; margin-top: 10px; } }
 /* UI-W176-3: at 320 px the Deal button sat 45 px below the fold (bottom 889 of 844; 390 px fits). On a 340 px screen and under, the cards' row, the zones and the felt gap take a step tighter. Baccarat only. */
-@media (max-width: 340px) { .game.baccarat .bac-cards { min-height: 76px; } .game.baccarat .bac-zone { min-height: 52px; padding: 5px 4px; } .game.baccarat .bac-zone-odds { font-size: 12px; } .game.baccarat .bac-felt { gap: 8px; padding: 8px 10px; } .game.baccarat .bac-hand { gap: 4px; } }
+@media (max-width: 340px) { .game.baccarat .bac-cards { min-height: 76px; } .game.baccarat .bac-zone { min-height: 52px; padding: 5px 4px; } .game.baccarat .bac-zone-odds { font-size: 12px; } .game.baccarat .bac-felt { gap: 8px; padding: 8px 10px; } .game.baccarat .bac-hand { gap: 4px; } .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 54px; height: 76px; } }
+/* a short tablet held upright: css/app.css holds the empty row at 108 px there, so the backs are 75 by 108 */
+@media (min-width: 561px) and (max-width: 700px) and (max-height: 940px) and (orientation: portrait) { .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 75px; height: 108px; } }
+/* a phone held sideways: the backs take the size css/app.css gives .bac-card there (both tables carry the class baccarat) */
+@media (orientation: landscape) and (max-height: 430px) { .game.baccarat .bac-cards:empty::before, .game.baccarat .bac-cards:empty::after { width: 60px; height: 84px; } }
 
 /* A short, narrow window (533 by 768 and the like): the two hands sit side by side so the action button stays on screen. */
 @media (min-width: 481px) and (max-width: 900px) and (min-height: 431px) and (max-height: 800px) { body .game:is(.baccarat, .baccaratboost) .bac-hand { flex: 1 1 0; min-width: 0; } }

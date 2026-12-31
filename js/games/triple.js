@@ -16,11 +16,12 @@ const TICK_MS = 70;
 
 // Reel cells are sized inline, because the slot styles in css/ belong to the other lanes.
 const REEL = 'width:96px;height:96px;display:grid;place-items:center;border-radius:18px;background:radial-gradient(circle at 30% 24%,#fffdf6 0%,#f6ecd2 42%,#cfa868 100%);box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -8px 14px rgba(90,55,12,.38),0 14px 24px rgba(0,0,0,.55),0 0 0 3px #7a5a22;';
-// Before the first spin the reels show a fixed sample row (seven, bar, bell): a mixed row that pays nothing, labelled as not spun yet.
+// Before the first spin the reels show a fixed sample row (seven, bar, bell): a mixed row that pays nothing. The reels box says it is not spun yet; the alt stays the
+// symbol name, because js/sym-skin.js picks each world's art by it.
 const IDLE_STOPS = [0, 1, 3];
-const symImg = (name, idle = false) =>
+const symImg = (name) =>
   name
-    ? h('img', { src: `assets/symbols/${name}.svg`, alt: idle ? 'Not spun yet: ' + name : name, draggable: 'false', style: 'width:72%;height:72%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))' })
+    ? h('img', { src: `assets/symbols/${name}.svg`, alt: name, draggable: 'false', style: 'width:72%;height:72%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))' })
     : h('span', { class: 'muted', text: '—' });
 
 /** Shared by Triple Seven (96%) and Triple Seven Boost (102%): same reels, different paytable and labels. */
@@ -32,7 +33,8 @@ export function mountTriple(root, ctx, { pay, title, subtitle, pays, note }) {
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
-  const reelCells = [0, 1, 2].map((_, i) => h('div', { class: 'tr-reel', style: REEL }, symImg(STRIP[IDLE_STOPS[i]], true)));
+  const reelCells = [0, 1, 2].map((_, i) => h('div', { class: 'tr-reel', style: REEL }, symImg(STRIP[IDLE_STOPS[i]])));
+  const reels = h('div', { class: 'tr-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0', role: 'group', 'aria-label': 'Sample reels, not spun yet' }, reelCells);
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then spin.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
@@ -63,6 +65,8 @@ export function mountTriple(root, ctx, { pay, title, subtitle, pays, note }) {
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     busy = true;
+    reels.removeAttribute('role');
+    reels.removeAttribute('aria-label'); // the reels now show a real spin
     const stake = bet;
     paint();
     message.className = 'dice-message';
@@ -116,7 +120,7 @@ export function mountTriple(root, ctx, { pay, title, subtitle, pays, note }) {
       'section',
       { class: 'game triple' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
-      h('div', { class: 'tr-reels', style: 'display:flex;gap:12px;justify-content:center;margin:18px 0' }, reelCells),
+      reels,
       message,
       h('div', { class: 'ck-pays' }, payRows),
       h(
