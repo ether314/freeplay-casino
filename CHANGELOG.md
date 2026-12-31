@@ -1,3 +1,11 @@
+## Feel lane: noise bursts play to their own length (2026-12-31)
+
+- A noise burst longer than the 1 s noise buffer no longer stops where the buffer ends, at a length that changed on each play. The buffer now loops, so the 1.5 s crowd bed in cheer, the 1.4 s crash cymbal in the songs, and the long risers of the cosmos and suspense songs and of some effects sound to their full length. Each effect still stops at its two-second limit.
+- The spin effect is capped at 1 s, so a longer spin cannot run past the two-second limit. No current caller passes a length.
+- Songs: the crash and risers now ring longer, so each song's level moves a little. `tools/playtest/tracks.cjs --all` passed on every track: the mean levels run 0.219 to 0.297, inside the guard's 0.2 to 0.35.
+- Checked: `tools/playtest/noise-length.cjs` (12 renders of a 1.5 s noise, each still sounding at 1.3 s), `tools/playtest/sfx-length.cjs`, and `tools/playtest/tracks.cjs --all`.
+- Not checked: a real device or a listening test.
+
 ## Feel lane: a Plinko win moment is judged by its own ball (2026-12-31)
 
 - With several Plinko balls in the air, each landing now gets its own win moment: the family tier, the big-win banner and the five-times coin cue use that ball's stake and return, not the session's totals (which held the stakes still falling). A ball at five times its stake gets the coin cue even while another ball is in the air.
