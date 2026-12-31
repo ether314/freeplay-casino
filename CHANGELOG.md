@@ -1,3 +1,8 @@
+## Feel lane: long big-win titles fit the banner (2026-12-31)
+
+- A long big-win title ("STRAIGHT ALONG THE EDGE") now shrinks to take at most two lines, and the amount stays on the ribbon at 320, 390 and 1280 px, on the table, bracket, slot and gem-tier banners. The title shrinks only when it needs to, and never below 24 px: a title too long for two lines even at 24 px keeps more than two lines (`js/fx.js`, `fitBigTitle`; the shrunk title gets `bw-long` in `css/fx-families.css`).
+- Checked: `tools/playtest/bigwin-long-title.cjs` (three routes at three widths, plus a gem-tier banner, which keeps its own size unless it must shrink, and a 48-character title that must stop at the 24 px floor). Not checked: how the shrunk title reads on a real phone.
+
 ## Art lane: mini-game start cards show the game's cover and a gold title (2026-12-31)
 
 - The start and result cards of the catch, echo, memory, lockpick, strike, whack and reaction games show the game's rendered cover above the title, and the title is set in the display face with a gold finish. The dig and stack cards are unchanged.
