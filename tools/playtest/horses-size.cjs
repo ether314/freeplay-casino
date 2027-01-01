@@ -1,13 +1,19 @@
 // Horse Race sizes: on a desktop the lanes are tall enough for the horses, each horse fills its lane, and its number sits on a
-// saddle cloth in the horse's silk colour. On a phone the lanes keep their 38 px height (the Race button has no room to spare there).
+// saddle cloth in the horse's silk colour. On a phone, upright or on its side, the lanes keep their 38 px height (no height to spare there).
+// This measures the horses at the start; tools/playtest/horse-stage.cjs checks the finish.
 // Checks both Horse Race and Horse Race Boost. Usage: node tools/playtest/horses-size.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const DESKTOP = { laneMin: 52, horseMinW: 64, horseMinH: 46 };
+const PHONE = { laneMin: 38, laneMax: 38, horseMinW: 40, horseMinH: 30 };
 const VIEWS = [
-  { name: 'desktop', w: 1280, h: 800, laneMin: 52, horseMinW: 64, horseMinH: 46 },
-  { name: 'phone', w: 390, h: 844, laneMin: 38, laneMax: 38, horseMinW: 40, horseMinH: 30 },
+  { name: 'desktop', w: 1280, h: 800, ...DESKTOP },
+  { name: 'desktop-narrow', w: 561, h: 800, ...DESKTOP },
+  { name: 'phone', w: 390, h: 844, ...PHONE },
+  { name: 'landscape', w: 844, h: 390, ...PHONE },
+  { name: 'landscape-narrow', w: 600, h: 430, ...PHONE },
 ];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
