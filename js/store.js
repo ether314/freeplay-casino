@@ -46,6 +46,7 @@ const fresh = () => ({
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
+  historyCut: false, // true once the cap has dropped a move, so the oldest kept day may be missing some (a full ledger alone does not say so)
   arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {}, bestOn: {} }, // best score, play count, the last five scores, lifetime mini-game XP, the day each game was last played and the day its best was set
   arcadeSort: null, // the Arcade table's sort: { key: 'best' | 'plays', dir: 'asc' | 'desc' }, or null for the list order
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
@@ -142,6 +143,9 @@ function sanitize(raw, base) {
   if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) if (num(t, 0, 0) > 0) out.achievements[id] = num(t, Date.now(), 0, TIME_MAX);
   // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
   const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0, TIME_MAX) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
+  // A save or export from before the flag was kept has no boolean: a full ledger then may have dropped moves, so it counts as cut.
+  const cut = typeof raw.historyCut === 'boolean' ? raw.historyCut : ledger.length >= HISTORY_MAX;
+  out.historyCut = cut || ledger.length > HISTORY_MAX;
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
   const w = isObj(raw.week) ? raw.week : {};
   out.week = { start: day(w.start, null), chests: Math.floor(num(w.chests, 0, 0, 1e6)), xpClaimed: Math.floor(num(w.xpClaimed, 0, 0, 1e7)), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), games: Array.isArray(w.games) ? w.games.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], plays: isObj(w.plays) ? Object.fromEntries(Object.entries(w.plays).filter(([id, v]) => id.length < 40 && Number.isFinite(v) && v > 0).slice(0, 40).map(([id, v]) => [id, Math.floor(num(v, 0, 0, 1e7))])) : {}, claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
@@ -251,7 +255,10 @@ function emit(remote = false) {
 }
 function log(k, a) {
   state.history.push({ t: Date.now(), k, g: currentGame, a, b: state.balance });
-  if (state.history.length > HISTORY_MAX) state.history.splice(0, state.history.length - HISTORY_MAX);
+  if (state.history.length > HISTORY_MAX) {
+    state.history.splice(0, state.history.length - HISTORY_MAX);
+    state.historyCut = true;
+  }
 }
 
 export const getState = () => rollover(state);
@@ -564,6 +571,7 @@ export function resetProgress() {
   sessionStartXp = 0;
   state.xp = 0;
   state.history = [];
+  state.historyCut = false;
   state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {}, bestOn: {} }; // the lifetime XP total survives a reset
   state.lastWeek = null;
   state.lastGame = null;
@@ -652,6 +660,7 @@ export function exportProgress() {
     arcade: s.arcade,
     games: s.games,
     history: s.history,
+    historyCut: s.historyCut,
     pickDay: s.pickDay,
     dailyBonusDay: s.dailyBonusDay,
     challengeDay: s.challengeDay,
@@ -703,7 +712,10 @@ export function importProgress(raw) {
     const here = (state.games[id] ||= { rounds: 0, wagered: 0, won: 0, biggest: 0 });
     Object.assign(here, pickMoney(here, g), { rounds: Math.max(here.rounds || 0, g.rounds), biggest: Math.max(here.biggest || 0, g.biggest) });
   }
-  if (state.history.length === 0) state.history = clean.history;
+  if (state.history.length === 0) {
+    state.history = clean.history;
+    state.historyCut = clean.historyCut;
+  }
   // rounds played today count towards today's challenge; a file from another day says nothing about today
   if (clean.day === today()) state.roundsToday = Math.max(state.roundsToday, clean.roundsToday);
   state.lastGame ||= clean.lastGame;

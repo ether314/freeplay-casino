@@ -1,3 +1,10 @@
+## Features lane: Progress money readouts say what they count (2026-12-31)
+
+- The Progress page's chip history filter and its column read "Tokens added" (was "Daily tokens"): a claim is the daily tokens or the Add button, and both add to the purse.
+- When moves have been dropped to keep the chip history at 200 (the most kept), the oldest day in the day table is marked "(may be partial)", with a note under the table that only the last 200 moves are kept. The mark is a hedge: the saved flag cannot say which day lost moves, so a day whose moves all came after the drop can carry it too. Its Wagered, Won, Net and Tokens added count only the moves still saved.
+- A save or export from before this flag was kept (no flag) with a full 200-move history is read as cut, so its oldest day is marked too. The rare save that never dropped a move gets the same mark.
+- Checked by `tools/playtest/features.cjs` (the `daypartial` scenario, including a real round past the cap, and the filter label in `progress`). Not checked: a real phone.
+
 ## UI lane: Domino Chain and Gap Fill get the numbers rosette corners (2027-01-01)
 
 - Domino Chain's row and Gap Fill's line now show the same lilac rosette corners and frame as the other numbers boards. Checked: `tools/playtest/numbers-corners.cjs` (171 measurements, 0 failures; it fails on the commit before the CSS change), `GAMES=dominochain,gapfill,dice,slots SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (exit 0).
