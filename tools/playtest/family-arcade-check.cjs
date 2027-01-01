@@ -50,7 +50,7 @@ if (fs.existsSync(path.join(ROOT, prize))) { const s = webpSize(prize); check(s.
   }
   check(/\.bw\.bw-arcade \.bw-rays\s*\{/.test(css), 'css/families.css has no .bw.bw-arcade .bw-rays rule');
   check(/\.bw\.bw-arcade \.bw-glow\s*\{/.test(css), 'css/families.css has no .bw.bw-arcade .bw-glow rule');
-  check(!/(animation|transition|@keyframes)\s*[:\s]/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'css/families.css gained an animation; it must stay colour and lettering only');
+  check(!/(animation|transition|@keyframes)\s*[:\s]/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'css/families.css gained an animation or transition; none is allowed there (layout changes are named exceptions in its header)');
 
   // the big-win rays and glow still stop under reduced motion (css/app.css)
   check(/prefers-reduced-motion: reduce\) \{ \.bw-rays, \.bw-glow \{ animation: none !important; \} \}/.test(read('css/app.css')), 'the big-win rays and glow no longer stop under reduced motion');

@@ -1,7 +1,7 @@
 ## UI lane: the numbers trays grow on a desktop window (2027-01-01)
 
 - On a window at least 900 px wide and 800 px tall, the walnut-and-brass tray of each of the 57 numbers games that show one (Heap Swaps, Zigzag, Bracket, Lattice Walk and the rest) and its pieces zoom by 1.2: Heap Swaps' board is about 446 px wide, was 372. One shared factor for the family: a larger one would put the action button below the 800 px fold on the tallest trays (Lattice Walk, Line Up, Round Robin, Ladder Climb, Hot and Cold). Phones, and landscape phones under 800 px tall, keep their sizes.
-- Checked by `tools/playtest/numbers-desktop.cjs` (each tray board grows by at least 1.15, the action button stays above the 800 px fold, phone width does not move). `tools/playtest/numbers-corners.cjs` expects a zoomed board's frame at 18 px times its zoom.
+- Checked by `tools/playtest/numbers-desktop.cjs` at 1280, 1024 and 900 px wide, each 800 px tall (every visible tray board grows by at least 1.15, the action button stays above the 800 px fold, the grown board fits the window), and at phone width the rule moves no box. `tools/playtest/numbers-corners.cjs` expects a zoomed board's frame at 18 px times its zoom.
 
 ## UI lane: Horse Race horses fill their lanes (2027-01-01)
 

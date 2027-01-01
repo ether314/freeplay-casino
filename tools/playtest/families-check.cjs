@@ -70,7 +70,7 @@ const THEME = Object.fromEntries([...(rootBlock ? rootBlock[1] : '').matchAll(/(
 for (const k of Object.keys(THEME)) for (let i = 0; i < 4; i++) THEME[k] = THEME[k].replace(/var\((--[a-z0-9-]+)\)/g, (all, n) => THEME[n] || all);
 for (const t of ['--gold', '--gold2', '--line', '--panel', '--display']) if (!THEME[t]) fail(`cannot read ${t} from the :root of css/theme.css`);
 
-if (/(animation|transition|@keyframes)\s*[:\s]/.test(read('css/families.css').replace(/\/\*[\s\S]*?\*\//g, ''))) fail('css/families.css moves something: it must stay colour and lettering only');
+if (/(animation|transition|@keyframes)\s*[:\s]/.test(read('css/families.css').replace(/\/\*[\s\S]*?\*\//g, ''))) fail('css/families.css animates something: no animation or transition is allowed there (layout changes are named exceptions in its header)');
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));

@@ -1,8 +1,9 @@
 /* The game families (js/families.js): each has its own colour tokens, lettering accent and table backdrop.
    js/theme.js puts the open game's family on main.view[data-family]. The tokens apply only inside the game's own dark parts
    ([data-isle]), never on a shared control with a dark band of its own ([data-band]), so the lobby, header, footer, dialogs
-   and light controls keep the tokens of css/theme.css. Colour and lettering only: nothing moves, so reduced motion has
-   nothing to switch off. Backdrops: tools/assets/family-backdrops.py. tools/playtest/families-check.cjs checks all of this.
+   and light controls keep the tokens of css/theme.css. Colour and lettering only, with one named layout exception: the numbers family's desktop zoom (the rule
+   "Desktop: the numbers trays" below, at least 900 px wide and 800 px tall, checked by tools/playtest/numbers-desktop.cjs). Nothing animates,
+   so reduced motion has nothing to switch off. Backdrops: tools/assets/family-backdrops.py. tools/playtest/families-check.cjs checks all of this.
    For a game's own rules: --fam-accent, --fam-soft, --fam-deep, --fam-bg, --fam-rgb, --fam-letter, --fam-backdrop, --fam-tile, --fam-corner, --fam-frame.
 
    Named exception (owner's delegated decision, 2026-12-25; the check is OWN_CLOTH in tools/playtest/families-check.cjs): the card family's
