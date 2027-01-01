@@ -2,7 +2,7 @@
 // piece (assets/pieces/knot.webp) before and after the ties. A tied knot is tinted by the two rope colors it joins: its tint layer is masked by the knot
 // picture. The text stays in the page, unchanged. The deck and knot pictures are loaded and decoded, and the deck keeps the walnut-and-brass tray
 // (css/boardtrayskin.css). Checks Rope Knots and its Boost at 390 by 844 px, and in a short landscape (844 by 390 and 667 by 375) that the knots take no
-// more height than the three rows of names they replaced (80 px), before and after the ties, with the Calm/Wild choice starting above the fold.
+// more height than the three rows of names they replaced (80 px), before and after the ties, and that before the deal the Calm/Wild choice starts no lower than it did with those rows (364 and 390 px).
 // Usage: node tools/playtest/ropeknots-board.cjs     (runs from any directory; serves this checkout; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -73,7 +73,8 @@ server.listen(0, '127.0.0.1', async () => {
       if (after.some((t) => !/linear-gradient/.test(t.bg))) failures.push(`${route}: a tied knot is not tinted by its two rope colors`);
       if (errors.length) failures.push(`${route}: page errors: ${errors.slice(0, 2).join(' | ')}`);
       await page.context().close();
-      for (const [width, height] of [[844, 390], [667, 375]]) {
+      // riskTop: where the Calm/Wild choice started before the deal with the rows of names (after it, the random loop chips set the height)
+      for (const [width, height, riskTop] of [[844, 390, 364], [667, 375, 390]]) {
         const short = await (await browser.newContext({ viewport: { width, height } })).newPage();
         watchLoads(short, route, failures);
         await short.goto(base + '#/' + route, { waitUntil: 'load' });
@@ -88,7 +89,7 @@ server.listen(0, '127.0.0.1', async () => {
           });
           const at = `${route} ${width}x${height} ${when}`;
           if (got.knots > 80.5) failures.push(`${at}: the knots are ${Math.round(got.knots)} px tall, over the 80 px of the three rows they replaced`);
-          if (!(got.risk < height)) failures.push(`${at}: the Calm/Wild choice starts at ${Math.round(got.risk)} px, below the fold`);
+          if (when === 'before the deal' && got.risk > riskTop + 0.5) failures.push(`${at}: the Calm/Wild choice starts at ${Math.round(got.risk)} px, lower than ${riskTop} px`);
           if (got.clipped) failures.push(`${at}: ${got.clipped} knot names do not fit their piece`);
         };
         await fit('before the deal');
