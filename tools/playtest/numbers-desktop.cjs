@@ -51,9 +51,8 @@ function measure([sel, actions]) {
 
 // every box of the first visible board and its descendants, with the rule off and on (its selector pointed at nothing, then put back)
 function boxes([sel]) {
-  const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('families.css'));
   const mine = [];
-  for (const r of sheet ? sheet.cssRules : []) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (/data-family.*numbers/.test(x.selectorText || '')) mine.push(x);
+  for (const sheet of [...document.styleSheets].filter((s) => (s.href || '').includes('families.css'))) for (const r of sheet.cssRules) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (/data-family.*numbers/.test(x.selectorText || '')) mine.push(x);
   const set = (on) => { for (const r of mine) { if (!r.__sel) r.__sel = r.selectorText; r.selectorText = on ? r.__sel : '.no-such-desktop-tray-x'; } };
   const b = [...document.querySelectorAll(sel)].find((e) => e.offsetParent !== null && e.getBoundingClientRect().height > 0);
   if (!b) return null;
@@ -93,10 +92,10 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(250);
       const on = await page.evaluate(measure, [sel, ACTIONS]);
       if (!on.board) { fail(`${id} ${WIDE[0]}x${WIDE[1]}: no tray board is visible`); await page.close(); continue; }
-      const toggled = await page.evaluate(() => { const sh = [...document.styleSheets].find((s) => (s.href || '').includes('families.css')); let n = 0; for (const r of sh ? sh.cssRules : []) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (/data-family.*numbers/.test(x.selectorText || '')) { if (!x.__sel) x.__sel = x.selectorText; x.selectorText = '.no-such-desktop-tray-x'; n++; } return n; });
+      const toggled = await page.evaluate(() => { let n = 0; for (const sh of [...document.styleSheets].filter((s) => (s.href || '').includes('families.css'))) for (const r of sh.cssRules) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (/data-family.*numbers/.test(x.selectorText || '')) { if (!x.__sel) x.__sel = x.selectorText; x.selectorText = '.no-such-desktop-tray-x'; n++; } return n; });
       await page.waitForTimeout(50);
       const off = await page.evaluate(measure, [sel, ACTIONS]);
-      await page.evaluate(() => { const sh = [...document.styleSheets].find((s) => (s.href || '').includes('families.css')); for (const r of sh ? sh.cssRules : []) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (x.__sel) x.selectorText = x.__sel; });
+      await page.evaluate(() => { for (const sh of [...document.styleSheets].filter((s) => (s.href || '').includes('families.css'))) for (const r of sh.cssRules) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (x.__sel) x.selectorText = x.__sel; });
       const tag = `${id} ${WIDE[0]}x${WIDE[1]}`;
       const grow = off.board ? on.board.w / off.board.w : 0;
       notes.push(`${tag} ${on.board.cls.split(' ')[0]} w ${off.board.w.toFixed(0)} -> ${on.board.w.toFixed(0)} (x${grow.toFixed(2)}) h ${off.board.h.toFixed(0)} -> ${on.board.h.toFixed(0)} action ${on.action ? on.action.label + ' ' + (off.action ? off.action.bottom.toFixed(0) : '-') + ' -> ' + on.action.bottom.toFixed(0) : 'none'} toggled ${toggled} zoomOn ${on.board.zoom} zoomOff ${off.board.zoom} inline ${on.board.style}`);
