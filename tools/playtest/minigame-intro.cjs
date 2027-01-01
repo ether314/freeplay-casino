@@ -1,5 +1,5 @@
 // The start card of each mini-game with a rendered cover (assets/tables/cover-<id>.webp): the picture of the game sits above the title,
-// the title is set in the display face with a gold finish, the picture is hidden on a short landscape stage, and nothing spills sideways
+// the title is set in the display face with the gradient finish the covered games share, the picture is hidden on a short landscape stage, and nothing spills sideways
 // at 320 px or 390 px. The result card is built by the same show() call in js/minigames/frame.js, but this check opens only the start
 // card: it does not look at a result card. All nine games with a cover (catch, echo, memory, lockpick, strike, whack, reaction, stack, dig) are checked.
 //
@@ -54,7 +54,7 @@ const read = (page) => page.evaluate(() => {
     h3Class: h3 ? h3.className : null,
     h3Text: h3 ? h3.textContent : null,
     h3Rect: r(h3),
-    gold: !!hs && /gradient/.test(hs.backgroundImage) && (hs.backgroundClip === 'text' || hs.webkitBackgroundClip === 'text') && hs.color === 'rgba(0, 0, 0, 0)',
+    finish: !!hs && /gradient/.test(hs.backgroundImage) && (hs.backgroundClip === 'text' || hs.webkitBackgroundClip === 'text') && hs.color === 'rgba(0, 0, 0, 0)',
     startBottom: start ? start.getBoundingClientRect().bottom : null,
     viewportH: window.innerHeight,
     scrollW: document.documentElement.scrollWidth,
@@ -78,7 +78,7 @@ server.listen(0, async () => {
 
   for (const id of GAMES) {
     const want = `assets/tables/cover-${id}.webp`;
-    // 390 by 844: the picture, its place above the title, and the gold finish
+    // 390 by 844: the picture, its place above the title, and the gradient finish
     let s = await open(id, 390, 844);
     const a = await read(s.page);
     if (!a) fail(`${id}: no start card is showing`);
@@ -89,8 +89,8 @@ server.listen(0, async () => {
       else fail(`${id}: the picture is not above the title (${JSON.stringify([a.imgRect && a.imgRect.bottom, a.h3Rect && a.h3Rect.top])})`);
       if (a.startBottom !== null && a.startBottom <= a.viewportH - 20) ok(`${id}: Start ends ${Math.round(a.viewportH - a.startBottom)} px above the bottom edge at 390 by 844`);
       else fail(`${id}: Start ends at ${a.startBottom} on a ${a.viewportH} px stage at 390 by 844 (needs 20 px clear)`);
-      if (a.h3Class && a.h3Class.split(' ').includes('mg-title') && a.gold) ok(`${id}: the title "${a.h3Text}" has the gold finish`);
-      else fail(`${id}: the title lacks the gold finish (class "${a.h3Class}", gold ${a.gold})`);
+      if (a.h3Class && a.h3Class.split(' ').includes('mg-title') && a.finish) ok(`${id}: the title "${a.h3Text}" has the gradient finish`);
+      else fail(`${id}: the title lacks the gradient finish (class "${a.h3Class}", finish ${a.finish})`);
       if (a.imgDisplay && a.imgDisplay !== 'none') ok(`${id}: the picture shows on a phone in portrait`);
       else fail(`${id}: the picture is hidden on a phone in portrait`);
       if (a.scrollW <= a.clientW) ok(`${id}: no sideways scroll at 390 px`);
