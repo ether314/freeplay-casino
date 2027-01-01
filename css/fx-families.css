@@ -93,3 +93,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .fxf-layer { display: none; } }
+
+/* A long big-win title (js/fx.js, fitBigTitle) is shrunk until it sits on at most two lines; this keeps the shrunk word readable
+   and balances the two lines. The size itself is set inline by the script, so every banner style keeps its own face and colour. */
+.bw .bw-title.bw-long { letter-spacing: 0.02em; overflow-wrap: anywhere; text-wrap: balance; }

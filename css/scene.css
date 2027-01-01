@@ -150,7 +150,14 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .snd-panel input[type='checkbox'] { width: 20px; height: 20px; accent-color: #f7c948; }
 .snd-panel input[type='range'] { flex: 1; accent-color: #f7c948; }
 .snd-panel p { margin: 0; }
+/* the panel is dark whatever the page theme is: its text is light and its muted notes are a light warm beige (contrast 4.5:1 or more, tools/playtest/sound-panel-contrast.cjs) */
+.snd-panel { color: #fffaf2; }
+.snd-panel .muted { color: #d9cfbf; }
 .snd-now { min-height: 18px; }
+.snd-next { justify-self: start; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 2px solid #f7c948; background: rgba(247, 201, 72, 0.12); color: #fff1b0; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
+.snd-next:hover:not(:disabled) { background: rgba(247, 201, 72, 0.28); }
+.snd-next:focus-visible { outline: 3px solid #fff1b0; outline-offset: 2px; }
+.snd-next:disabled { opacity: 0.45; cursor: default; }
 @media (max-width: 760px) {
   .icon-btn.sound-btn, .icon-btn.sound-more { display: flex; padding: 8px 10px; }
   .sound-label { display: none; }

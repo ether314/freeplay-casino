@@ -5,6 +5,42 @@
 - A save or export from before this flag was kept (no flag) with a full 200-move history is read as cut, so its oldest day is marked too. The rare save that never dropped a move gets the same mark.
 - Checked by `tools/playtest/features.cjs` (the `daypartial` scenario, including a real round past the cap, and the filter label in `progress`). Not checked: a real phone.
 
+## UI lane: Domino Chain and Gap Fill get the numbers rosette corners (2027-01-01)
+
+- Domino Chain's row and Gap Fill's line now show the same lilac rosette corners and frame as the other numbers boards. Checked: `tools/playtest/numbers-corners.cjs` (171 measurements, 0 failures; it fails on the commit before the CSS change), `GAMES=dominochain,gapfill,dice,slots SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (exit 0).
+
+## UI lane: the Sound panel's text reads on its dark panel (2026-12-31)
+
+- The Sound panel's labels (Music, Sound effects, Volume), its Now playing line and its note are light on the panel's dark background, whatever the page theme. They were almost invisible dark ink before. Checked by `tools/playtest/sound-panel-contrast.cjs`: every text node in the open panel that is not a disabled control reaches 4.5:1 at 390 and 1280 px on the lobby, roulette and blackjack. The Next song label is exempt while its button is disabled (no next song, or music off), and is checked when enabled.
+
+## Looks: Balance Beam's lilac frame sits on its tray's inner edge (2026-12-31)
+
+- On Balance Beam and its Boost, the board's thin lilac line now lies on the box edge, just inside the slim walnut-and-brass tray, as on Weighing Scale and Zigzag. It was 7 to 8 px inside, because the board cut off everything outside its box. The board no longer clips; its beam, post, pans and chips stay inside it on their own.
+- Checked by `tools/playtest/numbers-corners.cjs` (the frame is 8 px out and the board does not clip it) and `tools/playtest/boardtray.cjs` (with the beam at 15 degrees either way, past the game's 14, every piece is inside the box). Not checked: a real phone.
+
+## Sound: each machine keeps its own tune (2026-12-31)
+
+- Eleven games that played a Gem Rush, Vault Rush or Gumdrop Falls tune now play a loop of their own: Dial Window, Track Pick, Press Your Win, Sealed Bid, Three Doors, Four Doors, Ladder, Pick a Box, Combo Lock, Vault Key and Frog Pond. Each Boost plays its base game's loop. Gem Rush, Gem Rush 3D and 3D HD, Pretty Girls, Vault Rush and Gumdrop Falls keep theirs.
+- `tools/playtest/routetracks.cjs` now fails when a route or the Arcade or Play money page plays a signature tune that is not in its decided list, with the reason written there.
+- Checked: `tools/playtest/routetracks.cjs` (no signature strays on any of the routes it sweeps; the check fails on the base commit), `GAMES=<the 22 routes above> SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (clean), and `tools/check-unique.mjs` with `tools/check-args.mjs`.
+- Not checked: a listening test, and the sweep's `noTrack` line, which changed between runs of the same commit (a timing read of the first track after a route opens; not touched here).
+
+## Feel lane: long big-win titles fit the banner (2026-12-31)
+
+- A long big-win title ("STRAIGHT ALONG THE EDGE") now shrinks to take at most two lines, and the amount stays on the ribbon at 320, 390 and 1280 px, on the table, bracket, slot and gem-tier banners. The title shrinks only when it needs to, and never below 24 px: a title too long for two lines even at 24 px keeps more than two lines (`js/fx.js`, `fitBigTitle`; the shrunk title gets `bw-long` in `css/fx-families.css`).
+- Checked: `tools/playtest/bigwin-long-title.cjs` (three routes at three widths, plus a gem-tier banner, which keeps its own size unless it must shrink, and a 48-character title that must stop at the 24 px floor). Not checked: how the shrunk title reads on a real phone.
+
+## Art lane: mini-game start cards show the game's cover and a gold title (2026-12-31)
+
+- The start and result cards of the catch, echo, memory, lockpick, strike, whack and reaction games show the game's rendered cover above the title, and the title is set in the display face with a gold finish. The dig and stack cards are unchanged.
+- The cover is hidden on a short landscape stage and on a short portrait stage (320 by 568), so Start stays on screen there. On a 390 by 844 phone the cover moves Start down, to about 230 px above the bottom edge.
+- Checked by `tools/playtest/minigame-intro.cjs`: the start card of each of the seven games at 320 and 390 px (the picture, its place above the title, the gold title, Start on screen), and that dig and stack keep their old card. Not checked: the result card, which uses the same markup but was not played, or how the gold reads on a real screen.
+
+## Sound: a Next song button in the Sound panel (2026-12-31)
+
+- The Sound panel has a Next song button. Each press plays another song of the screen's own style (the roulette table moves through the orchestra songs, the arcade games through the arcade pop, and a screen with a built-in loop through the sunny lounge songs). The old song fades out and is silent before the new one starts, and a new screen starts over with its own song. Off with music off, while another tab holds the song, and while a mode such as a big win or jackpot plays: the mode's song keeps the floor, and the song picked plays again when the mode ends.
+- Checked: `tools/playtest/next-song.cjs` (four presses each change the song, silent first; a new screen plays its own song again; the button is disabled with music off and during a big win, and the picked song returns when the big win ends). Not checked: how the change sounds on a real speaker or phone.
+
 ## Sound: a Roulette return no more than the bet is quiet (2026-12-31)
 
 - A Roulette or Roulette Boost spin that returns more than nothing but no more than the total bet (a net loss, or a bet returned in full) plays the quiet click, not the win sound, and its line reads "Returned X of your Y bet", as the Wheel and Keno do. A win above the bet keeps the win sound. Checked by `tools/playtest/roulette-quiet-win.cjs` (a forced draw on both routes, five cases: win, quiet, net loss, push, lose).
