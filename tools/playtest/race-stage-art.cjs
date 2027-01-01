@@ -99,7 +99,8 @@ server.listen(0, '127.0.0.1', async () => {
           });
           if (m.missing) { failures.push(`${tag}: no .hr-track`); continue; }
           if (m.lanes !== 6) failures.push(`${tag}: ${m.lanes} lanes, want 6`);
-          if (m.laneH !== null && Math.abs(m.laneH - 38) > 0.5) failures.push(`${tag}: lane is ${m.laneH} px tall, want 38`);
+          const wantLane = c.width <= PHONE_MAX ? 38 : 56; // every case is 844 px tall; css/horses.css draws the taller lanes on a desktop
+          if (m.laneH !== null && Math.abs(m.laneH - wantLane) > 0.5) failures.push(`${tag}: lane is ${m.laneH} px tall, want ${wantLane}`);
           if (c.width <= PHONE_MAX) {
             // phones: a 36 px strip of the same picture (race-stage-phone-720.webp) above the lanes; the lanes move down 26 px
             // (36 px band less the 14 px of padding and border it covers, plus the 4 px track gap), and the Race button still ends above the fold (horses.cjs checks that)

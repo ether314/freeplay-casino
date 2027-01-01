@@ -29,3 +29,15 @@
 @media (max-width: 560px) { body .game:is(.horses, .horsesboost) .hr-picks { row-gap: 4px; } body .game:is(.horses, .horsesboost) .bj-panel { margin-top: 4px; gap: 4px; } }
 /* Phone spacing at 320 (2026-12-31): at 320 wide the six picks sit on one row, and that row already had its 4 px gap on main, so the picker row gap gives nothing back there. The band's 26 px then leaves the Race button 4 px lower than on main (measured in the sandbox at 320 by 568: 706.7 px against main's 702.7; at 320 by 844: 714.7 against 710.7). The horse screen's track-to-message gap goes from 12 to 8 px below 341 px wide, which takes those 4 px back. 390 by 844 is unchanged (787 px). */
 @media (max-width: 340px) { body .game:is(.horses, .horsesboost) .hr-screen { gap: 8px; } }
+/* Horse Race sizes (2027-01-01): on a desktop the lanes are 56 px and the horses 72 by 52 px, so a winner is easy to follow. The number
+   sits on a cream saddle cloth over the horse's back, edged in the horse's silk colour (the span is set in js/games/horses.js). Phones keep
+   the 38 px lanes and the 46 by 34 px horses, upright (horses.cjs holds the Race button at 787 px on 390 by 844) and on their side (the
+   min-height: a window 430 px tall or shorter has no height for six taller lanes). --hr-horse-w is also read by the finish position in
+   js/games/horses.js, so the winner stops inside its lane. */
+.hr-track .hr-lane .hr-horse .hr-cloth { position: absolute; left: 52%; top: 47%; transform: translate(-50%, -50%); min-width: 16px; height: 14px; padding: 0 3px; border-radius: 3px; background: #fffdf6; color: #1b1230; font-family: var(--display); font-size: 10px; line-height: 14px; text-align: center; white-space: nowrap; box-shadow: 0 0 0 1.5px #1b1230; }
+@media (min-width: 561px) and (min-height: 431px) {
+  body .hr-track { --hr-horse-w: 72px; }
+  body .hr-track .hr-lane { height: 56px; }
+  body .hr-track .hr-lane .hr-horse { width: var(--hr-horse-w); height: 52px; top: 2px; font-size: 14px !important; }
+  body .hr-track .hr-lane .hr-horse .hr-cloth { min-width: 22px; height: 20px; padding: 0 4px; border-radius: 4px; font-size: 14px; line-height: 20px; }
+}
