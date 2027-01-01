@@ -1,7 +1,7 @@
 // The start card of each mini-game with a rendered cover (assets/tables/cover-<id>.webp): the picture of the game sits above the title,
 // the title is set in the display face with a gold finish, the picture is hidden on a short landscape stage, and nothing spills sideways
 // at 320 px or 390 px. The result card is built by the same show() call in js/minigames/frame.js, but this check opens only the start
-// card: it does not look at a result card. The games without a cover (dig, stack) keep their old title and show no picture.
+// card: it does not look at a result card. All nine games with a cover (catch, echo, memory, lockpick, strike, whack, reaction, stack, dig) are checked.
 //
 //   node tools/playtest/minigame-intro.cjs            run it; exit 1 on any failure; about a minute
 //   GAMES=catch,echo node tools/playtest/minigame-intro.cjs   only the listed routes
@@ -14,7 +14,6 @@
 //   - SHORT PORTRAIT HIDES IT: at 320 by 568 the picture is not rendered, and Start ends at least 20 px above the bottom edge.
 //   - START STAYS ON SCREEN: at 390 by 844 Start ends at least 20 px above the bottom edge.
 //   - NOTHING SPILLS: no sideways scroll at 320 px and at 390 px, and the picture stays inside the phone's width at 320 by 740.
-// The games without a cover (dig, stack) are checked on their start card at 390 by 844: no picture, and no mg-title class.
 // Without the change the picture is missing, so every route FAILS on the base commit.
 const http = require('http');
 const fs = require('fs');
@@ -23,7 +22,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
-const GAMES = (process.env.GAMES || 'catch,echo,memory,lockpick,strike,whack,reaction').split(',').filter(Boolean);
+const GAMES = (process.env.GAMES || 'catch,echo,memory,lockpick,strike,whack,reaction,stack,dig').split(',').filter(Boolean);
 const failures = [];
 const fail = (m) => { failures.push(m); console.log('FAIL ' + m); };
 const ok = (m) => console.log('ok   ' + m);
@@ -129,19 +128,6 @@ server.listen(0, async () => {
     else if (w.imgRect && w.imgRect.left >= 0 && w.imgRect.right <= 320) ok(`${id}: the picture fits the 320 px width`);
     else fail(`${id}: the picture spills past the 320 px width (${JSON.stringify(w.imgRect)})`);
     await s.ctx.close();
-  }
-
-  // The games without a cover keep their old card: no picture, and no mg-title class on the title (the gold finish and display face stay with the covered games)
-  if (!process.env.GAMES) {
-    for (const id of ['dig', 'stack']) {
-      const s = await open(id, 390, 844);
-      const u = await read(s.page);
-      if (!u) fail(`${id}: no start card at 390 px`);
-      else if (!u.src && !(u.h3Class || '').split(' ').includes('mg-title')) ok(`${id}: no picture and no gold title (the card keeps its old look)`);
-      else fail(`${id}: an uncovered game's card changed (picture ${u.src}, title class "${u.h3Class}")`);
-      if (s.errs.length) fail(`${id}: page errors at 390 px: ${s.errs.slice(0, 2).join(' | ')}`);
-      await s.ctx.close();
-    }
   }
 
   await browser.close();
