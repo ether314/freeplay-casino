@@ -25,6 +25,7 @@ html body .rkn-board .rkn-knot.tied { background-color: transparent; }
   /* two rows of four, each picture beside its name, so the board is no taller than the three rows of names it had */
   html body .rkn-board .rkn-knots { gap: 4px; }
   html body .rkn-board .rkn-knot { display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 0 0 22px; background-position: left center; background-size: auto 22px; font-size: 11px; white-space: nowrap; }
-  html body .rkn-board .rkn-knot.tied::before { -webkit-mask-position: left center; mask-position: left center; -webkit-mask-size: auto 22px; mask-size: auto 22px; }
+  /* the color layer covers the picture only, so its two halves still split down the knot's middle */
+  html body .rkn-board .rkn-knot.tied::before { right: auto; width: 22px; -webkit-mask-position: left center; mask-position: left center; -webkit-mask-size: auto 22px; mask-size: auto 22px; }
 }
 html body .rkn-board .rkn-rope::after { content: none; }  /* the coil is its own render: no flat gloss bar over it (css/glossskin.css) */

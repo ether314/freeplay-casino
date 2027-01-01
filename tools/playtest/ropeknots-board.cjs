@@ -14,6 +14,18 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const ROUTES = ['ropeknots', 'ropeknotsboost'];
+// Tied knots whose two-color layer does not split down the middle of the picture, so one rope's color is missing or squeezed. The picture is square, as
+// tall as the background size, and placed by the background position.
+function offCenterTints(page) {
+  return page.evaluate(() => [...document.querySelectorAll('section.game .rkn-knot.tied')].filter((k) => {
+    const cs = getComputedStyle(k), tint = getComputedStyle(k, '::before');
+    const size = parseFloat(cs.backgroundSize.split(' ')[1]);
+    const at = parseFloat(cs.backgroundPositionX) / 100;
+    const picture = at * (k.clientWidth - size) + size / 2;
+    const split = parseFloat(tint.left) + parseFloat(tint.width) / 2;
+    return !(Math.abs(split - picture) <= 1);
+  }).length);
+}
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -68,6 +80,8 @@ server.listen(0, '127.0.0.1', async () => {
         });
       });
       failures.push(...(await wrongPictures(page, 'section.game .rkn-knot.tied', '/pieces/knot.webp', 7, { pseudo: '::before', prop: 'maskImage' })).map((w) => `${route}: ${w}`));
+      const skew = await offCenterTints(page);
+      if (skew) failures.push(`${route}: ${skew} tied knots do not split their two colors down the middle of the knot`);
       if (after.length !== 7) failures.push(`${route}: ${after.length} tied knots after the deal, not seven`);
       if (after.some((t) => !t.mask)) failures.push(`${route}: a tied knot is not tinted through the rendered knot`);
       if (after.some((t) => !/linear-gradient/.test(t.bg))) failures.push(`${route}: a tied knot is not tinted by its two rope colors`);
@@ -96,6 +110,8 @@ server.listen(0, '127.0.0.1', async () => {
         await short.locator('section.game button', { hasText: /^Deal$/ }).first().click();
         await short.waitForFunction(() => document.querySelector('section.game .rkn-board.done'), null, { timeout: 30000 }).catch(() => failures.push(`${route} ${width}x${height}: the deal never finished`));
         await fit('after the ties');
+        const skewShort = await offCenterTints(short);
+        if (skewShort) failures.push(`${route} ${width}x${height}: ${skewShort} tied knots do not split their two colors down the middle of the knot`);
         await short.context().close();
       }
     }
