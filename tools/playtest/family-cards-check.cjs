@@ -29,7 +29,7 @@ const html = read('index.html');
 const at = (href) => html.indexOf(`href="${href}"`);
 if (at('css/families/cards.css') < 0) fail('index.html does not link css/families/cards.css');
 else if (!(at('css/families.css') < at('css/families/cards.css') && at('css/families/cards.css') < at('css/theme.css'))) fail('css/families/cards.css must sit after css/families.css and before css/theme.css');
-if (/(animation|transition|@keyframes)\s*[:\s]/.test(read('css/families.css').replace(/\/\*[\s\S]*?\*\//g, ''))) fail('css/families.css moves something: it must stay colour and lettering only');
+if (/(animation|transition|@keyframes)\s*[:\s]/.test(read('css/families.css').replace(/\/\*[\s\S]*?\*\//g, ''))) fail('css/families.css animates something: no animation or transition is allowed there (layout changes are named exceptions in its header)');
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));

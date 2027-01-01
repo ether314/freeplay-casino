@@ -75,7 +75,7 @@ function measure([sel]) {
     const after = getComputedStyle(el, '::after');
     const pic = (after.backgroundImage.match(/corner-numbers/g) || []).length;
     const own = getComputedStyle(el);
-    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, frame: after.borderImageSource.includes('frame-numbers'), frameWidth: after.borderTopWidth, origin: after.backgroundOrigin, problems: [], cls: [...el.classList].join(' '), overflow: own.overflowX + ' ' + own.overflowY, inset: [after.top, after.right, after.bottom, after.left].join(' ') };
+    const rec = { zoom: parseFloat(getComputedStyle(el).zoom) || 1, name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, frame: after.borderImageSource.includes('frame-numbers'), frameWidth: after.borderTopWidth, origin: after.backgroundOrigin, problems: [], cls: [...el.classList].join(' '), overflow: own.overflowX + ' ' + own.overflowY, inset: [after.top, after.right, after.bottom, after.left].join(' ') };
     // the four corners: a point just inside each corner must reach the same element with the rosette on or off
     const r = el.getBoundingClientRect();
     const corners = [[r.left + 9, r.top + 9], [r.right - 9, r.top + 9], [r.left + 9, r.bottom - 9], [r.right - 9, r.bottom - 9]];
@@ -95,80 +95,111 @@ function measure([sel]) {
 
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch();
-  // the pictures must decode to their drawn sizes, not just exist: a truncated or unsupported WebP would leave the rosette and the frame
-  // invisible while every computed-style check stays green
-  const pics = await browser.newPage();
-  await pics.goto(base, { waitUntil: 'load' });
-  for (const [file, w, h] of [[PIC, 36, 36], [FRAME, 40, 40]]) {
-    const got = await pics.evaluate(async (src) => {
-      const im = new Image();
-      im.src = src;
-      try { await im.decode(); } catch (e) { return { err: String(e) }; }
-      return { w: im.naturalWidth, h: im.naturalHeight };
-    }, base + 'assets/family/' + file);
-    if (got.err || got.w !== w || got.h !== h) fail(`assets/family/${file} does not decode to ${w} x ${h} (${got.err || got.w + ' x ' + got.h})`);
-  }
-  await pics.close();
   const sel = TRAY.join(', ');
   const ids = (process.env.GAMES || NUMBERS.join(',')).split(',').filter(Boolean);
   const queue = [...ids];
   const routes = [];
   let measured = 0;
-  const work = async () => {
-    for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
-      const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
-      page.on('pageerror', (e) => fail(`${id}: pageerror ${e.message}`));
-      await page.goto(base + '#/' + id, { waitUntil: 'load' });
-      await page.locator(sel).first().waitFor({ state: 'attached', timeout: 3000 }).catch(() => {});
-      await page.waitForTimeout(300);
-      if (await page.locator(sel).count()) {
-        routes.push(id);
-        await page.locator('.game .chips button').nth(1).click({ timeout: 500 }).catch(() => {});
-        await page.locator('.game button.btn-primary, .mg button.btn-primary').first().click({ timeout: 500 }).catch(() => {});
-        await page.waitForTimeout(1500);
-        await page.waitForFunction(() => [...document.styleSheets].some((s) => (s.href || '').includes('families.css')), null, { timeout: 5000 })
-          .catch(() => fail(`${id}: css/families.css is not loaded`));
-        for (const [width, height] of SIZES) {
-          await page.setViewportSize({ width, height });
-          await page.waitForTimeout(250);
-          const family = await page.evaluate(() => document.querySelector('main.view, .view')?.dataset.family || '');
-          if (family !== 'numbers') fail(`${id}: the screen is marked "${family}", not numbers`);
-          const got = await page.evaluate(measure, [sel]);
-          for (const b of got) {
-            measured++;
-            if (b.pic !== 4) b.problems.push(`${b.pic} corner pictures, want 4`);
-            if (b.position !== 'absolute') b.problems.push(`ornament position ${b.position}`);
-            if (b.pointer !== 'none') b.problems.push(`ornament pointer-events ${b.pointer}`);
-            if (b.boardPosition !== 'relative') b.problems.push(`board position ${b.boardPosition}`);
-            if (!b.frame) b.problems.push('no lilac frame: the ornament has no frame-numbers border image');
-            if (b.frame && b.frameWidth !== '18px') b.problems.push(`frame border ${b.frameWidth}, want 18px`);
-            if (b.frame && !b.origin.split(',').every((v) => v.trim() === 'border-box')) b.problems.push(`ornament background origin ${b.origin}, want border-box (the rosettes would move in by the frame's border)`);
-            if (b.layer !== '-1' || b.isolation !== 'isolate') b.problems.push(`ornament can cover pieces: z-index ${b.layer}, board isolation ${b.isolation}`);
-            if (!b.hitsSame) b.problems.push('a corner point hits another element with the sheet on than off');
-            if (b.moved) b.problems.push(`${b.moved} boxes moved with the sheet on`);
-            const outset = OUTSET.some((c) => b.cls.split(' ').includes(c));
-            const wantInset = outset ? OUTSET_INSET : '0px 0px 0px 0px';
-            if (b.inset !== wantInset) b.problems.push(`lilac frame inset ${b.inset}, want ${wantInset} (${outset ? 'rim board: the line meets the slim tray' : 'the line on the box edge'})`);
-            if (outset && b.overflow !== 'visible visible') b.problems.push(`board overflow ${b.overflow}: it cuts off the lilac frame that stands outside the box`);
-            for (const p of b.problems) fail(`${id} ${width}x${height} .${b.name}: ${p}`);
+  let browser = null;
+  try {
+    browser = await chromium.launch();
+    // the pictures must decode to their drawn sizes, not just exist: a truncated or unsupported WebP would leave the rosette and the frame
+    // invisible while every computed-style check stays green
+    const pics = await browser.newPage();
+    try {
+      await pics.goto(base, { waitUntil: 'load' });
+      for (const [file, w, h] of [[PIC, 36, 36], [FRAME, 40, 40]]) {
+        const got = await pics.evaluate(async (src) => {
+          const im = new Image();
+          im.src = src;
+          try { await im.decode(); } catch (e) { return { err: String(e) }; }
+          return { w: im.naturalWidth, h: im.naturalHeight };
+        }, base + 'assets/family/' + file);
+        if (got.err || got.w !== w || got.h !== h) fail(`assets/family/${file} does not decode to ${w} x ${h} (${got.err || got.w + ' x ' + got.h})`);
+      }
+    } finally {
+      await pics.close().catch(() => {});
+    }
+    const work = async () => {
+      for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+        const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+        try {
+          page.on('pageerror', (e) => fail(`${id}: pageerror ${e.message}`));
+          await page.goto(base + '#/' + id, { waitUntil: 'load' });
+          await page.locator(sel).first().waitFor({ state: 'attached', timeout: 3000 }).catch(() => {});
+          await page.waitForTimeout(300);
+          if (!(await page.locator(sel).count())) continue;
+          routes.push(id);
+          await page.locator('.game .chips button').nth(1).click({ timeout: 500 }).catch(() => {});
+          await page.locator('.game button.btn-primary, .mg button.btn-primary').first().click({ timeout: 500 }).catch(() => {});
+          await page.waitForTimeout(1500);
+          await page.waitForFunction(() => [...document.styleSheets].some((s) => (s.href || '').includes('families.css')), null, { timeout: 5000 })
+            .catch(() => fail(`${id}: css/families.css is not loaded`));
+          for (const [width, height] of SIZES) {
+            await page.setViewportSize({ width, height });
+            // wait until the window really is this size, so a read never lands on the previous window's state
+            const applied = await page.waitForFunction(([w, h]) => window.innerWidth === w && window.innerHeight === h, [width, height], { timeout: 5000 }).then(() => true, () => false);
+            if (!applied) fail(`${id}: the window did not reach ${width}x${height}`);
+            await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+            // the zoom can lag the window by a frame (reduced motion shortens transitions, it does not skip them): wait until the first visible board shows
+            // the zoom this window must give, and fail loudly if it never does, so a read never takes the previous window's state
+            // the zoom the desktop rule must give this window (css/families.css: 1.2 at 900 px wide and 800 px tall and up, else 1)
+            const wantZoom = width >= 900 && height >= 800 ? 1.2 : 1;
+            const wantFrame = Math.floor(18 * wantZoom) / wantZoom;
+            // every visible board shows the zoom and, where it has the lilac frame, the frame width this window must give (a border width can lag a frame too)
+            const settled = await page.waitForFunction(([q, want, frame]) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length).every((e) => {
+              if (Math.abs(parseFloat(getComputedStyle(e).zoom) - want) > 0.001) return false;
+              const after = getComputedStyle(e, '::after');
+              return !after.borderImageSource.includes('frame-numbers') || Math.abs(parseFloat(after.borderTopWidth) - frame) < 0.05;
+            }), [sel, wantZoom, wantFrame], { timeout: 5000 }).then(() => true, () => false);
+            if (!settled) fail(`${id} ${width}x${height}: the boards' zoom or frame did not settle at ${wantZoom} and ${wantFrame}px`);
+            const family = await page.evaluate(() => document.querySelector('main.view, .view')?.dataset.family || '');
+            if (family !== 'numbers') fail(`${id}: the screen is marked "${family}", not numbers`);
+            const got = await page.evaluate(measure, [sel]);
+            for (const b of got) {
+              measured++;
+              if (b.pic !== 4) b.problems.push(`${b.pic} corner pictures, want 4`);
+              if (b.position !== 'absolute') b.problems.push(`ornament position ${b.position}`);
+              if (b.pointer !== 'none') b.problems.push(`ornament pointer-events ${b.pointer}`);
+              if (b.boardPosition !== 'relative') b.problems.push(`board position ${b.boardPosition}`);
+              if (!b.frame) b.problems.push('no lilac frame: the ornament has no frame-numbers border image');
+              // a board on the desktop zoom draws its frame at 18 times the zoom, and a border width is rounded down to whole device pixels
+              // (CSS), so the zoomed 21.6 px reads as 21, and 21 / 1.2 = 17.5 px is what Chrome reports
+              if (Math.abs(b.zoom - wantZoom) > 0.001) b.problems.push(`zoom ${b.zoom}, want ${wantZoom} at ${width}x${height}`);
+                if (b.frame && Math.abs(parseFloat(b.frameWidth) - wantFrame) > 0.05) b.problems.push(`frame border ${b.frameWidth}, want ${wantFrame}px at zoom ${wantZoom}`);
+              if (b.frame && !b.origin.split(',').every((v) => v.trim() === 'border-box')) b.problems.push(`ornament background origin ${b.origin}, want border-box (the rosettes would move in by the frame's border)`);
+              if (b.layer !== '-1' || b.isolation !== 'isolate') b.problems.push(`ornament can cover pieces: z-index ${b.layer}, board isolation ${b.isolation}`);
+              if (!b.hitsSame) b.problems.push('a corner point hits another element with the sheet on than off');
+              if (b.moved) b.problems.push(`${b.moved} boxes moved with the sheet on`);
+              const outset = OUTSET.some((c) => b.cls.split(' ').includes(c));
+              const wantInset = outset ? OUTSET_INSET : '0px 0px 0px 0px';
+              if (b.inset !== wantInset) b.problems.push(`lilac frame inset ${b.inset}, want ${wantInset} (${outset ? 'rim board: the line meets the slim tray' : 'the line on the box edge'})`);
+              if (outset && b.overflow !== 'visible visible') b.problems.push(`board overflow ${b.overflow}: it cuts off the lilac frame that stands outside the box`);
+              for (const p of b.problems) fail(`${id} ${width}x${height} .${b.name}: ${p}`);
+            }
+            if (width === SIZES[0][0] && got.length) {
+              // the control: the same board with the family taken off the screen shows no rosette
+              const saved = await page.evaluate(() => { const v = document.querySelector('main.view, .view'); const f = v ? v.dataset.family : undefined; if (v) delete v.dataset.family; return f; });
+              await page.waitForTimeout(100);
+              const off = await page.evaluate(measure, [sel]);
+              for (const b of off) if (b.pic) fail(`${id}: .${b.name} shows the rosette with the family off the screen`);
+              await page.evaluate((f) => { const v = document.querySelector('main.view, .view'); if (v && f) v.dataset.family = f; }, saved);
+            }
           }
-          if (width === SIZES[0][0] && got.length) {
-            // the control: the same board with the family taken off the screen shows no rosette
-            const saved = await page.evaluate(() => { const v = document.querySelector('main.view, .view'); const f = v ? v.dataset.family : undefined; if (v) delete v.dataset.family; return f; });
-            await page.waitForTimeout(100);
-            const off = await page.evaluate(measure, [sel]);
-            for (const b of off) if (b.pic) fail(`${id}: .${b.name} shows the rosette with the family off the screen`);
-            await page.evaluate((f) => { const v = document.querySelector('main.view, .view'); if (v && f) v.dataset.family = f; }, saved);
-          }
+        } catch (e) {
+          fail(`${id}: check stopped: ${String(e && e.message || e).split('\n')[0]}`);
+        } finally {
+          await page.close().catch(() => {});
         }
       }
-      await page.close();
-    }
-  };
-  await Promise.all(Array.from({ length: Number(process.env.JOBS) || 6 }, work));
-  await browser.close();
-  server.close();
+    };
+    await Promise.all(Array.from({ length: Number(process.env.JOBS) || 6 }, work));
+  } catch (e) {
+    fail(`check stopped: ${String(e && e.message || e).split('\n')[0]}`);
+  } finally {
+    if (browser) await browser.close().catch(() => {});
+    server.close();
+  }
   for (const f of problems) console.log('FAIL ' + f);
   console.log(`numbers routes with a tray board (${routes.length} of ${ids.length}): ${routes.sort().join(',')}`);
   console.log(`numbers corners: ${measured} measurements, ${problems.length} failures`);
