@@ -143,8 +143,8 @@ server.listen(0, '127.0.0.1', async () => {
             if (b.boardPosition !== 'relative') b.problems.push(`board position ${b.boardPosition}`);
             if (!b.frame) b.problems.push('no lilac frame: the ornament has no frame-numbers border image');
             // a board on the desktop zoom (css/families.css, 1.2 at 900 px wide and 800 px tall and up) draws its frame at 18 times the zoom, and
-            // Chrome reports the zoomed width snapped to whole device pixels and divided back by the zoom: 21 / 1.2 = 17.5 px for 18 px at 1.2
-            const wantFrame = Math.round(18 * b.zoom) / b.zoom;
+            // a border width is rounded down to whole device pixels (CSS), so the zoomed 21.6 px reads as 21, and 21 / 1.2 = 17.5 px is what Chrome reports
+            const wantFrame = Math.floor(18 * b.zoom) / b.zoom;
             if (b.frame && Math.abs(parseFloat(b.frameWidth) - wantFrame) > 0.05) b.problems.push(`frame border ${b.frameWidth}, want ${wantFrame}px at zoom ${b.zoom}`);
             if (b.frame && !b.origin.split(',').every((v) => v.trim() === 'border-box')) b.problems.push(`ornament background origin ${b.origin}, want border-box (the rosettes would move in by the frame's border)`);
             if (b.layer !== '-1' || b.isolation !== 'isolate') b.problems.push(`ornament can cover pieces: z-index ${b.layer}, board isolation ${b.isolation}`);
