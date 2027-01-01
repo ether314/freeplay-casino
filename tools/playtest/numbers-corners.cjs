@@ -7,13 +7,14 @@
 //     (elementFromPoint is taken with the ::after hidden and shown, and the hit must not change);
 //   - the lilac frame (--fam-frame: assets/family/frame-numbers.webp, drawn as the ::after's border image, 18 px wide, inside the walnut-and-brass
 //     tray; its band's placement is arithmetic from the picture, not measured here) is on every such board, and its corners stay the rosettes' (background-origin border-box);
-//   - the lilac frame sits on the box edge of the two numbers rim boards whose box does not clip (weighingscale, zigzag: their ::after is set
-//     8 px out, inset -8px, so the line meets the slim tray); the other tray boards keep it at inset 0 (balancebeam clips its box);
+//   - the lilac frame sits on the box edge of the three numbers rim boards with the slim tray (balancebeam, weighingscale, zigzag: their ::after
+//     is set 8 px out, inset -8px, so the line meets the slim tray, and the board's overflow is visible, so the frame outside the box is not cut
+//     off); the other tray boards keep it at inset 0;
 //   - nothing moves: the board and everything in it keep their boxes with css/families.css off and on (the sheet also carries the tokens and
 //     backdrops, which change no box);
 //   - with the family taken off the screen (main.view[data-family] removed), no board shows the rosette.
 // The rosette rules' board list must be the tray's board list (css/boardtrayskin.css), the slim-tray rim boards included; the outset rule
-// (third numbers rule in css/families.css) lists exactly the two numbers rim boards that do not clip their box.
+// (third numbers rule in css/families.css) lists exactly the three numbers rim boards, none of which may clip its box.
 // The check fails if no numbers route shows a board: a route that shows none proves nothing.
 // Usage: node tools/playtest/numbers-corners.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
@@ -44,8 +45,8 @@ else if (fs.statSync(framePath).size >= 2048) fail(`assets/family/${FRAME} is ${
 if (!/--fam-frame: url\('\.\.\/assets\/family\/frame-numbers\.webp'\)/.test(read('css/families.css'))) fail('css/families.css: --fam-frame does not point at assets/family/frame-numbers.webp');
 
 const LISTS = [...read('css/families.css').matchAll(/^\[data-family='numbers'\] :is\(([^)]*)\)/gm)].map((m) => m[1].split(',').map((s) => s.trim()).sort().join(' '));
-// the two numbers rim boards whose box does not clip, and the frame's outset (inset -8px) that puts their line on the box edge (css/families.css)
-const OUTSET = ['wsc-board', 'zz-board'];
+// the three numbers rim boards with the slim tray, and the frame's outset (inset -8px) that puts their line on the box edge (css/families.css)
+const OUTSET = ['bb-board', 'wsc-board', 'zz-board'];
 const OUTSET_INSET = '-8px -8px -8px -8px';
 const TRAY_LIST = [...TRAY].sort().join(' ');
 if (LISTS.length !== 3 || LISTS[0] !== TRAY_LIST || LISTS[1] !== TRAY_LIST || LISTS[2] !== OUTSET.map((c) => '.' + c).sort().join(' ')) fail(`css/families.css: the numbers rules (${LISTS.length}, want 3: two rosette rules on the tray's boards, one outset rule on ${OUTSET.join(' ')}) do not match css/boardtrayskin.css`);
@@ -72,7 +73,7 @@ function measure([sel]) {
     const after = getComputedStyle(el, '::after');
     const pic = (after.backgroundImage.match(/corner-numbers/g) || []).length;
     const own = getComputedStyle(el);
-    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, frame: after.borderImageSource.includes('frame-numbers'), frameWidth: after.borderTopWidth, origin: after.backgroundOrigin, problems: [], cls: [...el.classList].join(' '), inset: [after.top, after.right, after.bottom, after.left].join(' ') };
+    const rec = { name: el.classList[0], pic, position: after.position, pointer: after.pointerEvents, layer: after.zIndex, boardPosition: own.position, isolation: own.isolation, frame: after.borderImageSource.includes('frame-numbers'), frameWidth: after.borderTopWidth, origin: after.backgroundOrigin, problems: [], cls: [...el.classList].join(' '), overflow: own.overflowX + ' ' + own.overflowY, inset: [after.top, after.right, after.bottom, after.left].join(' ') };
     // the four corners: a point just inside each corner must reach the same element with the rosette on or off
     const r = el.getBoundingClientRect();
     const corners = [[r.left + 9, r.top + 9], [r.right - 9, r.top + 9], [r.left + 9, r.bottom - 9], [r.right - 9, r.bottom - 9]];
@@ -147,6 +148,7 @@ server.listen(0, '127.0.0.1', async () => {
             const outset = OUTSET.some((c) => b.cls.split(' ').includes(c));
             const wantInset = outset ? OUTSET_INSET : '0px 0px 0px 0px';
             if (b.inset !== wantInset) b.problems.push(`lilac frame inset ${b.inset}, want ${wantInset} (${outset ? 'rim board: the line meets the slim tray' : 'the line on the box edge'})`);
+            if (outset && b.overflow !== 'visible visible') b.problems.push(`board overflow ${b.overflow}: it cuts off the lilac frame that stands outside the box`);
             for (const p of b.problems) fail(`${id} ${width}x${height} .${b.name}: ${p}`);
           }
           if (width === SIZES[0][0] && got.length) {

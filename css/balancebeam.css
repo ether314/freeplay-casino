@@ -1,7 +1,9 @@
 /* Balance Beam (games lane): a beam on a post with a pan of chips at each end; the beam tips toward the heavier pan. */
 .balancebeam { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .balancebeam .game-head { width: 100%; }
-.bb-board { position: relative; width: 100%; max-width: 372px; height: 190px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); overflow: hidden; }
+.bb-board { position: relative; width: 100%; max-width: 372px; height: 190px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+/* The board does not clip: the lilac frame (css/families.css) stands outside its box. The pieces stay inside it on their own, at the widest tilt too
+   (tools/playtest/boardtray.cjs swings the beam and measures them). */
 .bb-beam { --tilt: 0deg; position: absolute; left: 12%; right: 12%; top: 50px; height: 10px; border-radius: 5px; background: linear-gradient(180deg, #e8c27a, #8c5b14); transform: rotate(var(--tilt)); transform-origin: 50% 50%; transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.4, 1); }
 .bb-pan { position: absolute; top: 12px; width: 98px; min-height: 70px; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 4px; padding: 8px 6px; border-radius: 0 0 18px 18px; background: rgba(255, 255, 255, 0.08); border-bottom: 4px solid #8c5b14; transform: rotate(calc(-1 * var(--tilt))); }
 .bb-pan.left { left: -8px; } .bb-pan.right { right: -8px; }
