@@ -62,6 +62,7 @@ jobs:
             echo "== check-$check"
             node "tools/check-$check.mjs"
           done
+          node tools/check-checks-selftest.mjs
 
       - name: Lane tooling tests
         run: |
