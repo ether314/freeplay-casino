@@ -106,7 +106,7 @@ export function dayName(date, now = new Date()) {
 }
 
 /** `cut` is true once the ledger has dropped moves to stay within store.HISTORY_MAX (store's historyCut). Then its oldest day
- *  may be missing some of them: that row is marked `partial`. A ledger that exactly fills the cap has dropped nothing. */
+ *  may be missing some of them: that row is marked `partial`. The flag cannot say which day lost moves, so the row is a hedge. */
 export function dailyTotals(history, cut = false) {
   const byDay = new Map();
   for (const e of history) {
@@ -282,7 +282,7 @@ function dayTable(days) {
   const head = h('tr', {}, h('th', { scope: 'col', text: 'Day' }), h('th', { scope: 'col', class: 'num', text: 'Wagered' }), h('th', { scope: 'col', class: 'num', text: 'Won' }), h('th', { scope: 'col', class: 'num', text: 'Net' }), h('th', { scope: 'col', class: 'num', text: 'Tokens added' }));
   const rows = days.map((d) => {
     const cls = 'num ' + (d.net > 0 ? 'up' : d.net < 0 ? 'down' : '');
-    return h('tr', {}, h('td', { text: d.partial ? `${d.label} (partial)` : d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
+    return h('tr', {}, h('td', { text: d.partial ? `${d.label} (may be partial)` : d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
   });
   return h('div', { class: 'pg-table-wrap pg-days' }, h('table', { class: 'pg-table' }, h('thead', {}, head), h('tbody', {}, rows)));
 }
