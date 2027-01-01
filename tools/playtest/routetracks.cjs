@@ -4,6 +4,8 @@
 // songs. Reads only: no round is played. Serves the repo on a free port for the run only.
 // The signature tunes (Gem Rush, Vault Rush, Gumdrop Falls) belong to their own machines: a route that plays one is listed in
 // SIGNATURE_DECIDED with its reason, and any other route or page that plays one fails the sweep (casino-signature-songs-stay-with-their-games).
+// A route whose track reads null is re-opened once after a longer wait (RETRY_SETTLE_MS), because a slow route can start its loop late.
+// A route still null after that is listed in noTrack and fails the sweep; the routes that needed the retry are listed in retried.
 // Usage: node tools/playtest/routetracks.cjs   (about 1 to 2 minutes; ROUTE_JOBS sets how many pages run at once, default 8)
 const http = require('http');
 const fs = require('fs');
@@ -12,6 +14,8 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
 const JOBS = Number(process.env.ROUTE_JOBS || 8);
+// how long a route whose track read null is given before it is read again (the first read waits 700 ms)
+const RETRY_SETTLE_MS = 2100;
 const LOUNGE = 'Velvet Table';
 // the routes that may stay on the lounge loop, each with its reason (item 177). None now (items 177 to 180 gave every route a loop):
 // a route that starts Velvet Table fails the sweep, so a new route must get a family or be added here with its reason.
@@ -46,7 +50,7 @@ const server = http.createServer((req, res) => {
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  const report = { routes: {}, errors: [] };
+  const report = { routes: {}, errors: [], retried: [] };
   try {
     const lobby = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await lobby.goto(base + '#/', { waitUntil: 'load' });
@@ -54,6 +58,18 @@ server.listen(0, '127.0.0.1', async () => {
     const ids = await lobby.$$eval('a.tile', (els) => [...new Set(els.map((e) => (e.getAttribute('href') || '').replace(/^#\//, '')).filter(Boolean))]);
     await lobby.close();
     const queue = [...ids];
+    // opens a route and reads the loop it started: the first read comes `settle` ms after the hash changes, then up to three more
+    // 700 ms apart, and the read stops as soon as a loop is playing
+    const readLoop = (page, route, settle) => page.evaluate(async ({ route, settle }) => {
+      const A = await import('/js/audio.js');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      location.hash = '#/' + route;
+      // a fresh page has music off and no loop running: turn it on, as tracks.cjs does, then read the loop the route started
+      A.setMusic(true);
+      let t = null;
+      for (let i = 0; i < 4 && !t; i++) { await wait(i === 0 ? settle : 700); t = A.getState().track; }
+      return t;
+    }, { route, settle });
     // one page per worker: each route is opened by changing the hash (the app's own router), not by loading the page again
     const worker = async () => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -63,16 +79,15 @@ server.listen(0, '127.0.0.1', async () => {
       while (queue.length) {
         const id = queue.shift();
         try {
-          report.routes[id] = await page.evaluate(async (route) => {
-            const A = await import('/js/audio.js');
-            const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-            location.hash = '#/' + route;
-            // a fresh page has music off and no loop running: turn it on, as tracks.cjs does, then read the loop the route started
-            A.setMusic(true);
-            let t = null;
-            for (let i = 0; i < 4 && !t; i++) { await wait(700); t = A.getState().track; }
-            return t;
-          }, id);
+          report.routes[id] = await readLoop(page, id, 700);
+          if (report.routes[id] === null) {
+            // a slow route can start its loop after the first read: re-open it once, after a longer wait, before it counts as noTrack.
+            // Still null after the retry, it stays null and fails the sweep.
+            report.retried.push(id);
+            await page.evaluate(() => { location.hash = '#/lobby'; });
+            await page.waitForTimeout(500);
+            report.routes[id] = await readLoop(page, id, RETRY_SETTLE_MS);
+          }
         } catch (e) {
           report.errors.push(id + ': ' + e.message.split('\n')[0]);
           report.routes[id] = null;
