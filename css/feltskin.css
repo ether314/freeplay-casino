@@ -7,7 +7,7 @@
    light at the top and a dark vignette at the edges; the rail is leather with the same grain, a groove, gold piping and a dashed stitch.
 
    It changes colors and shadows only: no size, padding, margin or border width moves, so every game's layout, the 16 px phone gutter and the
-   layout audit stay as they were. It loads when js/card-skin.js sees a `.felt` or a `.hl-row` in the page. The felt stays dark at its darkest
+   layout audit stay as they were. It loads when js/card-skin.js sees a `.felt`, a `.hl-row` or the card pair and bridge hands boards (`.cpd-board`, `.bhd-board`) in the page. The felt stays dark at its darkest
    and brightest (the light pool is a 7% wash), so the cream text on it keeps its contrast (check-contrast.cjs). Roulette's board (`.rt-grid`)
    shares the old felt rule and is left alone. */
 
@@ -126,6 +126,19 @@ html body .ftn-stage {
 }
 @media (max-width: 480px) { html body .ftn-stage { border-image-width: 20px; border-image-outset: 8px; padding: 11px 9px 9px; } }
 @media (orientation: landscape) and (max-height: 430px) { html body .ftn-stage { border-image-width: 14px; border-image-outset: 2px; padding: 9px 9px 8px; } }
+
+/* ---- Card Pair's and Bridge Hands' boards (games lane): the five card slots stood on a dark translucent panel. The board is a card table now: the same woven
+   felt under a light pool, vignetted at its edges. Its walnut-and-brass tray (css/boardtrayskin.css) stays the rail. Only the background changes, so the size,
+   padding and radius of each board stay, and the deal does not move. Loaded by js/card-skin.js when either board appears. */
+html body .cpd-board, html body .bhd-board {
+  background:
+    radial-gradient(ellipse 72% 80% at 50% 20%, rgba(255, 246, 196, 0.07), rgba(255, 246, 196, 0) 72%),
+    radial-gradient(ellipse 90% 100% at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.46) 100%),
+    var(--felt-fibers) 0 0 / 128px 128px repeat,
+    radial-gradient(ellipse at 50% 30%, #0d5a3c, #09432d 58%, #04261b);
+  background-blend-mode: normal, normal, overlay, normal;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45), 0 12px 20px -12px rgba(30, 10, 40, 0.55);
+}
 
 /* The spot a card lands on: a shallow dish pressed into the felt instead of a second green picture */
 html body .hl-slot:not(.felt .hl-slot) {

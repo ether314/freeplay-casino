@@ -1,6 +1,6 @@
 // Card Pair and Bridge Hands idle slots playtest (games lane): before the first deal the empty slots wear the card family's rendered back (the same
 // back as the other card tables, on felt) instead of blank dim boxes. The dealt faces stay as they were. Checks the five slots of Card Pair Draw and
-// Bridge Hands, and their Boosts, at 390 by 844 px.
+// Bridge Hands, and their Boosts, at 390 by 844 px, and that each board lies on the card tables' felt (css/feltskin.css).
 // Usage: node tools/playtest/cardslots-idle.cjs     (runs from any directory; serves this checkout; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -42,6 +42,16 @@ server.listen(0, '127.0.0.1', async () => {
           const seen = await page.evaluate((s) => [...document.querySelectorAll(s.empty)].map((e) => getComputedStyle(e).backgroundImage.slice(0, 60)), g).catch(() => []);
           failures.push(`${route}: the empty slots do not wear the card back (${JSON.stringify(seen.slice(0, 2))})`);
         } else if (!wrong.length) console.log(`ok: ${route} shows the rendered card back on its five empty slots`);
+        // the board lies on the card tables' woven felt (css/feltskin.css): its background carries the felt's fiber tile and the felt's green
+        const onFelt = await page.waitForFunction((sel) => {
+          const board = document.querySelector(sel);
+          const bg = board ? getComputedStyle(board).backgroundImage : '';
+          return /felt-fibers\.webp/.test(bg) && bg.includes('rgb(13, 90, 60)');
+        }, g.board, { timeout: 10000 }).then(() => true, () => false);
+        if (!onFelt) {
+          const bg = await page.evaluate((sel) => (document.querySelector(sel) ? getComputedStyle(document.querySelector(sel)).backgroundImage : 'no board'), g.board).catch(() => '?');
+          failures.push(`${route}: the board is not on the card table felt (${String(bg).slice(0, 80)})`);
+        } else console.log(`ok: ${route} board lies on the felt`);
         // the deal still draws faces on those slots, and a dealt slot never wears the back
         await page.locator('section.game button', { hasText: /^Deal$/ }).first().click();
         await page.waitForFunction((s) => {
