@@ -27,3 +27,7 @@
   .heapswaps .hp-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .heapswaps .bj-panel { gap: 6px; }
 }
+/* before the first deal (js/games/heapswaps.js drawIdle): the empty tree of seven blank places and the blank keys, dimmed; nothing is lit */
+.hp-board.idle .hp-node { opacity: 0.4; }
+.hp-board.idle .hp-edge { stroke: rgba(255, 255, 255, 0.2); }
+.hp-board.idle .hp-key.empty { border: 0; background: linear-gradient(180deg, #fffdf6, #efe7d0); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35); opacity: 0.4; }
