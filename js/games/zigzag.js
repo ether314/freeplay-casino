@@ -32,7 +32,10 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
   const owed = owedRound();
 
   const bars = Array.from({ length: BARS }, () => h('div', { class: 'zz-bar empty' }, h('b', { text: '' }), h('span', { class: 'zz-mark', 'aria-hidden': 'true', text: '' })));
-  const board = h('div', { class: 'zz-board', role: 'img', 'aria-label': 'Six bars, not dealt yet' }, bars);
+  const board = h('div', { class: 'zz-board idle', role: 'img', 'aria-label': 'Six bars, not dealt yet' }, bars);
+  // before the first deal: six gold bars at decorative heights, dimmed (idle): no number and no turn is shown
+  const IDLE_HEIGHTS = [2, 4, 3, 6, 5, 1];
+  bars.forEach((b, i) => { b.className = 'zz-bar idle'; b.style.setProperty('--h', String(IDLE_HEIGHTS[i])); });
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal six bars. Fewer turns pay more.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
@@ -76,7 +79,7 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     bars.forEach((b) => { b.className = 'zz-bar empty'; b.style.removeProperty('--h'); b.querySelector('b').textContent = ''; b.querySelector('.zz-mark').textContent = ''; delete b.dataset.v; });
     const order = shuffle([1, 2, 3, 4, 5, 6]);
     const pays = tables();

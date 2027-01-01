@@ -1,6 +1,6 @@
 /* Rope Knots (art lane, 2026-12-23): each numbered end is a coil of dyed rope with its number on a brass-rimmed tag (assets/pieces/coil-1.webp to
-   coil-7.webp), and a tied pair shows an overhand knot in hemp (rope-knot.webp); tools/assets/game-pieces.py. js/card-skin.js loads this sheet
-   when the row of ends appears; the game's markup is unchanged. */
+   coil-7.webp); tools/assets/game-pieces.py. The deck and its seven hemp knots are below. js/card-skin.js loads this sheet when the row of ends
+   appears. */
 html body .rkn-board .rkn-rope { height: 40px; border: 0; border-radius: 0; box-shadow: none; font-size: 13px; background: center / contain no-repeat; }
 html body .rkn-board .rkn-rope[data-rope='1'] { background-image: url('../assets/pieces/coil-1.webp'); }
 html body .rkn-board .rkn-rope[data-rope='2'] { background-image: url('../assets/pieces/coil-2.webp'); }
@@ -9,9 +9,23 @@ html body .rkn-board .rkn-rope[data-rope='4'] { background-image: url('../assets
 html body .rkn-board .rkn-rope[data-rope='5'] { background-image: url('../assets/pieces/coil-5.webp'); }
 html body .rkn-board .rkn-rope[data-rope='6'] { background-image: url('../assets/pieces/coil-6.webp'); }
 html body .rkn-board .rkn-rope[data-rope='7'] { background-image: url('../assets/pieces/coil-7.webp'); }
-html body .rkn-board .rkn-knot.tied { min-height: 28px; background-image: url('../assets/pieces/rope-knot.webp'); background-repeat: no-repeat; background-position: 6px center; background-size: auto 22px; }
+/* the deck: the lane's planks under the ends and the knots (assets/pieces/lane-wood.webp) */
+/* (no `border` shorthand here: it would reset border-image and take away the walnut-and-brass tray of css/boardtrayskin.css) */
+html body .rkn-board { background: linear-gradient(rgba(20, 12, 8, 0.3), rgba(20, 12, 8, 0.3)), url('../assets/pieces/lane-wood.webp') 0 0 / 96px 96px repeat; border-color: #6b4a2a; }
+/* the seven knots lie on the deck: each is the rendered hemp knot (assets/pieces/knot.webp, tools/assets/rope-knot.py) with its name under it (beside it in the
+   short landscape). A tied knot takes the two rope colors it joins (--ra and --rb, set by js/games/ropeknots.js): the color layer is masked by the knot's own
+   picture and gives it their hue, keeping the strands' light and shade */
+html body .rkn-board .rkn-knots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 6px; }
+html body .rkn-board .rkn-knot { position: relative; min-height: 50px; padding: 32px 2px 2px; border: 0; border-radius: 0; background: url('../assets/pieces/knot.webp') center 0 / auto 30px no-repeat; color: #fffdf6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85); font-size: 12px; }
+html body .rkn-board .rkn-knot::before { content: ''; position: absolute; inset: 0; pointer-events: none; }
+html body .rkn-board .rkn-knot.tied::before { background: linear-gradient(90deg, var(--ra, #ffd777) 50%, var(--rb, #86bdff) 50%); -webkit-mask: url('../assets/pieces/knot.webp') center 0 / auto 30px no-repeat; mask: url('../assets/pieces/knot.webp') center 0 / auto 30px no-repeat; mix-blend-mode: color; }
+html body .rkn-board .rkn-knot.tied { background-color: transparent; }
 @media (orientation: landscape) and (max-height: 430px) {
   html body .rkn-board .rkn-rope { height: 30px; font-size: 11px; }
-  html body .rkn-board .rkn-knot.tied { min-height: 24px; background-size: auto 16px; background-position: 3px center; }
+  /* two rows of four, each picture beside its name, so the board is no taller than the three rows of names it had */
+  html body .rkn-board .rkn-knots { gap: 4px; }
+  html body .rkn-board .rkn-knot { display: flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 0 0 22px; background-position: left center; background-size: auto 22px; font-size: 11px; white-space: nowrap; }
+  /* the color layer covers the picture only, so its two halves still split down the knot's middle */
+  html body .rkn-board .rkn-knot.tied::before { right: auto; width: 22px; -webkit-mask-position: left center; mask-position: left center; -webkit-mask-size: auto 22px; mask-size: auto 22px; }
 }
 html body .rkn-board .rkn-rope::after { content: none; }  /* the coil is its own render: no flat gloss bar over it (css/glossskin.css) */
