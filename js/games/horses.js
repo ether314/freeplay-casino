@@ -97,9 +97,10 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
     // each horse runs to its own finish; the winner is decided before the race starts
     lanes.forEach((l, i) => {
       const dist = i === winner ? 0.92 : 0.6 + (((i * 37) % 23) / 100);
-      // move the horse across its lane: left is a share of the lane, less the horse's own width
+      // move the horse across its lane: left is a share of the lane, less the horse's width (--hr-horse-w, set by css/horses.css
+      // where the horses are the large ones; 38px elsewhere)
       l.horse.style.transition = reducedMotion() ? 'none' : `left ${RACE_MS}ms cubic-bezier(.25,.6,.3,1)`;
-      requestAnimationFrame(() => (l.horse.style.left = `calc(4px + ${dist} * (100% - 38px))`));
+      requestAnimationFrame(() => (l.horse.style.left = `calc(4px + ${dist} * (100% - var(--hr-horse-w, 38px)))`));
     });
     // the round is decided: leaving while it plays pays it (js/games/owed.js)
     const won = winner === pick;
