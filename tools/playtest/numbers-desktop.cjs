@@ -59,7 +59,7 @@ function measure([sel, actions]) {
 // switches the desktop rules of css/families.css off (selector pointed at nothing) or back on; returns how many rules it found
 function setDesktopRules(on) {
   let n = 0;
-  for (const sh of [...document.styleSheets].filter((s) => (s.href || '').includes('families.css'))) for (const r of sh.cssRules) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (/data-family.*numbers/.test(x.selectorText || '')) { if (!x.__sel) x.__sel = x.selectorText; x.selectorText = on ? x.__sel : '.no-such-desktop-tray-x'; n++; }
+  for (const sh of [...document.styleSheets].filter((s) => (s.href || '').includes('families.css'))) for (const r of sh.cssRules) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) { if (!x.__sel && /data-family.*numbers/.test(x.selectorText || '')) x.__sel = x.selectorText; if (!x.__sel) continue; x.selectorText = on ? x.__sel : '.no-such-desktop-tray-x'; n++; }
   return n;
 }
 
