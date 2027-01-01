@@ -2,6 +2,18 @@
 
 - The Sound panel's labels (Music, Sound effects, Volume), its Now playing line and its note are light on the panel's dark background, whatever the page theme. They were almost invisible dark ink before. Checked by `tools/playtest/sound-panel-contrast.cjs`: every text node in the open panel that is not a disabled control reaches 4.5:1 at 390 and 1280 px on the lobby, roulette and blackjack. The Next song label is exempt while its button is disabled (no next song, or music off), and is checked when enabled.
 
+## Sound: each machine keeps its own tune (2026-12-31)
+
+- Eleven games that played a Gem Rush, Vault Rush or Gumdrop Falls tune now play a loop of their own: Dial Window, Track Pick, Press Your Win, Sealed Bid, Three Doors, Four Doors, Ladder, Pick a Box, Combo Lock, Vault Key and Frog Pond. Each Boost plays its base game's loop. Gem Rush, Gem Rush 3D and 3D HD, Pretty Girls, Vault Rush and Gumdrop Falls keep theirs.
+- `tools/playtest/routetracks.cjs` now fails when a route or the Arcade or Play money page plays a signature tune that is not in its decided list, with the reason written there.
+- Checked: `tools/playtest/routetracks.cjs` (no signature strays on any of the routes it sweeps; the check fails on the base commit), `GAMES=<the 22 routes above> SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (clean), and `tools/check-unique.mjs` with `tools/check-args.mjs`.
+- Not checked: a listening test, and the sweep's `noTrack` line, which changed between runs of the same commit (a timing read of the first track after a route opens; not touched here).
+
+## Feel lane: long big-win titles fit the banner (2026-12-31)
+
+- A long big-win title ("STRAIGHT ALONG THE EDGE") now shrinks to take at most two lines, and the amount stays on the ribbon at 320, 390 and 1280 px, on the table, bracket, slot and gem-tier banners. The title shrinks only when it needs to, and never below 24 px: a title too long for two lines even at 24 px keeps more than two lines (`js/fx.js`, `fitBigTitle`; the shrunk title gets `bw-long` in `css/fx-families.css`).
+- Checked: `tools/playtest/bigwin-long-title.cjs` (three routes at three widths, plus a gem-tier banner, which keeps its own size unless it must shrink, and a 48-character title that must stop at the 24 px floor). Not checked: how the shrunk title reads on a real phone.
+
 ## Art lane: mini-game start cards show the game's cover and a gold title (2026-12-31)
 
 - The start and result cards of the catch, echo, memory, lockpick, strike, whack and reaction games show the game's rendered cover above the title, and the title is set in the display face with a gold finish. The dig and stack cards are unchanged.
