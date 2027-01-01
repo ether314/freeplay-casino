@@ -105,6 +105,8 @@ jobs:
           npm install -g playwright@1.62.1 sharp typescript
           playwright install --with-deps chromium
           echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Install numpy and ImageMagick (some scripts use them)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-numpy imagemagick
       - name: Every tools/playtest script in this shard
         env:
           SHARD: ${{ matrix.shard }}
@@ -112,7 +114,13 @@ jobs:
         run: |
           i=0; ran=0; failed=()
           for f in tools/playtest/*.cjs; do
-            case "${f##*/}" in smoke.cjs | _*) continue ;; esac # smoke has its own job; _*.cjs are shared helpers
+            case "${f##*/}" in
+              smoke.cjs | _*) continue ;; # smoke has its own job; _*.cjs are shared helpers
+              # tools that take arguments (screenshots, comparisons, a batch runner), not tests
+              art-shot.cjs | bigwin-shot.cjs | computed-style-diff.cjs | heap-shots.cjs | lobbybatch.cjs | tile-render-check.cjs) continue ;;
+              feelcover.cjs) export GAMES=all ;;
+              *) unset GAMES ;;
+            esac
             if [ $((i % SHARDS)) -eq "$SHARD" ]; then
               ran=$((ran + 1))
               start=$SECONDS
