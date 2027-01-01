@@ -32,6 +32,8 @@ const badges = badgeBlock ? [...badgeBlock[1].matchAll(/([a-z0-9]+): '/g)].map((
 
 const rowNames = readme.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| Game ') && !l.startsWith('|---')).map((l) => l.split('|')[1].trim());
 
+// A parse that finds no lobby id checks nothing, so it fails rather than passing with zero ids.
+if (ids.length === 0) problems.push('NONE PARSED  no lobby game id found in js/main.js: nothing checked');
 const nIds = dupes('GAMES id', ids);
 const nRows = dupes('README game row', rowNames);
 const nModules = dupes('module import', modules);
