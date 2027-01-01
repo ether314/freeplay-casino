@@ -24,3 +24,5 @@
   .zigzag .bj-panel { gap: 6px; }
 }
 .zz-bar.empty { background-image: repeating-linear-gradient(135deg, rgba(255, 233, 168, 0.3) 0 5px, rgba(210, 162, 74, 0.2) 5px 10px); border: 1px solid rgba(255, 233, 168, 0.4); } /* the face-down back of an unplayed bar */
+/* before the first deal (js/games/zigzag.js IDLE_HEIGHTS): six gold bars at decorative heights, dimmed; no number and no turn is shown */
+.zz-board.idle .zz-bar { opacity: 0.45; }
