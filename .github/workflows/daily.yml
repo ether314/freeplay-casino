@@ -7,6 +7,8 @@ on:
   schedule:
     - cron: '13 8 * * *' # 03:13 US Eastern standard time
   workflow_dispatch:
+  push:
+    branches: [ci/daily-only] # temporary trial run, removed before the pull request
 
 permissions:
   contents: read
