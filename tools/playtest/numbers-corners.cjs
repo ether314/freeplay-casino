@@ -141,10 +141,14 @@ server.listen(0, '127.0.0.1', async () => {
             const applied = await page.waitForFunction(([w, h]) => window.innerWidth === w && window.innerHeight === h, [width, height], { timeout: 5000 }).then(() => true, () => false);
             if (!applied) fail(`${id}: the window did not reach ${width}x${height}`);
             await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-            const family = await page.evaluate(() => document.querySelector('main.view, .view')?.dataset.family || '');
-            if (family !== 'numbers') fail(`${id}: the screen is marked "${family}", not numbers`);
+            // the zoom can lag the window by a frame (reduced motion shortens transitions, it does not skip them): wait until the first visible board shows
+            // the zoom this window must give, and fail loudly if it never does, so a read never takes the previous window's state
             // the zoom the desktop rule must give this window (css/families.css: 1.2 at 900 px wide and 800 px tall and up, else 1)
             const wantZoom = width >= 900 && height >= 800 ? 1.2 : 1;
+            const settled = await page.waitForFunction(([q, want]) => { const b = [...document.querySelectorAll(q)].find((e) => e.getClientRects().length); return !!b && Math.abs(parseFloat(getComputedStyle(b).zoom) - want) < 0.001; }, [sel, wantZoom], { timeout: 5000 }).then(() => true, () => false);
+            if (!settled) fail(`${id} ${width}x${height}: the board's zoom did not settle at ${wantZoom}`);
+            const family = await page.evaluate(() => document.querySelector('main.view, .view')?.dataset.family || '');
+            if (family !== 'numbers') fail(`${id}: the screen is marked "${family}", not numbers`);
             const got = await page.evaluate(measure, [sel]);
             for (const b of got) {
               measured++;
