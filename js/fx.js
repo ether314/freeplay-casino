@@ -325,6 +325,34 @@ subscribe(() => {
   wageredSeen = wagered;
 });
 
+// ---- big win title fit: a long title wraps to three lines at phone width and pushes the amount off the ribbon ----
+// Shrinks the title, in steps, until it sits on at most two lines and no word runs past its box, but never below 24 px: a title
+// too long for two lines even at 24 px keeps more than two lines (CHANGELOG.md says so). It starts from the size the stylesheet
+// gives for the banner's own classes (the gem-tier size included, so every banner style is kept) and shrinks only when it must;
+// a shrunk title gets the class `bw-long` (css/fx-families.css). Reads layout, so winBanner calls it a frame after the banner is
+// in the page and tagged, and again once the display font has loaded.
+const BW_TITLE_MAX_LINES = 2;
+const BW_TITLE_MIN_PX = 24;
+function fitBigTitle(node) {
+  if (!node) return;
+  node.classList.remove('bw-long');
+  node.style.fontSize = '';
+  const lineCount = () => {
+    const cs = getComputedStyle(node);
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize);
+    return { lines: Math.round(node.offsetHeight / lh), overflow: node.scrollWidth > node.clientWidth + 1 };
+  };
+  let { lines, overflow } = lineCount();
+  if (lines <= BW_TITLE_MAX_LINES && !overflow) return;
+  let px = parseFloat(getComputedStyle(node).fontSize);
+  for (let step = 0; step < 40 && px > BW_TITLE_MIN_PX && (lines > BW_TITLE_MAX_LINES || overflow); step++) {
+    px = Math.max(BW_TITLE_MIN_PX, px * 0.94);
+    node.style.fontSize = `${px}px`;
+    ({ lines, overflow } = lineCount());
+  }
+  node.classList.add('bw-long');
+}
+
 // ---- big win overlay: rotating sunburst, metallic title, rolling amount, screen shake ----
 export function winBanner(title, amount, tone = null, sub = null) {
   lastBigAt = performance.now();
@@ -340,6 +368,10 @@ export function winBanner(title, amount, tone = null, sub = null) {
   const arcade = familyOf(location.hash.replace(/^#\//, '')) === 'arcade';
   const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: arcade ? 'assets/family/arcade-prize.webp' : 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
+  const titleNode = el.querySelector('.bw-title');
+  // the callers tag the banner (gem-tier, see js/games/slots.js and gem3d.js) right after this returns, so the first fit waits one frame
+  requestAnimationFrame(() => { if (titleNode.isConnected) fitBigTitle(titleNode); });
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (titleNode.isConnected) fitBigTitle(titleNode); });
   if (arcade) el.classList.add('bw-arcade');
   if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
   if (!tone && stakeFamily === 'numbers') el.dataset.family = 'numbers'; // css/families.css paints its rays in the numbers colour
@@ -819,9 +851,10 @@ export function levelReveal(level, title, newTitle, calm = false, nextXp = null)
   return true;
 }
 
-// ---- navigation sounds on the lobby and the progress page: a click on a tile or a page control. Only these elements, so the game
-// screens keep their own sounds and nothing is doubled. Hovering and focusing play nothing: an effect answers a press or a game event.
-const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a, .fb-prev, .fb-next, .fb-pause, .shelf-step, .shelf-all, .no-match-clear';
+// ---- press clicks: one 'click' for each press of a control in NAV_CLICK. The list covers the lobby, the progress page, and the game
+// screen's Turbo, Auto spins, Stop and setup options, and the header's Your numbers button.
+// Hovering and focusing play nothing: an effect answers a press or a game event.
+const NAV_CLICK = '.tile, .filter, .pg-page button, .pg-page a, .pg-card a, .fb-prev, .fb-next, .fb-pause, .shelf-step, .shelf-all, .no-match-clear, .pm-turbo, .pm-auto, .pm-stop, .pm-opt, .numbers-btn';
 document.addEventListener('click', (e) => {
   // collecting the daily tokens is a small win: coins fall, the same as a big round
   if (e.target.closest?.('.claim .btn-primary')) {
