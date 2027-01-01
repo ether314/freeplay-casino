@@ -73,7 +73,10 @@ function boxRects([sel]) {
 async function checkDesktop(page, id, [w, h], sel) {
   const tag = `${id} ${w}x${h}`;
   await page.setViewportSize({ width: w, height: h });
-  await page.waitForTimeout(250);
+  // wait until the first visible board shows the zoom this window gives (1.2 at 900 by 800 and up), so a read never lands a frame late
+  const settled = await page.waitForFunction(([q, want]) => { const b = [...document.querySelectorAll(q)].find((e) => e.getClientRects().length); return !!b && Math.abs(parseFloat(getComputedStyle(b).zoom) - want) < 0.001; }, [sel, w >= 900 && h >= 800 ? 1.2 : 1], { timeout: 5000 }).then(() => true, () => false);
+  if (!settled) fail(`${tag}: the board's zoom did not settle`);
+  await page.waitForTimeout(100);
   const on = await page.evaluate(measure, [sel, ACTIONS]);
   if (!on.boards.length) { fail(`${tag}: no tray board is visible`); return; }
   const toggled = await page.evaluate(setDesktopRules, false);
