@@ -63,7 +63,11 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   function drawIdle() {
     svg.replaceChildren();
     for (let i = 1; i < KEYS; i++) svg.append(svgEl('line', { class: 'hp-edge', x1: X((i - 1) >> 1), y1: Y((i - 1) >> 1), x2: X(i), y2: Y(i) }));
-    for (let i = 0; i < KEYS; i++) svg.append(svgEl('g', { class: 'hp-node blank', transform: `translate(${X(i)} ${Y(i)})` }, null));
+    for (let i = 0; i < KEYS; i++) {
+      const g = svgEl('g', { class: 'hp-node blank', transform: `translate(${X(i)} ${Y(i)})` });
+      g.append(svgEl('circle', { r: 14 }));
+      svg.append(g);
+    }
   }
   /** Draw the heap (an array of keys by slot); `hot` are the slots just changed. */
   function draw(heap, hot = []) {
