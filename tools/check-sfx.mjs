@@ -43,6 +43,11 @@ for (const dir of ['js/games', 'js/features', 'js/minigames', 'js']) {
     }
   }
 }
+// A scan that finds no sfx('name') call checks nothing, so it fails rather than passing with zero names.
+if (used.size === 0) {
+  console.log("NONE PARSED  no sfx('name') call found in the game code: nothing checked");
+  process.exit(1);
+}
 const missing = [...used.keys()].filter((n) => !defined.has(n)).sort();
 console.log(`sound names defined in the sound tables: ${defined.size}; names used by the game code: ${used.size}`);
 if (missing.length) {
