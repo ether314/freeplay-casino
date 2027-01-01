@@ -27,7 +27,10 @@
   .heapswaps .hp-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .heapswaps .bj-panel { gap: 6px; }
 }
-/* before the first deal (js/games/heapswaps.js drawIdle): the empty tree of seven blank places and the blank keys, dimmed; nothing is lit */
-.hp-board.idle .hp-node { opacity: 0.4; }
-.hp-board.idle .hp-edge { stroke: rgba(255, 255, 255, 0.2); }
-.hp-board.idle .hp-key.empty { border: 0; background: linear-gradient(180deg, #fffdf6, #efe7d0); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35); opacity: 0.4; }
+/* before the first deal (js/games/heapswaps.js drawIdle): the empty tree of seven blank places and the blank keys, dimmed; nothing is lit. The tree is
+   dimmed as one picture, so its places still cover the ends of the lines, and the wire highlight js/gloss-skin.js lays on each edge is turned down. The keys
+   stay solid: blank ivory keys in shade */
+.hp-board.idle .hp-svg { opacity: 0.5; }
+.hp-board.idle .hp-edge { stroke: #6f7684; }
+.hp-board.idle .gl-wire { opacity: 0.25; }
+.hp-board.idle .hp-key.empty { border: 0; background: linear-gradient(180deg, #fbf0d0, #dcc58c); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), inset 0 -4px 0 rgba(90, 60, 20, 0.4), 0 4px 8px rgba(0, 0, 0, 0.4); filter: brightness(0.62); }

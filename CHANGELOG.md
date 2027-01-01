@@ -2,9 +2,9 @@
 
 - Cluster Pop shows a dimmed spread of nine of its own gems, with no two touching gems of one color, instead of nine dashed boxes (Boost too).
 - Card Pair Draw and Bridge Hands show the card family's face-down back in their five empty slots, as Dragon Tiger does (Boosts too).
-- Heap Swaps shows an unlit heap tree of seven blank places with blank keys, instead of faint dashed slots.
+- Heap Swaps shows an unlit heap tree of seven blank places with blank ivory keys in shade, instead of faint dashed slots.
 - Zigzag shows six dimmed gold bars at decorative heights with no number and no turn marked, instead of flat stubs.
-- Rope Knots lays its seven knots on a wooden deck as a rendered knot (tools/assets/rope-knot.py), tinted by the two rope colors once tied.
+- Rope Knots lays its seven knots on a wooden deck as a rendered hemp knot (tools/assets/rope-knot.py), colored with the two rope colors once tied.
 - The first Deal clears each idle state. Checked by `tools/playtest/clusterpop-idle.cjs`, `cardslots-idle.cjs`, `heap-zigzag-idle.cjs` and `ropeknots-board.cjs` at 390 by 844 px, and the existing playtests of each game.
 
 ## Features lane: Progress money readouts say what they count (2026-12-31)

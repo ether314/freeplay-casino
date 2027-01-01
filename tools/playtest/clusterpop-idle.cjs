@@ -4,6 +4,7 @@
 // Usage: node tools/playtest/clusterpop-idle.cjs     (runs from any directory; serves this checkout; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const { watchLoads, wrongPictures } = require('./painted.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
@@ -21,8 +22,11 @@ server.listen(0, '127.0.0.1', async () => {
       const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(String(e.message)));
+      watchLoads(page, route, failures);
       await page.goto(base + '#/' + route, { waitUntil: 'load' });
       await page.waitForSelector('section.game', { timeout: 15000 });
+      // the gem pictures come with css/slotskin.css, which js/card-skin.js loads once the board is up
+      await page.waitForFunction(() => /tile-forge/.test(getComputedStyle(document.querySelector('section.game .cp-cell')).backgroundImage), null, { timeout: 10000 }).catch(() => {});
       await page.waitForTimeout(400);
       const state = await page.evaluate(() => {
         const board = document.querySelector('section.game .cp-board');
@@ -51,6 +55,9 @@ server.listen(0, '127.0.0.1', async () => {
           if (r < 2 && state.cells[i].color !== null && state.cells[i].color === state.cells[i + 3].color) failures.push(`${route}: idle gems ${i + 1} and ${i + 4} touch in one color`);
         }
       }
+      // each cell paints the gem picture of its color, and the picture loads
+      const wrong = await wrongPictures(page, 'section.game .cp-cell', (i) => `/slotscenes/tile-forge-${state?.cells[i]?.color}.webp`, 9);
+      failures.push(...wrong.map((w) => `${route}: ${w}`));
       if (failures.length === seen) console.log(`ok: ${route} shows a dimmed spread of nine gems before the first deal`);
       // the first deal removes the idle state at once
       await page.locator('section.game button', { hasText: /^Deal$/ }).first().click();

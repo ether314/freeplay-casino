@@ -4,6 +4,7 @@
 // Usage: node tools/playtest/cardslots-idle.cjs     (runs from any directory; serves this checkout; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
+const { watchLoads, painted, wrongPictures } = require('./painted.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
@@ -26,6 +27,7 @@ server.listen(0, '127.0.0.1', async () => {
         const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
         const errors = [];
         page.on('pageerror', (e) => errors.push(String(e.message)));
+        watchLoads(page, route, failures);
         await page.goto(base + '#/' + route, { waitUntil: 'load' });
         await page.waitForSelector('section.game', { timeout: 15000 });
         // the empty slots show the card family's back picture (assets/families/cards/back.webp)
@@ -34,10 +36,12 @@ server.listen(0, '127.0.0.1', async () => {
           return slots.length === 5 && slots.every((s) => /families\/cards\/back\.webp/.test(getComputedStyle(s).backgroundImage));
         }, g.empty, { timeout: 10000 }).then(() => true, () => false);
         checked++;
+        const wrong = backed ? await wrongPictures(page, g.empty, '/families/cards/back.webp', 5) : [];
+        failures.push(...wrong.map((w) => `${route}: ${w}`));
         if (!backed) {
           const seen = await page.evaluate((s) => [...document.querySelectorAll(s.empty)].map((e) => getComputedStyle(e).backgroundImage.slice(0, 60)), g).catch(() => []);
           failures.push(`${route}: the empty slots do not wear the card back (${JSON.stringify(seen.slice(0, 2))})`);
-        } else console.log(`ok: ${route} shows the rendered card back on its five empty slots`);
+        } else if (!wrong.length) console.log(`ok: ${route} shows the rendered card back on its five empty slots`);
         // the deal still draws faces on those slots, and a dealt slot never wears the back
         await page.locator('section.game button', { hasText: /^Deal$/ }).first().click();
         await page.waitForFunction((s) => {
@@ -46,10 +50,11 @@ server.listen(0, '127.0.0.1', async () => {
         }, g, { timeout: 15000 }).catch(() => {});
         const afterDeal = await page.evaluate((s) => {
           const dealt = [...document.querySelectorAll(s.dealt)];
-          return { count: dealt.length, backed: dealt.filter((d) => d.classList.contains('cs-back')).length, empty: document.querySelectorAll(s.empty).length };
+          return { count: dealt.length, empty: document.querySelectorAll(s.empty).length };
         }, g);
+        const worn = (await painted(page, g.dealt)).each.filter((urls) => urls.some((u) => u.endsWith('/families/cards/back.webp'))).length;
         if (afterDeal.count !== 5) failures.push(`${route}: ${afterDeal.count} dealt slots after a deal, not five`);
-        if (afterDeal.backed !== 0) failures.push(`${route}: ${afterDeal.backed} dealt slots still wear the back`);
+        if (worn !== 0) failures.push(`${route}: ${worn} dealt slots still wear the back`);
         if (afterDeal.empty !== 0) failures.push(`${route}: ${afterDeal.empty} slots still empty after a deal`);
         if (errors.length) failures.push(`${route}: page errors: ${errors.slice(0, 2).join(' | ')}`);
         await page.context().close();
