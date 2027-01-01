@@ -1,3 +1,8 @@
+## Games lane: the Card Pair and Bridge Hands boards lie on the card felt (2027-01-01)
+
+- The board behind the five cards of Card Pair Draw and Bridge Hands now lies on the same woven felt as the other card tables (`css/feltskin.css`), inside its walnut-and-brass tray. It was a dark translucent panel. The card backs of the empty slots sit on green felt; the size, padding and radius of the board do not change.
+- Checked by `tools/playtest/cardslots-idle.cjs` at 390 by 844, which now also fails unless each board's background carries the felt's fiber tile and green on Card Pair Draw, Bridge Hands and their Boosts. Not checked: a real phone.
+
 ## Feel lane: the lobby's jump-back-in chips and Jump to the games play the press click (2027-01-01)
 
 - Each press of a Recently played chip in Jump back in, and of Jump to the games on a phone, plays one click, as the lobby's tiles and shelf controls already do. Hovering plays nothing. The list of clicking controls (`NAV_CLICK` in `js/fx.js`) now names `.jump-chip` and `.jump-floor`.
