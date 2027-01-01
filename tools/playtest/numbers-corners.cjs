@@ -28,7 +28,9 @@ const SHEET = read('css/boardtrayskin.css');
 const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
 // a board the sheet leaves without a tray (a `border-image: none` list) wears no rosette either; the sheet may have no such list
 const BARE = [...SHEET.matchAll(/^html body :is\(([^)]*)\) \{ border-image: none; \}/gm)].flatMap((m) => m[1].split(',').map((s) => s.trim()));
-const TRAY = BOARDS.filter((b) => !BARE.includes(b));
+// Domino Chain's row and Gap Fill's line wear the same standard tray by their own rule in css/boardtrayskin.css (not a `body :is` board list)
+const FLAT = [...SHEET.matchAll(/^html body :is\(([^)]*)\) \{ border-image: url\('\.\.\/assets\/pieces\/board-tray\.webp'\) 40 \/ 20px \/ 4px round; \}/gm)].flatMap((m) => m[1].split(',').map((s) => s.trim()));
+const TRAY = [...BOARDS.filter((b) => !BARE.includes(b)), ...FLAT];
 const NUMBERS = read('js/families.js').match(/numbers: `([^`]*)`/)[1].trim().split(/\s+/);
 const SIZES = [[320, 640], [390, 844], [1280, 900]];
 const PIC = 'corner-numbers.webp';

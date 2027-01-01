@@ -1,3 +1,7 @@
+## UI lane: Domino Chain and Gap Fill get the numbers rosette corners (2027-01-01)
+
+- Domino Chain's row and Gap Fill's line now show the same lilac rosette corners and frame as the other numbers boards. Checked: `tools/playtest/numbers-corners.cjs` (171 measurements, 0 failures; it fails on the commit before the CSS change), `GAMES=dominochain,gapfill,dice,slots SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (exit 0).
+
 ## UI lane: the Sound panel's text reads on its dark panel (2026-12-31)
 
 - The Sound panel's labels (Music, Sound effects, Volume), its Now playing line and its note are light on the panel's dark background, whatever the page theme. They were almost invisible dark ink before. Checked by `tools/playtest/sound-panel-contrast.cjs`: every text node in the open panel that is not a disabled control reaches 4.5:1 at 390 and 1280 px on the lobby, roulette and blackjack. The Next song label is exempt while its button is disabled (no next song, or music off), and is checked when enabled.
