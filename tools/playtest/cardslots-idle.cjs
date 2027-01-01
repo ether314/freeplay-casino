@@ -28,14 +28,14 @@ server.listen(0, '127.0.0.1', async () => {
         page.on('pageerror', (e) => errors.push(String(e.message)));
         await page.goto(base + '#/' + route, { waitUntil: 'load' });
         await page.waitForSelector('section.game', { timeout: 15000 });
-        // the card skin loads with the first card: its back is a picture (a blob URL) once drawn
+        // the empty slots show the card family's back picture (assets/families/cards/back.webp)
         const backed = await page.waitForFunction((sel) => {
           const slots = [...document.querySelectorAll(sel)];
-          return slots.length === 5 && slots.every((s) => s.classList.contains('cs-back') && /blob:/.test(getComputedStyle(s).backgroundImage));
+          return slots.length === 5 && slots.every((s) => /families\/cards\/back\.webp/.test(getComputedStyle(s).backgroundImage));
         }, g.empty, { timeout: 10000 }).then(() => true, () => false);
         checked++;
         if (!backed) {
-          const seen = await page.evaluate((s) => [...document.querySelectorAll(s.empty)].map((e) => ({ cs: e.classList.contains('cs-back'), bg: getComputedStyle(e).backgroundImage.slice(0, 40) })), g).catch(() => []);
+          const seen = await page.evaluate((s) => [...document.querySelectorAll(s.empty)].map((e) => getComputedStyle(e).backgroundImage.slice(0, 60)), g).catch(() => []);
           failures.push(`${route}: the empty slots do not wear the card back (${JSON.stringify(seen.slice(0, 2))})`);
         } else console.log(`ok: ${route} shows the rendered card back on its five empty slots`);
         // the deal still draws faces on those slots, and a dealt slot never wears the back
