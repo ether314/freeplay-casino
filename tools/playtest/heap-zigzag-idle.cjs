@@ -14,13 +14,14 @@ const GAMES = [
   {
     id: 'heapswaps', board: '.hp-board', label: /not dealt yet/i,
     // seven blank nodes and six edges; no number and no lit node or edge before the deal
-    want: (s) => s.nodes === 7 && s.edges === 6 && s.numbers === 0 && s.hot === 0 && s.keysBlank === 7,
-    why: (s) => `nodes ${s.nodes}, edges ${s.edges}, numbers ${s.numbers}, lit ${s.hot}, blank keys ${s.keysBlank}`,
+    want: (s) => s.nodes === 7 && s.circles === 7 && s.edges === 6 && s.numbers === 0 && s.hot === 0 && s.keysBlank === 7,
+    why: (s) => `nodes ${s.nodes}, drawn places ${s.circles}, edges ${s.edges}, numbers ${s.numbers}, lit ${s.hot}, blank keys ${s.keysBlank}`,
     info: () => {
       const board = document.querySelector('section.game .hp-board');
       const nodes = [...board.querySelectorAll('.hp-node')];
       return {
         nodes: nodes.length,
+        circles: nodes.filter((n) => n.querySelector('circle')).length,
         edges: board.querySelectorAll('.hp-edge').length,
         numbers: nodes.filter((n) => n.textContent.trim() !== '').length,
         hot: board.querySelectorAll('.hp-node.hot, .hp-edge.on').length,
