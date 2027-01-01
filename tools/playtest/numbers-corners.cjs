@@ -145,8 +145,14 @@ server.listen(0, '127.0.0.1', async () => {
             // the zoom this window must give, and fail loudly if it never does, so a read never takes the previous window's state
             // the zoom the desktop rule must give this window (css/families.css: 1.2 at 900 px wide and 800 px tall and up, else 1)
             const wantZoom = width >= 900 && height >= 800 ? 1.2 : 1;
-            const settled = await page.waitForFunction(([q, want]) => { const b = [...document.querySelectorAll(q)].find((e) => e.getClientRects().length); return !!b && Math.abs(parseFloat(getComputedStyle(b).zoom) - want) < 0.001; }, [sel, wantZoom], { timeout: 5000 }).then(() => true, () => false);
-            if (!settled) fail(`${id} ${width}x${height}: the board's zoom did not settle at ${wantZoom}`);
+            const wantFrame = Math.floor(18 * wantZoom) / wantZoom;
+            // every visible board shows the zoom and, where it has the lilac frame, the frame width this window must give (a border width can lag a frame too)
+            const settled = await page.waitForFunction(([q, want, frame]) => [...document.querySelectorAll(q)].filter((e) => e.getClientRects().length).every((e) => {
+              if (Math.abs(parseFloat(getComputedStyle(e).zoom) - want) > 0.001) return false;
+              const after = getComputedStyle(e, '::after');
+              return !after.borderImageSource.includes('frame-numbers') || Math.abs(parseFloat(after.borderTopWidth) - frame) < 0.05;
+            }), [sel, wantZoom, wantFrame], { timeout: 5000 }).then(() => true, () => false);
+            if (!settled) fail(`${id} ${width}x${height}: the boards' zoom or frame did not settle at ${wantZoom} and ${wantFrame}px`);
             const family = await page.evaluate(() => document.querySelector('main.view, .view')?.dataset.family || '');
             if (family !== 'numbers') fail(`${id}: the screen is marked "${family}", not numbers`);
             const got = await page.evaluate(measure, [sel]);
@@ -160,8 +166,7 @@ server.listen(0, '127.0.0.1', async () => {
               // a board on the desktop zoom draws its frame at 18 times the zoom, and a border width is rounded down to whole device pixels
               // (CSS), so the zoomed 21.6 px reads as 21, and 21 / 1.2 = 17.5 px is what Chrome reports
               if (Math.abs(b.zoom - wantZoom) > 0.001) b.problems.push(`zoom ${b.zoom}, want ${wantZoom} at ${width}x${height}`);
-              const wantFrame = Math.floor(18 * wantZoom) / wantZoom;
-              if (b.frame && Math.abs(parseFloat(b.frameWidth) - wantFrame) > 0.05) b.problems.push(`frame border ${b.frameWidth}, want ${wantFrame}px at zoom ${wantZoom}`);
+                if (b.frame && Math.abs(parseFloat(b.frameWidth) - wantFrame) > 0.05) b.problems.push(`frame border ${b.frameWidth}, want ${wantFrame}px at zoom ${wantZoom}`);
               if (b.frame && !b.origin.split(',').every((v) => v.trim() === 'border-box')) b.problems.push(`ornament background origin ${b.origin}, want border-box (the rosettes would move in by the frame's border)`);
               if (b.layer !== '-1' || b.isolation !== 'isolate') b.problems.push(`ornament can cover pieces: z-index ${b.layer}, board isolation ${b.isolation}`);
               if (!b.hitsSame) b.problems.push('a corner point hits another element with the sheet on than off');
