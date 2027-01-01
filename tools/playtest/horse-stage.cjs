@@ -1,10 +1,11 @@
 // Horse Race and Horse Race Boost stage: after a race, exactly one lane carries the gold rosette and it sits on the winning lane;
-// every lane keeps the base finish strip (bg-track webp) and paints no second finish post; six lanes; no horse runs past its lane's right edge.
-// Opens both routes at 390 and 1280 px and exits 1 on any failure. Usage: node tools/playtest/horse-stage.cjs (needs Playwright with Chromium)
+// every lane keeps the base finish strip (bg-track webp) and paints no second finish post; six lanes; no horse runs past its lane's right edge, and the winner's horse gets to the far end of it.
+// Opens both routes on a phone (390 wide), on desktops (1280 and the narrowest, 561 wide) and on landscape phones (844, 667 and 600 wide), and exits 1 on any failure. Usage: node tools/playtest/horse-stage.cjs (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
+const VIEWS = [[390, 844], [1280, 844], [561, 800], [844, 390], [667, 375], [600, 430]];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -18,9 +19,9 @@ server.listen(0, '127.0.0.1', async () => {
   const failures = [];
   try {
     for (const id of ['horses', 'horsesboost']) {
-      for (const width of [390, 1280]) {
-        const page = await browser.newPage({ viewport: { width, height: 844 } });
-        const tag = `${id}@${width}`;
+      for (const [width, height] of VIEWS) {
+        const page = await browser.newPage({ viewport: { width, height } });
+        const tag = `${id}@${width}x${height}`;
         try {
           await page.goto(base + '#/' + id, { waitUntil: 'load' });
           await page.waitForTimeout(800);
@@ -48,6 +49,14 @@ server.listen(0, '127.0.0.1', async () => {
             return hr && hr.right > lr.right + 0.5;
           }).length);
           if (overrun) failures.push(`${tag}: ${overrun} horse(s) run past the lane edge`);
+          // without this, a finish position the browser drops (the horse stays at the start) would pass the check above
+          const reach = await page.evaluate(() => {
+            const l = document.querySelector('.hr-lane.winner');
+            if (!l) return 0;
+            const lr = l.getBoundingClientRect();
+            return (l.querySelector('.hr-horse').getBoundingClientRect().right - lr.left) / lr.width;
+          });
+          if (reach < 0.75) failures.push(`${tag}: the winner's horse ends ${Math.round(reach * 100)}% of the way along its lane, want 75% or more`);
         } catch (e) {
           failures.push(`${tag}: ${e.message.split('\n')[0]}`);
         } finally {
@@ -57,5 +66,5 @@ server.listen(0, '127.0.0.1', async () => {
     }
   } finally { await browser.close(); server.close(); }
   if (failures.length) { console.log('FAIL\n' + failures.join('\n')); process.exit(1); }
-  console.log('PASS horses and horsesboost at 390 and 1280');
+  console.log(`PASS horses and horsesboost at ${VIEWS.map((v) => v.join('x')).join(', ')}`);
 });
