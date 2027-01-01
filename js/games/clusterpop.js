@@ -17,6 +17,9 @@ const CHIPS = [100, 500, 1000, 5000];
 const GLYPH = ['●', '▲', '■', '◆', '★'];
 const NAME = ['red', 'blue', 'green', 'gold', 'violet'];
 const FEEL = { 3: 'Calm', 4: 'Classic', 5: 'Wild' };
+// before the first deal: a fixed spread of the game's own gems, dimmed (idle), with no two touching gems of one color, so it implies no cluster
+const IDLE_3 = [0, 1, 2, 1, 2, 0, 2, 0, 1];
+const IDLE_4 = [0, 1, 2, 3, 0, 1, 2, 3, 0];
 const fmtPay = (n) => n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const mult = (n) => String(n);
 const oddsText = (p) => (p >= 0.01 ? (p * 100).toFixed(2) + '%' : '1 in ' + Math.round(1 / p).toLocaleString('en-US'));
@@ -39,6 +42,12 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
 
   const cells = Array.from({ length: CELLS }, () => h('div', { class: 'cp-cell empty', 'aria-hidden': 'true' }));
   const board = h('div', { class: 'cp-board', role: 'img', 'aria-label': 'Gem grid, not dealt yet' }, cells);
+  let dealt = false; // until the first deal the grid shows the idle spread
+  function paintIdle() {
+    const spread = colors === 3 ? IDLE_3 : IDLE_4;
+    cells.forEach((c, i) => { c.className = 'cp-cell c' + spread[i] + ' idle'; c.textContent = GLYPH[spread[i]]; });
+    board.classList.add('idle');
+  }
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal. Touching gems pay.' });
   const colorBtns = [3, 4, 5].map((c) => h('button', { class: 'cp-color', role: 'radio', 'aria-checked': c === colors ? 'true' : 'false', 'data-colors': String(c), text: `${c} · ${FEEL[c]}`, onclick: () => pickColors(c) }));
   const colorRow = h('div', { class: 'cp-colors', role: 'radiogroup', 'aria-label': 'Number of colors' }, colorBtns);
@@ -47,6 +56,7 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
     colors = c;
     try { localStorage.setItem(COLOR_KEY, String(c)); } catch { /* not remembered */ }
     colorBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.colors === String(c) ? 'true' : 'false'));
+    if (!dealt) paintIdle();
     sfx('chip');
     message.className = 'dice-message';
     message.textContent = `${c} colors: all nine pays ×${fmtPay(pays()[9])}. Deal when ready.`;
@@ -79,10 +89,12 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     busy = true;
+    dealt = true;
     const stake = bet;
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
+    board.classList.remove('idle');
     const grid = Array.from({ length: CELLS }, () => randInt(colors));
     const ret = returnFor(stake, grid, pays());
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
@@ -143,6 +155,7 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
     });
   }
 
+  paintIdle();
   paint();
   root.append(
     h('section', { class: 'game clusterpop' },

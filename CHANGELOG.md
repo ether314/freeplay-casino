@@ -4,6 +4,20 @@
 - Checked by `tools/playtest/edgewalk-result.cjs`, which now walks until a win and fails if no fountain canvas is on screen after the win, or if any canvas overlaps the result line or the balance. Not checked: a real phone.
 - Known gap, not changed here: the fountain does not set `lastBigAt` (unlike `coinShower`), so on a win under ten times the stake that also levels up, the level-up card can show over the fountain instead of waiting 2.5 s. Let It Ride has the same gap. A fix belongs in `js/fx-fountain.js` for both games, as its own item.
 
+## Games lane: the idle boards show pieces before the first Deal (2027-01-01)
+
+- Cluster Pop shows a dimmed spread of nine of its own gems, with no two touching gems of one color, instead of nine dashed boxes (Boost too).
+- Card Pair Draw and Bridge Hands show the card family's face-down back in their five empty slots, as Dragon Tiger does (Boosts too).
+- Heap Swaps shows an unlit heap tree of seven blank places with blank ivory keys in shade, instead of faint dashed slots.
+- Zigzag shows six dimmed gold bars at decorative heights with no number and no turn marked, instead of flat stubs.
+- Rope Knots lays its seven knots on a wooden deck as a rendered hemp knot (tools/assets/rope-knot.py), colored with the two rope colors once tied.
+- The first Deal clears each idle state. Checked by `tools/playtest/clusterpop-idle.cjs`, `cardslots-idle.cjs`, `heap-zigzag-idle.cjs` and `ropeknots-board.cjs` at 390 by 844 px, and the existing playtests of each game.
+
+## UI lane: Horse Race horses fill their lanes (2027-01-01)
+
+- On a screen at least 561 px wide and 431 px tall the six lanes are 56 px tall (were 38) and the horses 72 by 52 px (were 46 by 34), so a winner is easy to follow. Each number sits on a cream saddle cloth edged in the horse's silk colour, over the horse's back. Phones, upright or on their side, keep the 38 px lanes and the same horses, because there is no height to spare there. The finish position follows the horse's width, so the larger winner stops inside its lane.
+- Checked by `tools/playtest/horses-size.cjs` (both Horse Race routes on desktop, phone and landscape phone windows: lane and horse sizes, the cloth number and colour, no horse spilling out of its lane at the start) and `tools/playtest/horse-stage.cjs` (the same routes after a race: the winner reaches the end of its lane and stops inside it). `tools/playtest/horses.cjs` still holds the Race button at 787 px on 390 by 844.
+
 ## Features lane: Progress money readouts say what they count (2026-12-31)
 
 - The Progress page's chip history filter and its column read "Tokens added" (was "Daily tokens"): a claim is the daily tokens or the Add button, and both add to the purse.
