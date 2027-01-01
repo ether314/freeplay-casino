@@ -46,8 +46,9 @@ const OWN_STAGE = { wheels: [
   { route: 'ringecho', part: '.rg-pointer', picture: 'families/wheels/pointer.webp' },
   { route: 'twinwheels', part: '.twn-wheel', pseudo: '::after', picture: 'families/wheels/pointer.webp' },
 ] };
-// the stage pictures that may hang over their part: only Orbit Match's rim does so by its own box (Compass Pick's had it already, from css/dialskin.css)
-const OVERHANG = ['.ob-stage::before'];
+// the pictures that may hang over their part, taken away while spilled content is measured: Orbit Match's rim, by its own box (Compass Pick's had it
+// already, from css/dialskin.css), and Balance Beam's lilac frame, which stands 8 px out of its board to meet the slim tray (css/families.css)
+const OVERHANG = ['.ob-stage::before', '.bb-board::after'];
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
 const problems = [];
