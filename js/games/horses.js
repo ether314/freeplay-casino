@@ -34,7 +34,7 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
   const offSpace = onSpace(() => race());
 
   const lanes = COLOURS.map((c, i) => {
-    const horse = h('div', { class: 'hr-horse', style: `background:${c}`, text: String(i + 1) });
+    const horse = h('div', { class: 'hr-horse', style: `background:${c}` }, h('span', { class: 'hr-cloth', style: `box-shadow: 0 0 0 2px ${c}`, text: String(i + 1) }));
     const lane = h('div', { class: 'hr-lane' + (i === pick ? ' mine' : '') }, horse);
     return { lane, horse };
   });

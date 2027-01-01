@@ -1,3 +1,8 @@
+## UI lane: Horse Race horses fill their lanes (2027-01-01)
+
+- On a desktop the six lanes are 56 px tall (were 38) and the horses 72 by 52 px (were 46 by 34), so a winner is easy to follow. Each number sits on a cream saddle cloth edged in the horse's silk colour, over the horse's back. Phones keep the 38 px lanes and the same horses, because the Race button has no spare height there.
+- Checked by `tools/playtest/horses-size.cjs` (both Horse Race routes at 1280 and 390 wide: lane and horse sizes, the cloth number and colour, nothing spilling out of its lane). It fails on the commit before the change. `tools/playtest/horses.cjs` still holds the Race button at 787 px on 390 by 844.
+
 ## Features lane: Progress money readouts say what they count (2026-12-31)
 
 - The Progress page's chip history filter and its column read "Tokens added" (was "Daily tokens"): a claim is the daily tokens or the Add button, and both add to the purse.
