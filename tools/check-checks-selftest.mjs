@@ -1,5 +1,7 @@
-// Proves check-freeplay.mjs and check-blurbs.mjs fail when they check nothing. Each case writes a small fixture repo into a
-// temporary directory (a copy of the two checks under tools/, plus js/main.js, README.md and any game modules) and runs one check:
+// Proves check-freeplay.mjs, check-blurbs.mjs, check-tracks.mjs, check-unique.mjs and check-sfx.mjs fail when they check nothing
+// (an empty parse is a failure, never a pass). Each case writes a small fixture repo into a temporary directory (a copy of the
+// check under tools/, plus js/main.js, README.md, any game modules and any extra files in `files`) and runs one check:
+//   tracks-ok / tracks-none-parsed, unique-ok / unique-none-parsed, sfx-ok / sfx-none-used: the three checks above, in the same way
 //   freeplay-ok          a free-play game that calls nothing on the balance: exit 0, one game checked
 //   freeplay-bad         a free-play game that calls store.payout: exit 1
 //   freeplay-unresolved  a lobby entry whose module file is not in js/: exit 1
@@ -142,6 +144,68 @@ const cases = [
     expect: 1,
     out: 'UNPARSED LOBBY ENTRY: parsed 1 of 2 lobby lines',
   },
+  {
+    name: 'music-track check: a lobby game with a track, and the track listed',
+    tool: 'check-tracks.mjs',
+    main: "const TRACK_FOR = {\n  bingo: 'sunny',\n};\nconst lobbyGames = [\n  { id: 'bingo', name: 'Bingo', cat: 'arcade', blurb: 'Free play', mod: lazy('./games/bingo.js'), art: null },\n];\n",
+    expect: 0,
+    out: 'every lobby game has a music track',
+  },
+  {
+    name: 'music-track check: no lobby game in the form it parses',
+    tool: 'check-tracks.mjs',
+    main: "const TRACK_FOR = {\n  bingo: 'sunny',\n};\nconst lobbyGames = [\n  { id: 'bingo', title: 'Bingo', kind: 'arcade', text: 'Free play' },\n];\n",
+    expect: 1,
+    out: 'NONE PARSED',
+  },
+  {
+    name: 'id-unique check: one lobby game, listed once, and frozen',
+    tool: 'check-unique.mjs',
+    main: "const GAMES = [\n  { id: 'bingo', name: 'Bingo', cat: 'arcade' },\n];\n",
+    files: {
+      'js/lobby.js': 'const BADGE = {};\n',
+      'js/games/sins.js': 'export const SINS = [\n];\n',
+      'tools/lane/frozen-games.json': '{"ids":["bingo"]}\n',
+    },
+    readme: '| Game | Type |\n| --- | --- |\n| Bingo | Arcade |\n',
+    expect: 0,
+    out: 'every lobby id and README row is listed once',
+  },
+  {
+    name: 'id-unique check: no lobby id in the form it parses',
+    tool: 'check-unique.mjs',
+    main: "const GAMES = [\n  { title: 'Bingo' },\n];\n",
+    files: {
+      'js/lobby.js': 'const BADGE = {};\n',
+      'js/games/sins.js': 'export const SINS = [\n];\n',
+      'tools/lane/frozen-games.json': '{"ids":["bingo"]}\n',
+    },
+    readme: '| Game | Type |\n| --- | --- |\n| Bingo | Arcade |\n',
+    expect: 1,
+    out: 'NONE PARSED',
+  },
+  {
+    name: 'sound-name check: a game that calls a defined sound',
+    tool: 'check-sfx.mjs',
+    files: {
+      'js/audio.js': "const SFX = {\n  boop(t) {},\n};\nexport function sfx(name) {}\n",
+      'js/audio-extra.js': 'const SFX_EXTRA = {\n  pop(t) {},\n};\n',
+      'js/games/bingo.js': "import { sfx } from '../audio.js';\nexport function win() { sfx('boop'); }\n",
+    },
+    expect: 0,
+    out: 'every sound name used by the code is defined',
+  },
+  {
+    name: 'sound-name check: no game calls a sound at all',
+    tool: 'check-sfx.mjs',
+    files: {
+      'js/audio.js': "const SFX = {\n  boop(t) {},\n};\nexport function sfx(name) {}\n",
+      'js/audio-extra.js': 'const SFX_EXTRA = {\n  pop(t) {},\n};\n',
+      'js/games/bingo.js': 'export function win() { return 1; }\n',
+    },
+    expect: 1,
+    out: 'NONE PARSED',
+  },
 ];
 
 let failed = 0;
@@ -151,9 +215,13 @@ for (const c of cases) {
     fs.mkdirSync(path.join(root, 'tools'));
     fs.mkdirSync(path.join(root, 'js', 'games'), { recursive: true });
     fs.copyFileSync(path.join(here, c.tool), path.join(root, 'tools', c.tool));
-    fs.writeFileSync(path.join(root, 'js', 'main.js'), c.main);
+    if (c.main !== undefined) fs.writeFileSync(path.join(root, 'js', 'main.js'), c.main);
     fs.writeFileSync(path.join(root, 'README.md'), c.readme ?? '');
     for (const [rel, src] of Object.entries(c.games ?? {})) fs.writeFileSync(path.join(root, 'js', rel), src);
+    for (const [rel, src] of Object.entries(c.files ?? {})) {
+      fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+      fs.writeFileSync(path.join(root, rel), src);
+    }
     const run = spawnSync(process.execPath, [path.join(root, 'tools', c.tool)], { encoding: 'utf8' });
     const out = `${run.stdout}${run.stderr}`;
     const ok = run.status === c.expect && out.includes(c.out);
