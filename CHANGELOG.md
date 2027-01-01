@@ -1,3 +1,8 @@
+## Art lane: the Stack Tower and Gem Dig start cards show their cover (2027-01-01)
+
+- The start and result cards of Stack Tower and Gem Dig show the game's rendered cover above the title, with the same gradient title finish as the other covered games (the arcade family's accent, blue). The same hiding rule applies: the cover is hidden on a short landscape stage and on a short portrait stage (320 by 568), so Start stays on screen there. On a 390 by 844 phone Start ends about 233 px above the bottom edge (Stack Tower about 251 px).
+- Checked by `tools/playtest/minigame-intro.cjs`, which now covers all nine games with a cover (stack and dig included): the picture, its place above the title, the gradient title finish, Start on screen at 390 by 844 and 320 by 568, no sideways scroll, and the picture's width at 320 px. Checked by `GAMES=stack,dig SMOKE_STRICT=1 node tools/playtest/smoke.cjs`. Not checked: the result card, which uses the same markup but was not played, or how the title finish reads on a real screen.
+
 ## Feel lane: Edge Walk's win burst clears the result line (2027-01-01)
 
 - On a win, Edge Walk and its Boost throw the same coin fountain as Let It Ride, rising below the result line and the balance, so the coins no longer paint over the text at 390 px. The coin sound, the reduced-motion switch and the 80-coin count are unchanged.
