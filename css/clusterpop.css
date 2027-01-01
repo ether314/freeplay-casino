@@ -7,6 +7,8 @@
 .cp-cell.c4 { background: #c9a3ff; }
 .cp-cell.c0 { background: #ff8b95; } .cp-cell.c1 { background: #86bdff; } .cp-cell.c2 { background: #7fe0a8; } .cp-cell.c3 { background: #ffd777; }
 .cp-cell.lone { opacity: 0.5; }
+/* before the first deal: the gems are a dimmed spread that implies no result (js/games/clusterpop.js, IDLE_3 and IDLE_4) */
+.cp-board.idle .cp-cell { opacity: 0.42; box-shadow: none; }
 .cp-cell.hit { transform: scale(1.06); box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255, 244, 190, 0.8); }
 @media (max-width: 360px) { .cp-board { grid-template-columns: repeat(3, 58px); grid-auto-rows: 58px; } .cp-cell { font-size: 31px; } }
 @media (prefers-reduced-motion: reduce) { .cp-cell { transition: none; } .cp-cell.hit { transform: none; } }
