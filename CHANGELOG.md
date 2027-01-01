@@ -1,3 +1,7 @@
+## UI lane: Domino Chain and Gap Fill get the numbers rosette corners (2027-01-01)
+
+- Domino Chain's row and Gap Fill's line now show the same lilac rosette corners and frame as the other numbers boards. Checked: `tools/playtest/numbers-corners.cjs` (171 measurements, 0 failures; it fails on the commit before the CSS change), `GAMES=dominochain,gapfill,dice,slots SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (exit 0).
+
 ## Sound: each machine keeps its own tune (2026-12-31)
 
 - Eleven games that played a Gem Rush, Vault Rush or Gumdrop Falls tune now play a loop of their own: Dial Window, Track Pick, Press Your Win, Sealed Bid, Three Doors, Four Doors, Ladder, Pick a Box, Combo Lock, Vault Key and Frog Pond. Each Boost plays its base game's loop. Gem Rush, Gem Rush 3D and 3D HD, Pretty Girls, Vault Rush and Gumdrop Falls keep theirs.
