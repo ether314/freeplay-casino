@@ -59,6 +59,16 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const riskRow = h('div', { class: 'hp-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
+  /** Before the first deal: the empty tree of seven places, blank and unlit (no key, no swap), so the board is not bare. */
+  function drawIdle() {
+    svg.replaceChildren();
+    for (let i = 1; i < KEYS; i++) svg.append(svgEl('line', { class: 'hp-edge', x1: X((i - 1) >> 1), y1: Y((i - 1) >> 1), x2: X(i), y2: Y(i) }));
+    for (let i = 0; i < KEYS; i++) {
+      const g = svgEl('g', { class: 'hp-node blank', transform: `translate(${X(i)} ${Y(i)})` });
+      g.append(svgEl('circle', { r: 14 }));
+      svg.append(g);
+    }
+  }
   /** Draw the heap (an array of keys by slot); `hot` are the slots just changed. */
   function draw(heap, hot = []) {
     svg.replaceChildren();
@@ -103,7 +113,7 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     paint();
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
-    board.classList.remove('done');
+    board.classList.remove('done', 'idle');
     ['swaps', 'order', 'heap'].forEach((k) => delete board.dataset[k]);
     keyChips.forEach((c) => { c.className = 'hp-key empty'; c.textContent = ''; });
     counter.textContent = 'Swaps: 0';
@@ -183,6 +193,9 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   const hintText = () => `Seven keys added to a min-heap, swapping up past bigger parents. ${risk === 'wild' ? 'Wild: 1 to 4 swaps pay nothing, 9 or 10 swaps pay ' + fmtX(tables()[5]) + '.' : 'Calm: no swaps pays ' + fmtX(tables()[0]) + ', 9 or 10 swaps ' + fmtX(tables()[5]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
+  // before the first deal: the blank tree and the blank keys, dimmed (idle), labelled not dealt yet
+  drawIdle();
+  board.classList.add('idle');
   paint();
   root.append(
     h('section', { class: 'game heapswaps' },

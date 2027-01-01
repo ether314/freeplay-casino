@@ -3,6 +3,36 @@
 - On a window at least 900 px wide and 800 px tall, the walnut-and-brass tray of each of the 57 numbers games that show one (Heap Swaps, Zigzag, Bracket, Lattice Walk and the rest) and its pieces zoom by 1.2: Heap Swaps' board is about 446 px wide, was 372. One shared factor for the family: about 1.25 or more would put Deal below the 800 px fold on the tallest trays (Lattice Walk and Link Up). Phones, and landscape phones under 800 px tall, keep their sizes.
 - Checked by `tools/playtest/numbers-desktop.cjs` at 1280, 1024 and 900 px wide, each 800 px tall (every visible tray board grows by at least 1.15, the action button stays above the 800 px fold, the grown board fits the window), and at 390 by 844, 932 by 430 and 1280 by 799, where the rule does not apply, every visible tray board keeps zoom 1. `tools/playtest/numbers-corners.cjs` expects a zoomed board's frame at 18 px times its zoom.
 
+## Games lane: the Card Pair and Bridge Hands boards lie on the card felt (2027-01-01)
+
+- The board behind the five cards of Card Pair Draw and Bridge Hands now lies on the same woven felt as the other card tables (`css/feltskin.css`), inside its walnut-and-brass tray. It was a dark translucent panel. The card backs of the empty slots sit on green felt; the size, padding and radius of the board do not change.
+- Checked by `tools/playtest/cardslots-idle.cjs` at 390 by 844, which now also fails unless each board's background carries the felt's fiber tile and green on Card Pair Draw, Bridge Hands and their Boosts. Not checked: a real phone.
+
+## Feel lane: the lobby's jump-back-in chips and Jump to the games play the press click (2027-01-01)
+
+- Each press of a Recently played chip in Jump back in, and of Jump to the games on a phone, plays one click, as the lobby's tiles and shelf controls already do. Hovering plays nothing. The list of clicking controls (`NAV_CLICK` in `js/fx.js`) now names `.jump-chip` and `.jump-floor`.
+- Checked by `tools/playtest/jump-chip-click.cjs` at 390 by 844, which seeds two recent games, then presses the first and second chip and the Jump to the games button, failing unless each press plays exactly one click and each hover plays none. Not checked: a real phone.
+
+## Art lane: the Stack Tower and Gem Dig start cards show their cover (2027-01-01)
+
+- The start and result cards of Stack Tower and Gem Dig show the game's rendered cover above the title, with the same gradient title finish as the other covered games (the arcade family's accent, blue). The same hiding rule applies: the cover is hidden on a short landscape stage and on a short portrait stage (320 by 568), so Start stays on screen there. On a 390 by 844 phone Start ends about 233 px above the bottom edge (Stack Tower about 251 px).
+- Checked by `tools/playtest/minigame-intro.cjs`, which now covers all nine games with a cover (stack and dig included): the picture, its place above the title, the gradient title finish, Start on screen at 390 by 844 and 320 by 568, no sideways scroll, and the picture's width at 320 px. Checked by `GAMES=stack,dig SMOKE_STRICT=1 node tools/playtest/smoke.cjs`. Not checked: the result card, which uses the same markup but was not played, or how the title finish reads on a real screen.
+
+## Feel lane: Edge Walk's win burst clears the result line (2027-01-01)
+
+- On a win, Edge Walk and its Boost throw the same coin fountain as Let It Ride, rising below the result line and the balance, so the coins no longer paint over the text at 390 px. The coin sound, the reduced-motion switch and the 80-coin count are unchanged.
+- Checked by `tools/playtest/edgewalk-result.cjs`, which now walks until a win and fails if no fountain canvas is on screen after the win, or if any canvas overlaps the result line or the balance. Not checked: a real phone.
+- Known gap, not changed here: the fountain does not set `lastBigAt` (unlike `coinShower`), so on a win under ten times the stake that also levels up, the level-up card can show over the fountain instead of waiting 2.5 s. Let It Ride has the same gap. A fix belongs in `js/fx-fountain.js` for both games, as its own item.
+
+## Games lane: the idle boards show pieces before the first Deal (2027-01-01)
+
+- Cluster Pop shows a dimmed spread of nine of its own gems, with no two touching gems of one color, instead of nine dashed boxes (Boost too).
+- Card Pair Draw and Bridge Hands show the card family's face-down back in their five empty slots, as Dragon Tiger does (Boosts too).
+- Heap Swaps shows an unlit heap tree of seven blank places with blank ivory keys in shade, instead of faint dashed slots.
+- Zigzag shows six dimmed gold bars at decorative heights with no number and no turn marked, instead of flat stubs.
+- Rope Knots lays its seven knots on a wooden deck as a rendered hemp knot (tools/assets/rope-knot.py), colored with the two rope colors once tied.
+- The first Deal clears each idle state. Checked by `tools/playtest/clusterpop-idle.cjs`, `cardslots-idle.cjs`, `heap-zigzag-idle.cjs` and `ropeknots-board.cjs` at 390 by 844 px, and the existing playtests of each game.
+
 ## UI lane: Horse Race horses fill their lanes (2027-01-01)
 
 - On a screen at least 561 px wide and 431 px tall the six lanes are 56 px tall (were 38) and the horses 72 by 52 px (were 46 by 34), so a winner is easy to follow. Each number sits on a cream saddle cloth edged in the horse's silk colour, over the horse's back. Phones, upright or on their side, keep the 38 px lanes and the same horses, because there is no height to spare there. The finish position follows the horse's width, so the larger winner stops inside its lane.

@@ -59,7 +59,7 @@ Now in place:
   drop thud, a stacked block's glow, a reaction chime and buzz, a catch-lives buzz, a lottery miss sound, a marble loss, a gem swap's match glow.
 - **Mute:** the Sound toggle silences every cue, the new ones included; the sound log still records each call (items 18, 101).
 - **Navigation:** click sounds on tiles, filters, progress controls, achievement rows, the lobby banner, shelf steps, See all and
-  search clear; a chime and sparkles on achievement unlocks; a coin on daily token and XP claims and on the lobby's Add button.
+  search clear, the lobby's Jump back in chips and Jump to the games; a chime and sparkles on achievement unlocks; a coin on daily token and XP claims and on the lobby's Add button.
   A level-up has one cue, the level-up flourish, 2.6 s after the level: the level-up card itself is silent. A route change within
   those 2.6 s cancels it, and so does a level reached on leaving a round (accepted trade-off, see CHANGELOG).
 - **Reduced motion:** every visual is off, the result pulse's animation included (item 97); the sounds still play.
@@ -131,6 +131,7 @@ Each row is a feel-lane script in `tools/playtest/`. Other scripts there belong 
 | `levelup-check.cjs` | `node tools/playtest/levelup-check.cjs` | a level-up card is silent (the flourish is the one cue); quiet toasts show no card; a route change within 2.6 s cancels the flourish | about 20 s |
 | `topup-sound.cjs` | `node tools/playtest/topup-sound.cjs` | the purse's Add and the lobby claim card's Add each play one coin when they add tokens | about 15 s |
 | `nav-click.cjs` | `node tools/playtest/nav-click.cjs` | each press of the banner, shelf, See all, search clear and an Arcade card plays one click; hovering plays none | about 20 s |
+| `jump-chip-click.cjs` | `node tools/playtest/jump-chip-click.cjs` | each press of a Jump back in chip or Jump to the games (390 by 844) plays one click; hovering plays none | about 20 s |
 | `idlequiet.cjs` | `node tools/playtest/idlequiet.cjs` | the lobby plays no sound for ten seconds with no input | about 15 s |
 | `reducedsparks.cjs` | `node tools/playtest/reducedsparks.cjs` | an achievement unlock adds sparkles with normal motion and none under reduced motion | about 10 s |
 | `bannerduck.cjs` | `node tools/playtest/bannerduck.cjs` | the music steps back to 30% under a big-win banner and returns | about 10 s |
@@ -298,7 +299,8 @@ Open, in order:
    attempts). Smoke on all five mini-game routes, no errors.
 5. DONE (2026-11-23): big wins. `js/fx.js`'s store watcher shows the coin shower and "BIG WIN" banner for any round that
    returns ten times the stake or more, unless a game already showed one (`lastBigAt`, set by both `coinShower` and
-   `winBanner`). Checked with store rounds on the dice route: a 20x round shows one banner, a small round shows none, and
+   `winBanner`). `coinFountain` (`js/fx-fountain.js`, used by Let It Ride and Edge Walk) does not set `lastBigAt`, so a
+   level-up card is not held back behind a fountain win under ten times the stake. Known gap, not yet fixed. Checked with store rounds on the dice route: a 20x round shows one banner, a small round shows none, and
    a game that calls `winBanner` itself gets exactly one. The six games named here have not been played to a big win
    (too rare to force); the watcher does not depend on the game.
 6. DECIDED (2026-11-23): no gain change for the lobby track. `audio.js` runs the master through a compressor before the

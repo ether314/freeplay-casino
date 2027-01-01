@@ -53,7 +53,7 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   const clearBoard = () => {
-    knots.forEach((k, i) => { k.className = 'rkn-knot'; k.textContent = `Knot ${i + 1}`; delete k.dataset.tie; });
+    knots.forEach((k, i) => { k.className = 'rkn-knot'; k.textContent = `Knot ${i + 1}`; delete k.dataset.tie; k.style.removeProperty('--ra'); k.style.removeProperty('--rb'); });
     loopsEl.replaceChildren();
     status.textContent = 'Knots: –';
     counter.textContent = 'Loops: –';
@@ -109,6 +109,9 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
       knots[i].classList.add('now', 'tied');
       knots[i].textContent = `${endName(a)} – ${endName(b)}`;
       knots[i].dataset.tie = `${a}-${b}`;
+      // the knot wears the two rope colors it joins (css/knotskin.css tints the rendered knot with them)
+      knots[i].style.setProperty('--ra', ROPE_COLORS[a >> 1]);
+      knots[i].style.setProperty('--rb', ROPE_COLORS[b >> 1]);
       status.textContent = `Tie ${endName(a)} to ${endName(b)}`;
       sfx('click');
     }

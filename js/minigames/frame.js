@@ -78,7 +78,7 @@ const held = new Map();
 const SKINS = { whack: 'whack', catch: 'catch', stack: 'stack', memory: 'gempairs', echo: 'gemecho', lockpick: 'lockpick', strike: 'strike', reaction: 'reaction', dig: 'gemdig' };
 const PICTURE_WAIT_MS = 12000; // after this Start opens anyway: a picture that never comes must not close the game
 // The games whose start and result cards show their rendered cover (assets/tables/cover-<id>.webp) above the title.
-const COVERED = new Set(['catch', 'echo', 'memory', 'lockpick', 'strike', 'whack', 'reaction']);
+const COVERED = new Set(['catch', 'echo', 'memory', 'lockpick', 'strike', 'whack', 'reaction', 'stack', 'dig']);
 export function preload(sources) {
   for (const src of sources) {
     if (held.has(src)) continue;

@@ -1361,7 +1361,8 @@ def p_chair_empty():
     chair("chair-empty", "#ece2f8")  # lilac-ivory velvet, lit gilt: an empty seat reads as waiting, not dimmed
 
 
-# ---------------- Rope Knots: a coil of dyed rope for each numbered end, and an overhand knot in hemp for a tied pair
+# ---------------- Rope Knots: a coil of dyed rope for each numbered end, and an overhand knot in hemp (rope-knot: no page shows it now; the deck's knots are
+# knot.webp, made by rope-knot.py)
 def twisted(path, strand, offset, pitch, m):
     """Three strands laid around `path` (a list of points, about 0.04 units apart)."""
     from mathutils import Vector
