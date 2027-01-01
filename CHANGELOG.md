@@ -1,3 +1,8 @@
+## UI lane: the numbers trays grow on a desktop window (2027-01-01)
+
+- On a window at least 900 px wide and 800 px tall, the walnut-and-brass tray of each of the 57 numbers games that show one (Heap Swaps, Zigzag, Bracket, Lattice Walk and the rest) and its pieces zoom by 1.2: Heap Swaps' board is about 446 px wide, was 372. One shared factor for the family: a larger one would put the action button below the 800 px fold on the tallest trays (Lattice Walk, Line Up, Round Robin, Ladder Climb, Hot and Cold). Phones, and landscape phones under 800 px tall, keep their sizes.
+- Checked by `tools/playtest/numbers-desktop.cjs` (each tray board grows by at least 1.15, the action button stays above the 800 px fold, phone width does not move). `tools/playtest/numbers-corners.cjs` expects a zoomed board's frame at 18 px times its zoom.
+
 ## UI lane: Horse Race horses fill their lanes (2027-01-01)
 
 - On a screen at least 561 px wide and 431 px tall the six lanes are 56 px tall (were 38) and the horses 72 by 52 px (were 46 by 34), so a winner is easy to follow. Each number sits on a cream saddle cloth edged in the horse's silk colour, over the horse's back. Phones, upright or on their side, keep the 38 px lanes and the same horses, because there is no height to spare there. The finish position follows the horse's width, so the larger winner stops inside its lane.
