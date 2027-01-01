@@ -6,7 +6,9 @@
 // SIGNATURE_DECIDED with its reason, and any other route or page that plays one fails the sweep (casino-signature-songs-stay-with-their-games).
 // A route whose track reads null is re-opened once after a longer wait (RETRY_SETTLE_MS), because a slow route can start its loop late.
 // A route still null after that is listed in noTrack and fails the sweep; the routes that needed the retry are listed in retried.
+// The Arcade hub, Play money and the lobby's own pages get the same one retry (listed in retried too).
 // Usage: node tools/playtest/routetracks.cjs   (about 1 to 2 minutes; ROUTE_JOBS sets how many pages run at once, default 8)
+// ROUTE_FORCE_FIRST_NULL=blackjack,arcade forces the first read of those to null, to prove the retry path (see the check in the commit).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +18,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const JOBS = Number(process.env.ROUTE_JOBS || 8);
 // how long a route whose track read null is given before it is read again (the first read waits 700 ms)
 const RETRY_SETTLE_MS = 2100;
+// a check of the retry path: ROUTE_FORCE_FIRST_NULL=<ids,...> makes the first read of each listed route or page count as null, so it takes the retry
+const FORCED = new Set((process.env.ROUTE_FORCE_FIRST_NULL || '').split(',').filter(Boolean));
 const LOUNGE = 'Velvet Table';
 // the routes that may stay on the lounge loop, each with its reason (item 177). None now (items 177 to 180 gave every route a loop):
 // a route that starts Velvet Table fails the sweep, so a new route must get a family or be added here with its reason.
@@ -79,7 +83,7 @@ server.listen(0, '127.0.0.1', async () => {
       while (queue.length) {
         const id = queue.shift();
         try {
-          report.routes[id] = await readLoop(page, id, 700);
+          report.routes[id] = FORCED.has(id) ? null : await readLoop(page, id, 700);
           if (report.routes[id] === null) {
             // a slow route can start its loop after the first read: re-open it once, after a longer wait, before it counts as noTrack.
             // Still null after the retry, it stays null and fails the sweep.
@@ -101,14 +105,25 @@ server.listen(0, '127.0.0.1', async () => {
     menu.on('pageerror', (e) => report.errors.push('pageerror: ' + e.message));
     await menu.goto(base + '#/', { waitUntil: 'load' });
     await menu.waitForTimeout(500);
-    const open = (route) => menu.evaluate(async (id) => {
+    const openAt = (route, settle) => menu.evaluate(async ({ id, settle }) => {
       const A = await import('/js/audio.js');
       location.hash = '#/' + id;
       A.setMusic(true);
       let t = null;
-      for (let i = 0; i < 4 && !t; i++) { await new Promise((r) => setTimeout(r, 700)); t = A.getState().track; }
+      for (let i = 0; i < 4 && !t; i++) { await new Promise((r) => setTimeout(r, i === 0 ? settle : 700)); t = A.getState().track; }
       return t;
-    }, route);
+    }, { id: route, settle });
+    // a page whose track reads null is opened once more after a longer wait, as a route is (RETRY_SETTLE_MS)
+    const open = async (route) => {
+      let t = FORCED.has(route) ? null : await openAt(route, 700);
+      if (t === null) {
+        report.retried.push(route);
+        await menu.evaluate(() => { location.hash = '#/lobby'; });
+        await menu.waitForTimeout(500);
+        t = await openAt(route, RETRY_SETTLE_MS);
+      }
+      return t;
+    };
     const lobbySongs = new Set();
     report.pages = {};
     for (let i = 0; i < 6; i++) {
@@ -138,6 +153,7 @@ server.listen(0, '127.0.0.1', async () => {
     // the signature check on its own, so a reader can see it apart from the timing reads above
     report.signatureOk = report.signatureStrays.length === 0 && report.pagesOnSignature.length === 0;
     report.total = ids.length;
+    report.forcedFirstNull = [...FORCED].sort();
     report.ok = report.errors.length === 0 && report.noTrack.length === 0 && report.undecided.length === 0 && report.boostMismatch.length === 0 && report.pagesOnLobby.length === 0 && report.signatureOk;
     console.log(JSON.stringify(report, null, 1));
     if (!report.ok) process.exitCode = 1;
