@@ -298,7 +298,8 @@ Open, in order:
    attempts). Smoke on all five mini-game routes, no errors.
 5. DONE (2026-11-23): big wins. `js/fx.js`'s store watcher shows the coin shower and "BIG WIN" banner for any round that
    returns ten times the stake or more, unless a game already showed one (`lastBigAt`, set by both `coinShower` and
-   `winBanner`). Checked with store rounds on the dice route: a 20x round shows one banner, a small round shows none, and
+   `winBanner`). `coinFountain` (`js/fx-fountain.js`, used by Let It Ride and Edge Walk) does not set `lastBigAt`, so a
+   level-up card is not held back behind a fountain win under ten times the stake. Known gap, not yet fixed. Checked with store rounds on the dice route: a 20x round shows one banner, a small round shows none, and
    a game that calls `winBanner` itself gets exactly one. The six games named here have not been played to a big win
    (too rare to force); the watcher does not depend on the game.
 6. DECIDED (2026-11-23): no gain change for the lobby track. `audio.js` runs the master through a compressor before the

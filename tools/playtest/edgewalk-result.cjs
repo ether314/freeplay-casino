@@ -51,23 +51,28 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(`result line: "${text}"`);
     if (!/as you picked/.test(text)) throw new Error('no win in 12 walks, so the win burst was not checked');
     // the win burst must not paint over the result line or the balance: every visible canvas is checked against both rectangles
-    const hits = await page.evaluate(() => {
+    // the check must see the burst itself: a win with no visible fountain canvas would pass the overlap test vacuously
+    const { fountains, hits } = await page.evaluate(() => {
       const rect = (el) => el.getBoundingClientRect();
       const msg = rect(document.querySelector('.dice-message'));
       const pill = document.querySelector('.bal-num')?.closest('.pill');
       const keep = [['the result line', msg], ...(pill ? [['the balance', rect(pill)]] : [])];
       const found = [];
+      let fountains = 0;
       for (const c of document.querySelectorAll('canvas.fx-canvas')) {
         const r = rect(c);
         if (r.width === 0 || r.height === 0) continue;
+        if (c.classList.contains('fx-fountain')) fountains++;
         for (const [name, k] of keep) {
           const w = Math.min(r.right, k.right) - Math.max(r.left, k.left);
           const tall = Math.min(r.bottom, k.bottom) - Math.max(r.top, k.top);
           if (w > 0 && tall > 0) found.push(name);
         }
       }
-      return [...new Set(found)];
+      return { fountains, hits: [...new Set(found)] };
     });
+    if (!fountains) throw new Error('no visible win burst (canvas.fx-fountain) after a win, so the overlap was not checked');
+    console.log(`win burst fountains on screen: ${fountains}`);
     console.log(`win burst over: ${hits.length ? hits.join(', ') : 'neither'}`);
     if (hits.length) throw new Error(`the win burst paints over ${hits.join(' and ')} at 390 px`);
     await page.screenshot({ path: out, fullPage: false });
