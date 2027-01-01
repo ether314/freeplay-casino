@@ -6,6 +6,7 @@
 //   - the named exceptions: a family may ship its own table backdrop (OWN_BACKDROP below), which replaces the shared cloth, its own
 //     pieces on a game's part (OWN_PIECES below: the arcade family's Bucket Pick pegs and ball), its own cloth over a game's flat
 //     felt (OWN_CLOTH below: the card family's felt.webp on .felt:not(.is3d), checked by tools/playtest/family-cards-check.cjs),
+//     the numbers family's lilac tile on an unsorted Stack Sort tile (OWN_TILES below),
 //     and one stage picture per wheel on the named parts of a wheel game (OWN_STAGE below: the stand, rim or pointer); every other
 //     family's cloth is assets/family/bg-<family>.webp;
 //   - the family lettering adds no sideways overflow or spilled text (measured with the family on and off);
@@ -28,6 +29,9 @@ const OWN_BACKDROP = { wheels: 'families/wheels/backdrop.webp', dice: 'families/
 // The named exception for a flat felt (decision 2026-12-25, recorded in css/families.css): the card family's cloth lies over a card route's
 // .felt:not(.is3d) and replaces that felt's own art, and only there. Only that selector and only that picture under assets/families/.
 const OWN_CLOTH = { cards: [{ part: '.felt:not(.is3d)', picture: 'families/cards/felt.webp' }] };
+// The named exception for unsorted tiles (css/families.css, the numbers and puzzles tiles): the numbers family's lilac tile replaces the
+// tile's own gradient on the rows of Stack Sort that are not sorted yet, and only there. Only that selector and that picture under assets/family/.
+const OWN_TILES = { numbers: [{ part: '.ss-row:not(.sorted) .ss-tile:not(.empty)', picture: 'family/tile-numbers.webp' }] };
 // The other named exception: a family's own pieces on a game's part (the arcade family's Bucket Pick pegs and ball, assets/family/arcade-pellet.webp and
 // arcade-token.webp). Only these classes, and only a picture from that family's assets/family/<family>- files; tools/playtest/family-arcade-pieces-check.cjs checks them.
 const OWN_PIECES = { arcade: ['bkt-peg', 'bkt-ball'] };
@@ -75,7 +79,7 @@ const server = http.createServer((req, res) => {
 });
 
 // In the page: what one open route looks like. `theme` is the light tokens, `id` the route.
-async function look({ id, theme, tokens, ownBackdrop, ownPieces, ownCloth, ownStage }) {
+async function look({ id, theme, tokens, ownBackdrop, ownPieces, ownCloth, ownTiles, ownStage }) {
   const { familyOf } = await import('./js/families.js');
   const out = [];
   const view = document.querySelector('main.view');
@@ -115,6 +119,8 @@ async function look({ id, theme, tokens, ownBackdrop, ownPieces, ownCloth, ownSt
       if (piece) return;
       // the named flat-felt cloth (OWN_CLOTH): it replaces that felt's own art on purpose, so only its own selector and picture are let through
       if ((ownCloth[family] || []).some((c) => el.matches(c.part) && on[i].includes(`/assets/${c.picture}`))) { cloth++; return; }
+      // the named tile picture (OWN_TILES): it replaces the tile's own art on purpose, only on its selector and picture
+      if ((ownTiles[family] || []).some((c) => el.matches(c.part) && on[i].includes(`/assets/${c.picture}`))) return;
       const ours = on[i].includes('/assets/family/') || (own !== undefined && on[i].includes(`/assets/${own}`));
       const stage = (ownStage[family] || []).find((s) => !s.pseudo && !s.svg && el.matches(s.part) && on[i].includes(`/assets/${s.picture}`));
       if (ours) cloth++;
@@ -189,7 +195,7 @@ server.listen(0, '127.0.0.1', async () => {
     }
 
     const check = async (id, at) => {
-      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP, ownPieces: OWN_PIECES, ownCloth: OWN_CLOTH, ownStage: OWN_STAGE });
+      const r = await page.evaluate(look, { id, theme: THEME, tokens: TOKENS, ownBackdrop: OWN_BACKDROP, ownPieces: OWN_PIECES, ownCloth: OWN_CLOTH, ownTiles: OWN_TILES, ownStage: OWN_STAGE });
       for (const m of r.out) fail(`${id || 'lobby'} at ${at}px: ${m}`);
       return r;
     };
