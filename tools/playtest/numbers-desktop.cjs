@@ -6,7 +6,8 @@
 //   - the main action button (Deal and the other action words of tools/playtest/fold-desktop.cjs) ends above the 800 px fold, with the rule on,
 //     and it did not end lower than that with the rule off (so the rule never pushes a button below the fold);
 //   - every grown board still fits the window: its right edge stays inside the window's width.
-// At 390 by 844 the rule moves nothing: every box of every visible board keeps its place with the rule on and off.
+// Where the rule's media query does not apply (390 by 844 a phone; 932 by 430 and 1280 by 799, short windows under 800 px tall), every visible
+// tray board keeps computed zoom 1, read directly, so a zoom added anywhere outside the rule fails too.
 // The rule's selector list (the one `.view[data-family='numbers']` rule in css/families.css) must equal the tray list of css/boardtrayskin.css.
 // The check fails if no numbers route shows a tray board at 1280: a route that shows none proves nothing.
 // Usage: node tools/playtest/numbers-desktop.cjs     (from the repo root, with Playwright and Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
@@ -28,7 +29,7 @@ const fail = (m) => { if (problems.length < 80) problems.push(m); };
 const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'drop a coin', 'drop a ball', 'launch', 'shoot', 'race', 'sweep', 'cash out'];
 // the desktop windows the rule covers (its media query: at least 900 px wide and 800 px tall); the first one must show a tray board
 const DESKTOP = [[1280, 800], [1024, 800], [900, 800]];
-const PHONE = [390, 844];
+const QUIET = [[390, 844], [932, 430], [1280, 799]]; // windows the desktop rule must leave alone: a phone, or a window under 800 px tall
 const MIN_GROWTH = 1.15;
 
 // the one desktop rule of css/families.css must name exactly the tray boards of css/boardtrayskin.css
@@ -63,10 +64,10 @@ function setDesktopRules(on) {
   return n;
 }
 
-// every box of every visible tray board and its descendants, as a string of its position and size
-function boxRects([sel]) {
+// the computed zoom of every visible tray board
+function boardZooms([sel]) {
   const vis = (e) => e.offsetParent !== null && e.getBoundingClientRect().height > 0;
-  return [...document.querySelectorAll(sel)].filter(vis).flatMap((b) => [b, ...b.querySelectorAll('*')]).map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
+  return [...document.querySelectorAll(sel)].filter(vis).map((b) => ({ cls: b.className.split(' ')[0], zoom: parseFloat(getComputedStyle(b).zoom) }));
 }
 
 // one desktop window: the rule on (the page's own state) against off
@@ -94,6 +95,8 @@ async function checkDesktop(page, id, [w, h], sel) {
     if (grow < MIN_GROWTH) fail(`${bt}: tray board grew by x${grow.toFixed(2)}, want at least x${MIN_GROWTH}`);
     if (b.right > w) fail(`${bt}: tray board runs past the window edge (${b.right.toFixed(0)} px)`);
   });
+  if (!on.action) fail(`${tag}: no action button found with the rule on (the action words of ACTIONS)`);
+  if (!off.action) fail(`${tag}: no action button found with the rule off (the action words of ACTIONS)`);
   if (on.action) notes.push(`${tag} action ${on.action.label} ${off.action ? off.action.bottom.toFixed(0) : '-'} -> ${on.action.bottom.toFixed(0)}`);
   if (on.action && on.action.bottom > h) fail(`${tag}: action button "${on.action.label}" ends at ${on.action.bottom.toFixed(0)} px, below the ${h} px fold`);
   if (on.action && off.action && on.action.bottom > h && off.action.bottom <= h) fail(`${tag}: the rule pushes "${on.action.label}" below the fold`);
@@ -119,16 +122,15 @@ server.listen(0, '127.0.0.1', async () => {
           if (!(await page.locator(sel).count())) continue;
           routes.push(id);
           for (const size of DESKTOP) await checkDesktop(page, id, size, sel);
-          // phone width: the rule is off there, so no box may move when it is switched on and off
-          await page.setViewportSize({ width: PHONE[0], height: PHONE[1] });
-          await page.waitForTimeout(250);
-          await page.evaluate(setDesktopRules, false);
-          const offRects = await page.evaluate(boxRects, [sel]);
-          await page.evaluate(setDesktopRules, true);
-          const onRects = await page.evaluate(boxRects, [sel]);
-          if (!offRects.length) fail(`${id} ${PHONE[0]}x${PHONE[1]}: no tray board is visible`);
-          const moved = onRects.filter((v, i) => v !== offRects[i]).length + Math.abs(onRects.length - offRects.length);
-          if (moved) fail(`${id} ${PHONE[0]}x${PHONE[1]}: ${moved} boxes moved at phone width with the rule on`);
+          // the windows the rule must leave alone: every visible tray board keeps zoom 1
+          for (const [qw, qh] of QUIET) {
+            const quietTag = `${id} ${qw}x${qh}`;
+            await page.setViewportSize({ width: qw, height: qh });
+            await page.waitForTimeout(400);
+            const zooms = await page.evaluate(boardZooms, [sel]);
+            if (!zooms.length) fail(`${quietTag}: no tray board is visible`);
+            for (const z of zooms) if (Math.abs(z.zoom - 1) > 0.001) fail(`${quietTag} ${z.cls}: tray board zoom ${z.zoom}, want 1 where the desktop rule does not apply`);
+          }
         } catch (e) {
           fail(`${id}: check stopped: ${String(e && e.message || e).split('\n')[0]}`);
         } finally {

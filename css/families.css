@@ -127,9 +127,8 @@
 [data-family='arcade'] [data-isle]:not([data-band]) .bkt-peg { background-image: url('../assets/family/arcade-pellet.webp'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
 
 /* Desktop: the numbers trays and their pieces grow by a tenth-and-a-fifth (zoom 1.2) in a window at least 900 px wide and 800 px tall, so the
-   middle column reads as the game's own board and not a small slip. The factor is one shared value for the whole family: a larger one would put
-   the action button below the 800 px fold on the tallest trays (Lattice Walk, Line Up, Round Robin, Ladder Climb, Hot and Cold at 1280 by 800, checked by
-   tools/playtest/numbers-desktop.cjs). Zoom scales the board's pieces, text, padding and tray frame together, so nothing is stretched. Phone widths
+   middle column reads as the game's own board and not a small slip. The factor is one shared value for the whole family: about 1.25 or more would
+   put Deal below the 800 px fold on the tallest trays (Lattice Walk and Link Up at 1280 by 800, checked by tools/playtest/numbers-desktop.cjs). Zoom scales the board's pieces, text, padding and tray frame together, so nothing is stretched. Phone widths
    and landscape phones (height under 800 px) keep the sizes above. */
 @media (min-width: 900px) and (min-height: 800px) {
   .view[data-family='numbers'] :is(
