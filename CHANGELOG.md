@@ -1,3 +1,8 @@
+## Feel lane: the lobby's jump-back-in chips and Jump to the games play the press click (2027-01-01)
+
+- Each press of a Recently played chip in Jump back in, and of Jump to the games on a phone, plays one click, as the lobby's tiles and shelf controls already do. Hovering plays nothing. The list of clicking controls (`NAV_CLICK` in `js/fx.js`) now names `.jump-chip` and `.jump-floor`.
+- Checked by `tools/playtest/jump-chip-click.cjs` at 390 by 844, which seeds two recent games, then presses the first and second chip and the Jump to the games button, failing unless each press plays exactly one click and each hover plays none. Not checked: a real phone.
+
 ## Art lane: the Stack Tower and Gem Dig start cards show their cover (2027-01-01)
 
 - The start and result cards of Stack Tower and Gem Dig show the game's rendered cover above the title, with the same gradient title finish as the other covered games (the arcade family's accent, blue). The same hiding rule applies: the cover is hidden on a short landscape stage and on a short portrait stage (320 by 568), so Start stays on screen there. On a 390 by 844 phone Start ends about 233 px above the bottom edge (Stack Tower about 251 px).
