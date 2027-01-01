@@ -254,7 +254,7 @@ async function leaveAll(browser, base, id, seed, d) {
 
 // Games this check cannot judge. Its model is one right outcome per round; in a hold-and-draw game leaving before the draw keeps the dealt hand, and in
 // Shut the Box and Yacht leaving settles by a fixed rule, and a player who chooses can beat or lose to any of them. Each has its own playtest that leaves the game and checks what is paid.
-const OWN_CHECK = { videopoker: 'tools/playtest/videopoker.cjs', videopokerboost: 'tools/playtest/videopoker.cjs', shutbox: 'tools/playtest/shutbox.cjs', shutboxboost: 'tools/playtest/shutbox.cjs', yacht: 'tools/playtest/yacht.cjs', yachtboost: 'tools/playtest/yacht.cjs' };
+const OWN_CHECK = { videopoker: 'tools/playtest/videopoker.cjs', videopokerboost: 'tools/playtest/videopoker.cjs', deuceswildboost: 'tools/playtest/deuceswild.cjs', shutbox: 'tools/playtest/shutbox.cjs', shutboxboost: 'tools/playtest/shutbox.cjs', yacht: 'tools/playtest/yacht.cjs', yachtboost: 'tools/playtest/yacht.cjs' };
 
 // --money: what the result line says must be what the wallet did. Returns null for a line it cannot read.
 function claimed(line, stake) {

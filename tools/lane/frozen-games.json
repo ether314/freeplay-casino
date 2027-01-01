@@ -1,5 +1,5 @@
 {
- "note": "Owner decision 2026-12-23: no new games, in any lane. These are all the lobby ids that exist. Only the owner adds to this list; removing a game is fine.",
+ "note": "Owner decision 2026-12-23: no new games, in any lane. These are all the lobby ids that exist. Only the owner adds to this list; removing a game is fine. The owner asked for deuceswildboost on 2027-01-01.",
  "ids": [
   "acefirst",
   "acefirstboost",
@@ -483,6 +483,7 @@
   "vaultkey",
   "vaultkeyboost",
   "vaultrush",
+  "deuceswildboost",
   "videopoker",
   "videopokerboost",
   "walk",

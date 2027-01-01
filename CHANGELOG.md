@@ -3,6 +3,10 @@
 - On a window at least 900 px wide and 800 px tall, the walnut-and-brass tray of each of the 57 numbers games that show one (Heap Swaps, Zigzag, Bracket, Lattice Walk and the rest) and its pieces zoom by 1.2: Heap Swaps' board is about 446 px wide, was 372. One shared factor for the family: about 1.25 or more would put Deal below the 800 px fold on the tallest trays (Lattice Walk and Link Up). Phones, and landscape phones under 800 px tall, keep their sizes.
 - Checked by `tools/playtest/numbers-desktop.cjs` at 1280, 1024 and 900 px wide, each 800 px tall (every visible tray board grows by at least 1.15, the action button stays above the 800 px fold, the grown board fits the window), and at 390 by 844, 932 by 430 and 1280 by 799, where the rule does not apply, every visible tray board keeps zoom 1. `tools/playtest/numbers-corners.cjs` expects a zoomed board's frame at 18 px times its zoom.
 
+## Owner requests
+
+- **Deuces Wild Boost** (2027-01-01): a new video poker machine with every 2 wild, the real five-column pay table, and a coach that teaches the basic strategy (after the Wizard of Odds' simple strategy), warns before a hold that breaks it, and says what the mistake costs. 102% return with the best holds on five coins.
+
 ## Games lane: the Card Pair and Bridge Hands boards lie on the card felt (2027-01-01)
 
 - The board behind the five cards of Card Pair Draw and Bridge Hands now lies on the same woven felt as the other card tables (`css/feltskin.css`), inside its walnut-and-brass tray. It was a dark translucent panel. The card backs of the empty slots sit on green felt; the size, padding and radius of the board do not change.

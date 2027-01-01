@@ -7,7 +7,7 @@
 
 const LIST = {
   cards: `blackjack letitride hilo dragontiger baccarat threecard fivecard reddog samecolor acehunt suithunt rising bridgehands cardpair nextcard
-    sealedbid videopoker andarbahar multiplierduo packrip twin redfive faces aces5 thirteen oddthree samesuit over14 topcard pairparity
+    sealedbid videopoker deuceswildboost andarbahar multiplierduo packrip twin redfive faces aces5 thirteen oddthree samesuit over14 topcard pairparity
     luckyseven twinorsuit doubleace flushthree bothblack pickcard aceorking bothlow bothhigh cardrun acefirst pickrank picksuit pickcolor
     plus3 threecolor`,
   dice: `diceclimb sumtoten dicerace newhigh rollflip sixagain edgewalk dice boostdice coinflip chuckaluck sicbo repeatroll topdie craps twodice

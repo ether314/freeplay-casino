@@ -341,6 +341,7 @@ const GAMES = [
   { id: 'respinwheelboost', name: 'Respin Wheel Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a richer top prize · 102% return', mod: lazy('./games/respinwheel-boost.js'), art: gameArt.artRespinWheel },
   { id: 'videopoker', name: 'Video Poker', cat: 'table', badge: 'NEW', blurb: 'Hold and draw · Jacks or Better · 96% return', mod: lazy('./games/videopoker.js'), art: gameArt.artVideoPoker },
   { id: 'videopokerboost', name: 'Video Poker Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · hold and draw · 102% return', mod: lazy('./games/videopoker-boost.js'), art: gameArt.artVideoPoker },
+  { id: 'deuceswildboost', name: 'Deuces Wild Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · video poker with 2s wild · strategy coach · 102% return', mod: lazy('./games/deuceswild-boost.js'), art: gameArt.artVideoPoker },
   { id: 'andarbahar', name: 'Andar Bahar', cat: 'table', badge: 'NEW', blurb: 'Andar or Bahar · match the joker · 96% to 98% return', mod: lazy('./games/andarbahar.js'), art: gameArt.artAndarBahar },
   { id: 'andarbaharboost', name: 'Andar Bahar Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · richer pays · 102% return', mod: lazy('./games/andarbahar-boost.js'), art: gameArt.artAndarBahar },
   { id: 'fantan', name: 'Fan-Tan', cat: 'table', badge: 'NEW', blurb: 'Count the beads off by fours · 96% return', mod: lazy('./games/fantan.js'), art: gameArt.artFanTan },
@@ -922,6 +923,7 @@ TRACK_FOR.respinwheel = 'wheelspin';
 TRACK_FOR.respinwheelboost = 'wheelspin';
 TRACK_FOR.videopoker = 'poker';
 TRACK_FOR.videopokerboost = 'poker';
+TRACK_FOR.deuceswildboost = 'poker';
 TRACK_FOR.andarbahar = 'felt';
 TRACK_FOR.andarbaharboost = 'felt';
 TRACK_FOR.fantan = 'banker';

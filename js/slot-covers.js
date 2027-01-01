@@ -70,6 +70,7 @@ export const TABLE_COVERS = {
   // 2026-12-24, the three cards still drawn flat (tools/assets/game-covers.py): a tossed coin, a held royal flush, the twelve-sector wheel
   coinflip: 'assets/tables/cover-coinflip.webp',
   videopoker: 'assets/tables/cover-videopoker.webp',
+  deuceswildboost: 'assets/tables/cover-videopoker.webp',
   respinwheel: 'assets/tables/cover-respinwheel.webp',
   // 2026-12-15, tools/assets/card-hands.py: the card list's other games, each showing its rule's hand (the faces of js/card-art.js, drawn by tools/assets/card-faces.cjs)
   twin: 'assets/tables/cover-twin.webp',
