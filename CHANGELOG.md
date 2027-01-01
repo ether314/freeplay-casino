@@ -1,3 +1,9 @@
+## Feel lane: Edge Walk's win burst clears the result line (2027-01-01)
+
+- On a win, Edge Walk and its Boost throw the same coin fountain as Let It Ride, rising below the result line and the balance, so the coins no longer paint over the text at 390 px. The coin sound, the reduced-motion switch and the 80-coin count are unchanged.
+- Checked by `tools/playtest/edgewalk-result.cjs`, which now walks until a win and fails if no fountain canvas is on screen after the win, or if any canvas overlaps the result line or the balance. Not checked: a real phone.
+- Known gap, not changed here: the fountain does not set `lastBigAt` (unlike `coinShower`), so on a win under ten times the stake that also levels up, the level-up card can show over the fountain instead of waiting 2.5 s. Let It Ride has the same gap. A fix belongs in `js/fx-fountain.js` for both games, as its own item.
+
 ## Games lane: the idle boards show pieces before the first Deal (2027-01-01)
 
 - Cluster Pop shows a dimmed spread of nine of its own gems, with no two touching gems of one color, instead of nine dashed boxes (Boost too).
