@@ -2,7 +2,8 @@
 // is decided when it starts and shown one flip at a time. The chances are 2/3 and 1/3 (tools/simulate-edgewalk.mjs), and both picks
 // pay exactly 96% on the base.
 import { h, sleepHere, fmt, toast, reducedMotion, onSpace } from '../ui.js';
-import { coinShower, winBanner } from '../fx.js';
+import { winBanner } from '../fx.js';
+import { coinFountain } from '../fx-fountain.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
@@ -133,7 +134,8 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
       sfx('cashout');
       message.className = 'dice-message win';
       message.textContent = `${label0}, as you picked. You win ${fmt(ret - stake)}.`;
-      coinShower(80);
+      // the fountain rises under the result line and the balance, as Let It Ride's does; its coins never paint over the text
+      coinFountain([message, document.querySelector('.bal-num')?.closest('.pill')], { count: 80, ms: 5200 });
       if (ret >= 10 * stake) winBanner('EDGE WALK', ret - stake);
     }
     busy = false;
