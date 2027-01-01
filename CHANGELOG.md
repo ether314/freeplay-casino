@@ -1,3 +1,8 @@
+## Feel lane: Edge Walk's win burst clears the result line (2027-01-01)
+
+- On a win, Edge Walk and its Boost throw the same coin fountain as Let It Ride, rising below the result line and the balance, so the coins no longer paint over the text at 390 px. The coin sound, the reduced-motion switch and the 80-coin count are unchanged.
+- Checked by `tools/playtest/edgewalk-result.cjs`, which now walks until a win and fails if any canvas overlaps the result line or the balance. Not checked: a real phone.
+
 ## Features lane: Progress money readouts say what they count (2026-12-31)
 
 - The Progress page's chip history filter and its column read "Tokens added" (was "Daily tokens"): a claim is the daily tokens or the Add button, and both add to the purse.
