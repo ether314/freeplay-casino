@@ -1,3 +1,8 @@
+## Looks: Balance Beam's lilac frame sits on its tray's inner edge (2026-12-31)
+
+- On Balance Beam and its Boost, the board's thin lilac line now lies on the box edge, just inside the slim walnut-and-brass tray, as on Weighing Scale and Zigzag. It was 7 to 8 px inside, because the board cut off everything outside its box. The board no longer clips; its beam, post, pans and chips stay inside it on their own.
+- Checked by `tools/playtest/numbers-corners.cjs` (the frame is 8 px out and the board does not clip it) and `tools/playtest/boardtray.cjs` (with the beam at 15 degrees either way, past the game's 14, every piece is inside the box). Not checked: a real phone.
+
 ## Sound: each machine keeps its own tune (2026-12-31)
 
 - Eleven games that played a Gem Rush, Vault Rush or Gumdrop Falls tune now play a loop of their own: Dial Window, Track Pick, Press Your Win, Sealed Bid, Three Doors, Four Doors, Ladder, Pick a Box, Combo Lock, Vault Key and Frog Pond. Each Boost plays its base game's loop. Gem Rush, Gem Rush 3D and 3D HD, Pretty Girls, Vault Rush and Gumdrop Falls keep theirs.
