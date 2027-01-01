@@ -1,3 +1,7 @@
+## UI lane: the Sound panel's text reads on its dark panel (2026-12-31)
+
+- The Sound panel's labels (Music, Sound effects, Volume), its Now playing line and its note are light on the panel's dark background, whatever the page theme. They were almost invisible dark ink before. Checked by `tools/playtest/sound-panel-contrast.cjs`: every text node in the open panel that is not a disabled control reaches 4.5:1 at 390 and 1280 px on the lobby, roulette and blackjack. The Next song label is exempt while its button is disabled (no next song, or music off), and is checked when enabled.
+
 ## Looks: Balance Beam's lilac frame sits on its tray's inner edge (2026-12-31)
 
 - On Balance Beam and its Boost, the board's thin lilac line now lies on the box edge, just inside the slim walnut-and-brass tray, as on Weighing Scale and Zigzag. It was 7 to 8 px inside, because the board cut off everything outside its box. The board no longer clips; its beam, post, pans and chips stay inside it on their own.
