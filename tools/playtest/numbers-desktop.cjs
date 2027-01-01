@@ -42,7 +42,7 @@ function measure([sel, actions]) {
   const out = { board: null, action: null };
   if (board) {
     const r = board.getBoundingClientRect();
-    out.board = { cls: board.className, w: r.width, h: r.height, right: r.right, zoom: getComputedStyle(board).zoom, style: (board.getAttribute('style') || '').slice(0, 80) };
+    out.board = { cls: board.className, w: r.width, h: r.height, right: r.right, zoom: getComputedStyle(board).zoom, style: (board.getAttribute('style') || '').slice(0, 80) + ' tr=' + getComputedStyle(board).transition.slice(0, 60) };
   }
   const btn = [...document.querySelectorAll('button')].find((e) => vis(e) && actions.some((a) => e.textContent.trim().toLowerCase().startsWith(a)));
   if (btn) out.action = { label: btn.textContent.trim().slice(0, 24), bottom: btn.getBoundingClientRect().bottom };
@@ -93,7 +93,7 @@ server.listen(0, '127.0.0.1', async () => {
       const on = await page.evaluate(measure, [sel, ACTIONS]);
       if (!on.board) { fail(`${id} ${WIDE[0]}x${WIDE[1]}: no tray board is visible`); await page.close(); continue; }
       const toggled = await page.evaluate(() => { let n = 0; for (const sh of [...document.styleSheets].filter((s) => (s.href || '').includes('families.css'))) for (const r of sh.cssRules) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (/data-family.*numbers/.test(x.selectorText || '')) { if (!x.__sel) x.__sel = x.selectorText; x.selectorText = '.no-such-desktop-tray-x'; n++; } return n; });
-      await page.waitForTimeout(50);
+      await page.waitForTimeout(400);
       const off = await page.evaluate(measure, [sel, ACTIONS]);
       await page.evaluate(() => { for (const sh of [...document.styleSheets].filter((s) => (s.href || '').includes('families.css'))) for (const r of sh.cssRules) if (r.media && /min-width:\s*900px/.test(r.media.mediaText)) for (const x of r.cssRules) if (x.__sel) x.selectorText = x.__sel; });
       const tag = `${id} ${WIDE[0]}x${WIDE[1]}`;
