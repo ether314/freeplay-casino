@@ -1,7 +1,7 @@
 // Checks the press sound on the lobby's Jump back in chips and its Jump to the games button: each press of a recently played chip
 // or of Jump to the games plays exactly one 'click'; hovering plays none. Each press runs on a fresh page state for its own count.
 // The chips show only once the player has played a game, so the check seeds two recent games first. Serves the repo on a free port
-// for the run only. Nothing is paid.
+// for the run only. Nothing is paid. Runs at 390 by 844: the Jump to the games button shows on a phone only.
 // Usage: node tools/playtest/jump-chip-click.cjs   (about 20 seconds)
 const http = require('http');
 const fs = require('fs');
@@ -28,7 +28,7 @@ async function seedRecent(page) {
 
 // one press: hover first (no sound), then the press (one click); returns the clicks heard for each step
 async function press(browser, base, report, label, selector, nth) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); // the Jump to the games button shows on a phone only
   page.on('pageerror', (e) => report.errors.push(e.message));
   await page.addInitScript(() => { window.__sfxLog = []; });
   await page.goto(base + '#/', { waitUntil: 'load' });
