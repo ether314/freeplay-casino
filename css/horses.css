@@ -32,7 +32,7 @@
 /* Horse Race sizes (2027-01-01): on a desktop the lanes are 56 px and the horses 72 by 52 px, so a winner is easy to follow. The number
    sits on a cream saddle cloth over the horse's back, edged in the horse's silk colour (the span is set in js/games/horses.js). Phones keep
    the 38 px lanes and the 46 by 34 px horses: the Race button has no spare height there (horses.cjs holds it at 787 px on 390 by 844). */
-.hr-track .hr-lane .hr-horse .hr-cloth { position: absolute; left: 46%; top: 61%; transform: translate(-50%, -50%); min-width: 16px; height: 14px; padding: 0 3px; border-radius: 3px; background: #fffdf6; color: #1b1230; font-family: var(--display); font-size: 10px; line-height: 14px; text-align: center; white-space: nowrap; box-shadow: 0 0 0 1.5px #1b1230; }
+.hr-track .hr-lane .hr-horse .hr-cloth { position: absolute; left: 52%; top: 47%; transform: translate(-50%, -50%); min-width: 16px; height: 14px; padding: 0 3px; border-radius: 3px; background: #fffdf6; color: #1b1230; font-family: var(--display); font-size: 10px; line-height: 14px; text-align: center; white-space: nowrap; box-shadow: 0 0 0 1.5px #1b1230; }
 @media (min-width: 561px) {
   body .hr-track .hr-lane { height: 56px; }
   body .hr-track .hr-lane .hr-horse { width: 72px; height: 52px; top: 2px; font-size: 14px !important; }
