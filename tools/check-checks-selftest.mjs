@@ -9,6 +9,7 @@
 //   blurbs-ok            a blurb whose figure agrees with its README row: exit 0
 //   blurbs-zero          a blurb with no README row to compare with, so none is compared: exit 1
 //   blurbs-drift         no lobby entry in the form the checker parses: exit 1
+//   sfx ternary cases    both branches of sfx(a ? 'x' : 'y') are checked: a typo in one branch exits 1; a comparison string is not a name
 // The fixtures live in the OS temp directory and are removed afterwards; the repo is not touched.
 // Usage: node tools/check-checks-selftest.mjs   (exit 1 when any case fails)
 import { spawnSync } from 'node:child_process';
@@ -205,6 +206,50 @@ const cases = [
     },
     expect: 1,
     out: 'NONE PARSED',
+  },
+  {
+    name: 'sound-name check: both branches of a ternary name a defined sound',
+    tool: 'check-sfx.mjs',
+    files: {
+      'js/audio.js': "const SFX = {\n  boop(t) {},\n  tier(t) {},\n};\nexport function sfx(name) {}\n",
+      'js/audio-extra.js': 'const SFX_EXTRA = {\n  pop(t) {},\n};\n',
+      'js/games/bingo.js': "import { sfx } from '../audio.js';\nexport function win(top) { sfx(top ? 'tier' : 'boop', 3); }\n",
+    },
+    expect: 0,
+    out: 'every sound name used by the code is defined',
+  },
+  {
+    name: 'sound-name check: a typo in one branch of a ternary',
+    tool: 'check-sfx.mjs',
+    files: {
+      'js/audio.js': "const SFX = {\n  boop(t) {},\n  tier(t) {},\n};\nexport function sfx(name) {}\n",
+      'js/audio-extra.js': 'const SFX_EXTRA = {\n  pop(t) {},\n};\n',
+      'js/games/rundice.js': "import { sfx } from '../audio.js';\nexport function win(top) { sfx(top ? 'tier' : 'cashotu', 3); }\n",
+    },
+    expect: 1,
+    out: "MISSING  sfx('cashotu') in js/games/rundice.js",
+  },
+  {
+    name: 'sound-name check: a stinger queued by later() with a misspelt name',
+    tool: 'check-sfx.mjs',
+    files: {
+      'js/audio.js': "const SFX = {\n  boop(t) {},\n};\nexport function sfx(name) {}\n",
+      'js/audio-extra.js': 'const SFX_EXTRA = {\n  pop(t) {},\n};\n',
+      'js/sound-modes.js': "import { sfx } from './audio.js';\nfunction later(name, ms) { setTimeout(() => sfx(name), ms); }\nexport const go = () => later('popp', 10);\n",
+    },
+    expect: 1,
+    out: "MISSING  sfx('popp') in js/sound-modes.js",
+  },
+  {
+    name: 'sound-name check: a comparison string in a ternary is not a sound name',
+    tool: 'check-sfx.mjs',
+    files: {
+      'js/audio.js': "const SFX = {\n  boop(t) {},\n};\nexport function sfx(name) {}\n",
+      'js/audio-extra.js': 'const SFX_EXTRA = {\n  pop(t) {},\n};\n',
+      'js/games/gem.js': "import { sfx } from '../audio.js';\nexport function win(w) { sfx(w.every((x) => x.type === 'scatter') ? 'boop' : 'pop', w.length); }\n",
+    },
+    expect: 0,
+    out: 'every sound name used by the code is defined',
   },
 ];
 
